@@ -1,0 +1,118 @@
+{
+  "candidateId": "LX-V2-DRAGON-01",
+  "promptVersion": "2.4.2",
+  "approvalState": "AWAITING_OWNER_REVIEW",
+  "candidateType": "3D sculpted GLB + full-resolution transparent Cycles render",
+  "baseSha": "b2d32ecc625009f0a4a79e90bcfd375106d8df8c",
+  "referencesUsed": [
+    "docs/art-references/loc-xuan-v2/04-dragon-design.webp",
+    "docs/art-references/loc-xuan-v2/13-dragon-feather-textures.webp",
+    "docs/art-references/loc-xuan-v2/01-art-direction-board.webp",
+    "docs/art-references/loc-xuan-v2/02-asset-reference-board.webp",
+    "docs/art-references/loc-xuan-v2/03-original-hero-concept.webp"
+  ],
+  "geometry": {
+    "meshes": 11,
+    "vertices": 75891,
+    "polygons": 77782,
+    "triangles": 125430,
+    "glbRoundTripVerified": true,
+    "glbRoundTripTriangles": 125430,
+    "glbRoundTripMaterials": 9
+  },
+  "materials": {
+    "biologicalMetallic": 0.0,
+    "roughnessRange": [
+      0.28,
+      0.72
+    ],
+    "vertexColorAttribute": "Col",
+    "colorManagement": "AgX - Medium High Contrast",
+    "offlineRenderer": "Blender 5.3.0 CYCLES CPU + OpenImageDenoise"
+  },
+  "rigAndAnimation": {
+    "rigged": false,
+    "clips": [],
+    "runtimeIntegration": "NOT_INTEGRATED (preserved V2.3.0 production assets untouched per DRAGON-01.md)",
+    "rigCompatibilityNote": "Clean continuous double-S torso + 4 limbs + separate head-detail/mane hierarchy ready for spline-IK/armature rigging or 2.5D layered animation once static appearance is approved by owner."
+  },
+  "transparentAlphaBounds": [
+    165,
+    104,
+    1460,
+    919
+  ],
+  "licenseAndProvenance": "Project-Original procedural/sculpted local Blender 5.3 geometry & shaders (zero paid assets, zero third-party meshes, zero AI-generated texture crops mapped onto mesh).",
+  "totalReviewBundleBytes": 4731355,
+  "totalReviewBundleMB": 4.51,
+  "evidenceImages": [
+    {
+      "path": "docs/evidence/loc-xuan-v2/LX-V2-DRAGON-01/01-reference-vs-before-vs-candidate.webp",
+      "bytes": 130044,
+      "sha256": "3144eac38bc8d6da672c374f11404cbf33ab8f966f5c0ef5f041cfec43d1c4f8",
+      "width": 1864,
+      "height": 540,
+      "hasAlpha": false
+    },
+    {
+      "path": "docs/evidence/loc-xuan-v2/LX-V2-DRAGON-01/02-dragon-full-hero.webp",
+      "bytes": 146354,
+      "sha256": "4478c20647bb784cf3283d018748e90df32d5dd29d4801f4bcbe0b4fc7cc9999",
+      "width": 1600,
+      "height": 1000,
+      "hasAlpha": false
+    },
+    {
+      "path": "docs/evidence/loc-xuan-v2/LX-V2-DRAGON-01/03-dragon-head-detail.webp",
+      "bytes": 129270,
+      "sha256": "ce2cdd3df89b5cf2e9c27026faab1171a77f2f59552427c77574a9668bad602c",
+      "width": 1280,
+      "height": 960,
+      "hasAlpha": false
+    },
+    {
+      "path": "docs/evidence/loc-xuan-v2/LX-V2-DRAGON-01/04-dragon-material-detail.webp",
+      "bytes": 144294,
+      "sha256": "ef1d59b4228c2c9f61d625110303142cea7d65774ae0c342dbab155c62f10a43",
+      "width": 1280,
+      "height": 960,
+      "hasAlpha": false
+    },
+    {
+      "path": "docs/evidence/loc-xuan-v2/LX-V2-DRAGON-01/05-dragon-neutral-views.webp",
+      "bytes": 118610,
+      "sha256": "734ed1792bb940a8f6a15bb3113227bfea94ea12737e85b180af49ecea53e062",
+      "width": 1864,
+      "height": 574,
+      "hasAlpha": false
+    },
+    {
+      "path": "docs/evidence/loc-xuan-v2/LX-V2-DRAGON-01/06-hero-context-preview.webp",
+      "bytes": 231228,
+      "sha256": "49cd9e01034eb5034f18e33d7d5ebab1c6cefe0f70d6c008541c98d5c8a85f9c",
+      "width": 1440,
+      "height": 900,
+      "hasAlpha": false
+    }
+  ],
+  "candidateArtifacts": [
+    {
+      "path": "docs/evidence/loc-xuan-v2/LX-V2-DRAGON-01/candidate/vietnamese-dragon-candidate.glb",
+      "bytes": 3551728,
+      "sha256": "30512d0f64c60752bc3e8235af432d19a2f7aa4bf0497fc95aa596e44bc8eaa0"
+    },
+    {
+      "path": "docs/evidence/loc-xuan-v2/LX-V2-DRAGON-01/candidate/vietnamese-dragon-candidate-transparent.webp",
+      "bytes": 205304,
+      "sha256": "0bd8bd4b1f2386f53d11d6059eda879dc7ca65d3b1ccb7a64638dde73b24097e",
+      "width": 1600,
+      "height": 1000,
+      "hasAlpha": true
+    },
+    {
+      "path": "docs/evidence/loc-xuan-v2/LX-V2-DRAGON-01/candidate/build_dragon_v24.py",
+      "bytes": 74523,
+      "sha256": "a0f12d47f64136f2e45b06c95330aeaa5b645245d6821da19f1353bdccc68ea4"
+    }
+  ]
+}

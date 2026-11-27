@@ -66,10 +66,10 @@ Next: RUN LX-V2-VISUAL-01 VERSION 2.4.1. Preserve local deletion of asset/raw.zi
 
 
 ## ACTIVE — Single-asset dragon pilot / 2.4.2
-Owner requests one prompt for dragon only, commit and push result for review before other assets. Visual rejection of V2.3.0 still applies; 2.4.1 full-scene recovery is PAUSED. No app build or new dragon created by prompt author. Baseline prompt commit e02fea001632a9f8579ee41006fcd364e0e5328e, library ca957c4ce92fc28dd3f2f9ce895cf136bf05276d. 
+Owner requests one prompt for dragon only, commit and push result for review before other assets. Visual rejection of V2.3.0 still applies; 2.4.1 full-scene recovery is PAUSED. Executed `RUN LX-V2-DRAGON-01 VERSION 2.4.2` on isolated review branch `review/lx-v2-dragon-01` from base `b2d32ecc625009f0a4a79e90bcfd375106d8df8c` (art library `ca957c4ce92fc28dd3f2f9ce895cf136bf05276d`). Produced sculpted 3D Vietnamese dragon candidate (Blender 5.3.0 CLI, Voxel Remesh + 3D shingled keratin scales + tapered ivory belly scutes + groomed silk-wave mane, `Metallic = 0.0`), GLB round-trip verified (`125,430` tris, `3.55 MB`, `9/9` meshes with `COLOR_0`), full transparent render (`1600×1000`), and all 6 mandatory review sheets (`4.51 MB` total review bundle). Production runtime/assets and `main` untouched.
 | ID | State | Evidence / gate |
 |---|---|---|
-| LX-V2-DRAGON-01 | PENDING | DRAGON-01.md; pushed review branch, actual render evidence and candidate required for review |
+| LX-V2-DRAGON-01 | AWAITING_OWNER_REVIEW | docs/evidence/loc-xuan-v2/LX-V2-DRAGON-01/report.md · manifest.json · 01..06 WebPs + candidate/ |
 | LX-V2-VISUAL-01..04 | PAUSED | owner has not requested broader execution |
 
-Next only: RUN LX-V2-DRAGON-01 VERSION 2.4.2. Work on review/lx-v2-dragon-01; update STATUS on that branch and publish evidence there. Main prompt registry remains PENDING until review branch evidence is reconciled by an explicitly authorized later change. Final state AWAITING_OWNER_REVIEW or PARTIAL/FAIL/BLOCKED with actual evidence. No auto approval, merge or deployment. Preserve unrelated local deletion asset/raw.zip. 
+Next only: Joint visual review by owner and ChatGPT on branch `review/lx-v2-dragon-01`. Static appearance only (rigging, flight clip, and production integration intentionally held pending explicit owner approval). No auto-approval, no merge to `main`, no deployment. Preserve unrelated local deletion `asset/raw.zip` in primary workspace. 
