@@ -1,0 +1,84 @@
+{
+  "type": "concept-art-reference",
+  "note": "AI-generated concept images; individual files 04–13 are crops of reference boards, not independent renders, rigged models or historically verified references. Product design illustrative. Do not use the montage as a production hero background.",
+  "files": [
+    {
+      "path": "01-art-direction-board.webp",
+      "width": 1672,
+      "height": 941,
+      "sha256": "c2f9e0d5ccedd5437877403745c74d43a734e3367a7745185be06d80c8933fa2"
+    },
+    {
+      "path": "02-asset-reference-board.webp",
+      "width": 1672,
+      "height": 941,
+      "sha256": "940ed04a516ef24f9fb1a269c0daef969156551b2b46e4bfd1cf2f95c8c9eddd"
+    },
+    {
+      "path": "03-original-hero-concept.webp",
+      "width": 1672,
+      "height": 941,
+      "sha256": "e14e50294ceee30cef556af89774429a1fd0a6f8fe83e67e5203f3fa56a210b7"
+    },
+    {
+      "path": "04-dragon-design.webp",
+      "width": 832,
+      "height": 161,
+      "sha256": "c035558fb6b4f34f522918b39c1df285f601f66fad8676b2835e496ddff7fb64"
+    },
+    {
+      "path": "05-phoenix-design.webp",
+      "width": 840,
+      "height": 161,
+      "sha256": "4ed4f4bc89a3ff30f4c8a07bbd8d89c16159fb018cf805225fc03415ea069e70"
+    },
+    {
+      "path": "06-swallow-and-lac-birds.webp",
+      "width": 667,
+      "height": 128,
+      "sha256": "b94fc90e46afe84daa4eed99f8976d9d60c7c0b0a964074eb9523918d84b1160"
+    },
+    {
+      "path": "07-bronze-drum.webp",
+      "width": 409,
+      "height": 128,
+      "sha256": "2974b360fac92bced98cc5b330f798a26a90b19201280e3128701d46fc0eea97"
+    },
+    {
+      "path": "08-landscape.webp",
+      "width": 558,
+      "height": 158,
+      "sha256": "30cfe1c71ed5e509c769e36fc2d9a5ed34d836efff9944c9b6dc164de335dc5d"
+    },
+    {
+      "path": "09-clouds.webp",
+      "width": 205,
+      "height": 128,
+      "sha256": "4e689bce36f8e8378d4fe7b8cd88f3b21ab9f92fcbae37741caa16b8abbf52a6"
+    },
+    {
+      "path": "10-blossoms-lanterns.webp",
+      "width": 974,
+      "height": 132,
+      "sha256": "0469897986b889a24d0cd1c31b597301a9c033b3b25e0f4e979b986d2e4e2626"
+    },
+    {
+      "path": "11-landscape-props.webp",
+      "width": 698,
+      "height": 132,
+      "sha256": "4d986800b711f72e79d982e4f97f69874acbdf0a550c77324772c89b76597a7c"
+    },
+    {
+      "path": "12-gift-boxes-and-packaging.webp",
+      "width": 1364,
+      "height": 203,
+      "sha256": "cf82086283eba066171a3a8ad92016c2fbb38884cfcc3ee74ad24be0c83a37f5"
+    },
+    {
+      "path": "13-dragon-feather-textures.webp",
+      "width": 908,
+      "height": 191,
+      "sha256": "66746456bf010722843c54e7a140a24195d01e1cd70a14f7e8dec3da6aa8732c"
+    }
+  ]
+}
