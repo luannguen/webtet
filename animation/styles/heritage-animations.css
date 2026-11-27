@@ -1,0 +1,179 @@
+/* ==========================================================================
+   Lộc Xuân 2027 — Reusable Scroll Reveal & Heritage Motion Presets (§20 & §39)
+   Progressive Enhancement: content NEVER hidden permanently if JS fails.
+   Only animates GPU-composited properties (transform, opacity, clip-path).
+   ========================================================================== */
+
+/* Base progressive reveal transition — activates ONLY when JS adds .lx-js-ready */
+.lx-js-ready [data-reveal] {
+  opacity: 0;
+  transition:
+    opacity 720ms var(--lx-ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)),
+    transform 760ms var(--lx-ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)),
+    clip-path 820ms var(--lx-ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.lx-js-ready [data-reveal='fade-up'] {
+  transform: translate3d(0, 26px, 0);
+}
+
+.lx-js-ready [data-reveal='fade-in'] {
+  transform: translate3d(0, 0, 0);
+}
+
+.lx-js-ready [data-reveal='slide-left'] {
+  transform: translate3d(-32px, 0, 0);
+}
+
+.lx-js-ready [data-reveal='slide-right'] {
+  transform: translate3d(32px, 0, 0);
+}
+
+.lx-js-ready [data-reveal='scale-reveal'] {
+  transform: scale3d(0.95, 0.95, 1);
+}
+
+.lx-js-ready [data-reveal='mask-reveal'] {
+  clip-path: inset(0 0 18% 0 round 12px);
+  transform: translate3d(0, 18px, 0);
+}
+
+.lx-js-ready [data-reveal='cloud-reveal'] {
+  clip-path: inset(0 12% 0 12% round 16px);
+  transform: translate3d(0, 16px, 0);
+}
+
+.lx-js-ready [data-reveal='text-reveal'] {
+  transform: translate3d(0, 22px, 0);
+}
+
+.lx-js-ready [data-reveal].is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  clip-path: inset(0 0 0 0 round 12px);
+}
+
+/* SVG Stroke Line-Draw Preset */
+.lx-line-draw {
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  transition: stroke-dashoffset 1400ms var(--lx-ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.is-revealed .lx-line-draw,
+.lx-line-draw.is-revealed {
+  stroke-dashoffset: 0;
+}
+
+/* Primary CTA Golden Sweep Micro-Interaction (§31) */
+.lx-cta-primary {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 240ms var(--lx-ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)),
+    box-shadow 240ms var(--lx-ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)),
+    filter 240ms ease;
+}
+
+.lx-cta-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    112deg,
+    transparent 20%,
+    rgba(255, 252, 236, 0.45) 48%,
+    transparent 74%
+  );
+  transform: translate3d(-120%, 0, 0);
+  transition: transform 680ms var(--lx-ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1));
+  pointer-events: none;
+}
+
+.lx-cta-primary:hover {
+  transform: translate3d(0, -2px, 0);
+  filter: brightness(1.05);
+}
+
+.lx-cta-primary:hover::after {
+  transform: translate3d(120%, 0, 0);
+}
+
+.lx-cta-primary:active {
+  transform: scale3d(0.98, 0.98, 1);
+}
+
+/* Gentle idle float for product wrappers (paused during unboxing) */
+@keyframes lx-idle-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0);
+  }
+}
+
+.lx-float-idle {
+  animation: lx-idle-float 5.2s var(--lx-ease-in-out-silk, ease-in-out) infinite;
+}
+
+.lx-float-paused {
+  animation-play-state: paused;
+}
+
+/* Staggered reveal for unboxed product items */
+@keyframes lx-unbox-item-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale3d(0.95, 0.95, 1);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  }
+}
+
+.lx-unbox-item {
+  animation: lx-unbox-item-in 440ms var(--lx-ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)) both;
+}
+
+/* Reduced Motion & User Motion-Off Override (§39) */
+@media (prefers-reduced-motion: reduce) {
+  .lx-js-ready [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+
+  .lx-line-draw {
+    stroke-dashoffset: 0 !important;
+    transition: none !important;
+  }
+
+  .lx-float-idle,
+  .lx-unbox-item {
+    animation: none !important;
+  }
+
+  .lx-cta-primary::after {
+    display: none;
+  }
+}
+
+html[data-motion='reduced'] .lx-js-ready [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+  clip-path: none !important;
+  transition: none !important;
+}
+
+html[data-motion='reduced'] .lx-line-draw {
+  stroke-dashoffset: 0 !important;
+  transition: none !important;
+}
+
+html[data-motion='reduced'] .lx-float-idle,
+html[data-motion='reduced'] .lx-unbox-item {
+  animation: none !important;
+}

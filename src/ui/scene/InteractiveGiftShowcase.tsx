@@ -1,0 +1,322 @@
+import React, { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { ProductTiltController, seasonalEngine } from '@animation/index';
+import { HeritageIcon } from '@asset/icons/icons';
+import type { GiftEditionDTO, RegionalSpecialtyDTO } from '@/services/types';
+import type { UnboxingSnapshot } from '@animation/index';
+
+const GiftBox3DCanvas = lazy(() =>
+  import('./GiftBox3DCanvas').then((m) => ({ default: m.GiftBox3DCanvas })),
+);
+
+interface InteractiveGiftShowcaseProps {
+  edition: GiftEditionDTO;
+  specialties: RegionalSpecialtyDTO[];
+  unboxing: UnboxingSnapshot;
+  isOpen: boolean;
+  isMotionActive: boolean;
+  enable3DModel: boolean;
+  onPointerEnter: () => void;
+  onPointerLeave: () => void;
+  onToggleOpen: () => void;
+  onClose: () => void;
+  onInspectItem: (id: string | null) => void;
+  onFocusChange: (focused: boolean) => void;
+  onOrderEdition: () => void;
+}
+
+/**
+ * Conflict-free Gift Box Unboxing & 2.5D/3D Interactive Showcase (§14, §15, §35).
+ * Strict wrapper hierarchy: FloatingWrapper -> TiltWrapper -> UnboxingAnimation.
+ */
+export const InteractiveGiftShowcase: React.FC<InteractiveGiftShowcaseProps> = ({
+  edition,
+  specialties,
+  unboxing,
+  isOpen,
+  isMotionActive,
+  enable3DModel,
+  onPointerEnter,
+  onPointerLeave,
+  onToggleOpen,
+  onClose,
+  onInspectItem,
+  onFocusChange,
+  onOrderEdition,
+}) => {
+  const [viewMode, setViewMode] = useState<'art' | '3d'>('art');
+  const [tiltState, setTiltState] = useState({ x: 0, y: 0 });
+  const tiltCtrlRef = useRef<ProductTiltController | null>(null);
+  if (!tiltCtrlRef.current) tiltCtrlRef.current = new ProductTiltController();
+
+  const tiltWrapperRef = useRef<HTMLDivElement>(null);
+  const spotlightRef = useRef<HTMLDivElement>(null);
+  const isOpenRef = useRef(isOpen);
+  isOpenRef.current = isOpen;
+
+  useEffect(() => {
+    const ctrl = tiltCtrlRef.current!;
+    return seasonalEngine.subscribeFrame((ctx) => {
+      const dampened = isOpenRef.current || ctx.isReducedMotion || !ctx.viewport.hasFinePointer;
+      const pose = ctrl.step(ctx.dtSec || 0.016, dampened);
+      if (tiltWrapperRef.current) {
+        tiltWrapperRef.current.style.transform = `perspective(1100px) rotateX(${pose.rotateXDeg.toFixed(2)}deg) rotateY(${pose.rotateYDeg.toFixed(2)}deg) scale3d(${pose.scale.toFixed(3)}, ${pose.scale.toFixed(3)}, 1)`;
+      }
+      if (spotlightRef.current) {
+        spotlightRef.current.style.opacity = String(pose.spotlightOpacity);
+        spotlightRef.current.style.background = `radial-gradient(circle 180px at ${pose.spotlightX.toFixed(1)}% ${pose.spotlightY.toFixed(1)}%, rgba(255, 240, 195, 0.52), transparent 72%)`;
+      }
+      if (viewMode === '3d') {
+        setTiltState((prev) =>
+          Math.abs(prev.x - pose.rotateXDeg) > 0.25 || Math.abs(prev.y - pose.rotateYDeg) > 0.25
+            ? { x: pose.rotateXDeg, y: pose.rotateYDeg }
+            : prev,
+        );
+      }
+    });
+  }, [viewMode]);
+
+  const handleBoxPointerMove = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+    tiltCtrlRef.current?.setPointerLocal(nx, ny, true);
+  }, []);
+
+  const handleBoxPointerLeave = useCallback(() => {
+    tiltCtrlRef.current?.setPointerLocal(0, 0, false);
+    onPointerLeave();
+  }, [onPointerLeave]);
+
+  const handleCloseAll = useCallback(() => {
+    setViewMode('art');
+    onClose();
+  }, [onClose]);
+
+  const handleToggleAndSync = useCallback(() => {
+    if (isOpen) {
+      setViewMode('art');
+      onClose();
+    } else {
+      onToggleOpen();
+    }
+  }, [isOpen, onClose, onToggleOpen]);
+
+  const inspectedItem = specialties.find((s) => s.id === unboxing.inspectedItemId) ?? specialties[0];
+
+  return (
+    <div
+      className="relative mx-auto flex w-full max-w-[420px] flex-col items-center"
+      onPointerEnter={onPointerEnter}
+      onPointerLeave={handleBoxPointerLeave}
+      onFocus={() => onFocusChange(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+          onFocusChange(false);
+        }
+      }}
+    >
+      {/* Floating Wrapper (pauses automatically when opening/open) */}
+      <div
+        className={`relative w-full ${isMotionActive && !isOpen ? 'lx-float-idle' : 'lx-float-paused'}`}
+      >
+        {/* Golden Interior Reveal Halo when Opening/Opened */}
+        <div
+          className="pointer-events-none absolute -inset-6 rounded-full transition-opacity duration-500"
+          style={{
+            opacity: isOpen ? 0.85 : unboxing.isHovered ? 0.45 : 0.2,
+            background:
+              'radial-gradient(circle at 50% 48%, rgba(255, 228, 160, 0.55) 0%, rgba(233, 184, 77, 0.18) 46%, transparent 72%)',
+          }}
+        />
+
+        {/* Tilt Wrapper */}
+        <div
+          ref={tiltWrapperRef}
+          onPointerMove={handleBoxPointerMove}
+          className="relative aspect-[1.04/1] w-full cursor-pointer select-none will-change-transform"
+          onClick={handleToggleAndSync}
+          role="button"
+          tabIndex={0}
+          aria-expanded={isOpen}
+          aria-label={`Hộp quà ${edition.name}. Nhấn để ${isOpen ? 'đóng' : 'khám phá bên trong'} hộp quà`}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              handleToggleAndSync();
+            }
+          }}
+        >
+          {/* Mode 1: Real Interactive 3D GLB Model View */}
+          {viewMode === '3d' && enable3DModel ? (
+            <div className="relative h-full w-full">
+              <Suspense
+                fallback={
+                  <img
+                    src={isOpen ? edition.imageOpened : edition.imageClosed}
+                    alt={`Hộp quà ${edition.name}`}
+                    className="h-full w-full object-contain"
+                  />
+                }
+              >
+                <GiftBox3DCanvas
+                  editionId={edition.id}
+                  openProgress={unboxing.openProgress}
+                  tiltXDeg={tiltState.x}
+                  tiltYDeg={tiltState.y}
+                  isMotionActive={isMotionActive}
+                />
+              </Suspense>
+            </div>
+          ) : (
+            /* Mode 2: Photoreal Closed <-> Opened Box Transition */
+            <div className="relative h-full w-full">
+              <img
+                src={edition.imageClosed}
+                alt={`Hộp quà Tết ${edition.name} khi đóng`}
+                className="absolute inset-0 h-full w-full object-contain drop-shadow-[0_24px_38px_rgba(20,2,4,0.72)] transition-all duration-700"
+                style={{
+                  opacity: isOpen ? 0 : 1,
+                  transform: isOpen ? 'scale(0.96) translateY(8px)' : 'scale(1)',
+                  transitionTimingFunction: 'var(--lx-ease-out-expo)',
+                }}
+                draggable={false}
+              />
+              <img
+                src={edition.imageOpened}
+                alt={`Hộp quà Tết ${edition.name} mở nắp lộ đặc sản ba miền`}
+                className="absolute inset-0 h-full w-full object-contain drop-shadow-[0_28px_46px_rgba(233,184,77,0.34)] transition-all duration-700"
+                style={{
+                  opacity: isOpen ? 1 : 0,
+                  transform: isOpen ? 'scale(1.03) translateY(-6px)' : 'scale(0.94) translateY(10px)',
+                  transitionTimingFunction: 'var(--lx-ease-out-expo)',
+                }}
+                draggable={false}
+              />
+            </div>
+          )}
+
+          {/* Metallic Cursor Spotlight Layer */}
+          <div
+            ref={spotlightRef}
+            className="pointer-events-none absolute inset-4 rounded-2xl mix-blend-screen transition-opacity duration-300"
+            style={{ opacity: 0 }}
+          />
+        </div>
+      </div>
+
+      {/* Explicit Action Controls below Gift Box & Clouds (Touch Target >= 44px) */}
+      <div className="relative z-30 mt-5 flex flex-wrap items-center justify-center gap-2.5">
+        <button
+          type="button"
+          onClick={handleToggleAndSync}
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#E9B84D]/65 bg-[#3D0609]/95 px-4 py-2 text-xs font-semibold tracking-wide text-[#FFE4A0] shadow-[0_10px_28px_rgba(14,2,3,0.75)] transition hover:border-[#FFE4A0] hover:bg-[#6B0C11] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFE4A0]"
+        >
+          <HeritageIcon.UnboxSparkle size={15} />
+          <span>{isOpen ? 'Đóng hộp quà' : 'Khám phá bên trong hộp quà'}</span>
+        </button>
+
+        {enable3DModel && (
+          <button
+            type="button"
+            onClick={() => setViewMode((m) => (m === 'art' ? '3d' : 'art'))}
+            className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-medium shadow-[0_8px_22px_rgba(14,2,3,0.65)] transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFE4A0] ${
+              viewMode === '3d'
+                ? 'border-[#FFE4A0] bg-[#E9B84D] text-[#350507]'
+                : 'border-[#E9B84D]/40 bg-[#2B0406]/92 text-[#FFF1D6]/90 hover:border-[#E9B84D]/80 hover:text-[#FFE4A0]'
+            }`}
+            aria-pressed={viewMode === '3d'}
+          >
+            <HeritageIcon.Cube3D size={15} />
+            <span>{viewMode === '3d' ? 'Đang xem 3D' : 'Xem mô hình 3D'}</span>
+          </button>
+        )}
+      </div>
+
+      {/* Opened Box Interior Product Reveal & Inspection Tray (§14.6, §14.7, §14.8) */}
+      {isOpen && (
+        <div
+          className="mat-lacquer-surface relative z-30 mt-3 w-full max-w-[468px] rounded-2xl p-4 text-left"
+          role="region"
+          aria-label={`Danh sách đặc sản bên trong ${edition.name}`}
+        >
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#E9B84D]">
+                Bên trong hộp {edition.name}
+              </p>
+              <p className="text-xs text-[#FFF1D6]/75">
+                Trưng bày {specialties.length} đặc sản thật · Chọn từng món để xem nguồn gốc
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={handleCloseAll}
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#E9B84D]/40 text-[#FFE4A0] transition hover:bg-[#780C10]"
+              aria-label="Đóng bảng khám phá hộp quà"
+            >
+              <HeritageIcon.CloseOrnate size={15} />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2">
+            {specialties.slice(0, 6).map((item, idx) => {
+              const selected = inspectedItem?.id === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onMouseEnter={() => onInspectItem(item.id)}
+                  onFocus={() => onInspectItem(item.id)}
+                  onClick={() => onInspectItem(item.id)}
+                  style={{ animationDelay: `${idx * 75}ms` }}
+                  className={`lx-unbox-item flex min-h-[52px] items-start gap-2 rounded-xl border p-2.5 text-left transition ${
+                    selected
+                      ? 'border-[#FFE4A0] bg-[#780C10]/90 text-[#FFF1D6]'
+                      : 'border-[#E9B84D]/22 bg-[#2B0406]/80 text-[#FFF1D6]/85 hover:border-[#E9B84D]/55'
+                  }`}
+                >
+                  <span
+                    className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full border border-[#FFE4A0]/70"
+                    style={{ backgroundColor: item.vesselColor }}
+                  />
+                  <span className="min-w-0">
+                    <span className="line-clamp-2 block text-xs font-semibold leading-snug text-[#FFF1D6]">
+                      {item.name}
+                    </span>
+                    <span className="mt-0.5 block truncate text-[10.5px] text-[#FFE4A0]/78">
+                      {item.origin}
+                    </span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {inspectedItem && (
+            <div className="mt-3 rounded-xl border border-[#E9B84D]/28 bg-[#240305]/90 p-3">
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-xs font-semibold text-[#FFE4A0]">{inspectedItem.name}</p>
+                <span className="rounded-full bg-[#176C60]/45 px-2 py-0.5 text-[10px] font-medium text-[#FFF1D6]">
+                  {inspectedItem.regionLabel}
+                </span>
+              </div>
+              <p className="mt-1 text-xs leading-relaxed text-[#FFF1D6]/85">
+                {inspectedItem.tastingStory}
+              </p>
+              <div className="mt-2.5 flex items-center justify-between gap-2 text-[11px] text-[#FFE4A0]/80">
+                <span>{inspectedItem.weight}</span>
+                <button
+                  type="button"
+                  onClick={onOrderEdition}
+                  className="font-semibold text-[#FFE4A0] underline decoration-[#E9B84D]/60 underline-offset-4 hover:text-[#FFF1D6]"
+                >
+                  Đặt hộp này ({edition.formattedPrice})
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+};

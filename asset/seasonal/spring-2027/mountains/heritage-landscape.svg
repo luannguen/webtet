@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 420" fill="none" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="far-jade-mtn" x1="0" y1="90" x2="0" y2="390" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E7B6D" stop-opacity="0.92" />
+      <stop offset="55%" stop-color="#114C44" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#2D070A" stop-opacity="0.98" />
+    </linearGradient>
+    <linearGradient id="mid-crimson-hill" x1="960" y1="210" x2="960" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8F1116" />
+      <stop offset="55%" stop-color="#58080B" />
+      <stop offset="100%" stop-color="#280305" />
+    </linearGradient>
+    <linearGradient id="fore-crimson-hill" x1="960" y1="270" x2="960" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A8181D" />
+      <stop offset="50%" stop-color="#6B0A0E" />
+      <stop offset="100%" stop-color="#2B0406" />
+    </linearGradient>
+    <linearGradient id="gold-ridge" x1="0" y1="0" x2="1920" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#B8893B" stop-opacity="0.35" />
+      <stop offset="25%" stop-color="#FFE4A0" stop-opacity="0.9" />
+      <stop offset="50%" stop-color="#E9B84D" stop-opacity="0.85" />
+      <stop offset="78%" stop-color="#FFE4A0" stop-opacity="0.92" />
+      <stop offset="100%" stop-color="#B8893B" stop-opacity="0.4" />
+    </linearGradient>
+  </defs>
+
+  <!-- Far Jade Son Thuy Mountains (Left & Right) -->
+  <path
+    d="M-20 380 L70 190 Q115 110 165 180 L255 275 Q300 220 350 265 L480 380 Z"
+    fill="url(#far-jade-mtn)"
+    stroke="#E9B84D"
+    stroke-opacity="0.45"
+    stroke-width="1.5"
+  />
+  <path
+    d="M1410 380 L1535 235 Q1585 170 1635 225 L1735 125 Q1800 52 1860 135 L1950 280 L1950 380 Z"
+    fill="url(#far-jade-mtn)"
+    stroke="#E9B84D"
+    stroke-opacity="0.5"
+    stroke-width="1.5"
+  />
+  <!-- Golden inner mountain contours -->
+  <path d="M105 185 Q138 225 162 290 M142 156 Q178 210 218 282" stroke="#FFE4A0" stroke-opacity="0.32" stroke-width="1.2" fill="none" />
+  <path d="M1785 112 Q1750 185 1695 275 M1812 135 Q1845 198 1880 265" stroke="#FFE4A0" stroke-opacity="0.34" stroke-width="1.2" fill="none" />
+
+  <!-- Traditional Vietnamese Timber Pavilion (Dinh Lang) prominently framed on Right Hillside -->
+  <g transform="translate(1548, 174)">
+    <!-- Lower sanctuary wall & timber pillars -->
+    <rect x="26" y="48" width="96" height="44" fill="#3C0A0C" stroke="#E9B84D" stroke-width="1.2" />
+    <rect x="44" y="54" width="60" height="34" fill="#E9B84D" fill-opacity="0.22" />
+    <line x1="36" y1="48" x2="36" y2="92" stroke="#D79F42" stroke-width="2.4" />
+    <line x1="60" y1="48" x2="60" y2="92" stroke="#D79F42" stroke-width="2" />
+    <line x1="88" y1="48" x2="88" y2="92" stroke="#D79F42" stroke-width="2" />
+    <line x1="112" y1="48" x2="112" y2="92" stroke="#D79F42" stroke-width="2.4" />
+    <!-- Lower sweeping curved Vietnamese roof -->
+    <path d="M0 52 Q74 36 148 52 L126 30 Q74 22 22 30 Z" fill="#5D1014" stroke="#FFE4A0" stroke-width="1.4" />
+    <!-- Upper tiered curved roof with dragon-tail eaves -->
+    <path d="M18 32 Q74 12 130 32 L106 10 Q74 2 42 10 Z" fill="#781318" stroke="#FFE4A0" stroke-width="1.5" />
+    <path d="M40 10 Q74 0 108 10" stroke="#FFE4A0" stroke-width="2" stroke-linecap="round" />
+    <circle cx="74" cy="4" r="3" fill="#FFE4A0" />
+  </g>
+
+  <!-- Midground Crimson Lacquer Hills with Gold Ridge Lines -->
+  <path
+    d="M-20 420 L-20 278 Q180 218 370 296 T790 302 T1240 282 T1640 298 T1940 250 L1940 420 Z"
+    fill="url(#mid-crimson-hill)"
+  />
+  <path
+    d="M-20 278 Q180 218 370 296 T790 302 T1240 282 T1640 298 T1940 250"
+    stroke="url(#gold-ridge)"
+    stroke-width="2.2"
+    fill="none"
+  />
+  <path
+    d="M-20 300 Q180 242 370 318 T790 324 T1240 304 T1640 320 T1940 274"
+    stroke="#E9B84D"
+    stroke-opacity="0.28"
+    stroke-width="1"
+    fill="none"
+  />
+
+  <!-- Foreground Lacquer Hills -->
+  <path
+    d="M-20 420 L-20 338 Q220 296 460 356 T960 334 T1470 352 T1940 318 L1940 420 Z"
+    fill="url(#fore-crimson-hill)"
+  />
+  <path
+    d="M-20 338 Q220 296 460 356 T960 334 T1470 352 T1940 318"
+    stroke="url(#gold-ridge)"
+    stroke-width="2.5"
+    fill="none"
+  />
+  <path
+    d="M-20 362 Q220 322 460 378 T960 358 T1470 374 T1940 342"
+    stroke="#FFE4A0"
+    stroke-opacity="0.24"
+    stroke-width="1.1"
+    fill="none"
+  />
+</svg>

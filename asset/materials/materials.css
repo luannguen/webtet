@@ -1,0 +1,126 @@
+/* ==========================================================================
+   Lộc Xuân 2027 — Vietnamese Heritage Material System
+   ========================================================================== */
+
+:root {
+  /* Core Palette Tokens */
+  --lx-deep-crimson: #350507;
+  --lx-obsidian-lacquer: #1d0305;
+  --lx-imperial-red: #780c10;
+  --lx-lacquer-red: #a51519;
+  --lx-vermilion: #c51b23;
+  --lx-antique-bronze: #b8893b;
+  --lx-imperial-gold: #e9b84d;
+  --lx-golden-light: #ffe4a0;
+  --lx-ivory: #fff1d6;
+  --lx-do-paper: #f7e8cc;
+  --lx-jade-green: #176c60;
+  --lx-dark-jade: #10453e;
+  --lx-peach-blossom: #f48b9b;
+  --lx-apricot-blossom: #ffcc38;
+
+  /* Typography */
+  --lx-font-display: 'Noto Serif Display', Georgia, 'Times New Roman', serif;
+  --lx-font-body: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+
+  /* Exponential Ease-Out Curves (No Bounce/Elastic) */
+  --lx-ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --lx-ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --lx-ease-in-out-silk: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* 1. Sơn mài đỏ (Vietnamese Lacquer Red) */
+.mat-lacquer-red {
+  background-color: var(--lx-deep-crimson);
+  background-image:
+    radial-gradient(ellipse 70% 60% at 72% 48%, rgba(233, 184, 77, 0.14), transparent 64%),
+    radial-gradient(ellipse 65% 55% at 18% 25%, rgba(165, 21, 25, 0.42), transparent 70%),
+    linear-gradient(155deg, #4b080b 0%, #350507 48%, #220305 100%);
+  position: relative;
+}
+
+.mat-lacquer-surface {
+  background:
+    linear-gradient(145deg, rgba(120, 12, 16, 0.88) 0%, rgba(53, 5, 7, 0.94) 100%);
+  border: 1px solid rgba(233, 184, 77, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 228, 160, 0.16),
+    0 20px 44px -18px rgba(15, 2, 3, 0.78);
+}
+
+/* 2. Mây tre đan (Hand-woven Bamboo Pattern Overlay) */
+.mat-woven-bamboo {
+  background-color: #5b090d;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(233, 184, 77, 0.06) 0px,
+      rgba(233, 184, 77, 0.06) 2px,
+      transparent 2px,
+      transparent 10px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(29, 3, 5, 0.28) 0px,
+      rgba(29, 3, 5, 0.28) 2px,
+      transparent 2px,
+      transparent 10px
+    ),
+    linear-gradient(160deg, rgba(120, 12, 16, 0.92), rgba(53, 5, 7, 0.96));
+}
+
+/* 3. Đồng cổ Đông Sơn (Antique Bronze) */
+.mat-antique-bronze {
+  background: linear-gradient(135deg, #c99a45 0%, #8f6526 52%, #b8893b 100%);
+  border: 1px solid rgba(255, 228, 160, 0.45);
+}
+
+/* 4. Vàng kim (Imperial Gold Leaf CTA) */
+.mat-imperial-gold {
+  background: linear-gradient(180deg, #ffe4a0 0%, #e9b84d 55%, #c79234 100%);
+  color: #350507;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 228, 0.72),
+    0 10px 28px -8px rgba(233, 184, 77, 0.45);
+}
+
+/* 5. Giấy dó truyền thống (Warm Vietnamese Handmade Do Paper) */
+.mat-do-paper {
+  background-color: var(--lx-do-paper);
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(255, 241, 214, 0.85), transparent 65%),
+    radial-gradient(circle at 80% 85%, rgba(184, 137, 59, 0.14), transparent 60%),
+    linear-gradient(180deg, #fbf0da 0%, #f1dfb8 100%);
+  color: #350507;
+  border: 1px solid rgba(184, 137, 59, 0.35);
+}
+
+/* 6. Lụa đỏ Hà Đông (Crimson Silk) */
+.mat-red-silk {
+  background: linear-gradient(125deg, #780c10 0%, #a51519 42%, #68090d 100%);
+  border: 1px solid rgba(233, 184, 77, 0.3);
+}
+
+/* 7. Gỗ tự nhiên & Ngọc bích (Natural Wood / Jade Accent) */
+.mat-jade-lacquer {
+  background: linear-gradient(145deg, #176c60 0%, #10453e 100%);
+  border: 1px solid rgba(233, 184, 77, 0.34);
+}
+
+.mat-natural-wood {
+  background: linear-gradient(145deg, #4b2416 0%, #2d140c 100%);
+  border: 1px solid rgba(233, 184, 77, 0.25);
+}
+
+/* Engraved Gold Hairline Divider */
+.mat-gold-hairline {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(233, 184, 77, 0.55) 25%,
+    rgba(255, 228, 160, 0.85) 50%,
+    rgba(233, 184, 77, 0.55) 75%,
+    transparent 100%
+  );
+}

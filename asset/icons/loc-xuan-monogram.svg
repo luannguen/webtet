@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="lx-monogram-gold" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE4A0" />
+      <stop offset="50%" stop-color="#E9B84D" />
+      <stop offset="100%" stop-color="#B8893B" />
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="29" stroke="url(#lx-monogram-gold)" stroke-width="1.6" />
+  <circle cx="32" cy="32" r="25" stroke="url(#lx-monogram-gold)" stroke-width="0.7" stroke-dasharray="3 2.5" opacity="0.7" />
+  <path
+    d="M27.5 18.5C24.5 23 23 29.5 21.5 39.5C20.8 43.2 22.8 45.8 26.8 45.5C32.2 45.1 37.8 43.2 42.5 41.2"
+    stroke="url(#lx-monogram-gold)"
+    stroke-width="2.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M23 24.5C26.5 20.5 34.5 17 37.2 20.4C39.2 22.9 35.6 27.6 31.2 31.2C35.8 33.4 39.8 38.2 43.5 44.5"
+    stroke="url(#lx-monogram-gold)"
+    stroke-width="2"
+    stroke-linecap="round"
+  />
+  <circle cx="32" cy="8.2" r="1.4" fill="#FFE4A0" />
+  <circle cx="32" cy="55.8" r="1.4" fill="#FFE4A0" />
+</svg>

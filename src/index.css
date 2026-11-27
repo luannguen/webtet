@@ -1,0 +1,23 @@
+@import 'tailwindcss';
+@import '@asset/materials/materials.css';
+@import '@animation/styles/heritage-animations.css';
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--lx-font-body);
+    background-color: var(--lx-deep-crimson);
+    color: var(--lx-ivory);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+  }
+}

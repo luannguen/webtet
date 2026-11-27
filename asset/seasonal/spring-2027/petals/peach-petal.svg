@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">
+  <!-- Delicate Vietnamese Blossom Petals -->
+  <g id="peach-petal">
+    <path
+      d="M40 8C53 16 61 31 57 49c-3 12-10 21-17 24-7-3-14-12-17-24C19 31 27 16 40 8Z"
+      fill="#F48B9B"
+    />
+    <path
+      d="M40 16C48 23 52 34 50 47c-2 8-6 14-10 17-4-3-8-9-10-17-2-13 2-24 10-31Z"
+      fill="#FFD6DE"
+      opacity="0.55"
+    />
+  </g>
+</svg>

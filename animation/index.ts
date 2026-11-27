@@ -1,0 +1,35 @@
+export * from './engine/types';
+export * from './engine/sceneConfig';
+export { TimelineController } from './engine/TimelineController';
+export { MotionPathController } from './engine/MotionPathController';
+export { ParallaxController, HERO_PARALLAX_LAYERS } from './engine/ParallaxController';
+export { ScrollController } from './engine/ScrollController';
+export { AccessibilityController } from './engine/AccessibilityController';
+export { SeasonalExperienceEngine, seasonalEngine } from './engine/SeasonalExperienceEngine';
+
+export { DragonKinematics } from './creatures/DragonKinematics';
+export type { DragonFramePose, DragonSegmentPose } from './creatures/DragonKinematics';
+
+export { PhoenixChoreography } from './creatures/PhoenixChoreography';
+export type { PhoenixFramePose, TailPlumePose } from './creatures/PhoenixChoreography';
+
+export { SwallowFlock } from './creatures/SwallowFlock';
+export type { SwallowPose } from './creatures/SwallowFlock';
+
+export { LacBirdFormation } from './creatures/LacBirdFormation';
+export type { LacBirdPose } from './creatures/LacBirdFormation';
+
+export { BronzeDrumMotion } from './environment/BronzeDrumMotion';
+export type { BronzeDrumPose } from './environment/BronzeDrumMotion';
+
+export { PetalParticleSystem } from './environment/PetalParticleSystem';
+export type { PetalParticle } from './environment/PetalParticleSystem';
+
+export { evaluateBotanicalAndLanternPose } from './environment/BotanicalAndLanternMotion';
+export type { EnvironmentalRigPose } from './environment/BotanicalAndLanternMotion';
+
+export { GiftUnboxingStateMachine } from './product/GiftUnboxingStateMachine';
+export type { UnboxingSnapshot } from './product/GiftUnboxingStateMachine';
+
+export { ProductTiltController } from './product/ProductTiltController';
+export type { TiltPose } from './product/ProductTiltController';

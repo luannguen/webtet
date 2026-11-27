@@ -1,0 +1,63 @@
+{
+  "version": "3.0.0",
+  "generatedBy": "scripts/generate-3d-models.mjs",
+  "models": {
+    "giftBox": {
+      "file": "asset/models/loc-xuan-gift-box.glb",
+      "bytes": 82956,
+      "nodes": 25,
+      "meshes": 20,
+      "triangles": 2012,
+      "articulatedPivots": {
+        "lidHinge": {
+          "node": "BoxLidHinge",
+          "axis": "x",
+          "closedRad": 0,
+          "openRad": -1.32
+        },
+        "charmPendulum": {
+          "node": "JadeConicalCharm",
+          "axis": "z",
+          "maxSwingRad": 0.14
+        },
+        "innerGifts": {
+          "node": "InnerGifts",
+          "revealLiftY": 0.22
+        }
+      }
+    },
+    "bronzeDrum": {
+      "file": "asset/models/dong-son-bronze-drum.glb",
+      "bytes": 81188,
+      "nodes": 6,
+      "meshes": 5,
+      "triangles": 3052,
+      "articulatedPivots": {
+        "outerRing": {
+          "node": "OuterRing",
+          "axis": "z",
+          "periodSec": 120
+        }
+      }
+    },
+    "palaceLantern": {
+      "file": "asset/models/palace-lantern.glb",
+      "bytes": 12352,
+      "nodes": 7,
+      "meshes": 5,
+      "triangles": 176,
+      "articulatedPivots": {
+        "pendulum": {
+          "node": "PalaceLanternPendulumPivot",
+          "axis": "z",
+          "maxSwingDeg": 4.5
+        },
+        "tassel": {
+          "node": "TasselPivot",
+          "axis": "z",
+          "phaseDelayRad": 0.8
+        }
+      }
+    }
+  }
+}
