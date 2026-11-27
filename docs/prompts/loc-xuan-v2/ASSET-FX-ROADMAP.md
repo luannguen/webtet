@@ -1,0 +1,20 @@
+# LX-V2 / 2.5.0 — Asset & FX roadmap (planned after current pilot)
+This is planning, not RUN ALL. Only DRAGON-03 and PHOENIX-01 have executable prompt files now. Each later ID gets a focused contract after evidence of earlier tasks, preserving one codebase and existing approved art. No broad redesign. 
+| ID | Work | Method / acceptance |
+|---|---|---|
+| DRAGON-03 | organic dragon motion | existing artwork + weighted mesh, root path, subtle shimmer; prove actual warp; same fallback |
+| PHOENIX-01 | phoenix artwork | independent native image generator, clean alpha, consistent style; review before integration |
+| PHOENIX-02 | phoenix motion | wing shoulder/elbow/primary feathers, tail lag, gentle flight path; coherent layered art or matched sequence; 1.8–2.6s wing cycle starting point |
+| SWALLOW-01 | real swallows | high-quality blue-black/ivory fork-tail bird, coherent 6–12 poses/rig, flap/glide/bank; 2–5 desktop and fewer mobile; distinct Lạc silhouettes; no unrelated redo |
+| BRONZE-01 | bronze drum | actual documented Đông Sơn-inspired motifs, deep copper patina, central radial star, birds/humans concentric; independent art, mask for restrained light sweep, no spinning whole plate, no generic repeated stars |
+| LANDSCAPE-01 | river/mountains | separately generated far/mid/near coherent painterly jade layers; atmosphere and subtle water reflection, optional waterfall flow only with clean water mask; no plastic ridges |
+| CLOUD-01 | cloud/mist | clean transparent soft clouds with traditional curls, depth and drift; occlusion masks, no cushion chain |
+| BLOSSOM-01 | mai/đào | high-res branches and separated clusters, root pivot, 1–3deg slow breeze, leaf/flower secondary lag and petals fall from actual branches |
+| LANTERN-01 | lantern/light | red silk texture and ribs, separate body/tassel, pivot at rope, 3–5deg sway, tassel lag, warm core and localized moving spill on nearby background/flowers; avoid overexposed bulb |
+| PRODUCT-01 | premium gift | preserve catalog and 6/8/10/12 IDs, approved closed/open illustration and real 3D only where useful; actual physical appearance unverified unless references supplied; no fake labels |
+| COMPOSITION-01 | stable responsive layout | align assets, consistent color/light, desktop/mobile safe zones, fix hero title/CTA recenter and panel overflow, open/closed delta <=2px desktop target, no clipping |
+| VFX-01 | scene-wide lighting/FX | restrained light rays, alpha masked glints, sparkles, dust, falling petals, clouds, wind, smooth 30s synchronized timeline and reunion; existing engine only |
+| PARALLAX-01 | depth and scroll | existing controller, far/mid/near depth 2–28px starting range, damped mouse, native reversible scroll reveals, separate wrappers, no hijack/CTA movement, static/reduced motion |
+| INTERACTION-01 | unboxing/product | stable hover dwell, click/touch/keyboard, real lid progress and correct edition, scroll/manual ownership, selection, 3D on demand and same-art fallback |
+| PERFORMANCE-01 | final QA | actual desktop/mobile hardware metrics, network, LCP/CLS/INP, resource cleanup, browser regression, no old unused GLB network requests, no debug leakage; real owner review |
+Motion/VFX missing are not complete just because old modules exist. Each checkpoint uses existing engine and explicit actual visual evidence. Final integrated release only after review. Prefer reusable alpha prep, asset manifest, motion adapters and no duplicated frame loops; only factor shared modules after two real uses, avoid overengineering. 

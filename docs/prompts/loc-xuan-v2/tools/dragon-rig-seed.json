@@ -1,0 +1,138 @@
+{
+  "version": "2.5.0-seed",
+  "asset": "asset/seasonal/spring-2027/dragon/dragon-artwork-v243-hero.webp",
+  "assetBlob": "7dce5cf082e17c974233cb88f7cb26801f58bdb5",
+  "size": [
+    1200,
+    645
+  ],
+  "coordinateSystem": "pixel x right, y down; manually estimated from displayed reference; refine on actual alpha image",
+  "direction": "head to tail",
+  "spinePx": [
+    [
+      1050,
+      210
+    ],
+    [
+      945,
+      242
+    ],
+    [
+      930,
+      288
+    ],
+    [
+      965,
+      350
+    ],
+    [
+      971,
+      408
+    ],
+    [
+      929,
+      450
+    ],
+    [
+      867,
+      455
+    ],
+    [
+      793,
+      412
+    ],
+    [
+      719,
+      327
+    ],
+    [
+      658,
+      278
+    ],
+    [
+      594,
+      269
+    ],
+    [
+      536,
+      301
+    ],
+    [
+      492,
+      366
+    ],
+    [
+      445,
+      403
+    ],
+    [
+      387,
+      416
+    ],
+    [
+      338,
+      390
+    ],
+    [
+      311,
+      335
+    ],
+    [
+      287,
+      270
+    ],
+    [
+      246,
+      224
+    ],
+    [
+      205,
+      214
+    ],
+    [
+      152,
+      229
+    ],
+    [
+      75,
+      252
+    ]
+  ],
+  "protectedRegionsPx": [
+    {
+      "name": "head/horns/whiskers",
+      "box": [
+        800,
+        20,
+        1200,
+        300
+      ],
+      "note": "rough bounds overlap neck: paint precise soft mask; rigid head, not rectangular crop"
+    },
+    {
+      "name": "front limbs",
+      "box": [
+        848,
+        420,
+        1130,
+        615
+      ],
+      "note": "attach to shoulder transform; preserve local claw anatomy"
+    },
+    {
+      "name": "hind limbs",
+      "box": [
+        390,
+        335,
+        690,
+        550
+      ],
+      "note": "attach to pelvis; avoid assigning to adjacent curve by nearest x"
+    }
+  ],
+  "notes": [
+    "Not calibrated rig or exact alpha mask; overlay control points and correct before implementation.",
+    "Precompute smooth weights at rest; keep head and limbs locally rigid; no per-frame nearest-point search.",
+    "No texture generation or anatomy changes. Preserve source artwork and static fallback."
+  ]
+}

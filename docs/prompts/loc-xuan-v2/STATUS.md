@@ -1,4 +1,4 @@
-# LX-V2 — Execution state / active dragon artwork recovery 2.4.3
+# LX-V2 — Execution state / active artwork & motion 2.5.0
 
 Read the latest active section below; prior technical states are historical, not current visual approval.
 
@@ -74,7 +74,7 @@ Owner requests one prompt for dragon only, commit and push result for review bef
 
 Next only: RUN LX-V2-DRAGON-01 VERSION 2.4.2. Work on review/lx-v2-dragon-01; update STATUS on that branch and publish evidence there. Main prompt registry remains PENDING until review branch evidence is reconciled by an explicitly authorized later change. Final state AWAITING_OWNER_REVIEW or PARTIAL/FAIL/BLOCKED with actual evidence. No auto approval, merge or deployment. Preserve unrelated local deletion asset/raw.zip. 
 
-## ACTIVE — DRAGON-02 / 2.4.3
+## Historical — DRAGON-02 / 2.4.3
 Review branch `review/lx-v2-dragon-01` at `ba0bbcabcb81a4db8afd59e7136fc168b365e11a` verified and preserved untouched (rejected by owner). Executed `RUN LX-V2-DRAGON-02 VERSION 2.4.3` on isolated review branch `review/lx-v2-dragon-02` (from `291e9bce6ddb4cceddfc8cc9d823727ded0be01a`) using Artwork-first / Hybrid 2.5D pipeline: independent native `image-generator` artwork (`1376x768`, `$0` external spend, zero upscaling) -> local VFX chroma-blue alpha matting (`source/matte_dragon_vfx.py`, `1298x656` subject RGBA bounds, enclosed mouth/antler/thigh pockets cleared & 200%-verified) -> official `tools/prepare_dragon_art.py` (`exit 0`, lossless `1388x746` master + hero/mobile/alpha-review/manifest). Production code/assets, `main`, `review/lx-v2-dragon-01`, and local `D asset/raw.zip` remain untouched.
 | Checkpoint | State |
 |---|---|
@@ -85,3 +85,14 @@ Next: Owner & reviewer visual inspection of `review/lx-v2-dragon-02` (`docs/evid
 
 ## DRAGON-02 — live visual trial (owner authorized)
 Review commit 12ee3d0d00c277bb8b44ba680de4f31887409c63 retained. Reviewer inspected static Hero comparison and selected independent artwork for browser trial. Owner explicitly requested merge and deploy for review, not final artistic approval. Integration changes only: desktop/mobile alpha WebP from prepared output, existing parallax wrapper, old dragon GLB no longer loaded by HeroCreatureStage, phoenix unchanged. This is a still artwork with existing parallax, no rig or organic flight. Other assets unchanged. Actual build/deployment/browser evidence must be recorded separately; no claims of motion completion. Next recommended isolated step after live visual review: phoenix artwork pilot or dragon deformation proof, no procedural creature rebuild.
+
+## ACTIVE — 2.5.0
+Verified Vercel production READY for f505e411a2a30e637db6719c1ddae144124118cf, deployment dpl_7FuoUtyGT5dYydLpfNKDqq2xQTzB, project webtet, domain webtet-khaki.vercel.app. Owner reports live site runs well and requests continue artwork-first with animation/VFX; this accepts the current direction for further work, not final scene-wide aesthetic approval. No hardware FPS/browser regression independently measured by prompt author. Current dragon artwork is still + existing parallax, not organic motion. Old GLB remains in repo for rollback/other uses, not loaded by Hero stage. Existing static config sets dragon.enabled=false; current Hero visibility handler may hide dragon on effects-off/static, needs targeted verification/fix in DRAGON-03. No new application code in this prompt commit.
+| Task | Status |
+|---|---|
+| DRAGON-01 | rejected, historical |
+| DRAGON-02 | LIVE_VISUAL_BASELINE; owner reports runs well |
+| DRAGON-03 | READY_FOR_EXECUTION; motion reference kernel + approximate rig seed provided, not runtime tested |
+| PHOENIX-01 | PROMPT_READY; execute separately after review or explicit command |
+| remaining tasks | PLANNED; ASSET-FX-ROADMAP.md |
+Next: RUN LX-V2-DRAGON-03 VERSION 2.5.0. Review branch review/lx-v2-dragon-03. No automatic merge/deploy by Antigravity. ChatGPT reviews evidence and decides integration/release. Preserve dirty local workspace. No full roadmap restart.

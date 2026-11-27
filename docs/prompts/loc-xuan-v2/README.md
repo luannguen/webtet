@@ -1,6 +1,6 @@
-# Lộc Xuân — Prompt Pack LX-V2 / 2.4.3 (ACTIVE — DRAGON ARTWORK ONLY)
+# Lộc Xuân — LX-V2 / 2.5.0 ACTIVE — Artwork & Motion
 
-**Chỉ thực thi mục ACTIVE 2.4.3.** Các mục 2.3.0 bên dưới là lịch sử và đặc tả kỹ thuật kế thừa, KHÔNG phải lệnh chạy hiện tại.
+**Chỉ thực thi mục ACTIVE 2.5.0 bên dưới.** Các mục 2.3.0 bên dưới là lịch sử và đặc tả kỹ thuật kế thừa, KHÔNG phải lệnh chạy hiện tại.
 
 ## Historical 2.3.0 baseline (không chạy lại)
 
@@ -105,5 +105,12 @@ Owner decision 2026-11-28: do not redesign all assets in a single prompt. Start 
 - **STATUS LX-V2-DRAGON VERSION 2.4.2** — read-only report.
 No DRAGON-02 or other asset is authorized by this command. No ALL/NEXT autopilot. Prior visual recovery checkpoints remain paused, not passed. Reference library at docs/art-references/loc-xuan-v2/. The active prompt is DRAGON-01.md alone, with relevant dragon reference traits and cost constraints inherited from 2.4.1. Use review branch review/lx-v2-dragon-01 (or a clearly reported non-conflicting review branch), never merge/deploy automatically. Evidence must be committed/pushed, not only stored in ignored staging. Preserve local D asset/raw.zip and unrelated changes. Do not stage all. 
 
-## ACTIVE 2.4.3 — Artwork-first dragon recovery
+## Historical 2.4.3 — Artwork-first dragon recovery (integrated)
 DRAGON-01 candidate ba0bbcabcb81a4db8afd59e7136fc168b365e11a is visually rejected by owner. Preserve its review branch; do not rerun build_dragon_v24.py or build_dragon.py. No production changes. Active command: **RUN LX-V2-DRAGON-02 VERSION 2.4.3** (only [DRAGON-02.md](DRAGON-02.md)). This task uses independent, high-quality dragon artwork as source, not another procedural animal mesh. The included [prepare_dragon_art.py](tools/prepare_dragon_art.py) prepares a genuine alpha image and review sheet; it cannot create artwork. If source missing, return BLOCKED_ARTWORK and exact source-generation prompt; no further Blender attempts. Commit/push review outputs on review/lx-v2-dragon-02, stop before integration/animation. No ALL/NEXT; no other object, extra paid service, reinstall, MIT audit, merge/deploy. Preserve unrelated local changes including raw.zip deletion.
+
+## ACTIVE 2.5.0 — Incremental artwork + motion
+Owner confirms DRAGON-02 deployed and working, delegates technical/art decisions to ChatGPT. Existing production commit f505e411a2a30e637db6719c1ddae144124118cf is the live baseline. Do not rerun older ALL/NEXT or redo dragon art. Canonical execution: [WORKFLOW-250.md](WORKFLOW-250.md), [DRAGON-03.md](DRAGON-03.md), [PHOENIX-01.md](PHOENIX-01.md), [ASSET-FX-ROADMAP.md](ASSET-FX-ROADMAP.md). Earlier docs are historical/functional constraints, not executable tasks unless referenced by active contract.
+- RUN LX-V2-DRAGON-03 VERSION 2.5.0 — ONLY dragon movement/targeted fallback fix; current next task.
+- RUN LX-V2-PHOENIX-01 VERSION 2.5.0 — ONLY phoenix art candidate; issued after dragon review or explicitly instructed as independent task.
+- STATUS LX-V2 VERSION 2.5.0 — read-only.
+No all-at-once execution. Each task on isolated review branch, commit and push evidence and code scoped to task, stop. ChatGPT reviews then integrates/merges/deploys approved candidates as delegated; Antigravity does not merge main or deploy directly. No self-approval. User can inspect live after each accepted change. No new paid services, no reinstall, no MIT re-audit. Preserve unrelated local work and raw.zip deletion. Future IDs in roadmap are planned, not yet released executable prompts.
