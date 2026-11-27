@@ -75,10 +75,10 @@ Owner requests one prompt for dragon only, commit and push result for review bef
 Next only: RUN LX-V2-DRAGON-01 VERSION 2.4.2. Work on review/lx-v2-dragon-01; update STATUS on that branch and publish evidence there. Main prompt registry remains PENDING until review branch evidence is reconciled by an explicitly authorized later change. Final state AWAITING_OWNER_REVIEW or PARTIAL/FAIL/BLOCKED with actual evidence. No auto approval, merge or deployment. Preserve unrelated local deletion asset/raw.zip. 
 
 ## ACTIVE — DRAGON-02 / 2.4.3
-Review branch review/lx-v2-dragon-01 at ba0bbcabcb81a4db8afd59e7136fc168b365e11a verified. Candidate GLB 3.55 MB, 125430 tris, no rig/clips; manifest reports GLB roundtrip pass. Reviewer opened actual comparison, head closeup and Hero context; visual defect: pebble-like face scales, protruding brows, cylindrical mane, artificial eye and angular body. Owner rejects appearance. Keep prior evidence untouched. No new artwork authored yet; 2.4.3 changes method, not app.
+Review branch `review/lx-v2-dragon-01` at `ba0bbcabcb81a4db8afd59e7136fc168b365e11a` verified and preserved untouched (rejected by owner). Executed `RUN LX-V2-DRAGON-02 VERSION 2.4.3` on isolated review branch `review/lx-v2-dragon-02` (from `291e9bce6ddb4cceddfc8cc9d823727ded0be01a`) using Artwork-first / Hybrid 2.5D pipeline: independent native `image-generator` artwork (`1376x768`, `$0` external spend, zero upscaling) -> local VFX chroma-blue alpha matting (`source/matte_dragon_vfx.py`, `1298x656` subject RGBA bounds, enclosed mouth/antler/thigh pockets cleared & 200%-verified) -> official `tools/prepare_dragon_art.py` (`exit 0`, lossless `1388x746` master + hero/mobile/alpha-review/manifest). Production code/assets, `main`, `review/lx-v2-dragon-01`, and local `D asset/raw.zip` remain untouched.
 | Checkpoint | State |
 |---|---|
-| LX-V2-DRAGON-01 | OWNER_VISUAL_REJECTED; technical proof retained |
-| LX-V2-DRAGON-02 | PENDING; requires independent clean artwork |
+| LX-V2-DRAGON-01 | OWNER_VISUAL_REJECTED; technical proof retained on `review/lx-v2-dragon-01` |
+| LX-V2-DRAGON-02 | AWAITING_OWNER_REVIEW; evidence at `docs/evidence/loc-xuan-v2/LX-V2-DRAGON-02/report.md` |
 | All other objects and full visual recovery | PAUSED |
-Next: RUN LX-V2-DRAGON-02 VERSION 2.4.3. Stop if no viable source, no repeat procedural geometry. Report and push actual proof only. Main remains pending until review reconciliation. No deployment.
+Next: Owner & reviewer visual inspection of `review/lx-v2-dragon-02` (`docs/evidence/loc-xuan-v2/LX-V2-DRAGON-02/`). No auto-approval, no merge to `main`, no deployment, no next object until explicit owner instruction.

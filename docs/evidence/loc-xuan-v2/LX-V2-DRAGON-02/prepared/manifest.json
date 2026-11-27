@@ -1,0 +1,50 @@
+{
+  "source": "dragon-master.png",
+  "sourceSha256": "2cf4d886d8a5549bf4894d8b71af67f454751bfc086869001bef370a09fc40b3",
+  "sourceSize": [
+    1376,
+    768
+  ],
+  "sourceAlphaBounds": [
+    34,
+    58,
+    1332,
+    714
+  ],
+  "outputs": [
+    {
+      "file": "dragon-master.webp",
+      "size": [
+        1388,
+        746
+      ],
+      "bytes": 424962,
+      "sha256": "22434afd352bde747cbb5133ba316601e0e23ef5bc63fa9066be434c37e1afc1"
+    },
+    {
+      "file": "dragon-hero.webp",
+      "size": [
+        1200,
+        645
+      ],
+      "bytes": 359880,
+      "sha256": "4203b666320b1437b06ab0b80efd06be6eb9c8152a9dac8222483328cdcb89d3"
+    },
+    {
+      "file": "dragon-mobile.webp",
+      "size": [
+        720,
+        387
+      ],
+      "bytes": 149320,
+      "sha256": "e0c924a5b67426d649cea3dbcd30ec5e0e7c676d27c92d8d588969b54943d9db"
+    },
+    {
+      "file": "alpha-review.webp",
+      "bytes": 54600,
+      "sha256": "90e740395d54cd3cac84cad9f2fe8a947eadeab4eac90edbefaf8fada2ed06b1"
+    }
+  ],
+  "visualApproval": "NOT_REVIEWED",
+  "note": "No anatomy, alpha matting or rig created. Inspect edges and silhouette manually."
+}
