@@ -38,3 +38,15 @@ Next: Owner aesthetic visual review on live `npm run preview`, optional real-GPU
 - 2026-11-28: 2.2.0 local-first and no extra paid services; owner deferred repeat MIT skill audit; preflight not yet run, no app changes.
 - 2026-11-28: 2.3.0 adds LX-V2-06A product 3D redesign, P0. Prior 00–08 statuses retained. Product screenshot reviewed in conversation; not uploaded to Git. Source inspection only, no model/render/browser execution by prompt author.
 - 2026-11-28: Executed full `RUN LX-V2-ALL VERSION 2.3.0` from `c30da9c9cd44d0230205bb0721dd74f69a858fb7` using local Blender `5.3.0` (`CYCLES` CPU + OIDN), Three.js, Vite, and Chrome CDP. Completed `LX-V2-PRE`, `00`, `01`, `02`, `06A`, `03`, `04`, `05`, `06`, `07`, and `08` (technical gates PASS, `0` console/page/network errors, `0` dev leakage in `dist/`, 10 dead V1 assets + 2 obsolete V1 creature components removed). Hardware GPU FPS, Firefox/Safari, and real-product photography remain explicitly marked `NOT_VERIFIED` / `illustrative-design-render`; owner visual approval and deploy remain separate.
+
+
+## Active visual recovery / 2.4.0
+Owner feedback: visual result rejected ("vẫn còn xấu quá"). Prior engineering evidence is retained, not erased; prior self-score 89/100 does not establish acceptance. Current release visual status: **OWNER_VISUAL_REJECTED / NOT RELEASE APPROVED**. Reopen visual portions of 01/02/03/04/05/06A/06/08 as affected, reuse technical evidence only where inputs unchanged. Current repository baseline 1668daeb9d94c6c006359b71057af5d9edddd7b5; prior local report said not pushed, but this implementation commit is now present on main. No implication of production deploy.
+| Recovery checkpoint | State | Evidence |
+|---|---|---|
+| LX-V2-VISUAL-01 | PENDING | owner screenshots reviewed; not stored in Git |
+| LX-V2-VISUAL-02 | PENDING | requires explicitly approved 01 concept |
+| LX-V2-VISUAL-03 | PENDING | requires 02 approved assets |
+| LX-V2-VISUAL-04 | PENDING | requires 03, owner final approval separate |
+
+Next active command: RUN LX-V2-VISUAL-01 VERSION 2.4.0. See VISUAL-RECOVERY.md. Do not restart previous ALL. 

@@ -73,3 +73,13 @@ Blender là phần mềm miễn phí, chạy local, không dùng AI token cho b�
 
 ## Bổ sung P0 — Product 3D (2.3.0)
 Đọc PRODUCT-3D.md bắt buộc cho 06A, 06 và 08. Đây là thay đổi chất lượng asset, không chỉ animation: model hộp mở ở Chương 04 (#ben-trong-hop) đang là primitive, sáu khối/hũ đơn giản; thay model và nội thất, đồng bộ Hero và toàn bộ phiên bản. RUN ALL/NEXT phải xét 06A sau 00/01 (có thể song song creature 02/03); 06A BLOCKED không được coi 06/08 hoàn thành. Không lặp PRE hoặc checkpoint đã pass nếu inputs unchanged; thêm delta check về product asset. Không dùng ảnh chung cho mọi edition nếu không đúng nội dung.
+
+
+## Visual recovery 2.4.0 — ACTIVE after owner rejection
+V2.3.0 engineering implementation is retained at 1668daeb9d94c6c006359b71057af5d9edddd7b5. Owner rejected the visual result after viewing two screenshots. Do not run LX-V2-ALL 2.3.0 again. Active visual remediation contract: [VISUAL-RECOVERY.md](VISUAL-RECOVERY.md) (2.4.0). Existing 2.3.0 documents remain the baseline for functionality and scope; this addendum overrides conflicting asset-production/rendering/visual acceptance instructions. 
+- RUN LX-V2-VISUAL-01 VERSION 2.4.0 — static art direction and reference proof only; stop for owner review.
+- RUN LX-V2-VISUAL-02 VERSION 2.4.0 — production asset realization only after explicit approval of a named 01 concept.
+- RUN LX-V2-VISUAL-03 VERSION 2.4.0 — motion/compositing, interaction and focused regression after approved asset proof.
+- RUN LX-V2-VISUAL-04 VERSION 2.4.0 — visual acceptance, performance & consolidation after 03.
+- STATUS LX-V2-VISUAL VERSION 2.4.0 — read status, no changes.
+Do not use ALL to bypass review. No repeated CESP/MIT/preflight audit; retain zero additional paid services. This is the same application/codebase, not a new version of the app.
