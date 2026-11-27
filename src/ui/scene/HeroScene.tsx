@@ -96,6 +96,8 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
 
   const drumWrapRef = useRef<HTMLDivElement>(null);
   const creaturesWrapRef = useRef<HTMLDivElement>(null);
+  const dragonArtRef = useRef<HTMLImageElement>(null);
+  const dragonMobileRef = useRef<HTMLImageElement>(null);
   const giftWrapRef = useRef<HTMLDivElement>(null);
   const cloudBackRef = useRef<HTMLImageElement>(null);
   const cloudLeftRef = useRef<HTMLImageElement>(null);
@@ -207,6 +209,14 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
       if (creaturesWrapRef.current) {
         const o = offsets.dragon;
         creaturesWrapRef.current.style.transform = `translate3d(${o.mouseX}px, ${(o.mouseY + o.scrollY * 0.72).toFixed(2)}px, 0)`;
+      }
+      // Artwork-only visual pilot: keep existing parallax; no simulated skeletal flight.
+      const dragonVisible = ctx.config.layers.dragon && ctx.config.dragon.enabled;
+      if (dragonArtRef.current) {
+        dragonArtRef.current.style.visibility = dragonVisible ? 'visible' : 'hidden';
+      }
+      if (dragonMobileRef.current) {
+        dragonMobileRef.current.style.visibility = dragonVisible ? 'visible' : 'hidden';
       }
       if (giftWrapRef.current) {
         const o = offsets.giftBox;
@@ -436,7 +446,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
         aria-hidden="true"
       />
 
-      {/* LAYER 5–6 (DESKTOP CINEMATIC STAGE): Sculpted Bronze Drum + Single-Context 3D Rigged Dragon & Phoenix */}
+      {/* LAYER 5–6 (DESKTOP CINEMATIC STAGE): Sculpted Bronze Drum + Artwork dragon + single-context 3D phoenix */}
       <div className="pointer-events-none absolute inset-0 z-[5] hidden lg:block" aria-hidden="true">
         {/* Sculpted Blender Đông Sơn Bronze Drum behind Gift Box */}
         <div
@@ -456,17 +466,21 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
           }}
         />
 
-        {/* Rigged 3D Dragon & Phoenix Master Choreography Stage (ZERO Canvas ellipses / ZERO clipped navbar wings!) */}
+        {/* Artwork dragon visual pilot + existing 3D phoenix stage */}
         <div ref={creaturesWrapRef} className="absolute inset-0 z-[6] will-change-transform">
+          <img
+            ref={dragonArtRef}
+            src={ASSET_REGISTRY.dragon.poster}
+            alt=""
+            aria-hidden="true"
+            data-artwork="dragon-02"
+            className="pointer-events-none absolute left-[36%] top-[8%] w-[34vw] max-w-[560px] select-none object-contain"
+            draggable={false}
+            decoding="async"
+          />
           <Suspense
             fallback={
               <div className="pointer-events-none relative h-full w-full">
-                <img
-                  src={ASSET_REGISTRY.dragon.poster}
-                  alt=""
-                  className="absolute left-[42%] top-[7%] w-[28vw] max-w-[400px] select-none drop-shadow-[0_14px_26px_rgba(20,2,4,0.62)]"
-                  draggable={false}
-                />
                 <img
                   src={ASSET_REGISTRY.phoenix.poster}
                   alt=""
@@ -646,10 +660,12 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
               <BronzeDrumArtifact unboxingIntensity={unboxing.openProgress} className="h-full w-full" />
             </div>
             <img
-              src={ASSET_REGISTRY.dragon.poster}
+              ref={dragonMobileRef}
+              src={ASSET_REGISTRY.dragon.mobile}
               alt=""
               aria-hidden="true"
-              className="pointer-events-none absolute -left-3 -top-2 w-36 opacity-95 drop-shadow-[0_10px_18px_rgba(20,2,4,0.72)]"
+              data-artwork="dragon-02-mobile"
+              className="pointer-events-none absolute -left-1 -top-2 w-[48%] select-none object-contain"
             />
             <img
               src={ASSET_REGISTRY.phoenix.poster}

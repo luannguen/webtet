@@ -82,3 +82,6 @@ Review branch `review/lx-v2-dragon-01` at `ba0bbcabcb81a4db8afd59e7136fc168b365e
 | LX-V2-DRAGON-02 | AWAITING_OWNER_REVIEW; evidence at `docs/evidence/loc-xuan-v2/LX-V2-DRAGON-02/report.md` |
 | All other objects and full visual recovery | PAUSED |
 Next: Owner & reviewer visual inspection of `review/lx-v2-dragon-02` (`docs/evidence/loc-xuan-v2/LX-V2-DRAGON-02/`). No auto-approval, no merge to `main`, no deployment, no next object until explicit owner instruction.
+
+## DRAGON-02 — live visual trial (owner authorized)
+Review commit 12ee3d0d00c277bb8b44ba680de4f31887409c63 retained. Reviewer inspected static Hero comparison and selected independent artwork for browser trial. Owner explicitly requested merge and deploy for review, not final artistic approval. Integration changes only: desktop/mobile alpha WebP from prepared output, existing parallax wrapper, old dragon GLB no longer loaded by HeroCreatureStage, phoenix unchanged. This is a still artwork with existing parallax, no rig or organic flight. Other assets unchanged. Actual build/deployment/browser evidence must be recorded separately; no claims of motion completion. Next recommended isolated step after live visual review: phoenix artwork pilot or dragon deformation proof, no procedural creature rebuild.

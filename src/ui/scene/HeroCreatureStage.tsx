@@ -28,14 +28,7 @@ function disposeSceneRoot(root: THREE.Object3D): void {
   });
 }
 
-/**
- * LX-V2-02 + LX-V2-03 Single Shared Three.js WebGL Hero Creature Stage.
- * - Replaces V1 Canvas ellipse Dragon and clipped 2D WebP Phoenix with Blender 5.3 rigged GLBs.
- * - Driven strictly by the unified seasonalEngine frame subscriber (ZERO parallel rAF loops!).
- * - Passive mouse-driven camera orbit (add-mouse-driven-orbit recipe) + smooth 30s Long Phụng Sum Vầy choreography.
- * - Keeps creatures strictly outside the left commercial copy safe zone and safely below the top navbar.
- * - Falls back seamlessly to high-craft Cycles transparent posters on static/reduced-motion/loading/WebGL error.
- */
+/** Shared WebGL stage for the existing phoenix. Dragon artwork is rendered by HeroScene. */
 export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
   ({ className = '', isStaticFallback }) => {
     const hostRef = useRef<HTMLDivElement>(null);
@@ -101,58 +94,23 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
       scene.add(warmBounce);
 
       // Creature Anchors (world coordinates tuned for 16:10..16:9 desktop Hero right half, clear of copy & navbar!)
-      const dragonAnchor = new THREE.Group();
-      dragonAnchor.position.set(0.35, 1.55, 0.2);
-      scene.add(dragonAnchor);
-
       const phoenixAnchor = new THREE.Group();
       phoenixAnchor.position.set(3.95, 0.55, 0.4);
       scene.add(phoenixAnchor);
 
-      let dragonMixer: THREE.AnimationMixer | null = null;
       let phoenixMixer: THREE.AnimationMixer | null = null;
-      let dragonModel: THREE.Object3D | null = null;
       let phoenixModel: THREE.Object3D | null = null;
       let loadedCount = 0;
       let disposed = false;
 
       const markLoaded = () => {
         loadedCount += 1;
-        if (loadedCount >= 2 && !disposed) {
+        if (loadedCount >= 1 && !disposed) {
           setGlReady(true);
         }
       };
 
       const loader = new GLTFLoader();
-
-      // Load Sculpted Organic Rigged Dragon GLB
-      loader.load(
-        ASSET_REGISTRY.models3D.dragon,
-        (gltf) => {
-          if (disposed) {
-            disposeSceneRoot(gltf.scene);
-            return;
-          }
-          const model = gltf.scene;
-          model.scale.setScalar(0.86);
-          model.rotation.set(0.06, -0.18, -0.06);
-          model.traverse((o) => {
-            if (o instanceof THREE.Mesh && o.material instanceof THREE.MeshStandardMaterial) {
-              o.material.envMapIntensity = 1.05;
-            }
-          });
-          dragonModel = model;
-          dragonAnchor.add(model);
-          if (gltf.animations.length > 0) {
-            dragonMixer = new THREE.AnimationMixer(model);
-            const action = dragonMixer.clipAction(gltf.animations[0]);
-            action.play();
-          }
-          markLoaded();
-        },
-        undefined,
-        () => setGlError(true),
-      );
 
       // Load Sculpted Feathered Rigged Phoenix GLB
       loader.load(
@@ -214,15 +172,9 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
         const dt = isReducedMotion ? 0 : dtSec;
 
         // Layer visibility switches from Dev Scene Editor / Config
-        dragonAnchor.visible = config.layers.dragon && config.dragon.enabled;
         phoenixAnchor.visible = config.layers.phoenix && config.phoenix.enabled;
 
         // Advance authored Blender skeletal clips synced cleanly to master timeline speed
-        if (dragonMixer) {
-          const waveSpeed = 0.65 + config.dragon.bodyWaveAmplitude * 0.45 + timeline.reunionIntensity * 0.22;
-          if (dt > 0) dragonMixer.update(dt * waveSpeed);
-          else dragonMixer.setTime((timeline.cycleTime % 3) * 1.0);
-        }
         if (phoenixMixer) {
           const flapSpeed = Math.max(0.55, 2.2 / Math.max(1.2, config.phoenix.wingFlapDuration));
           if (dt > 0) phoenixMixer.update(dt * flapSpeed);
@@ -242,24 +194,6 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
         const cycleAng = timeline.normalized * Math.PI * 2;
         const reunion = timeline.reunionIntensity;
         const blessing = timeline.blessingIntensity;
-
-        // Dragon 3D Serpentine Orbit (upper-left above Bronze Drum, strictly right of copy x >= 44% and below navbar!)
-        const dragonExitT = Math.min(1, Math.max(0, (heroExitProgress - 0.36) / 0.38));
-        const dragonHover = pointer.isInsideHero && pointer.viewportX > 44 && pointer.viewportX < 70 && pointer.viewportY < 48 ? 1 : 0;
-        if (dragonModel) {
-          const sc = 0.86 * config.dragon.scale;
-          dragonModel.scale.setScalar(sc);
-        }
-        dragonAnchor.position.set(
-          0.52 + Math.sin(cycleAng) * 0.42 + reunion * 0.38 - dragonExitT * 0.85,
-          1.42 + Math.cos(cycleAng * 1.0) * 0.28 + reunion * 0.18 + dragonHover * 0.14 + dragonExitT * 1.9,
-          0.25 + Math.cos(cycleAng) * 0.35 - dragonExitT * 1.2,
-        );
-        dragonAnchor.rotation.set(
-          0.05 + smoothPtrY * 0.045 - dragonHover * 0.06,
-          -0.16 + Math.sin(cycleAng) * 0.14 + reunion * 0.14 + smoothPtrX * 0.065,
-          -0.06 + Math.cos(cycleAng) * 0.08,
-        );
 
         // Phoenix 3D Graceful Dance Orbit (right flank of Bronze Drum, cleanly below top navbar buttons!)
         const phoenixExitT = Math.min(1, Math.max(0, (heroExitProgress - 0.42) / 0.36));
@@ -291,7 +225,6 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
         ro.disconnect();
         io.disconnect();
         renderer?.domElement.removeEventListener('webglcontextlost', onContextLost);
-        if (dragonModel) disposeSceneRoot(dragonModel);
         if (phoenixModel) disposeSceneRoot(phoenixModel);
         envTex.dispose();
         pmrem.dispose();
@@ -306,7 +239,7 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
 
     return (
       <div className={`pointer-events-none relative h-full w-full ${className}`} aria-hidden="true">
-        {/* Live Single-Context Three.js Rigged Dragon & Phoenix Stage */}
+        {/* Live single-context Three.js phoenix stage */}
         {!isStaticFallback && !glError && (
           <div
             ref={hostRef}
@@ -315,15 +248,9 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
           />
         )}
 
-        {/* High-Craft Blender Cycles Static / Preload / Reduced-Motion Poster Fallback (NEVER V1 ellipses!) */}
+        {/* Phoenix poster fallback */}
         {showPosterFallback && (
           <div className="pointer-events-none absolute inset-0">
-            <img
-              src={ASSET_REGISTRY.dragon.poster}
-              alt=""
-              className="absolute left-[44%] top-[10%] w-[28%] max-w-[400px] select-none object-contain drop-shadow-[0_14px_28px_rgba(18,2,3,0.68)]"
-              draggable={false}
-            />
             <img
               src={ASSET_REGISTRY.phoenix.poster}
               alt=""
