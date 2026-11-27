@@ -1,6 +1,6 @@
-# Lộc Xuân — Prompt Pack LX-V2 / 2.4.2 (ACTIVE — DRAGON ONLY)
+# Lộc Xuân — Prompt Pack LX-V2 / 2.4.3 (ACTIVE — DRAGON ARTWORK ONLY)
 
-**Bắt đầu duy nhất tại mục ACTIVE 2.4.2 bên dưới.** Các mục 2.3.0 bên dưới là lịch sử và đặc tả kỹ thuật kế thừa, KHÔNG phải lệnh chạy hiện tại.
+**Chỉ thực thi mục ACTIVE 2.4.3.** Các mục 2.3.0 bên dưới là lịch sử và đặc tả kỹ thuật kế thừa, KHÔNG phải lệnh chạy hiện tại.
 
 ## Historical 2.3.0 baseline (không chạy lại)
 
@@ -99,8 +99,11 @@ Do not use ALL to bypass review. No repeated CESP/MIT/preflight audit; retain ze
 Do not run ALL or old version. Do not interpret adding artwork to Git as aesthetic approval of implemented UI. Preserve local D asset/raw.zip (reported by owner) and all other unrelated changes; no reset, no stage -A, no auto-deploy. Use git fetch origin and safe fast-forward only when appropriate; otherwise read pinned docs without discarding local work. No repeat MIT audit, no reinstall, no paid services. No production source changes in 01. 
 
 
-## ACTIVE 2.4.2 — Single-asset dragon pilot
+## Historical 2.4.2 — Single-asset dragon pilot (rejected)
 Owner decision 2026-11-28: do not redesign all assets in a single prompt. Start with dragon only, commit reviewable result to Git, owner and reviewer inspect before next task. This overrides the broader 2.4.1 scope; no full hero redesign, no phoenix, bird, drum, landscape, flower, lantern, product or FX changes.
 - **RUN LX-V2-DRAGON-01 VERSION 2.4.2** — [DRAGON-01.md](DRAGON-01.md), create actual dragon asset candidate and visual proof, commit and push to review branch, STOP.
 - **STATUS LX-V2-DRAGON VERSION 2.4.2** — read-only report.
 No DRAGON-02 or other asset is authorized by this command. No ALL/NEXT autopilot. Prior visual recovery checkpoints remain paused, not passed. Reference library at docs/art-references/loc-xuan-v2/. The active prompt is DRAGON-01.md alone, with relevant dragon reference traits and cost constraints inherited from 2.4.1. Use review branch review/lx-v2-dragon-01 (or a clearly reported non-conflicting review branch), never merge/deploy automatically. Evidence must be committed/pushed, not only stored in ignored staging. Preserve local D asset/raw.zip and unrelated changes. Do not stage all. 
+
+## ACTIVE 2.4.3 — Artwork-first dragon recovery
+DRAGON-01 candidate ba0bbcabcb81a4db8afd59e7136fc168b365e11a is visually rejected by owner. Preserve its review branch; do not rerun build_dragon_v24.py or build_dragon.py. No production changes. Active command: **RUN LX-V2-DRAGON-02 VERSION 2.4.3** (only [DRAGON-02.md](DRAGON-02.md)). This task uses independent, high-quality dragon artwork as source, not another procedural animal mesh. The included [prepare_dragon_art.py](tools/prepare_dragon_art.py) prepares a genuine alpha image and review sheet; it cannot create artwork. If source missing, return BLOCKED_ARTWORK and exact source-generation prompt; no further Blender attempts. Commit/push review outputs on review/lx-v2-dragon-02, stop before integration/animation. No ALL/NEXT; no other object, extra paid service, reinstall, MIT audit, merge/deploy. Preserve unrelated local changes including raw.zip deletion.

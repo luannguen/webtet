@@ -1,4 +1,4 @@
-# LX-V2 — Execution state / active dragon pilot 2.4.2
+# LX-V2 — Execution state / active dragon artwork recovery 2.4.3
 
 Read the latest active section below; prior technical states are historical, not current visual approval.
 
@@ -65,7 +65,7 @@ Art library present at ca957c4ce92fc28dd3f2f9ce895cf136bf05276d, 13 WebP + READM
 Next: RUN LX-V2-VISUAL-01 VERSION 2.4.1. Preserve local deletion of asset/raw.zip, do not commit it as part of visual work. No repeat CESP/tooling or MIT audit. Keep technical implementation and evidence except impacted visual portions. Do not restart ALL.
 
 
-## ACTIVE — Single-asset dragon pilot / 2.4.2
+## Historical — Single-asset dragon pilot / 2.4.2 (rejected)
 Owner requests one prompt for dragon only, commit and push result for review before other assets. Visual rejection of V2.3.0 still applies; 2.4.1 full-scene recovery is PAUSED. No app build or new dragon created by prompt author. Baseline prompt commit e02fea001632a9f8579ee41006fcd364e0e5328e, library ca957c4ce92fc28dd3f2f9ce895cf136bf05276d. 
 | ID | State | Evidence / gate |
 |---|---|---|
@@ -73,3 +73,12 @@ Owner requests one prompt for dragon only, commit and push result for review bef
 | LX-V2-VISUAL-01..04 | PAUSED | owner has not requested broader execution |
 
 Next only: RUN LX-V2-DRAGON-01 VERSION 2.4.2. Work on review/lx-v2-dragon-01; update STATUS on that branch and publish evidence there. Main prompt registry remains PENDING until review branch evidence is reconciled by an explicitly authorized later change. Final state AWAITING_OWNER_REVIEW or PARTIAL/FAIL/BLOCKED with actual evidence. No auto approval, merge or deployment. Preserve unrelated local deletion asset/raw.zip. 
+
+## ACTIVE — DRAGON-02 / 2.4.3
+Review branch review/lx-v2-dragon-01 at ba0bbcabcb81a4db8afd59e7136fc168b365e11a verified. Candidate GLB 3.55 MB, 125430 tris, no rig/clips; manifest reports GLB roundtrip pass. Reviewer opened actual comparison, head closeup and Hero context; visual defect: pebble-like face scales, protruding brows, cylindrical mane, artificial eye and angular body. Owner rejects appearance. Keep prior evidence untouched. No new artwork authored yet; 2.4.3 changes method, not app.
+| Checkpoint | State |
+|---|---|
+| LX-V2-DRAGON-01 | OWNER_VISUAL_REJECTED; technical proof retained |
+| LX-V2-DRAGON-02 | PENDING; requires independent clean artwork |
+| All other objects and full visual recovery | PAUSED |
+Next: RUN LX-V2-DRAGON-02 VERSION 2.4.3. Stop if no viable source, no repeat procedural geometry. Report and push actual proof only. Main remains pending until review reconciliation. No deployment.
