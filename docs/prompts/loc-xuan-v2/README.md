@@ -1,6 +1,6 @@
-# Lộc Xuân — Prompt Pack LX-V2 / 2.4.1 (ACTIVE)
+# Lộc Xuân — Prompt Pack LX-V2 / 2.4.2 (ACTIVE — DRAGON ONLY)
 
-**Bắt đầu tại mục ACTIVE 2.4.1 bên dưới.** Các mục 2.3.0 bên dưới là lịch sử và đặc tả kỹ thuật kế thừa, KHÔNG phải lệnh chạy hiện tại.
+**Bắt đầu duy nhất tại mục ACTIVE 2.4.2 bên dưới.** Các mục 2.3.0 bên dưới là lịch sử và đặc tả kỹ thuật kế thừa, KHÔNG phải lệnh chạy hiện tại.
 
 ## Historical 2.3.0 baseline (không chạy lại)
 
@@ -88,12 +88,19 @@ V2.3.0 engineering implementation is retained at 1668daeb9d94c6c006359b71057af5d
 - STATUS LX-V2-VISUAL VERSION 2.4.0 — read status, no changes.
 Do not use ALL to bypass review. No repeated CESP/MIT/preflight audit; retain zero additional paid services. This is the same application/codebase, not a new version of the app.
 
-## ACTIVE 2.4.1 — Reference-driven visual recovery
+## Historical 2.4.1 — Reference-driven visual recovery (paused by owner)
 2026-11-28. Art library is now in Git at ca957c4ce92fc28dd3f2f9ce895cf136bf05276d (art commit 404f602, merged). All 13 WebP Git blob IDs match the author's local reference originals, whose SHA-256 values match manifest.json. Do not re-download or recreate the board library.
-**Canonical active contract:** VISUAL-RECOVERY.md (2.4.1) + ART-REFERENCE-CONTRACT.md (2.4.1). Read STATUS.md for state. Artwork: ../../art-references/loc-xuan-v2/ (manifest, README, 01–13). Older 2.3.0 files remain constraints on functionality, not instructions to restart.
+**Prior contract:** VISUAL-RECOVERY.md (2.4.1) + ART-REFERENCE-CONTRACT.md (2.4.1). Read STATUS.md for state. Artwork: ../../art-references/loc-xuan-v2/ (manifest, README, 01–13). Older 2.3.0 files remain constraints on functionality, not instructions to restart.
 - RUN LX-V2-VISUAL-01 VERSION 2.4.1 — inspect image references visually, produce one coherent static reference-driven prototype, stop for owner review.
 - RUN LX-V2-VISUAL-02 VERSION 2.4.1 — production layers/model/texture after owner approves named prototype.
 - RUN LX-V2-VISUAL-03 VERSION 2.4.1 — actual animation, VFX, parallax, interaction and layout regression.
 - RUN LX-V2-VISUAL-04 VERSION 2.4.1 — final QA, owner approval separate.
 - STATUS LX-V2-VISUAL VERSION 2.4.1 — read-only.
 Do not run ALL or old version. Do not interpret adding artwork to Git as aesthetic approval of implemented UI. Preserve local D asset/raw.zip (reported by owner) and all other unrelated changes; no reset, no stage -A, no auto-deploy. Use git fetch origin and safe fast-forward only when appropriate; otherwise read pinned docs without discarding local work. No repeat MIT audit, no reinstall, no paid services. No production source changes in 01. 
+
+
+## ACTIVE 2.4.2 — Single-asset dragon pilot
+Owner decision 2026-11-28: do not redesign all assets in a single prompt. Start with dragon only, commit reviewable result to Git, owner and reviewer inspect before next task. This overrides the broader 2.4.1 scope; no full hero redesign, no phoenix, bird, drum, landscape, flower, lantern, product or FX changes.
+- **RUN LX-V2-DRAGON-01 VERSION 2.4.2** — [DRAGON-01.md](DRAGON-01.md), create actual dragon asset candidate and visual proof, commit and push to review branch, STOP.
+- **STATUS LX-V2-DRAGON VERSION 2.4.2** — read-only report.
+No DRAGON-02 or other asset is authorized by this command. No ALL/NEXT autopilot. Prior visual recovery checkpoints remain paused, not passed. Reference library at docs/art-references/loc-xuan-v2/. The active prompt is DRAGON-01.md alone, with relevant dragon reference traits and cost constraints inherited from 2.4.1. Use review branch review/lx-v2-dragon-01 (or a clearly reported non-conflicting review branch), never merge/deploy automatically. Evidence must be committed/pushed, not only stored in ignored staging. Preserve local D asset/raw.zip and unrelated changes. Do not stage all. 

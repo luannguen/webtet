@@ -1,4 +1,6 @@
-# LX-V2-VISUAL — Reference-driven art-first visual recovery / 2.4.1
+# LX-V2-VISUAL — Reference-driven art-first visual recovery / 2.4.1 (PAUSED)
+
+> Owner decision 2.4.2: do not execute this full-scene contract now. Run only [DRAGON-01.md](DRAGON-01.md) with the exact command RUN LX-V2-DRAGON-01 VERSION 2.4.2. Dragon review is independent of VISUAL-01 approval; all other objects are out of scope. The old functionality requirements remain reference constraints.
 Date 2026-11-28. Read ART-REFERENCE-CONTRACT.md first; it supersedes conflicting instructions below. Art library is verified present at ca957c4ce92fc28dd3f2f9ce895cf136bf05276d. Base 1668daeb9d94c6c006359b71057af5d9edddd7b5. Owner rejects V2.3.0 visual result. Preserve technical work; reopen visual gates. This is a corrective addendum to LX-V2.3.0, not a new application, not a request to repeat its full roadmap. User-facing reports in Vietnamese.
 
 ## 0. Evidence and diagnosis

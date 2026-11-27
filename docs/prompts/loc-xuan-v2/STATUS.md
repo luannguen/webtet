@@ -1,4 +1,4 @@
-# LX-V2 — Execution state / active visual recovery 2.4.1
+# LX-V2 — Execution state / active dragon pilot 2.4.2
 
 Read the latest active section below; prior technical states are historical, not current visual approval.
 
@@ -53,7 +53,7 @@ Owner feedback: visual result rejected ("vẫn còn xấu quá"). Prior engineer
 
 Next active command: RUN LX-V2-VISUAL-01 VERSION 2.4.0. See VISUAL-RECOVERY.md. Do not restart previous ALL. 
 
-## ACTIVE — Reference-driven visual recovery / 2.4.1
+## Historical — Reference-driven visual recovery / 2.4.1 (paused)
 Art library present at ca957c4ce92fc28dd3f2f9ce895cf136bf05276d, 13 WebP + README + manifest. File identity verified against local originals by Git blob SHA-1; local SHA-256 values match manifest. Boards/crops are AI-generated concepts, not production layers, texture maps, turnarounds, or verified product/historical photos. Author reviewed all 13 visually. No new app build/render or deployment by prompt author. Owner visual rejection of 2.3.0 remains in effect. No owner approval yet for a static implementation using references.
 | ID | State | Evidence / gate |
 |---|---|---|
@@ -63,3 +63,13 @@ Art library present at ca957c4ce92fc28dd3f2f9ce895cf136bf05276d, 13 WebP + READM
 | LX-V2-VISUAL-04 | PENDING | 03, regression, final owner review |
 
 Next: RUN LX-V2-VISUAL-01 VERSION 2.4.1. Preserve local deletion of asset/raw.zip, do not commit it as part of visual work. No repeat CESP/tooling or MIT audit. Keep technical implementation and evidence except impacted visual portions. Do not restart ALL.
+
+
+## ACTIVE — Single-asset dragon pilot / 2.4.2
+Owner requests one prompt for dragon only, commit and push result for review before other assets. Visual rejection of V2.3.0 still applies; 2.4.1 full-scene recovery is PAUSED. No app build or new dragon created by prompt author. Baseline prompt commit e02fea001632a9f8579ee41006fcd364e0e5328e, library ca957c4ce92fc28dd3f2f9ce895cf136bf05276d. 
+| ID | State | Evidence / gate |
+|---|---|---|
+| LX-V2-DRAGON-01 | PENDING | DRAGON-01.md; pushed review branch, actual render evidence and candidate required for review |
+| LX-V2-VISUAL-01..04 | PAUSED | owner has not requested broader execution |
+
+Next only: RUN LX-V2-DRAGON-01 VERSION 2.4.2. Work on review/lx-v2-dragon-01; update STATUS on that branch and publish evidence there. Main prompt registry remains PENDING until review branch evidence is reconciled by an explicitly authorized later change. Final state AWAITING_OWNER_REVIEW or PARTIAL/FAIL/BLOCKED with actual evidence. No auto approval, merge or deployment. Preserve unrelated local deletion asset/raw.zip. 
