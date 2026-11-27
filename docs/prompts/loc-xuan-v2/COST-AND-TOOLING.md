@@ -1,4 +1,4 @@
-# LX-V2 — Local-first, cost & token control / 2.2.0
+# LX-V2 — Local-first, cost & token control / 2.3.0
 Owner decisions 2026-11-28: no repeat MIT audit of installed skill pack, no extra paid Blender substitute if Blender is free. This contract overrides conflicting cost/tooling guidance in older prompt versions. It does not alter the creative target, P0 or quality gates.
 
 ## Verified public references
@@ -49,10 +49,13 @@ RUN LX-V2-PRE permits safe local readiness probe; installation itself is owner a
 
 ## 5. Commands
 Send to Antigravity agent chat, not terminal:
-- RUN LX-V2-PRE VERSION 2.2.0
-- RUN LX-V2-ALL VERSION 2.2.0
-- RUN LX-V2-NEXT VERSION 2.2.0
-- RUN LX-V2-02 VERSION 2.2.0 (creature asset proof after readiness)
-- STATUS LX-V2 VERSION 2.2.0
+- RUN LX-V2-PRE VERSION 2.3.0
+- RUN LX-V2-ALL VERSION 2.3.0
+- RUN LX-V2-NEXT VERSION 2.3.0
+- RUN LX-V2-02 VERSION 2.3.0 (creature asset proof after readiness)
+- STATUS LX-V2 VERSION 2.3.0
 
 Do not auto-buy, activate MCP, push/deploy app, or reopen MIT skill audit. Follow PRE/MASTER/ASSETS/MOTION/INTERACTION/QA. Report real blockers and local/agent cost distinction.
+
+## Product 3D extension (2.3.0)
+LX-V2-06A is P0: use the same free local Blender CLI, approved reference images, reusable geometry and material/packaging library for four editions. Prototype Sơn Son first, then reuse proven construction with edition-specific dimensions, surface finish, decoration, tray and item list. No paid AI/asset service, no mandatory MCP, no repeat MIT audit. Low-res contact sheets and max two targeted corrections after first proof by default, then report blocker if asset quality cannot pass. Cost policy does not authorize keeping visually unacceptable old product primitives. New command: RUN LX-V2-06A VERSION 2.3.0.

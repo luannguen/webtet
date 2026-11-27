@@ -1,4 +1,4 @@
-# LX-V2 — Verification and consolidation / 2.2.0
+# LX-V2 — Verification and consolidation / 2.3.0
 
 ## §08 LX-V2-08 — Release candidate quality gate
 Run actual package scripts (README), record exact commands/exit code. Use browser testing skill and available browser tooling. If no Playwright dependency, use existing tool or approved temporary dev setup; do not pretend it is installed. No real purchase/order or deployment. Test desktop 1920×1080,1440×900,1366×768,1280×720; tablet 1024×768,768×1024; mobile 430×932,390×844,360×800. Chrome/Edge plus Firefox/Safari/mobile if available; label untested environments NOT_VERIFIED. No forced all-browser claims.
@@ -21,10 +21,13 @@ Remove obsolete V1 ellipse/primitive and other dead renderer code/assets only af
 ## Final report
 ID/version, base/head SHA, skills & tools, file changes, assets & rights, animation clips, before/after screenshots, video/frame evidence, performance conditions, test matrix actual pass/fail/not verified, blocker, remaining risks, next action. Update STATUS. Do not mark incomplete asset or motion as done. 
 
-## Bổ sung v2.2.0 — đối chiếu báo cáo CESP
+## Bổ sung v2.3.0 — đối chiếu báo cáo CESP
 - Report CESP-01: static 100, 9 manual activated, 5/6 smoke PASS nhưng là blueprint/routing, Blender blocked. Report build/QA V1: Chromium 1440×900,1280×720,768×1024,390×844; không xác minh FPS, Lighthouse, Firefox/Safari, viewport khác. Dùng làm reported baseline, không thay kiểm thử mới. Screenshot V1 của owner vẫn bị từ chối về mỹ thuật dù chức năng pass.
 - Separate checks: skill recognition/manual read; runtime dependency actual; tool execution probe; visual asset proof; web integration; browser tests; measured performance; owner visual approval. Không gộp thành PASS duy nhất. Nếu browser subagent giới hạn evaluate, dùng DevTools/performance instrumentation dev-only hoặc công cụ khác đã được phép; nếu không đo được, NOT_VERIFIED.
 - Do not reopen MIT/notice audit of installed CESP skills; owner deferred this from LX-V2. Check source/rights only of newly introduced production assets; keep existing notices, exclude skill demos/staging from dist. No paid services without owner approval.
 
-## 2.2.0 efficient verification
+## 2.3.0 efficient verification
 Small local smoke and selected contact sheet per change, full regression matrix at checkpoint 08 or after shared lifecycle changes. Reuse evidence only if source/config/asset hash and test conditions still match. Log concise summaries, keep raw output local, send only relevant failures and selected visual frames to model. Record actual token/quota usage only if surfaced by agent UI/CLI; otherwise NOT_AVAILABLE, no estimate invented. Report paid service spend as none invoked if verified; electricity/time and Antigravity quota separate. Stop at known paid overage; no automatic credit purchase. Retry limits never waive visual/performance acceptance. 
+
+## Mandatory Product Visual Acceptance — 2.3.0
+Execute PRODUCT-3D.md gates at 06A and 08. Evidence per edition: closed, 25%, 50%, 75%, open, front and three-quarter/top view; packaging detail closeup, lid/handle/ribbon fit, actual tray and count match catalog. Test switching 6/8/10/12 items and each list/hotspot ID, no wrong items or price/CTA; manual slider vs scroll ownership, keyboard/touch, static and WebGL/GLB error fallback, no blank stage. Match approved product references (or clearly identified concept render). No primitive vessels, overexposed interior or texture seams/moire. Check both Hero and Chapter 04, and relevant gallery views. Product model visual fail is P0 blocker regardless of creature score or build. Owner approval separate from technical pass. No need to repeat full old QA on unchanged components; targeted delta then final regression.

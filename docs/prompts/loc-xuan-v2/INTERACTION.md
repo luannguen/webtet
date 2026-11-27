@@ -1,4 +1,4 @@
-# LX-V2 — Interactive commerce & scene tooling / 2.2.0
+# LX-V2 — Interactive commerce & scene tooling / 2.3.0
 
 ## §06 LX-V2-06 — Product interactions
 - Giữ InteractiveGiftShowcase, GiftUnboxingStateMachine, GiftBox3DCanvas và các hook/service hiện có. Audit ảnh đóng/mở, GLB mechanism, catalog data; không tự tạo item/price/origin, không thay ảnh minh họa thành tuyên bố ảnh thật. 
@@ -18,9 +18,12 @@ Gate 06: test hover enter/leave nhanh, dwell, click lock, focus, keyboard, mobil
 - Accessibility: toggle hiệu ứng có label, focus, contrast, pointer-safe, mobile touch targets >=44px, không autoplay sound, không flash. Content visible nếu renderer lỗi. 
 Gate 07: editor dev hoạt động và absent production, config round-trip, profile desktop/mobile, test memory qua nhiều remount, hidden/out-of-view pause, context error/reduced motion; không tự đánh giá PASS khi chưa đo.
 
-## Bổ sung v2.2.0 — runtime & tooling
+## Bổ sung v2.3.0 — runtime & tooling
 - Ưu tiên threejs-product-viewer / painted-product-showcase / reveal-hover-effect cho §06; không copy demo data. Report V1 đã có hover, 3D, Escape, 4 editions, validate form; đó là regression baseline, không làm lại luồng commerce. Verify mock/sandbox trước thao tác form, không gửi đơn thật hoặc giả SKU.
 - §07: threejs-performance / optimize-web-animations / optimize-3d-assets. Nếu cần glTF CLI, pin version, audit script/install, chạy staging, không npx unpinned tự động. Không bắt buộc R3F, GSAP, MCP, NumPy hoặc OpenCV cho dev editor. Editor optional advanced controls nếu core đạt. Không mở public admin/debug route. 
 
-## 2.2.0 cost control
-Dev editor minimal and based on canonical config; use existing controls or native dev-only HTML controls first, no new paid package or dependency by default. Reuse existing commerce and GLB; avoid new full 3D modeling for product unless necessary. Batch local tests and log summaries, do not repeat full browser suite per tiny change. 
+## 2.3.0 cost control
+Dev editor minimal and based on canonical config; use existing controls or native dev-only HTML controls first, no new paid package or dependency by default. Reuse existing commerce and renderer architecture; 06A explicitly requires replacement of the existing low-detail gift GLB and interior asset. Do not retain primitive model merely to reduce costs. Batch local tests and log summaries, do not repeat full browser suite per tiny change. 
+
+## Mandatory 06A dependency and interaction updates (2.3.0)
+Read PRODUCT-3D.md. Preserve GiftBox3DCanvas props/state integration where practical but replace its visual implementation and low-grade asset. Full Gate 06 requires 06A product proof. Chapter 04 must show correct edition-specific 6/8/10/12 products, stable progress/slider ownership, 3D hotspot/list selection by specialty ID and accurate fallback. Use the same canonical product asset mapping in Hero, collection and ScrollUnboxingSection. WebGL load/runtime errors must show nonblank appropriate fallback. Do not imply current shared openedBox image accurately depicts all editions. Keep independent 06 UI fixes eligible while 06A blocked; full PASS stays pending.
