@@ -1,4 +1,8 @@
-# Lộc Xuân — Prompt Pack LX-V2 / 2.3.0
+# Lộc Xuân — Prompt Pack LX-V2 / 2.4.1 (ACTIVE)
+
+**Bắt đầu tại mục ACTIVE 2.4.1 bên dưới.** Các mục 2.3.0 bên dưới là lịch sử và đặc tả kỹ thuật kế thừa, KHÔNG phải lệnh chạy hiện tại.
+
+## Historical 2.3.0 baseline (không chạy lại)
 
 Ngày ban hành: 2026-11-28. Trạng thái tài liệu: READY FOR PREFLIGHT; trạng thái nâng cấp ứng dụng: NOT STARTED. Đọc PRECHECK.md trước.
 LX-V2 là phiên bản nâng cấp mỹ thuật, không phải package version. Baseline Git ad27ec336814a7b181e61c79ac6624c3c2accb9f khai báo package 3.0.0; không tự hạ hoặc tăng version package.
@@ -75,11 +79,21 @@ Blender là phần mềm miễn phí, chạy local, không dùng AI token cho b�
 Đọc PRODUCT-3D.md bắt buộc cho 06A, 06 và 08. Đây là thay đổi chất lượng asset, không chỉ animation: model hộp mở ở Chương 04 (#ben-trong-hop) đang là primitive, sáu khối/hũ đơn giản; thay model và nội thất, đồng bộ Hero và toàn bộ phiên bản. RUN ALL/NEXT phải xét 06A sau 00/01 (có thể song song creature 02/03); 06A BLOCKED không được coi 06/08 hoàn thành. Không lặp PRE hoặc checkpoint đã pass nếu inputs unchanged; thêm delta check về product asset. Không dùng ảnh chung cho mọi edition nếu không đúng nội dung.
 
 
-## Visual recovery 2.4.0 — ACTIVE after owner rejection
-V2.3.0 engineering implementation is retained at 1668daeb9d94c6c006359b71057af5d9edddd7b5. Owner rejected the visual result after viewing two screenshots. Do not run LX-V2-ALL 2.3.0 again. Active visual remediation contract: [VISUAL-RECOVERY.md](VISUAL-RECOVERY.md) (2.4.0). Existing 2.3.0 documents remain the baseline for functionality and scope; this addendum overrides conflicting asset-production/rendering/visual acceptance instructions. 
+## Visual recovery 2.4.0 — SUPERSEDED by 2.4.1
+V2.3.0 engineering implementation is retained at 1668daeb9d94c6c006359b71057af5d9edddd7b5. Owner rejected the visual result after viewing two screenshots. Do not run LX-V2-ALL 2.3.0 again. Prior visual remediation contract: [VISUAL-RECOVERY.md](VISUAL-RECOVERY.md) (2.4.0). Existing 2.3.0 documents remain the baseline for functionality and scope; this addendum overrides conflicting asset-production/rendering/visual acceptance instructions. 
 - RUN LX-V2-VISUAL-01 VERSION 2.4.0 — static art direction and reference proof only; stop for owner review.
 - RUN LX-V2-VISUAL-02 VERSION 2.4.0 — production asset realization only after explicit approval of a named 01 concept.
 - RUN LX-V2-VISUAL-03 VERSION 2.4.0 — motion/compositing, interaction and focused regression after approved asset proof.
 - RUN LX-V2-VISUAL-04 VERSION 2.4.0 — visual acceptance, performance & consolidation after 03.
 - STATUS LX-V2-VISUAL VERSION 2.4.0 — read status, no changes.
 Do not use ALL to bypass review. No repeated CESP/MIT/preflight audit; retain zero additional paid services. This is the same application/codebase, not a new version of the app.
+
+## ACTIVE 2.4.1 — Reference-driven visual recovery
+2026-11-28. Art library is now in Git at ca957c4ce92fc28dd3f2f9ce895cf136bf05276d (art commit 404f602, merged). All 13 WebP Git blob IDs match the author's local reference originals, whose SHA-256 values match manifest.json. Do not re-download or recreate the board library.
+**Canonical active contract:** VISUAL-RECOVERY.md (2.4.1) + ART-REFERENCE-CONTRACT.md (2.4.1). Read STATUS.md for state. Artwork: ../../art-references/loc-xuan-v2/ (manifest, README, 01–13). Older 2.3.0 files remain constraints on functionality, not instructions to restart.
+- RUN LX-V2-VISUAL-01 VERSION 2.4.1 — inspect image references visually, produce one coherent static reference-driven prototype, stop for owner review.
+- RUN LX-V2-VISUAL-02 VERSION 2.4.1 — production layers/model/texture after owner approves named prototype.
+- RUN LX-V2-VISUAL-03 VERSION 2.4.1 — actual animation, VFX, parallax, interaction and layout regression.
+- RUN LX-V2-VISUAL-04 VERSION 2.4.1 — final QA, owner approval separate.
+- STATUS LX-V2-VISUAL VERSION 2.4.1 — read-only.
+Do not run ALL or old version. Do not interpret adding artwork to Git as aesthetic approval of implemented UI. Preserve local D asset/raw.zip (reported by owner) and all other unrelated changes; no reset, no stage -A, no auto-deploy. Use git fetch origin and safe fast-forward only when appropriate; otherwise read pinned docs without discarding local work. No repeat MIT audit, no reinstall, no paid services. No production source changes in 01. 

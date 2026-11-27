@@ -1,4 +1,6 @@
-# LX-V2 — Execution state / 2.3.0
+# LX-V2 — Execution state / active visual recovery 2.4.1
+
+Read the latest active section below; prior technical states are historical, not current visual approval.
 
 Prompt pack 2.3.0 executed locally end-to-end (`LX-V2-PRE` -> `LX-V2-08`, including P0 `LX-V2-06A`) on Blender `5.3.0` (`CYCLES` CPU + OpenImageDenoise), Three.js `0.172.0`, Vite `6.4.6`, and Chrome Headless CDP. Base git commit: `c30da9c9cd44d0230205bb0721dd74f69a858fb7` (local `D asset/raw.zip` preserved untouched). Package version preserved at `3.0.0`. Zero paid services, external AI APIs, cloud rendering, or MCP invoked. **Owner visual approval and production deploy remain separate and explicitly NOT DONE.**
 
@@ -40,7 +42,7 @@ Next: Owner aesthetic visual review on live `npm run preview`, optional real-GPU
 - 2026-11-28: Executed full `RUN LX-V2-ALL VERSION 2.3.0` from `c30da9c9cd44d0230205bb0721dd74f69a858fb7` using local Blender `5.3.0` (`CYCLES` CPU + OIDN), Three.js, Vite, and Chrome CDP. Completed `LX-V2-PRE`, `00`, `01`, `02`, `06A`, `03`, `04`, `05`, `06`, `07`, and `08` (technical gates PASS, `0` console/page/network errors, `0` dev leakage in `dist/`, 10 dead V1 assets + 2 obsolete V1 creature components removed). Hardware GPU FPS, Firefox/Safari, and real-product photography remain explicitly marked `NOT_VERIFIED` / `illustrative-design-render`; owner visual approval and deploy remain separate.
 
 
-## Active visual recovery / 2.4.0
+## Historical visual recovery / 2.4.0 (superseded)
 Owner feedback: visual result rejected ("vẫn còn xấu quá"). Prior engineering evidence is retained, not erased; prior self-score 89/100 does not establish acceptance. Current release visual status: **OWNER_VISUAL_REJECTED / NOT RELEASE APPROVED**. Reopen visual portions of 01/02/03/04/05/06A/06/08 as affected, reuse technical evidence only where inputs unchanged. Current repository baseline 1668daeb9d94c6c006359b71057af5d9edddd7b5; prior local report said not pushed, but this implementation commit is now present on main. No implication of production deploy.
 | Recovery checkpoint | State | Evidence |
 |---|---|---|
@@ -50,3 +52,14 @@ Owner feedback: visual result rejected ("vẫn còn xấu quá"). Prior engineer
 | LX-V2-VISUAL-04 | PENDING | requires 03, owner final approval separate |
 
 Next active command: RUN LX-V2-VISUAL-01 VERSION 2.4.0. See VISUAL-RECOVERY.md. Do not restart previous ALL. 
+
+## ACTIVE — Reference-driven visual recovery / 2.4.1
+Art library present at ca957c4ce92fc28dd3f2f9ce895cf136bf05276d, 13 WebP + README + manifest. File identity verified against local originals by Git blob SHA-1; local SHA-256 values match manifest. Boards/crops are AI-generated concepts, not production layers, texture maps, turnarounds, or verified product/historical photos. Author reviewed all 13 visually. No new app build/render or deployment by prompt author. Owner visual rejection of 2.3.0 remains in effect. No owner approval yet for a static implementation using references.
+| ID | State | Evidence / gate |
+|---|---|---|
+| LX-V2-VISUAL-01 | PENDING (references available) | ART-REFERENCE-CONTRACT.md, produce named static preview |
+| LX-V2-VISUAL-02 | PENDING | explicit approval of 01; production asset proof |
+| LX-V2-VISUAL-03 | PENDING | approved 02 assets; integrated motion |
+| LX-V2-VISUAL-04 | PENDING | 03, regression, final owner review |
+
+Next: RUN LX-V2-VISUAL-01 VERSION 2.4.1. Preserve local deletion of asset/raw.zip, do not commit it as part of visual work. No repeat CESP/tooling or MIT audit. Keep technical implementation and evidence except impacted visual portions. Do not restart ALL.
