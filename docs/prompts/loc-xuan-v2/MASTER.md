@@ -1,0 +1,35 @@
+# LX-V2 — Master execution contract / 2.0.0
+
+## Mục tiêu và phạm vi
+Nâng cấp Lộc Xuân 2027 từ hiện trạng mỹ thuật V1 sang Cinematic Vietnamese Heritage: rồng bay, phượng múa, chim én thật, trống đồng Đông Sơn, hoa đung đưa, đèn lồng tỏa sáng, chiều sâu parallax, VFX tinh tế và trải nghiệm mở hộp quà. Giữ 4 sắc hộp, 12 đặc sản, mốc giao 23 tháng Chạp và nội dung/luồng thương mại hiện có theo PRODUCT.md; không bịa thông tin. Tôn trọng DESIGN.md (font Noto Serif Display / Be Vietnam Pro, màu đỏ sơn mài, vàng đồng, kem, xanh ngọc, không gradient text, target touch >=44px). Phong cách điện ảnh, sang trọng, cảm hứng mỹ thuật Việt Nam thời Lý–Trần và Đông Sơn, không phục dựng lịch sử nếu chưa có căn cứ, không game kiếm hiệp, neon, clipart, origami.
+
+## Dữ kiện baseline đã đọc từ Git
+- React 19, TS, Vite 6, Tailwind 4, Three.js ^0.172.0; chưa có GSAP trong package.json baseline. Không thêm GSAP/R3F/renderer khác nếu engine hiện có đủ; nếu cần, nêu lợi ích, đo bundle và kiểm license/API.
+- animation/engine/SeasonalExperienceEngine.ts, TimelineController.ts (master 30s), ParallaxController.ts, ScrollController.ts, AccessibilityController.ts, sceneConfig.ts, types.ts. Kế thừa một nguồn thời gian và config. Không engine song song.
+- src/ui/scene/HeroScene.tsx đã gọi parallax, sử dụng refs cập nhật transform và sway; animation/engine/sceneConfig.ts có intensity high 1 / balanced .55 / low 0. Vì vậy phải đo lý do parallax yếu/mất, không kết luận chưa có code. Low/static và reduced motion phải đúng hành vi.
+- VietnameseDragonLayer.tsx đang dùng đầu WebP + Canvas ellipse/arc/gradient nối tiếp, phù hợp với hiện tượng thân lò xo trong ảnh V1. DragonKinematics.ts có thể giữ logic quỹ đạo nếu thích hợp nhưng thay visual renderer. Không tiếp tục tô gradient ellipse.
+- PhoenixDanceLayer.tsx dùng body, 2 wings, tail WebP và transform; kiểm tra alignment, visibility, clip, tỉ lệ, pivot, pose xuyên suốt chu kỳ. BirdsAndPetalsLayer.tsx dùng Canvas path vẽ chim; thay phần vẽ én hình học, giữ particle/chim Lạc nếu đạt.
+- asset/assetRegistry.ts hiện đăng ký dragon head, phoenix layers, environment, product và GLB hộp, trống, đèn. Repo có texture vật liệu và script tạo model; chưa thấy GLB creature trong tree baseline. Provenance khai báo hiện có không tự chứng minh quyền thương mại hay ảnh chụp sản phẩm thật. Xác minh nguồn.
+- InteractiveGiftShowcase.tsx lazy-load GiftBox3DCanvas, có chuyển ảnh đóng/mở và tilt; giữ và sửa chứ không tạo trải nghiệm trùng. GiftUnboxingStateMachine.ts, ProductTiltController.ts, hooks/useUnboxingExperience.ts, ScrollUnboxingSection.tsx.
+- useSeasonalEngine.ts gọi preloadDecorativeAssets; audit thứ tự tải và lifecycle. src/services/*, hooks/useGiftCatalog.ts, hooks/useOrderFlow.ts và sections hiện có phải bảo toàn hành vi.
+- vercel.json có build npm run build; cache immutable cho assets, nên bảo toàn URL hash/version khi cập nhật.
+- Chưa chạy website baseline, chưa xem asset binary/renderer thực tế, chưa kiểm tra skill cài tại máy. Các nhận định code là định hướng audit, không phải kết quả browser QA.
+
+## Quy tắc thực thi mọi checkpoint
+1. Đọc rule, Git status, STATUS.md, đúng version tài liệu, DESIGN.md/PRODUCT.md; lưu base SHA. Không reset, force push, ghi đè user work. Không thay đổi business logic ngoài phạm vi fix regression được chứng minh.
+2. Tìm skill thực tế đã cài (workspace/global theo môi trường), registry, CESP orchestrator nếu có. Đọc SKILL.md và reference đúng tác vụ, ghi tên/path/version hoặc commit và cách áp dụng. Nhóm: art direction/frontend design, Blender anatomy/sculpt/UV/PBR/rig/animation/export/QA, Three.js materials/lighting/shader/assets/perf, GSAP timeline/ScrollTrigger/MotionPath nếu dùng, creative VFX/parallax, browser testing. Không giả định tất cả đã cài. Skill không thay thế tooling; audit Blender CLI/MCP, image/sprite generation, browser, GPU. Không bật MCP/install hệ thống/credential/dịch vụ trả phí hoặc gửi repo ra ngoài nếu chưa được duyệt. Không chạy script upstream mù.
+3. Asset First: model đẹp → material → rig → motion → lighting/VFX → composition QA. Không dùng glow che model xấu. Thiếu asset chất lượng thì BLOCKED, dùng fallback đẹp được xác minh hoặc giữ bố cục an toàn; không dựng hình sơ sài rồi PASS.
+4. Một codebase, một scene config/clock, asset registry chuẩn; ưu tiên hybrid HTML + 2.5D/3D theo nhu cầu. Dùng wrapper tách layout / scroll / pointer / idle / rig / interaction. Giữ CTA và SEO độc lập renderer. Mọi lớp decor không chặn pointer; hover decor chỉ phản ứng qua vùng tọa độ hoặc hit target an toàn.
+5. Checkpoint có trạng thái PENDING/IN_PROGRESS/PASS/FAIL/BLOCKED/NOT_VERIFIED. PASS cần evidence và gate chuyên môn. Không giả video/FPS/tests. Báo cáo blocker nhưng tiếp tục task độc lập nếu được. Không tự declare release/deploy. Chỉ local commit có phạm vi nếu worktree cho phép; push theo yêu cầu riêng.
+6. Bảo vệ dữ liệu: không đưa secrets, thông tin đơn hàng, local paths nhạy cảm vào log/evidence công khai; không thay giá, nội dung thật hoặc endpoint. Chỉ kiểm thử đặt hàng bằng fixture/mock hoặc môi trường an toàn, không tạo đơn thật.
+7. Tài liệu là contract; lựa chọn kỹ thuật linh hoạt nếu đạt quality gate, ghi ADR ngắn. Không overengineering. Ưu tiên P0 asset/animation/parallax/lighting/unboxing/mobile; P1 cinematic scroll/VFX/editor tối thiểu; P2 shader nâng cao/bloom nếu cần.
+
+## §00 LX-V2-00 — Baseline + skill activation
+- Kiểm tra repo HEAD, package scripts, dependency lock, git status; inventory toàn bộ asset/renderer và flow thương mại. Tìm rule và skill, kiểm tra nhận diện/activation, tooling khả dụng. Ghi KEEP/IMPROVE/REPLACE/BLOCKED cho mỗi asset.
+- Chạy typecheck, build, dev; kiểm tra browser thực tế, lưu screenshot desktop 1440x900, 1920x1080, mobile 390x844; quay 30s hoặc chuỗi frame 0,3,8,13,17,22,25,29.9s. Ghi chất lượng high/balanced/low/static, browser/DPR/CPU/device, network. Đo baseline LCP/CLS, interaction latency, frame time, transferred bytes, memory nếu đo được. Không gọi lab INP là field INP.
+- Audit vị trí/headline, quỹ đạo, z-index, safe zone, parallax hiện tại bằng pointer và scroll, lantern/cành hoa, toggle, hover/click/tap hộp. Kiểm tra luồng đặt hàng bằng mock. Ghi lỗi và bằng chứng thực tế, phân biệt screenshot với motion.
+- Output: inventory, baseline evidence, skill/tool map, ADR lựa chọn pipeline dự kiến, ngân sách asset/bundle dựa trên baseline, STATUS update. Không cần sửa visual ở 00.
+- Gate: biết chính xác hiện trạng và công cụ, kết quả chạy hoặc blocker rõ ràng. Nếu browser không có, đánh dấu phần visual NOT_VERIFIED; không claim full PASS.
+
+## Báo cáo
+Mỗi checkpoint: mã/version, trạng thái, base/head, skill thực dùng, công cụ, file/asset, nguồn license, thay đổi, commands & exit codes, before/after evidence, metric & điều kiện, blocker/risk, next ID. Lưu text report trong docs/evidence/loc-xuan-v2/<ID>/; ảnh/video lớn ở artifact store hoặc local, ghi đường dẫn và hash nếu có, không tự push file lớn. STATUS là index phục hồi. Khi phát hiện regression, mở lại checkpoint liên quan, không giấu lỗi.

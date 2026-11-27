@@ -1,0 +1,57 @@
+# Lộc Xuân — Prompt Pack LX-V2 / 2.0.0
+
+Ngày ban hành: 2026-11-28. Trạng thái tài liệu: READY FOR EXECUTION; trạng thái nâng cấp ứng dụng: NOT STARTED.
+LX-V2 là phiên bản nâng cấp mỹ thuật, không phải package version. Baseline Git ad27ec336814a7b181e61c79ac6624c3c2accb9f khai báo package 3.0.0; không tự hạ hoặc tăng version package.
+
+## Lệnh điều phối
+Đây là lệnh bằng ngôn ngữ tự nhiên gửi vào Agent chat của Antigravity, KHÔNG phải lệnh terminal, slash command native hoặc script CLI.
+- RUN LX-V2-00 VERSION 2.0.0: audit và lập baseline.
+- RUN LX-V2-01 VERSION 2.0.0: art direction, composition, asset gate.
+- RUN LX-V2-02 VERSION 2.0.0: production creature assets.
+- RUN LX-V2-03 VERSION 2.0.0: creature animation.
+- RUN LX-V2-04 VERSION 2.0.0: môi trường, ánh sáng, VFX.
+- RUN LX-V2-05 VERSION 2.0.0: parallax, scroll và camera.
+- RUN LX-V2-06 VERSION 2.0.0: unboxing và tương tác thương mại.
+- RUN LX-V2-07 VERSION 2.0.0: scene editor dev và tối ưu.
+- RUN LX-V2-08 VERSION 2.0.0: QA, consolidation, release candidate.
+- RUN LX-V2-NEXT VERSION 2.0.0: checkpoint đủ điều kiện tiếp theo.
+- RUN LX-V2-ALL VERSION 2.0.0: tất cả checkpoint theo dependency; không bỏ gate; dừng khi hết khả năng thực thi hoặc cần phê duyệt; ghi trạng thái chính xác.
+- STATUS LX-V2 VERSION 2.0.0: chỉ đọc và báo cáo trạng thái, không sửa ứng dụng.
+
+## Cách làm
+1. Mở workspace webtet hiện có, kiểm tra git status và origin. Không ghi đè local changes. Nếu workspace sạch và đang ở main theo dõi origin/main: git fetch origin rồi git pull --ff-only origin main. Nếu đang ở branch riêng hoặc có thay đổi, đọc các tài liệu từ commit prompt bằng git show <SHA>:<path>, không reset/rebase/checkout cưỡng bức.
+2. Đọc README này, MASTER.md, STATUS.md và file chuyên môn tương ứng trong bảng dưới. Đọc DESIGN.md, PRODUCT.md, rule hiện có và các skill liên quan. Dùng skill đã cài, không tự cài lại hàng loạt.
+3. Thực hiện checkpoint, không chỉ trả lời roadmap. Ghi evidence, trạng thái, blocker và checkpoint tiếp theo vào STATUS.md. Giữ tài liệu phiên bản này bất biến ngoài STATUS.md; thay đổi yêu cầu phải có version mới và changelog.
+4. Chỉ commit các thay đổi thuộc checkpoint đã kiểm tra; không commit secrets, vendor repos, raw cache hoặc tài sản chưa rõ quyền. Không push/deploy production hoặc mua asset khi chưa được yêu cầu. Nếu được yêu cầu push, dùng branch phù hợp và không force-push.
+5. Đọc lại STATUS.md khi mở session mới, xác minh Git diff và evidence thay vì tin trạng thái cũ một cách máy móc.
+
+| Mã | File thực thi | Dependency |
+|---|---|---|
+| LX-V2-00 | MASTER.md §00 | none |
+| LX-V2-01 | ASSETS.md §01 | 00 |
+| LX-V2-02 | ASSETS.md §02 | 01 |
+| LX-V2-03 | MOTION.md §03 | 02 |
+| LX-V2-04 | MOTION.md §04 | 01; các liên kết creature chờ 03 |
+| LX-V2-05 | MOTION.md §05 | 01; choreography hoàn thiện sau 03 |
+| LX-V2-06 | INTERACTION.md §06 | 00, 01 |
+| LX-V2-07 | INTERACTION.md §07 | 03,04,05,06 |
+| LX-V2-08 | QA.md §08 | 00–07 |
+
+00–08 là các checkpoint của một codebase, không phải chín bản ứng dụng. Khi asset bị BLOCKED có thể làm 04/05/06 độc lập, không đánh dấu toàn bộ 04/05 PASS nếu phần phụ thuộc còn thiếu.
+
+## Lệnh terminal đã xác định từ package.json baseline
+```sh
+git status --short
+git remote -v
+git log -1 --oneline
+npm ci
+npm run typecheck
+npm run build
+npm run dev
+# terminal khác, sau build:
+npm run preview
+```
+Dev: http://127.0.0.1:5173 ; preview: http://127.0.0.1:4173. Kiểm tra lại scripts và lockfile ở HEAD trước khi chạy. npm ci chỉ khi cần cài dependency lockfile đã audit; không chạy script không rõ nguồn. Hiện chưa có npm test/lint trong baseline, không giả báo pass. generate:models và generate:materials hiện có nhưng KHÔNG chạy mù vì có thể ghi đè asset; audit trước, staging riêng, kiểm tra diff. Không có lệnh CLI Antigravity giả định.
+
+## Changelog
+- 2.0.0: hợp nhất yêu cầu mỹ thuật, sinh vật, ánh sáng, VFX, parallax, unboxing, scroll, QA và checkpoint từ các prompt trước; thích ứng kiến trúc repo thực tế. Thay thế prompt chat cũ cho phạm vi nâng cấp này.
