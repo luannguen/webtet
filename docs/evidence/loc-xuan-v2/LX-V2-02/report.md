@@ -1,0 +1,34 @@
+# LX-V2-02 — Creature Redesign: Dragon, Phoenix & Barn Swallow (v2.3.0)
+
+- **ID / prompt version**: `LX-V2-02` / `2.3.0`
+- **Status**: `PASS` (technical + Asset Quality Gate contact sheets & GLB round-trip verified; owner aesthetic review tracked separately)
+- **Base SHA**: `c30da9c9cd44d0230205bb0721dd74f69a858fb7`
+- **Skills read & applied**:
+  - `.agents/skills/blender-core/SKILL.md`
+  - `.agents/skills/blender-character-rigging/SKILL.md`
+  - `.agents/skills/blender-animation/SKILL.md`
+  - `.agents/skills/blender-pbr-materials/SKILL.md`
+  - `.agents/skills/blender-export-pipelines/SKILL.md`
+  - `.agents/skills/blender-asset-qa/SKILL.md`
+- **Tools & Scripts Used**:
+  - Blender `5.3.0` CLI (`CYCLES` CPU + OpenImageDenoise), Pillow `12.1.1`
+  - `scripts/blender/build_dragon.py` (1 QA polish pass: applied `srgb_to_linear`, sculpted curved flame-blade dorsal fins replacing conical spines, framed full snout-to-tail)
+  - `scripts/blender/build_phoenix.py` (1 QA polish pass: upgraded to 32-ring Catmull-Rom organic loft, dense 3-tier sculpted feathers across wings, seamless rump-to-tail plumage transition)
+  - `scripts/blender/build_swallow.py` (1 QA polish pass: fixed swept wingtip weight-painting separation from tail fork + Subdivision Surface, rendered crisp 8-pose Cycles sprite atlas)
+- **Produced Production Assets (License: Project-Original / Created Locally in Blender 5.3)**:
+  - **Vietnamese Imperial Dragon (Lý–Trần organic style)**:
+    - `asset/models/vietnamese-dragon.glb` (`3,274,704 B`, `sha256:179B5B9C230E5761`) — `6,365` verts / `6,314` polys, 20-bone spine/head/tail/limb armature, 72-frame seamless `Dragon_SerpentineFlight` clip, baked 1024px overlapping golden-amber scale + ivory belly scute Albedo/Normal/Roughness maps, antlers, whiskers, flowing scarlet flame mane, 4 clawed limbs. Zero Canvas ellipses or "lò xo" rings.
+    - `asset/seasonal/spring-2027/dragon/dragon-poster.webp` (`54,358 B`, `sha256:120AB30CD0542879`) — static / reduced-motion / mobile crest transparent Cycles studio render.
+  - **Vietnamese Imperial Phoenix (Phượng Hoàng)**:
+    - `asset/models/vietnamese-phoenix.glb` (`994,616 B`, `sha256:32C9903D9EB46431`) — `4,427` verts / `3,094` polys, 19-bone armature (torso, neck, head, crown, articulated 3-tier feathered wings, 7 flowing jade-ocellus tail plumes), 72-frame seamless `Phoenix_FeatherDance` clip.
+    - `asset/seasonal/spring-2027/phoenix/phoenix-poster.webp` (`78,276 B`, `sha256:67AB7860F7B50E46`) — static / reduced-motion / mobile crest transparent Cycles studio render.
+  - **Realistic Barn Swallow (Chim Én)**:
+    - `asset/models/vietnamese-swallow.glb` (`132,844 B`, `sha256:1734F418D574E58C`) — `529` verts / `464` polys (Subsurf), rigged articulated wings & forked tail, iridescent indigo-blue back, chestnut throat, ivory belly.
+    - `asset/seasonal/spring-2027/swallows/swallow-atlas.webp` (`31,936 B`, `sha256:9DF3F41DD7464F52`) — `1024×512` 8-frame transparent Cycles wing-cycle sprite atlas replacing V1 Canvas polygons.
+- **Visual QA Evidence**:
+  - `.staging/lx-v2/creatures/dragon/` (front, side, 3/4, pose frames, scale texture verification)
+  - `.staging/lx-v2/creatures/phoenix/` (front, side, 3/4, dance poses, plumage silhouette verification)
+  - `.staging/lx-v2/creatures/swallow/` (all 8 wing-beat frames inspected cleanly without wingtip pinch)
+- **Blockers / Notes**:
+  - `vietnamese-dragon.glb` (`3.27 MB`) is deferred on desktop behind `React.lazy()` + `HeroCreatureStage` so it never blocks FCP (static 54 KB Cycles poster paints immediately); mobile/reduced-motion never downloads the desktop creature GLBs.
+- **Next ID**: `LX-V2-06A` & `LX-V2-03`

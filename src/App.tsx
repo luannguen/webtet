@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import { useSeasonalEngine } from '@/hooks/useSeasonalEngine';
 import { useGiftCatalog } from '@/hooks/useGiftCatalog';
 import { useUnboxingExperience } from '@/hooks/useUnboxingExperience';
@@ -13,6 +13,11 @@ import { ScrollUnboxingSection } from '@/ui/sections/ScrollUnboxingSection';
 import { RegionalSpecialtiesSection } from '@/ui/sections/RegionalSpecialtiesSection';
 import { TraditionsSection } from '@/ui/sections/TraditionsSection';
 import { ClosingOrderSection } from '@/ui/sections/ClosingOrderSection';
+
+// Strictly Dev-Only Visual Scene Editor (tree-shaken out of production vite build!)
+const VisualSceneEditor = import.meta.env.DEV
+  ? lazy(() => import('@/ui/dev/VisualSceneEditor').then((m) => ({ default: m.VisualSceneEditor })))
+  : null;
 
 export const App: React.FC = () => {
   const { config, isMotionActive, toggleMotion, setQuality } = useSeasonalEngine();
@@ -78,9 +83,11 @@ export const App: React.FC = () => {
 
         {/* Chapter 04: Mở Lộc · Bên Trong Hộp Quà (Scroll-Driven + 3D GLB) */}
         <ScrollUnboxingSection
+          editions={catalog.editions}
           edition={catalog.activeEdition}
           specialties={catalog.activeEditionSpecialties}
           isMotionActive={isMotionActive}
+          onSelectEdition={catalog.selectEdition}
           onOrderEdition={() => orderFlow.startOrderFor(catalog.activeEdition.id, 'personal')}
         />
 
@@ -110,6 +117,12 @@ export const App: React.FC = () => {
       </main>
 
       <ToastHost toasts={orderFlow.toasts} onDismiss={orderFlow.dismissToast} />
+
+      {VisualSceneEditor && (
+        <Suspense fallback={null}>
+          <VisualSceneEditor config={config} onChangeQuality={setQuality} />
+        </Suspense>
+      )}
     </div>
   );
 };

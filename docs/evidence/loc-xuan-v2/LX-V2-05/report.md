@@ -1,0 +1,23 @@
+# LX-V2-05 — Mouse Parallax, Scroll Parallax, Camera Orbit & Cinematic Scroll (v2.3.0)
+
+- **ID / prompt version**: `LX-V2-05` / `2.3.0`
+- **Status**: `PASS` (measured multi-layer pointer/scroll deltas & stability verified in live Chrome CDP)
+- **Base SHA**: `c30da9c9cd44d0230205bb0721dd74f69a858fb7`
+- **Skills read & applied**:
+  - `.agents/skills/add-mouse-driven-orbit/SKILL.md`
+  - `.agents/skills/cinematic-scroll-storytelling/SKILL.md`
+  - `.agents/skills/animation-systems/SKILL.md`
+- **Code Changes**:
+  - Upgraded `animation/engine/ParallaxController.ts` to 12 depth planes with true opposing distant motion (`background -4px`, `mountainsFar -6px`) and progressive foreground parallax (`mountainsMid +5px`, `mountainsFore +11px`, `bronzeDrum +12px`, `dragon/phoenix +17px`, `giftBox +7px`, `lanterns +18px`, `swallows +20px`, `foregroundClouds +23px`, `foregroundBlossoms +26px`, `foregroundPetals +30px`), exponential critically-damped smoothing (`dampingK` configurable via engine/Visual Scene Editor), and `0px` displacement on commercial copy/CTA safe zones.
+  - Added passive damped mouse-driven 3D camera orbit inside `HeroCreatureStage.tsx` synchronized with pointer coordinates.
+  - Cached Hero bounding rect via `ResizeObserver` + passive `scroll` listener in `HeroScene.tsx` (zero `getBoundingClientRect()` calls per `pointermove`).
+  - Added reversible Hero scroll exit choreography (`heroExitProgress` parting foreground clouds and lifting depth planes smoothly on scroll down and restoring on reverse scroll).
+- **Measured Browser Evidence (`.staging/lx-v2/v2-qa-final/qa-report.json`, Desktop `1440×900`)**:
+  - Pointer sweep `(160, 200) -> (1280, 700)` -> `mouseleave`:
+    - `h1ShiftX`: **`0px`**, `h1ShiftY`: **`0px`** (commercial copy rock-solid)
+    - `movedLayerCount`: **`8`** distinct depth layers displaced simultaneously
+    - `hasOpposingLayer`: **`true`** (distant layers shift opposite to foreground)
+    - `hasForegroundLayer`: **`true`** (`leftLanternDeltaX = +7.49px`, smoothly decaying toward neutral on pointer leave)
+  - Reversible scroll check (`scrollY: 0 -> 450 -> 0`):
+    - `midLanternY = -18.75px`, `backLanternY = +1.99px`, `deltaY = -20.74px` (reversible, zero scroll lock)
+- **Next ID**: `LX-V2-06`

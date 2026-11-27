@@ -121,7 +121,7 @@ export const CollectionGallerySection: React.FC<CollectionGallerySectionProps> =
               className="mt-3 inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#E9B84D]/40 bg-[#250305]/70 px-4 py-2 text-xs font-medium text-[#FFE4A0] hover:border-[#FFE4A0]"
             >
               <HeritageIcon.UnboxSparkle size={14} />
-              <span>{peekOpened ? 'Xem dáng hộp khi đóng' : 'Xem thử hộp khi mở nắp'}</span>
+              <span>{peekOpened ? 'Xem dáng hộp khi đóng' : `Xem minh họa mở nắp (${activeEdition.itemCount} món)`}</span>
             </button>
           </div>
 

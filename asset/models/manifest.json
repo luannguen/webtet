@@ -1,37 +1,475 @@
 {
-  "version": "3.0.0",
-  "generatedBy": "scripts/generate-3d-models.mjs",
+  "version": "2.3.0",
+  "packageBaselineVersion": "3.0.0",
+  "generatedBy": "Blender 5.3.0 CLI (scripts/blender/*.py)",
+  "license": "Project-Original (Local Blender 5.3 Production Assets)",
   "models": {
-    "giftBox": {
-      "file": "asset/models/loc-xuan-gift-box.glb",
-      "bytes": 82956,
-      "nodes": 25,
-      "meshes": 20,
-      "triangles": 2012,
-      "articulatedPivots": {
-        "lidHinge": {
-          "node": "BoxLidHinge",
-          "axis": "x",
-          "closedRad": 0,
-          "openRad": -1.32
-        },
-        "charmPendulum": {
-          "node": "JadeConicalCharm",
-          "axis": "z",
-          "maxSwingRad": 0.14
-        },
-        "innerGifts": {
-          "node": "InnerGifts",
-          "revealLiftY": 0.22
-        }
+    "giftBoxEditions": {
+      "son-son": {
+        "id": "son-son",
+        "name": "Sơn Son Hồng Phúc",
+        "file": "asset/models/gift-box-son-son.glb",
+        "bytes": 1224036,
+        "vertices": 5036,
+        "triangles": 9086,
+        "itemCount": 6,
+        "dimensionsCm": "36 × 28 × 12 cm",
+        "lidHingeAxis": "x",
+        "closedRad": 0.0,
+        "openRad": -1.78,
+        "specialties": [
+          {
+            "specialtyId": "tra-sen-tay-ho",
+            "nodeName": "Specialty__tra-sen-tay-ho",
+            "row": 0,
+            "col": 0,
+            "localPos": [
+              -0.6875,
+              0.3906,
+              0.0717
+            ]
+          },
+          {
+            "specialtyId": "hat-sen-tinh-tam",
+            "nodeName": "Specialty__hat-sen-tinh-tam",
+            "row": 0,
+            "col": 1,
+            "localPos": [
+              -0.0,
+              0.3906,
+              0.0717
+            ]
+          },
+          {
+            "specialtyId": "hat-dieu-binh-phuoc",
+            "nodeName": "Specialty__hat-dieu-binh-phuoc",
+            "row": 0,
+            "col": 2,
+            "localPos": [
+              0.6875,
+              0.3906,
+              0.0717
+            ]
+          },
+          {
+            "specialtyId": "mat-ong-bac-ha",
+            "nodeName": "Specialty__mat-ong-bac-ha",
+            "row": 1,
+            "col": 0,
+            "localPos": [
+              -0.6875,
+              -0.3906,
+              0.0717
+            ]
+          },
+          {
+            "specialtyId": "mut-gung-kim-long",
+            "nodeName": "Specialty__mut-gung-kim-long",
+            "row": 1,
+            "col": 1,
+            "localPos": [
+              -0.0,
+              -0.3906,
+              0.0717
+            ]
+          },
+          {
+            "specialtyId": "hong-treo-gio-da-lat",
+            "nodeName": "Specialty__hong-treo-gio-da-lat",
+            "row": 1,
+            "col": 2,
+            "localPos": [
+              0.6875,
+              -0.3906,
+              0.0717
+            ]
+          }
+        ]
+      },
+      "ngoc-bich": {
+        "id": "ngoc-bich",
+        "name": "Ngọc Bích An Khang",
+        "file": "asset/models/gift-box-ngoc-bich.glb",
+        "bytes": 1235832,
+        "vertices": 5136,
+        "triangles": 9278,
+        "itemCount": 8,
+        "dimensionsCm": "38 × 30 × 13 cm",
+        "lidHingeAxis": "x",
+        "closedRad": 0.0,
+        "openRad": -1.78,
+        "specialties": [
+          {
+            "specialtyId": "tra-sen-tay-ho",
+            "nodeName": "Specialty__tra-sen-tay-ho",
+            "row": 0,
+            "col": 0,
+            "localPos": [
+              -0.8203,
+              0.4219,
+              0.0717
+            ]
+          },
+          {
+            "specialtyId": "hat-sen-tinh-tam",
+            "nodeName": "Specialty__hat-sen-tinh-tam",
+            "row": 0,
+            "col": 1,
+            "localPos": [
+              -0.2734,
+              0.4219,
+              0.0717
+            ]
+          },
+          {
+            "specialtyId": "hat-dieu-binh-phuoc",
+            "nodeName": "Specialty__hat-dieu-binh-phuoc",
+            "row": 0,
+            "col": 2,
+            "localPos": [
+              0.2735,
+              0.4219,
+              0.0717
+            ]
+          },
+          {
+            "specialtyId": "mat-ong-bac-ha",
+            "nodeName": "Specialty__mat-ong-bac-ha",
+            "row": 0,
+            "col": 3,
+            "localPos": [
+              0.8204,
+              0.4219,
+              0.0717
+            ]
+          },
+          {
+            "specialtyId": "mut-gung-kim-long",
+            "nodeName": "Specialty__mut-gung-kim-long",
+            "row": 1,
+            "col": 0,
+            "localPos": [
+              -0.8203,
+              -0.4219,
+              0.0717
+            ]
+          },
+          {
+            "specialtyId": "hong-treo-gio-da-lat",
+            "nodeName": "Specialty__hong-treo-gio-da-lat",
+            "row": 1,
+            "col": 1,
+            "localPos": [
+              -0.2734,
+              -0.4219,
+              0.0717
+            ]
+          },
+          {
+            "specialtyId": "com-moc-vong",
+            "nodeName": "Specialty__com-moc-vong",
+            "row": 1,
+            "col": 2,
+            "localPos": [
+              0.2735,
+              -0.4219,
+              0.0717
+            ]
+          },
+          {
+            "specialtyId": "mut-dua-non-ben-tre",
+            "nodeName": "Specialty__mut-dua-non-ben-tre",
+            "row": 1,
+            "col": 3,
+            "localPos": [
+              0.8204,
+              -0.4219,
+              0.0717
+            ]
+          }
+        ]
+      },
+      "hoang-kim": {
+        "id": "hoang-kim",
+        "name": "Hoàng Kim Thịnh Vượng",
+        "file": "asset/models/gift-box-hoang-kim.glb",
+        "bytes": 1307784,
+        "vertices": 5846,
+        "triangles": 10546,
+        "itemCount": 10,
+        "dimensionsCm": "40 × 31 × 13 cm",
+        "lidHingeAxis": "x",
+        "closedRad": 0.0,
+        "openRad": -1.78,
+        "specialties": [
+          {
+            "specialtyId": "tra-sen-tay-ho",
+            "nodeName": "Specialty__tra-sen-tay-ho",
+            "row": 0,
+            "col": 0,
+            "localPos": [
+              -0.925,
+              0.4375,
+              0.0717
+            ]
+          },
+          {
+            "specialtyId": "hat-sen-tinh-tam",
+            "nodeName": "Specialty__hat-sen-tinh-tam",
+            "row": 0,
+            "col": 1,
+            "localPos": [
+              -0.4625,
+              0.4375,
+              0.0717
+            ]
+          },
+          {
+            "specialtyId": "hat-dieu-binh-phuoc",
+            "nodeName": "Specialty__hat-dieu-binh-phuoc",
+            "row": 0,
+            "col": 2,
+            "localPos": [
+              -0.0,
+              0.4375,
+              0.0717
+            ]
+          },
+          {
+            "specialtyId": "mat-ong-bac-ha",
+            "nodeName": "Specialty__mat-ong-bac-ha",
+            "row": 0,
+            "col": 3,
+            "localPos": [
+              0.4625,
+              0.4375,
+              0.0717
+            ]
+          },
+          {
+            "specialtyId": "mut-gung-kim-long",
+            "nodeName": "Specialty__mut-gung-kim-long",
+            "row": 0,
+            "col": 4,
+            "localPos": [
+              0.925,
+              0.4375,
+              0.0717
+            ]
+          },
+          {
+            "specialtyId": "hong-treo-gio-da-lat",
+            "nodeName": "Specialty__hong-treo-gio-da-lat",
+            "row": 1,
+            "col": 0,
+            "localPos": [
+              -0.925,
+              -0.4375,
+              0.0717
+            ]
+          },
+          {
+            "specialtyId": "mo-rung-bac-kan",
+            "nodeName": "Specialty__mo-rung-bac-kan",
+            "row": 1,
+            "col": 1,
+            "localPos": [
+              -0.4625,
+              -0.4375,
+              0.0717
+            ]
+          },
+          {
+            "specialtyId": "me-xung-hoang-trieu",
+            "nodeName": "Specialty__me-xung-hoang-trieu",
+            "row": 1,
+            "col": 2,
+            "localPos": [
+              -0.0,
+              -0.4375,
+              0.0717
+            ]
+          },
+          {
+            "specialtyId": "macca-tay-nguyen",
+            "nodeName": "Specialty__macca-tay-nguyen",
+            "row": 1,
+            "col": 3,
+            "localPos": [
+              0.4625,
+              -0.4375,
+              0.0717
+            ]
+          },
+          {
+            "specialtyId": "tieu-phu-quoc-thot-not",
+            "nodeName": "Specialty__tieu-phu-quoc-thot-not",
+            "row": 1,
+            "col": 4,
+            "localPos": [
+              0.925,
+              -0.4375,
+              0.0717
+            ]
+          }
+        ]
+      },
+      "tram-huong": {
+        "id": "tram-huong",
+        "name": "Trầm Hương Phú Quý",
+        "file": "asset/models/gift-box-tram-huong.glb",
+        "bytes": 1269680,
+        "vertices": 6056,
+        "triangles": 10934,
+        "itemCount": 12,
+        "dimensionsCm": "44 × 34 × 14 cm",
+        "lidHingeAxis": "x",
+        "closedRad": 0.0,
+        "openRad": -1.78,
+        "specialties": [
+          {
+            "specialtyId": "tra-sen-tay-ho",
+            "nodeName": "Specialty__tra-sen-tay-ho",
+            "row": 0,
+            "col": 0,
+            "localPos": [
+              -0.961,
+              0.6459,
+              0.0717
+            ]
+          },
+          {
+            "specialtyId": "mat-ong-bac-ha",
+            "nodeName": "Specialty__mat-ong-bac-ha",
+            "row": 0,
+            "col": 1,
+            "localPos": [
+              -0.3203,
+              0.6459,
+              0.0717
+            ]
+          },
+          {
+            "specialtyId": "mo-rung-bac-kan",
+            "nodeName": "Specialty__mo-rung-bac-kan",
+            "row": 0,
+            "col": 2,
+            "localPos": [
+              0.3203,
+              0.6459,
+              0.0717
+            ]
+          },
+          {
+            "specialtyId": "com-moc-vong",
+            "nodeName": "Specialty__com-moc-vong",
+            "row": 0,
+            "col": 3,
+            "localPos": [
+              0.961,
+              0.6459,
+              0.0717
+            ]
+          },
+          {
+            "specialtyId": "hat-sen-tinh-tam",
+            "nodeName": "Specialty__hat-sen-tinh-tam",
+            "row": 1,
+            "col": 0,
+            "localPos": [
+              -0.961,
+              0.0,
+              0.0717
+            ]
+          },
+          {
+            "specialtyId": "mut-gung-kim-long",
+            "nodeName": "Specialty__mut-gung-kim-long",
+            "row": 1,
+            "col": 1,
+            "localPos": [
+              -0.3203,
+              0.0,
+              0.0717
+            ]
+          },
+          {
+            "specialtyId": "hong-treo-gio-da-lat",
+            "nodeName": "Specialty__hong-treo-gio-da-lat",
+            "row": 1,
+            "col": 2,
+            "localPos": [
+              0.3203,
+              0.0,
+              0.0717
+            ]
+          },
+          {
+            "specialtyId": "me-xung-hoang-trieu",
+            "nodeName": "Specialty__me-xung-hoang-trieu",
+            "row": 1,
+            "col": 3,
+            "localPos": [
+              0.961,
+              0.0,
+              0.0717
+            ]
+          },
+          {
+            "specialtyId": "hat-dieu-binh-phuoc",
+            "nodeName": "Specialty__hat-dieu-binh-phuoc",
+            "row": 2,
+            "col": 0,
+            "localPos": [
+              -0.961,
+              -0.6459,
+              0.0717
+            ]
+          },
+          {
+            "specialtyId": "mut-dua-non-ben-tre",
+            "nodeName": "Specialty__mut-dua-non-ben-tre",
+            "row": 2,
+            "col": 1,
+            "localPos": [
+              -0.3203,
+              -0.6459,
+              0.0717
+            ]
+          },
+          {
+            "specialtyId": "macca-tay-nguyen",
+            "nodeName": "Specialty__macca-tay-nguyen",
+            "row": 2,
+            "col": 2,
+            "localPos": [
+              0.3203,
+              -0.6459,
+              0.0717
+            ]
+          },
+          {
+            "specialtyId": "tieu-phu-quoc-thot-not",
+            "nodeName": "Specialty__tieu-phu-quoc-thot-not",
+            "row": 2,
+            "col": 3,
+            "localPos": [
+              0.961,
+              -0.6459,
+              0.0717
+            ]
+          }
+        ]
       }
     },
     "bronzeDrum": {
       "file": "asset/models/dong-son-bronze-drum.glb",
-      "bytes": 81188,
-      "nodes": 6,
-      "meshes": 5,
-      "triangles": 3052,
+      "bytes": 499912,
+      "nodes": [
+        "BronzeDrumCore",
+        "LacBirdRing",
+        "OuterRing"
+      ],
       "articulatedPivots": {
         "outerRing": {
           "node": "OuterRing",
@@ -42,22 +480,36 @@
     },
     "palaceLantern": {
       "file": "asset/models/palace-lantern.glb",
-      "bytes": 12352,
-      "nodes": 7,
-      "meshes": 5,
-      "triangles": 176,
-      "articulatedPivots": {
-        "pendulum": {
-          "node": "PalaceLanternPendulumPivot",
-          "axis": "z",
-          "maxSwingDeg": 4.5
-        },
-        "tassel": {
-          "node": "TasselPivot",
-          "axis": "z",
-          "phaseDelayRad": 0.8
-        }
-      }
+      "bytes": 93520,
+      "nodes": [
+        "LanternFrame",
+        "LanternSilk",
+        "TasselPivot"
+      ]
+    },
+    "dragon": {
+      "file": "asset/models/vietnamese-dragon.glb",
+      "bytes": 3274704,
+      "rig": "Armature_Dragon (20 bones)",
+      "clips": [
+        "Dragon_SerpentineFlight (72f @ 24fps seamless loop)"
+      ]
+    },
+    "phoenix": {
+      "file": "asset/models/vietnamese-phoenix.glb",
+      "bytes": 994616,
+      "rig": "Armature_Phoenix (19 bones)",
+      "clips": [
+        "Phoenix_FeatherDance (72f @ 24fps seamless loop)"
+      ]
+    },
+    "swallow": {
+      "file": "asset/models/vietnamese-swallow.glb",
+      "bytes": 132844,
+      "atlas": "asset/seasonal/spring-2027/swallows/swallow-atlas.webp",
+      "clips": [
+        "Swallow_FlightCycle (8-pose flap/glide/bank)"
+      ]
     }
   }
 }

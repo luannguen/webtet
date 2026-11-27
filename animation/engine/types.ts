@@ -81,7 +81,30 @@ export interface PointerState {
   isActive: boolean;
 }
 
+export interface SceneLightingConfig {
+  enabled: boolean;
+  lanternSpillIntensity: number; // 0..1.5
+  lanternSpillRadiusPx: number;  // 160..420
+  skyRaysIntensity: number;      // 0..1.5
+  bloomIntensity: number;        // 0..1.2
+  fogOpacity: number;            // 0..1
+  windMultiplier: number;        // 0..2.0
+}
+
+export interface SceneLayerVisibility {
+  landscape: boolean;
+  clouds: boolean;
+  drum: boolean;
+  dragon: boolean;
+  phoenix: boolean;
+  swallows: boolean;
+  lanterns: boolean;
+  blossoms: boolean;
+  vfx: boolean;
+}
+
 export interface SeasonalSceneConfig {
+  schemaVersion: '2.3.0';
   enabled: boolean;
   quality: QualityLevel;
   masterCycleSeconds: number;
@@ -91,12 +114,14 @@ export interface SeasonalSceneConfig {
     bodyWaveAmplitude: number;
     segmentCount: number;
     interactive: boolean;
+    scale: number;
   };
   phoenix: {
     enabled: boolean;
     flightDuration: number;
     wingFlapDuration: number;
     tailMotionEnabled: boolean;
+    scale: number;
   };
   birds: {
     enabled: boolean;
@@ -107,6 +132,7 @@ export interface SeasonalSceneConfig {
     enabled: boolean;
     maxParticles: number;
     interactiveWind: boolean;
+    sparkleEnabled: boolean;
   };
   drum: {
     enabled: boolean;
@@ -124,7 +150,10 @@ export interface SeasonalSceneConfig {
     mouseEnabled: boolean;
     scrollEnabled: boolean;
     intensity: number;
+    dampingK: number;
   };
+  lighting: SceneLightingConfig;
+  layers: SceneLayerVisibility;
 }
 
 export interface MasterTimelineSnapshot {

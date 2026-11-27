@@ -16,6 +16,13 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const MODELS_DIR = path.join(ROOT, 'asset', 'models');
 
+// LX-V2-06A Production Asset Guard (PRODUCT-3D.md §6.1):
+// Never overwrite Blender 5.3 production GLBs unless --force-legacy is explicitly passed.
+if (!process.argv.includes('--force-legacy') && fs.existsSync(path.join(MODELS_DIR, 'gift-box-son-son.glb'))) {
+  console.log('[LX-V2-06A Guard] Blender 5.3 production GLBs detected in asset/models/. Skipping legacy primitive generator. Use scripts/blender/build_gift_boxes.py or pass --force-legacy.');
+  process.exit(0);
+}
+
 function ensureDir(dir) {
   fs.mkdirSync(dir, { recursive: true });
 }

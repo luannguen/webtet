@@ -1,0 +1,25 @@
+# LX-V2-06 — Hover Unboxing, Chapter 04 3D Product Interaction & Commercial Integrity (v2.3.0)
+
+- **ID / prompt version**: `LX-V2-06` / `2.3.0`
+- **Status**: `PASS` (all 4 editions 6/8/10/12 verified in live Three.js WebGL + honest fallback + slider ownership; owner aesthetic review tracked separately)
+- **Base SHA**: `c30da9c9cd44d0230205bb0721dd74f69a858fb7`
+- **Skills read & applied**:
+  - `.agents/skills/threejs-product-viewer/SKILL.md`
+  - `.agents/skills/threejs-interaction/SKILL.md`
+  - `.agents/skills/threejs-accessibility/SKILL.md`
+- **Code Changes**:
+  - Upgraded `src/ui/scene/GiftBox3DCanvas.tsx`: loads per-edition Blender 5.3 GLBs (`gift-box-{son-son,ngoc-bich,hoang-kim,tram-huong}.glb`), calibrated studio 3-point lighting + PMREM `RoomEnvironment` (`sigmaRadians: 0.04`) + ACES exposure `0.86`, full handle-to-base camera framing, real `BoxLidHinge` opening + gravity-compensated `JadeConicalCharm`, 2-way Three.js raycast picking & emissive/lift highlight on `Specialty__<id>`, instant render-on-swap (`data-loaded-edition` + loading indicator), stale async load guard, `IntersectionObserver` & hidden-tab pause, WebGL context-lost callback, and full GPU disposal.
+  - Upgraded `src/ui/scene/InteractiveGiftShowcase.tsx`: 2-way specialty sync, renders ALL edition specialties (removed `.slice(0, 6)` truncation), Escape key close, honest `"Xem hình minh họa"` / `"Mô hình minh họa thiết kế"` labeling, non-blank fallback on WebGL disable/error.
+  - Upgraded `src/ui/sections/ScrollUnboxingSection.tsx`: explicit `manualOpen` vs `scrollOpen` control ownership (with `"Trả về nhịp cuộn trang"` button so scrolling never hijacks manual slider drag), 4-edition quick tab switcher synced with `App.tsx`, full 2-line specialty names (removed `truncate`), and honest illustration toggle.
+  - Updated `src/services/catalogData.ts` to bind each of the 4 editions to its own Cycles opened render (`opened-{son-son,ngoc-bich,hoang-kim,tram-huong}.webp`) while preserving 100% of commercial truth (prices `1.85M / 2.25M / 2.85M / 3.65M đ`, counts `6/8/10/12`, 12 specialty names/origins, 23 Chạp delivery cutoff, package version `3.0.0`).
+- **Verified Live Browser Evidence**:
+  - Hero click open + Escape close verified (`desktop-1440-hero-unbox-open.png`, `heroBoxClosedByEsc = true`).
+  - Chapter 04 slider ownership verified (`sliderValueAfterScroll = 100`, `hasReturnToScrollButton = true`).
+  - All 4 editions verified with real 3D GLB swap + exact specialty counts + 0 console errors/warnings:
+    - `son-son` (`6` items, `1.850.000đ`) — `.staging/lx-v2/v2-qa-final/verified-son-son.png`
+    - `ngoc-bich` (`8` items, `2.250.000đ`) — `.staging/lx-v2/v2-qa-final/verified-ngoc-bich.png`
+    - `hoang-kim` (`10` items, `2.850.000đ`) — `.staging/lx-v2/v2-qa-final/verified-hoang-kim.png`
+    - `tram-huong` (`12` items, `3.650.000đ`) — `.staging/lx-v2/v2-qa-final/verified-tram-huong.png`
+  - Honest 2D illustration fallback toggle verified (`desktop-1440-ch04-illustration.png`).
+  - Mock order form in `#dat-qua` validated locally with zero external purchase requests sent.
+- **Next ID**: `LX-V2-07`

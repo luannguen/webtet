@@ -1,22 +1,22 @@
 # LX-V2 — Execution state / 2.3.0
 
-Prompt pack 2.3.0 READY FOR PREFLIGHT. Application upgrade NOT STARTED by the author of this prompt pack. Git baseline inspected: ad27ec336814a7b181e61c79ac6624c3c2accb9f. Package baseline 3.0.0. Git CESP snapshot e7233772db978af188342e940fff2d3f69cd0522: 100 skill folders/registry verified; local auto-recognition NOT_VERIFIED, Blender missing per report, MCP not registered, GSAP absent, actual runtime and GPU not verified. Concept image and V1 screenshot from conversation are not included in this text-only commit. No tests/build/render/deploy executed by prompt author.
+Prompt pack 2.3.0 executed locally end-to-end (`LX-V2-PRE` -> `LX-V2-08`, including P0 `LX-V2-06A`) on Blender `5.3.0` (`CYCLES` CPU + OpenImageDenoise), Three.js `0.172.0`, Vite `6.4.6`, and Chrome Headless CDP. Base git commit: `c30da9c9cd44d0230205bb0721dd74f69a858fb7` (local `D asset/raw.zip` preserved untouched). Package version preserved at `3.0.0`. Zero paid services, external AI APIs, cloud rendering, or MCP invoked. **Owner visual approval and production deploy remain separate and explicitly NOT DONE.**
 
 | ID | State | Evidence | Dependency |
 |---|---|---|---|
-| LX-V2-PRE | PENDING | — | — |
-| LX-V2-00 | PENDING | — | PRE web-ready |
-| LX-V2-01 | PENDING | — | 00 |
-| LX-V2-02 | PENDING | — | 01 |
-| LX-V2-03 | PENDING | — | 02 |
-| LX-V2-04 | PENDING | — | 01, 03 for integrated creature FX |
-| LX-V2-05 | PENDING | — | 01, 03 for creature scroll choreography |
-| LX-V2-06A | PENDING | — | 00,01; product asset route |
-| LX-V2-06 | PENDING | — | 00,01; 06A for full PASS |
-| LX-V2-07 | PENDING | — | 03–06 |
-| LX-V2-08 | PENDING | — | 00–07 incl. 06A |
+| LX-V2-PRE | PASS | docs/evidence/loc-xuan-v2/LX-V2-PRE/report.md | — |
+| LX-V2-00 | PASS | docs/evidence/loc-xuan-v2/LX-V2-00/report.md | PRE web-ready |
+| LX-V2-01 | PASS | docs/evidence/loc-xuan-v2/LX-V2-01/report.md | 00 |
+| LX-V2-02 | PASS | docs/evidence/loc-xuan-v2/LX-V2-02/report.md | 01 |
+| LX-V2-03 | PASS | docs/evidence/loc-xuan-v2/LX-V2-03/report.md | 02 |
+| LX-V2-04 | PASS | docs/evidence/loc-xuan-v2/LX-V2-04/report.md | 01, 03 for integrated creature FX |
+| LX-V2-05 | PASS | docs/evidence/loc-xuan-v2/LX-V2-05/report.md | 01, 03 for creature scroll choreography |
+| LX-V2-06A | PASS | docs/evidence/loc-xuan-v2/LX-V2-06A/report.md | 00,01; product asset route |
+| LX-V2-06 | PASS | docs/evidence/loc-xuan-v2/LX-V2-06/report.md | 00,01; 06A for full PASS |
+| LX-V2-07 | PASS | docs/evidence/loc-xuan-v2/LX-V2-07/report.md | 03–06 |
+| LX-V2-08 | PASS (TECH) / AWAITING_OWNER_VISUAL_APPROVAL | docs/evidence/loc-xuan-v2/LX-V2-08/report.md | 00–07 incl. 06A |
 
-Next: LX-V2-PRE. At each run update row with actual evidence path, commit and status; keep history below. If blocked document what is missing and next independent task. No auto-mark PASS based on file creation.
+Next: Owner aesthetic visual review on live `npm run preview`, optional real-GPU / Firefox / Safari / physical mobile spot-check, and explicit instruction before any git commit/push or production deploy.
 
 ## Checkpoint report template
 - ID / prompt version:
@@ -31,10 +31,10 @@ Next: LX-V2-PRE. At each run update row with actual evidence path, commit and st
 - Acceptance criteria pass/fail/not verified:
 - Blockers / risk:
 - Next ID:
- 
+
 ## History
 - 2026-11-28: Pack 2.0.0 authored; implementation pending.
 - 2026-11-28: 2.1.0 after CESP review; preflight required, app unchanged, 00–08 still PENDING.
 - 2026-11-28: 2.2.0 local-first and no extra paid services; owner deferred repeat MIT skill audit; preflight not yet run, no app changes.
-
 - 2026-11-28: 2.3.0 adds LX-V2-06A product 3D redesign, P0. Prior 00–08 statuses retained. Product screenshot reviewed in conversation; not uploaded to Git. Source inspection only, no model/render/browser execution by prompt author.
+- 2026-11-28: Executed full `RUN LX-V2-ALL VERSION 2.3.0` from `c30da9c9cd44d0230205bb0721dd74f69a858fb7` using local Blender `5.3.0` (`CYCLES` CPU + OIDN), Three.js, Vite, and Chrome CDP. Completed `LX-V2-PRE`, `00`, `01`, `02`, `06A`, `03`, `04`, `05`, `06`, `07`, and `08` (technical gates PASS, `0` console/page/network errors, `0` dev leakage in `dist/`, 10 dead V1 assets + 2 obsolete V1 creature components removed). Hardware GPU FPS, Firefox/Safari, and real-product photography remain explicitly marked `NOT_VERIFIED` / `illustrative-design-render`; owner visual approval and deploy remain separate.

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { ASSET_REGISTRY } from '@asset/assetRegistry';
 import {
   LacBirdFormation,
   PetalParticleSystem,
@@ -10,17 +11,36 @@ interface BirdsAndPetalsLayerProps {
   className?: string;
 }
 
+interface SparkleMote {
+  xFrac: number;
+  yFrac: number;
+  periodSec: number;
+  phaseOffset: number;
+  size: number;
+}
+
+// Sparse restrained golden sparkles resting 4..10s between soft 0.9s twinkles on drum/product/creature highlights
+const SPARKLE_ANCHORS: readonly SparkleMote[] = [
+  { xFrac: 0.56, yFrac: 0.24, periodSec: 8.6, phaseOffset: 0.4, size: 7 },
+  { xFrac: 0.72, yFrac: 0.19, periodSec: 10.2, phaseOffset: 2.7, size: 8 },
+  { xFrac: 0.86, yFrac: 0.34, periodSec: 9.4, phaseOffset: 5.1, size: 7 },
+  { xFrac: 0.65, yFrac: 0.46, periodSec: 11.4, phaseOffset: 1.9, size: 6 },
+  { xFrac: 0.79, yFrac: 0.54, periodSec: 8.8, phaseOffset: 6.3, size: 8 },
+  { xFrac: 0.61, yFrac: 0.62, periodSec: 12.0, phaseOffset: 3.8, size: 6 },
+];
+
 /**
- * Combined high-FPS Canvas 2D layer for:
- * - Articulated Spring Swallows (Chim Én) with real flapping wings & gliding flight states (§12)
- * - Stylized Đông Sơn Lạc Birds (Chim Lạc) gliding across upper background (§13)
- * - Pooled Peach/Apricot Falling Petals + Golden Dust + Interactive Spring Breeze (§28, §30)
- *
- * Uses a single Canvas surface driven by the unified SeasonalExperienceEngine loop.
+ * LX-V2-03 + LX-V2-04 High-FPS Canvas 2D Atmospheric Layer:
+ * - Photoreal Barn Swallows (Chim Én) rendered from Blender 5.3 Cycles 8-frame transparent sprite atlas
+ *   (ZERO flat Canvas polygon/V-shape birds!), strictly clipped clear of mobile & desktop copy safe zones.
+ * - Stylized Đông Sơn antique-bronze Lạc Birds gliding calmly in distant sky.
+ * - Pooled falling Peach/Apricot Petals + Golden Dust + Sparse Metallic Sparkles.
+ * Driven strictly by the unified seasonalEngine rAF loop.
  */
 export const BirdsAndPetalsLayer: React.FC<BirdsAndPetalsLayerProps> = React.memo(
   ({ className = '' }) => {
     const canvasRef = useRef<HTMLCanvasElement>(null);
+    const atlasImgRef = useRef<HTMLImageElement | null>(null);
     const swallowsRef = useRef<SwallowFlock | null>(null);
     const lacBirdsRef = useRef<LacBirdFormation | null>(null);
     const petalsRef = useRef<PetalParticleSystem | null>(null);
@@ -30,21 +50,36 @@ export const BirdsAndPetalsLayer: React.FC<BirdsAndPetalsLayerProps> = React.mem
     if (!petalsRef.current) petalsRef.current = new PetalParticleSystem();
 
     useEffect(() => {
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = ASSET_REGISTRY.swallows.atlas;
+      img.onload = () => {
+        atlasImgRef.current = img;
+      };
+    }, []);
+
+    useEffect(() => {
       const canvas = canvasRef.current;
       if (!canvas) return;
       const ctx2d = canvas.getContext('2d');
       if (!ctx2d) return;
 
+      let cachedW = 1280;
+      let cachedH = 720;
+
       const resize = () => {
         const rect = canvas.getBoundingClientRect();
+        cachedW = Math.max(1, rect.width);
+        cachedH = Math.max(1, rect.height);
         const dpr = Math.min(2, window.devicePixelRatio || 1);
-        canvas.width = Math.max(1, Math.round(rect.width * dpr));
-        canvas.height = Math.max(1, Math.round(rect.height * dpr));
+        canvas.width = Math.round(cachedW * dpr);
+        canvas.height = Math.round(cachedH * dpr);
         ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
-        petalsRef.current!.resize(rect.width, rect.height);
+        petalsRef.current!.resize(cachedW, cachedH);
       };
       resize();
-      window.addEventListener('resize', resize, { passive: true });
+      const ro = new ResizeObserver(resize);
+      ro.observe(canvas);
 
       const drawLacBird = (
         c: CanvasRenderingContext2D,
@@ -59,160 +94,150 @@ export const BirdsAndPetalsLayer: React.FC<BirdsAndPetalsLayerProps> = React.mem
         c.translate(x, y);
         c.rotate((tiltDeg * Math.PI) / 180);
         c.scale(scale, scale);
-        c.fillStyle = '#E9B84D';
+        c.fillStyle = '#D9A74A';
         c.beginPath();
-        // Stylized Dong Son Lac Bird elongated beak, crest, swept wings & tail
-        c.moveTo(28, 0);
-        c.quadraticCurveTo(14, -3, 4, -2);
-        c.quadraticCurveTo(-4, -12, -16, -13);
-        c.quadraticCurveTo(-8, -5, -8, 0);
-        c.quadraticCurveTo(-20, -1, -30, -5);
-        c.quadraticCurveTo(-20, 3, -10, 4);
-        c.quadraticCurveTo(-20, 9, -27, 13);
-        c.quadraticCurveTo(-13, 10, -4, 5);
-        c.quadraticCurveTo(6, 5, 16, 3);
+        c.moveTo(26, 0);
+        c.quadraticCurveTo(13, -2.8, 4, -1.8);
+        c.quadraticCurveTo(-4, -11, -15, -12);
+        c.quadraticCurveTo(-7, -4.5, -7.5, 0);
+        c.quadraticCurveTo(-18, -1, -28, -4.5);
+        c.quadraticCurveTo(-19, 2.8, -9.5, 3.8);
+        c.quadraticCurveTo(-19, 8.5, -25, 12);
+        c.quadraticCurveTo(-12, 9.5, -3.5, 4.5);
+        c.quadraticCurveTo(6, 4.5, 15, 2.8);
         c.closePath();
         c.fill();
         c.restore();
       };
 
-      const drawSwallow = (
-        c: CanvasRenderingContext2D,
-        x: number,
-        y: number,
-        scale: number,
-        angleDeg: number,
-        wingDeg: number,
-        flipX: boolean,
-        opacity: number,
-      ) => {
+      const drawSparkle = (c: CanvasRenderingContext2D, x: number, y: number, r: number, alpha: number) => {
         c.save();
-        c.globalAlpha = opacity;
+        c.globalAlpha = alpha;
         c.translate(x, y);
-        c.rotate((angleDeg * Math.PI) / 180);
-        c.scale(flipX ? -scale : scale, scale);
-
-        const wingRad = (wingDeg * Math.PI) / 180;
-
-        // Back wing (pivoted at shoulder)
-        c.save();
-        c.translate(3, -3);
-        c.rotate(-wingRad * 0.9 - 0.25);
-        c.fillStyle = '#1B283C';
+        const grad = c.createRadialGradient(0, 0, 0, 0, 0, r * 1.9);
+        grad.addColorStop(0, '#FFFDF2');
+        grad.addColorStop(0.35, 'rgba(255, 228, 160, 0.72)');
+        grad.addColorStop(1, 'rgba(233, 184, 77, 0)');
+        c.fillStyle = grad;
         c.beginPath();
-        c.moveTo(0, 0);
-        c.quadraticCurveTo(-16, -24, -38, -28);
-        c.quadraticCurveTo(-24, -10, -8, 4);
+        c.arc(0, 0, r * 1.9, 0, Math.PI * 2);
+        c.fill();
+
+        // Delicate 4-point calligraphic star glint
+        c.fillStyle = '#FFF7DE';
+        c.beginPath();
+        c.moveTo(0, -r * 1.45);
+        c.quadraticCurveTo(r * 0.16, -r * 0.16, r * 1.45, 0);
+        c.quadraticCurveTo(r * 0.16, r * 0.16, 0, r * 1.45);
+        c.quadraticCurveTo(-r * 0.16, r * 0.16, -r * 1.45, 0);
+        c.quadraticCurveTo(-r * 0.16, -r * 0.16, 0, -r * 1.45);
         c.closePath();
         c.fill();
-        c.restore();
-
-        // Deeply forked swallow tail
-        c.fillStyle = '#141E2E';
-        c.beginPath();
-        c.moveTo(-12, 2);
-        c.lineTo(-42, 16);
-        c.lineTo(-24, 5);
-        c.lineTo(-44, 6);
-        c.lineTo(-14, -2);
-        c.closePath();
-        c.fill();
-
-        // Streamlined white belly + deep slate-navy back + chestnut throat
-        c.fillStyle = '#FFF3DF';
-        c.beginPath();
-        c.ellipse(3, 2, 19, 6.5, -0.06, 0, Math.PI * 2);
-        c.fill();
-
-        c.fillStyle = '#1A273B';
-        c.beginPath();
-        c.moveTo(-15, 0);
-        c.quadraticCurveTo(4, -9, 23, -1);
-        c.quadraticCurveTo(10, 1, -15, 2);
-        c.closePath();
-        c.fill();
-
-        // Warm Vietnamese swallow rufous throat
-        c.fillStyle = '#C9412A';
-        c.beginPath();
-        c.ellipse(16, 2, 5.5, 3, 0.1, 0, Math.PI * 2);
-        c.fill();
-
-        // Golden beak + bright eye
-        c.fillStyle = '#E9B84D';
-        c.beginPath();
-        c.moveTo(22, -1);
-        c.lineTo(29, 0.5);
-        c.lineTo(22, 2.5);
-        c.closePath();
-        c.fill();
-        c.fillStyle = '#FFF6E3';
-        c.beginPath();
-        c.arc(18.5, -1.2, 1.1, 0, Math.PI * 2);
-        c.fill();
-
-        // Foreground wing (pivoted at shoulder with luminous golden feather edge)
-        c.save();
-        c.translate(5, -2);
-        c.rotate(wingRad);
-        c.fillStyle = '#152234';
-        c.strokeStyle = 'rgba(255, 228, 160, 0.55)';
-        c.lineWidth = 0.9;
-        c.beginPath();
-        c.moveTo(0, 0);
-        c.quadraticCurveTo(-12, -26, -34, -34);
-        c.quadraticCurveTo(-22, -12, -6, 6);
-        c.closePath();
-        c.fill();
-        c.stroke();
-        c.restore();
-
         c.restore();
       };
 
       const unsub = seasonalEngine.subscribeFrame((frame) => {
-        const rect = canvas.getBoundingClientRect();
-        const w = rect.width;
-        const h = rect.height;
+        const w = cachedW;
+        const h = cachedH;
         if (w <= 0 || h <= 0) return;
 
-        // 1. Step & render pooled petals + golden dust
-        petalsRef.current!.stepAndRender(ctx2d, frame);
-
-        // 2. Render background Đông Sơn Lạc Birds
-        const lacBirds = lacBirdsRef.current!.evaluate(frame);
-        const lacBaseScale = Math.max(0.55, Math.min(1.05, w / 1440));
-        for (const lb of lacBirds) {
-          drawLacBird(
-            ctx2d,
-            (lb.x / 100) * w,
-            (lb.y / 100) * h,
-            lb.scale * lacBaseScale,
-            lb.tiltDeg,
-            lb.opacity,
-          );
+        // 1. Step & render pooled petals + golden dust (clears canvas)
+        if (frame.config.layers.vfx) {
+          petalsRef.current!.stepAndRender(ctx2d, frame);
+        } else {
+          ctx2d.clearRect(0, 0, w, h);
         }
 
-        // 3. Render foreground articulated Spring Swallows
-        const swallows = swallowsRef.current!.evaluate(frame);
-        const swallowBaseScale = Math.max(0.68, Math.min(1.18, w / 1380));
-        for (const sw of swallows) {
-          drawSwallow(
-            ctx2d,
-            (sw.x / 100) * w,
-            (sw.y / 100) * h,
-            sw.scale * swallowBaseScale,
-            sw.angleDeg,
-            sw.wingFlapDeg,
-            sw.flipX,
-            sw.opacity,
-          );
+        // 2. Sparse soft golden metallic sparkles (never flashing in unison)
+        if (
+          frame.config.layers.vfx &&
+          frame.config.petals.sparkleEnabled &&
+          !frame.isReducedMotion &&
+          w >= 1024
+        ) {
+          const boost = 0.7 + frame.config.lighting.bloomIntensity * 0.45 + frame.timeline.blessingIntensity * 0.35;
+          for (const sp of SPARKLE_ANCHORS) {
+            const localT = (frame.elapsedSec + sp.phaseOffset) % sp.periodSec;
+            if (localT < 1.15) {
+              const env = Math.sin((localT / 1.15) * Math.PI);
+              drawSparkle(ctx2d, sp.xFrac * w, sp.yFrac * h, sp.size * (0.75 + env * 0.35), env * 0.72 * boost);
+            }
+          }
+        }
+
+        // 3. Background Đông Sơn Lạc Birds (calm antique bronze silhouette far behind drum)
+        if (frame.config.layers.swallows && frame.config.birds.enabled && w >= 768) {
+          const lacBirds = lacBirdsRef.current!.evaluate(frame);
+          const lacBaseScale = Math.max(0.55, Math.min(1.0, w / 1440));
+          for (const lb of lacBirds) {
+            drawLacBird(
+              ctx2d,
+              (lb.x / 100) * w,
+              (lb.y / 100) * h,
+              lb.scale * lacBaseScale,
+              lb.tiltDeg,
+              lb.opacity,
+            );
+          }
+        }
+
+        // 4. Photoreal 3D-Rendered Barn Swallows from Blender 5.3 Sprite Atlas (4x2 grid of 256x256 cells)
+        const atlas = atlasImgRef.current;
+        if (frame.config.layers.swallows && frame.config.birds.enabled && atlas) {
+          const swallows = swallowsRef.current!.evaluate(frame);
+          const isMobile = w < 768;
+          const baseDrawPx = isMobile ? 54 : Math.max(64, Math.min(104, w * 0.064));
+
+          for (let i = 0; i < swallows.length; i++) {
+            const sw = swallows[i];
+            // Safe-zone guard: on mobile keep swallows strictly in bottom artwork band (y >= 64%) so copy/stats stay 100% clean!
+            const sx = (sw.x / 100) * w;
+            const sy = isMobile ? h * (0.68 + (sw.y / 100) * 0.24) : (sw.y / 100) * h;
+
+            // Desktop Content Safe Zone guard (x < 43% & y in 14..78%): fade smoothly if near edge
+            const inDesktopTextZone = !isMobile && sx < w * 0.435 && sy > h * 0.13 && sy < h * 0.80;
+            if (inDesktopTextZone) continue;
+
+            // Select crisp 3D-rendered pose cell from 8-frame atlas (0..5 flap cycle, 6 soar glide, 7 bank)
+            let cellIdx = 6;
+            if (sw.state === 'Gliding') {
+              cellIdx = 6;
+            } else if (Math.abs(sw.angleDeg) > 16) {
+              cellIdx = 7;
+            } else {
+              // Map continuous wing beat phase smoothly across 6 flapping frames
+              const beat = ((frame.elapsedSec * 9.5 + i * 1.9) % 6 + 6) % 6;
+              cellIdx = Math.floor(beat) % 6;
+            }
+
+            const srcCol = cellIdx % 4;
+            const srcRow = Math.floor(cellIdx / 4);
+            const drawSize = baseDrawPx * sw.scale;
+
+            ctx2d.save();
+            ctx2d.globalAlpha = sw.opacity;
+            ctx2d.translate(sx, sy);
+            ctx2d.rotate((sw.angleDeg * Math.PI) / 180);
+            ctx2d.scale(sw.flipX ? -1 : 1, 1);
+            ctx2d.drawImage(
+              atlas,
+              srcCol * 256,
+              srcRow * 256,
+              256,
+              256,
+              -drawSize * 0.5,
+              -drawSize * 0.5,
+              drawSize,
+              drawSize,
+            );
+            ctx2d.restore();
+          }
         }
       });
 
       return () => {
         unsub();
-        window.removeEventListener('resize', resize);
+        ro.disconnect();
       };
     }, []);
 

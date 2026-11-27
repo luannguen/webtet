@@ -25,8 +25,11 @@ interface InteractiveGiftShowcaseProps {
 }
 
 /**
- * Conflict-free Gift Box Unboxing & 2.5D/3D Interactive Showcase (§14, §15, §35).
- * Strict wrapper hierarchy: FloatingWrapper -> TiltWrapper -> UnboxingAnimation.
+ * LX-V2-06A + LX-V2-06 Conflict-Free Gift Box Unboxing & 2.5D/3D Interactive Showcase.
+ * - Uses canonical per-edition Blender 5.3 GLB & edition-specific opened render (6/8/10/12 items).
+ * - Two-way specialty inspection sync (click/hover 3D vessels <-> HTML specialty grid).
+ * - Strict wrapper hierarchy: FloatingWrapper -> TiltWrapper -> UnboxingStage (zero transform conflict).
+ * - Honest visual labeling ("Mô hình 3D minh họa thiết kế" / "Xem hình minh họa") and non-blank fallback.
  */
 export const InteractiveGiftShowcase: React.FC<InteractiveGiftShowcaseProps> = ({
   edition,
@@ -44,6 +47,7 @@ export const InteractiveGiftShowcase: React.FC<InteractiveGiftShowcaseProps> = (
   onOrderEdition,
 }) => {
   const [viewMode, setViewMode] = useState<'art' | '3d'>('art');
+  const [webglFailed, setWebglFailed] = useState(false);
   const [tiltState, setTiltState] = useState({ x: 0, y: 0 });
   const tiltCtrlRef = useRef<ProductTiltController | null>(null);
   if (!tiltCtrlRef.current) tiltCtrlRef.current = new ProductTiltController();
@@ -59,15 +63,15 @@ export const InteractiveGiftShowcase: React.FC<InteractiveGiftShowcaseProps> = (
       const dampened = isOpenRef.current || ctx.isReducedMotion || !ctx.viewport.hasFinePointer;
       const pose = ctrl.step(ctx.dtSec || 0.016, dampened);
       if (tiltWrapperRef.current) {
-        tiltWrapperRef.current.style.transform = `perspective(1100px) rotateX(${pose.rotateXDeg.toFixed(2)}deg) rotateY(${pose.rotateYDeg.toFixed(2)}deg) scale3d(${pose.scale.toFixed(3)}, ${pose.scale.toFixed(3)}, 1)`;
+        tiltWrapperRef.current.style.transform = `perspective(1150px) rotateX(${pose.rotateXDeg.toFixed(2)}deg) rotateY(${pose.rotateYDeg.toFixed(2)}deg) scale3d(${pose.scale.toFixed(3)}, ${pose.scale.toFixed(3)}, 1)`;
       }
       if (spotlightRef.current) {
         spotlightRef.current.style.opacity = String(pose.spotlightOpacity);
-        spotlightRef.current.style.background = `radial-gradient(circle 180px at ${pose.spotlightX.toFixed(1)}% ${pose.spotlightY.toFixed(1)}%, rgba(255, 240, 195, 0.52), transparent 72%)`;
+        spotlightRef.current.style.background = `radial-gradient(circle 190px at ${pose.spotlightX.toFixed(1)}% ${pose.spotlightY.toFixed(1)}%, rgba(255, 240, 195, 0.44), transparent 72%)`;
       }
       if (viewMode === '3d') {
         setTiltState((prev) =>
-          Math.abs(prev.x - pose.rotateXDeg) > 0.25 || Math.abs(prev.y - pose.rotateYDeg) > 0.25
+          Math.abs(prev.x - pose.rotateXDeg) > 0.3 || Math.abs(prev.y - pose.rotateYDeg) > 0.3
             ? { x: pose.rotateXDeg, y: pose.rotateYDeg }
             : prev,
         );
@@ -94,18 +98,23 @@ export const InteractiveGiftShowcase: React.FC<InteractiveGiftShowcaseProps> = (
 
   const handleToggleAndSync = useCallback(() => {
     if (isOpen) {
-      setViewMode('art');
       onClose();
     } else {
       onToggleOpen();
     }
   }, [isOpen, onClose, onToggleOpen]);
 
+  const handleWebGLError = useCallback(() => {
+    setWebglFailed(true);
+    setViewMode('art');
+  }, []);
+
   const inspectedItem = specialties.find((s) => s.id === unboxing.inspectedItemId) ?? specialties[0];
+  const show3D = viewMode === '3d' && enable3DModel && !webglFailed;
 
   return (
     <div
-      className="relative mx-auto flex w-full max-w-[420px] flex-col items-center"
+      className="relative mx-auto flex w-full max-w-[430px] flex-col items-center"
       onPointerEnter={onPointerEnter}
       onPointerLeave={handleBoxPointerLeave}
       onFocus={() => onFocusChange(true)}
@@ -116,16 +125,14 @@ export const InteractiveGiftShowcase: React.FC<InteractiveGiftShowcaseProps> = (
       }}
     >
       {/* Floating Wrapper (pauses automatically when opening/open) */}
-      <div
-        className={`relative w-full ${isMotionActive && !isOpen ? 'lx-float-idle' : 'lx-float-paused'}`}
-      >
-        {/* Golden Interior Reveal Halo when Opening/Opened */}
+      <div className={`relative w-full ${isMotionActive && !isOpen ? 'lx-float-idle' : 'lx-float-paused'}`}>
+        {/* Warm Interior Reveal Halo when Opening/Opened (restrained, zero washout) */}
         <div
           className="pointer-events-none absolute -inset-6 rounded-full transition-opacity duration-500"
           style={{
-            opacity: isOpen ? 0.85 : unboxing.isHovered ? 0.45 : 0.2,
+            opacity: isOpen ? 0.72 : unboxing.isHovered ? 0.42 : 0.18,
             background:
-              'radial-gradient(circle at 50% 48%, rgba(255, 228, 160, 0.55) 0%, rgba(233, 184, 77, 0.18) 46%, transparent 72%)',
+              'radial-gradient(circle at 50% 48%, rgba(255, 224, 152, 0.46) 0%, rgba(233, 184, 77, 0.14) 46%, transparent 72%)',
           }}
         />
 
@@ -138,7 +145,7 @@ export const InteractiveGiftShowcase: React.FC<InteractiveGiftShowcaseProps> = (
           role="button"
           tabIndex={0}
           aria-expanded={isOpen}
-          aria-label={`Hộp quà ${edition.name}. Nhấn để ${isOpen ? 'đóng' : 'khám phá bên trong'} hộp quà`}
+          aria-label={`Hộp quà ${edition.name} (${edition.itemCount} đặc sản). Nhấn để ${isOpen ? 'đóng' : 'khám phá bên trong'} hộp quà`}
           onKeyDown={(e) => {
             if (e.key === 'Enter' || e.key === ' ') {
               e.preventDefault();
@@ -146,14 +153,13 @@ export const InteractiveGiftShowcase: React.FC<InteractiveGiftShowcaseProps> = (
             }
           }}
         >
-          {/* Mode 1: Real Interactive 3D GLB Model View */}
-          {viewMode === '3d' && enable3DModel ? (
+          {show3D ? (
             <div className="relative h-full w-full">
               <Suspense
                 fallback={
                   <img
                     src={isOpen ? edition.imageOpened : edition.imageClosed}
-                    alt={`Hộp quà ${edition.name}`}
+                    alt={`Hình minh họa hộp quà ${edition.name}`}
                     className="h-full w-full object-contain"
                   />
                 }
@@ -164,15 +170,17 @@ export const InteractiveGiftShowcase: React.FC<InteractiveGiftShowcaseProps> = (
                   tiltXDeg={tiltState.x}
                   tiltYDeg={tiltState.y}
                   isMotionActive={isMotionActive}
+                  selectedSpecialtyId={inspectedItem?.id ?? null}
+                  onSelectSpecialty={(id) => onInspectItem(id)}
+                  onError={handleWebGLError}
                 />
               </Suspense>
             </div>
           ) : (
-            /* Mode 2: Photoreal Closed <-> Opened Box Transition */
             <div className="relative h-full w-full">
               <img
                 src={edition.imageClosed}
-                alt={`Hộp quà Tết ${edition.name} khi đóng`}
+                alt={`Hình minh họa hộp quà Tết ${edition.name} khi đóng`}
                 className="absolute inset-0 h-full w-full object-contain drop-shadow-[0_24px_38px_rgba(20,2,4,0.72)] transition-all duration-700"
                 style={{
                   opacity: isOpen ? 0 : 1,
@@ -183,11 +191,11 @@ export const InteractiveGiftShowcase: React.FC<InteractiveGiftShowcaseProps> = (
               />
               <img
                 src={edition.imageOpened}
-                alt={`Hộp quà Tết ${edition.name} mở nắp lộ đặc sản ba miền`}
-                className="absolute inset-0 h-full w-full object-contain drop-shadow-[0_28px_46px_rgba(233,184,77,0.34)] transition-all duration-700"
+                alt={`Hình minh họa thiết kế hộp quà ${edition.name} khi mở nắp gồm ${edition.itemCount} đặc sản`}
+                className="absolute inset-0 h-full w-full object-contain drop-shadow-[0_28px_46px_rgba(233,184,77,0.30)] transition-all duration-700"
                 style={{
                   opacity: isOpen ? 1 : 0,
-                  transform: isOpen ? 'scale(1.03) translateY(-6px)' : 'scale(0.94) translateY(10px)',
+                  transform: isOpen ? 'scale(1.03) translateY(-4px)' : 'scale(0.94) translateY(10px)',
                   transitionTimingFunction: 'var(--lx-ease-out-expo)',
                 }}
                 draggable={false}
@@ -195,7 +203,7 @@ export const InteractiveGiftShowcase: React.FC<InteractiveGiftShowcaseProps> = (
             </div>
           )}
 
-          {/* Metallic Cursor Spotlight Layer */}
+          {/* Subtle Metallic Cursor Spotlight */}
           <div
             ref={spotlightRef}
             className="pointer-events-none absolute inset-4 rounded-2xl mix-blend-screen transition-opacity duration-300"
@@ -204,7 +212,7 @@ export const InteractiveGiftShowcase: React.FC<InteractiveGiftShowcaseProps> = (
         </div>
       </div>
 
-      {/* Explicit Action Controls below Gift Box & Clouds (Touch Target >= 44px) */}
+      {/* Action Controls below Gift Box & Clouds (Touch Target >= 44px) */}
       <div className="relative z-30 mt-5 flex flex-wrap items-center justify-center gap-2.5">
         <button
           type="button"
@@ -215,37 +223,37 @@ export const InteractiveGiftShowcase: React.FC<InteractiveGiftShowcaseProps> = (
           <span>{isOpen ? 'Đóng hộp quà' : 'Khám phá bên trong hộp quà'}</span>
         </button>
 
-        {enable3DModel && (
+        {enable3DModel && !webglFailed && (
           <button
             type="button"
             onClick={() => setViewMode((m) => (m === 'art' ? '3d' : 'art'))}
             className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-medium shadow-[0_8px_22px_rgba(14,2,3,0.65)] transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFE4A0] ${
-              viewMode === '3d'
+              show3D
                 ? 'border-[#FFE4A0] bg-[#E9B84D] text-[#350507]'
                 : 'border-[#E9B84D]/40 bg-[#2B0406]/92 text-[#FFF1D6]/90 hover:border-[#E9B84D]/80 hover:text-[#FFE4A0]'
             }`}
-            aria-pressed={viewMode === '3d'}
+            aria-pressed={show3D}
           >
             <HeritageIcon.Cube3D size={15} />
-            <span>{viewMode === '3d' ? 'Đang xem 3D' : 'Xem mô hình 3D'}</span>
+            <span>{show3D ? 'Xem hình minh họa' : 'Xem mô hình 3D'}</span>
           </button>
         )}
       </div>
 
-      {/* Opened Box Interior Product Reveal & Inspection Tray (§14.6, §14.7, §14.8) */}
+      {/* Opened Box Interior Product Reveal & Full Edition Inspection Tray (all 6/8/10/12 items!) */}
       {isOpen && (
         <div
-          className="mat-lacquer-surface relative z-30 mt-3 w-full max-w-[468px] rounded-2xl p-4 text-left"
+          className="mat-lacquer-surface relative z-30 mt-3 w-full max-w-[476px] rounded-2xl p-4 text-left"
           role="region"
-          aria-label={`Danh sách đặc sản bên trong ${edition.name}`}
+          aria-label={`Danh sách ${specialties.length} đặc sản bên trong ${edition.name}`}
         >
           <div className="mb-3 flex items-center justify-between gap-2">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#E9B84D]">
                 Bên trong hộp {edition.name}
               </p>
-              <p className="text-xs text-[#FFF1D6]/75">
-                Trưng bày {specialties.length} đặc sản thật · Chọn từng món để xem nguồn gốc
+              <p className="text-xs text-[#FFF1D6]/78">
+                Đủ {specialties.length} đặc sản tuyển chọn · Mô hình minh họa thiết kế
               </p>
             </div>
             <button
@@ -258,8 +266,8 @@ export const InteractiveGiftShowcase: React.FC<InteractiveGiftShowcaseProps> = (
             </button>
           </div>
 
-          <div className="grid grid-cols-2 gap-2">
-            {specialties.slice(0, 6).map((item, idx) => {
+          <div className="grid max-h-[210px] grid-cols-2 gap-2 overflow-y-auto pr-0.5">
+            {specialties.map((item, idx) => {
               const selected = inspectedItem?.id === item.id;
               return (
                 <button
@@ -268,7 +276,7 @@ export const InteractiveGiftShowcase: React.FC<InteractiveGiftShowcaseProps> = (
                   onMouseEnter={() => onInspectItem(item.id)}
                   onFocus={() => onInspectItem(item.id)}
                   onClick={() => onInspectItem(item.id)}
-                  style={{ animationDelay: `${idx * 75}ms` }}
+                  style={{ animationDelay: `${Math.min(idx, 7) * 55}ms` }}
                   className={`lx-unbox-item flex min-h-[52px] items-start gap-2 rounded-xl border p-2.5 text-left transition ${
                     selected
                       ? 'border-[#FFE4A0] bg-[#780C10]/90 text-[#FFF1D6]'
@@ -296,13 +304,11 @@ export const InteractiveGiftShowcase: React.FC<InteractiveGiftShowcaseProps> = (
             <div className="mt-3 rounded-xl border border-[#E9B84D]/28 bg-[#240305]/90 p-3">
               <div className="flex items-center justify-between gap-2">
                 <p className="text-xs font-semibold text-[#FFE4A0]">{inspectedItem.name}</p>
-                <span className="rounded-full bg-[#176C60]/45 px-2 py-0.5 text-[10px] font-medium text-[#FFF1D6]">
+                <span className="shrink-0 rounded-full bg-[#176C60]/45 px-2 py-0.5 text-[10px] font-medium text-[#FFF1D6]">
                   {inspectedItem.regionLabel}
                 </span>
               </div>
-              <p className="mt-1 text-xs leading-relaxed text-[#FFF1D6]/85">
-                {inspectedItem.tastingStory}
-              </p>
+              <p className="mt-1 text-xs leading-relaxed text-[#FFF1D6]/85">{inspectedItem.tastingStory}</p>
               <div className="mt-2.5 flex items-center justify-between gap-2 text-[11px] text-[#FFE4A0]/80">
                 <span>{inspectedItem.weight}</span>
                 <button

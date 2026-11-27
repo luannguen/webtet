@@ -1,0 +1,24 @@
+# LX-V2-01 — Art Direction, Static Composition, Bronze Drum & Landscape Assets (v2.3.0)
+
+- **ID / prompt version**: `LX-V2-01` / `2.3.0`
+- **Status**: `PASS` (technical + asset QA contact sheets verified; owner aesthetic review tracked separately)
+- **Base SHA / HEAD SHA**: `c30da9c9cd44d0230205bb0721dd74f69a858fb7`
+- **Skills read & applied**:
+  - `.agents/skills/blender-core/SKILL.md`
+  - `.agents/skills/blender-pbr-materials/SKILL.md`
+  - `.agents/skills/blender-export-pipelines/SKILL.md`
+  - `.agents/skills/blender-asset-qa/SKILL.md`
+- **Tools & Scripts Used**:
+  - Blender `5.3.0` CLI (`CYCLES` CPU + OpenImageDenoise), Pillow `12.1.1`
+  - `scripts/blender/build_environment_assets.py` + `scripts/blender/polish_cloud_lantern.py` (1 targeted QA polish iteration fixing continuous bronze ribs on lantern, AgX silk warmth, and continuous gilded scroll tubes on cloud)
+- **Produced Production Assets (License: Project-Original / Created Locally in Blender 5.3)**:
+  - `asset/models/dong-son-bronze-drum.glb` (`499,912` bytes — sculpted beveled tympanum, 14-ray raised sun star, inter-ray chevrons, dotted pearl band, 16 counter-clockwise sculpted relief Lạc birds, 60 sawtooth relief ring, 24 ceremonial motif medallions, 4 strap handles)
+  - `asset/seasonal/spring-2027/bronze-drum/{drum-full,drum-core,drum-lac-ring,drum-outer-ring}.webp` (`138 / 71 / 63 / 121 KB`)
+  - `asset/seasonal/spring-2027/mountains/{layer-far,layer-mid-pavilion,layer-fore}.webp` (`14 / 15 / 11 KB` — 3 separated sculpted parallax depth layers including curved-eave glowing Đình Làng pavilion)
+  - `asset/seasonal/spring-2027/clouds/cloud-volumetric.webp` (`9 KB` — sculpted volumetric golden cloud with continuous gilded vân mây scrolls)
+  - `asset/models/palace-lantern.glb` (`81,736` bytes) + `asset/seasonal/spring-2027/lanterns/{palace-lantern-body,palace-lantern-tassel}.webp` (`11 / 3 KB`)
+- **Visual QA Evidence**:
+  - `.staging/lx-v2/env/drum_full.png`, `drum_3quarter.png` — verified real relief depth, patina, specular bevels.
+  - `.staging/lx-v2/env/landscape_combined.png`, `layer-mid-pavilion.png` — verified 3-tier jade/crimson Sơn Thủy depth & glowing pavilion.
+  - `.staging/lx-v2/env/lantern_full_v2.png`, `cloud_volumetric_v2.png` — verified continuous curved bronze ribs, crimson-amber glowing silk, lush multi-strand tassel, smooth gilded cloud scrolls.
+- **Next ID**: `LX-V2-02` & `LX-V2-06A`

@@ -6,7 +6,7 @@ import type {
   SeasonalSceneConfig,
   ViewportMetrics,
 } from './types';
-import { createSceneConfig, detectOptimalQuality } from './sceneConfig';
+import { createSceneConfig, detectOptimalQuality, validateSceneConfigImport } from './sceneConfig';
 import { TimelineController } from './TimelineController';
 import { AccessibilityController } from './AccessibilityController';
 import { ScrollController } from './ScrollController';
@@ -14,12 +14,12 @@ import { ScrollController } from './ScrollController';
 const QUALITY_ORDER: readonly QualityLevel[] = ['high', 'balanced', 'low', 'static'];
 
 /**
- * Single unified requestAnimationFrame scheduler & Seasonal Experience Engine facade.
+ * Single unified requestAnimationFrame scheduler & Seasonal Experience Engine facade (LX-V2.3.0).
  * Guarantees:
- * - Only ONE rAF loop for all creatures, bronze drum, particles, parallax, and choreography.
- * - Automatic pause when tab is hidden (Page Visibility API).
- * - Adaptive Quality downgrade if sustained frame time exceeds budget (no oscillation).
- * - Full lifecycle: initialize, play, pause, resume, seek, destroy, changeQuality, updateViewport, enableEffect.
+ * - Only ONE rAF loop for Hero creatures, bronze drum, particles, lanterns, blossoms, parallax & choreography.
+ * - Automatic pause when tab is hidden or Hero is far offscreen (resume with clean time base).
+ * - Hysteresis-guarded adaptive quality downgrade (no oscillation).
+ * - Live config patching & JSON schema round-trip for dev-only Visual Scene Editor (LX-V2-07).
  */
 export class SeasonalExperienceEngine {
   private config: SeasonalSceneConfig;
@@ -34,13 +34,14 @@ export class SeasonalExperienceEngine {
   private isInitialized = false;
   private isRunning = false;
   private isPausedByVisibility = false;
+  private isPausedByUser = false;
   private lastFrameMs = 0;
   private elapsedSec = 0;
   private heroExitProgress = 0;
 
-  // Frame-budget adaptive quality tracker
   private slowFrameStreak = 0;
   private lastQualityChangeMs = 0;
+  private lastFrameMsMetric = 16.6;
 
   private viewport: ViewportMetrics = {
     width: 1440,
@@ -92,27 +93,40 @@ export class SeasonalExperienceEngine {
         const target = detectOptimalQuality(this.viewport, false);
         this.config = createSceneConfig(target, true);
         this.emitConfig();
-        if (!this.isRunning) this.play();
+        if (!this.isRunning && !this.isPausedByUser) this.play();
       }
     });
 
     document.addEventListener('visibilitychange', this.boundVisibilityChange);
     window.addEventListener('resize', this.boundResize, { passive: true });
+
+    // Expose deterministic QA seek/telemetry handle (read-only/seek/quality)
+    (window as unknown as Record<string, unknown>).__LX_ENGINE__ = {
+      seek: (s: number) => this.seek(s),
+      pause: () => this.setUserPaused(true),
+      play: () => this.setUserPaused(false),
+      changeQuality: (q: QualityLevel) => this.changeQuality(q),
+      getConfig: () => this.getConfig(),
+      getTimeline: () => this.timeline.evaluate(this.timeline.getTime()),
+      getLastFrameMs: () => this.lastFrameMsMetric,
+    };
+
     this.play();
   }
 
   public play(): void {
-    if (typeof window === 'undefined' || this.isRunning) return;
+    if (typeof window === 'undefined' || this.isRunning || this.isPausedByUser) return;
     this.isRunning = true;
     this.lastFrameMs = performance.now();
     const tick = (nowMs: number) => {
       if (!this.isRunning) return;
-      const rawDt = (nowMs - this.lastFrameMs) / 1000;
+      const rawMs = nowMs - this.lastFrameMs;
       this.lastFrameMs = nowMs;
-      // Clamp dt to prevent giant jumps after tab switches
-      const dtSec = Math.min(0.05, Math.max(0.001, rawDt));
+      this.lastFrameMsMetric = rawMs;
+      // Clamp dt to <= 1/30s so background tabs never cause motion jumps
+      const dtSec = Math.min(1 / 30, Math.max(0.001, rawMs / 1000));
 
-      this.evaluateFrameBudget(rawDt * 1000, nowMs);
+      this.evaluateFrameBudget(rawMs, nowMs);
 
       const reduced = this.accessibility.isReducedMotion() || !this.config.enabled;
       const snapshot = reduced
@@ -123,7 +137,6 @@ export class SeasonalExperienceEngine {
         this.elapsedSec += dtSec;
       }
 
-      // Decay pointer velocity smoothly
       this.pointer.velocityX *= Math.pow(0.08, dtSec);
       this.pointer.velocityY *= Math.pow(0.08, dtSec);
 
@@ -162,15 +175,33 @@ export class SeasonalExperienceEngine {
     }
   }
 
+  public setUserPaused(paused: boolean): void {
+    this.isPausedByUser = paused;
+    if (paused) {
+      this.pause();
+    } else if (!this.isPausedByVisibility) {
+      this.play();
+    }
+  }
+
+  public isUserPaused(): boolean {
+    return this.isPausedByUser;
+  }
+
   public resume(): void {
-    if (!this.isPausedByVisibility && !this.isRunning) {
+    if (!this.isPausedByVisibility && !this.isPausedByUser && !this.isRunning) {
       this.play();
     }
   }
 
   public seek(seconds: number): void {
     const snap = this.timeline.seek(seconds);
+    this.elapsedSec = seconds;
     this.emitFrameWithSnapshot(snap);
+  }
+
+  public getCurrentCycleTime(): number {
+    return this.timeline.getTime();
   }
 
   public changeQuality(quality: QualityLevel): void {
@@ -179,8 +210,45 @@ export class SeasonalExperienceEngine {
     this.lastQualityChangeMs = typeof performance !== 'undefined' ? performance.now() : 0;
     this.slowFrameStreak = 0;
     this.emitConfig();
-    if (enabled && !this.isRunning) this.play();
+    if (enabled && !this.isRunning && !this.isPausedByUser) this.play();
     if (!enabled) this.emitSingleStaticFrame();
+  }
+
+  public updateConfig(updater: (prev: SeasonalSceneConfig) => SeasonalSceneConfig): void {
+    this.config = updater(this.config);
+    this.emitConfig();
+    if (!this.isRunning) {
+      this.emitSingleStaticFrame();
+    }
+  }
+
+  public resetConfig(): void {
+    const detected = detectOptimalQuality(this.viewport, this.accessibility.isReducedMotion());
+    this.config = createSceneConfig(detected, !this.accessibility.isReducedMotion());
+    this.emitConfig();
+    if (this.config.enabled && !this.isRunning && !this.isPausedByUser) this.play();
+    else this.emitSingleStaticFrame();
+  }
+
+  public exportConfigJson(): string {
+    return JSON.stringify(this.config, null, 2);
+  }
+
+  public importConfigJson(rawJson: string): { ok: boolean; error?: string } {
+    try {
+      const parsed = JSON.parse(rawJson);
+      const valid = validateSceneConfigImport(parsed);
+      if (!valid) {
+        return { ok: false, error: 'Cấu hình JSON không hợp lệ hoặc thiếu trường quality.' };
+      }
+      this.config = valid;
+      this.emitConfig();
+      if (valid.enabled && !this.isRunning && !this.isPausedByUser) this.play();
+      else this.emitSingleStaticFrame();
+      return { ok: true };
+    } catch {
+      return { ok: false, error: 'Không thể phân tích cú pháp JSON.' };
+    }
   }
 
   public enableEffect(
@@ -276,17 +344,17 @@ export class SeasonalExperienceEngine {
 
   private evaluateFrameBudget(frameMs: number, nowMs: number): void {
     if (this.config.quality === 'low' || this.config.quality === 'static') return;
-    if (nowMs - this.lastQualityChangeMs < 8000) return;
+    if (nowMs - this.lastQualityChangeMs < 10000) return;
 
-    if (frameMs > 44) {
+    if (frameMs > 48) {
       this.slowFrameStreak += 1;
-      if (this.slowFrameStreak >= 45) {
+      if (this.slowFrameStreak >= 60) {
         const idx = QUALITY_ORDER.indexOf(this.config.quality);
         const next = QUALITY_ORDER[Math.min(QUALITY_ORDER.length - 2, idx + 1)];
         this.changeQuality(next);
       }
     } else if (this.slowFrameStreak > 0) {
-      this.slowFrameStreak -= 1;
+      this.slowFrameStreak = Math.max(0, this.slowFrameStreak - 2);
     }
   }
 
@@ -297,7 +365,7 @@ export class SeasonalExperienceEngine {
       this.pause();
     } else {
       this.isPausedByVisibility = false;
-      if (!this.accessibility.isReducedMotion() && this.config.enabled) {
+      if (!this.accessibility.isReducedMotion() && this.config.enabled && !this.isPausedByUser) {
         this.play();
       }
     }
