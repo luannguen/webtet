@@ -1,4 +1,4 @@
-# LX-V2 — Motion, ambient VFX, parallax & scroll / 2.1.0
+# LX-V2 — Motion, ambient VFX, parallax & scroll / 2.2.0
 
 Đọc MASTER.md + ASSETS.md. Các thông số là starting point, tinh chỉnh bằng browser/video; không tạo engine thứ hai.
 
@@ -30,7 +30,10 @@ Gate 04: đứng yên 30–60s thấy hoa, đèn, bụi, ánh sáng sống; clip
 - Section storytelling dùng section hiện có: Ý nghĩa (hoa văn line-draw, chim Lạc), Bộ sưu tập (stagger, spotlight), Bên trong (scroll unbox §06), Đặc sản (mask/image parallax), Phong tục (hoa/đèn/sương), CTA cuối (ánh sáng hội tụ nhẹ). Không tạo section vô ích. Presets fade-up 16–40px, duration 450–900ms, stagger 60–140ms, slide, scale, mask, line-draw, cloud reveal. Nội dung default visible nếu JS lỗi. Không pin quá lâu, mobile ưu tiên scroll thường. 
 Gate 05: video pointer trái/giữa/phải, pointer leave, scroll xuống/ngược, so sánh tọa độ ít nhất 3 layer với depth khác nhau và CTA cố định đối với mouse. Kiểm tra high/balanced, mobile, static, resize, safe zone. Nếu chỉ code config không có tác động thực tế, FAIL.
 
-## Bổ sung v2.1.0 — thực thi theo skill thật, không phụ thuộc Blender
+## Bổ sung v2.2.0 — thực thi theo skill thật, không phụ thuộc Blender
 - §04: ưu tiên threejs-lighting + relight-painted-surfaces + beam-glow-states (1–3 mỗi subtask), environment map/PMREM đúng Three.js r172 nếu 3D; directional key/rim có bóng hợp lý. Không bê demo r187 API; relight-painted-surfaces auto-bake yêu cầu numpy/opencv theo report, chưa có thì dùng approved texture/manual mask/gradient, không cài global Python tự động. Dùng ambient-section-particles/threejs-particles/3d-sky-rays cho VFX. Test actual paint cost, không lấy smoke blueprint làm runtime pass.
 - §05: add-mouse-driven-orbit + existing ParallaxController trước; gsap-scrolltrigger/cinematic recipes chỉ khi cần và dependency được duyệt. Có thể thử opposing-depth far sky -4px vs foreground +16px; so sánh video, chọn chiều sâu dễ nhận biết nhưng vẫn tinh tế. Không thay controller đang hoạt động bằng demo mới. Lưu performance và runtime evidence cho high/balanced/low/static. Không require GSAP để thực hiện native parallax/scroll.
 - Independent web checkpoint: khi creature chưa đạt, hoàn thiện layer depth, flower/lantern/light spill, VFX pool và scroll cho các layer hiện có; không dùng hình cũ kém chất lượng làm bằng chứng nghiệm thu creature. Giữ STATUS partial cho các liên kết rồng/phượng chưa tích hợp.
+
+## 2.2.0 local-first execution
+Do not add GSAP, R3F, Lenis, shader packs, MCP or external paid services by default. Use installed skills as recipes, reuse existing engine/controller, Three.js and CSS/Canvas. Test one small scene locally, capture selected keyframes and short clip, then integrate. Continue environment/parallax/scroll independent tasks if Blender is blocked; creature links stay incomplete. Prefer cached reusable assets/particle buffers, not repeated large generated textures. 

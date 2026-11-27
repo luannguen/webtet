@@ -1,6 +1,6 @@
-# LX-V2 — Execution state / 2.1.0
+# LX-V2 — Execution state / 2.2.0
 
-Prompt pack 2.1.0 READY FOR PREFLIGHT. Application upgrade NOT STARTED by the author of this prompt pack. Git baseline inspected: ad27ec336814a7b181e61c79ac6624c3c2accb9f. Package baseline 3.0.0. Git CESP snapshot e7233772db978af188342e940fff2d3f69cd0522: 100 skill folders/registry verified; local auto-recognition NOT_VERIFIED, Blender missing per report, MCP not registered, GSAP absent, actual runtime and GPU not verified. Concept image and V1 screenshot from conversation are not included in this text-only commit. No tests/build/render/deploy executed by prompt author.
+Prompt pack 2.2.0 READY FOR PREFLIGHT. Application upgrade NOT STARTED by the author of this prompt pack. Git baseline inspected: ad27ec336814a7b181e61c79ac6624c3c2accb9f. Package baseline 3.0.0. Git CESP snapshot e7233772db978af188342e940fff2d3f69cd0522: 100 skill folders/registry verified; local auto-recognition NOT_VERIFIED, Blender missing per report, MCP not registered, GSAP absent, actual runtime and GPU not verified. Concept image and V1 screenshot from conversation are not included in this text-only commit. No tests/build/render/deploy executed by prompt author.
 
 | ID | State | Evidence | Dependency |
 |---|---|---|---|
@@ -34,3 +34,4 @@ Next: LX-V2-PRE. At each run update row with actual evidence path, commit and st
 ## History
 - 2026-11-28: Pack 2.0.0 authored; implementation pending.
 - 2026-11-28: 2.1.0 after CESP review; preflight required, app unchanged, 00–08 still PENDING.
+- 2026-11-28: 2.2.0 local-first and no extra paid services; owner deferred repeat MIT skill audit; preflight not yet run, no app changes.

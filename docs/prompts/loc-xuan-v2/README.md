@@ -1,27 +1,27 @@
-# Lộc Xuân — Prompt Pack LX-V2 / 2.1.0
+# Lộc Xuân — Prompt Pack LX-V2 / 2.2.0
 
 Ngày ban hành: 2026-11-28. Trạng thái tài liệu: READY FOR PREFLIGHT; trạng thái nâng cấp ứng dụng: NOT STARTED. Đọc PRECHECK.md trước.
 LX-V2 là phiên bản nâng cấp mỹ thuật, không phải package version. Baseline Git ad27ec336814a7b181e61c79ac6624c3c2accb9f khai báo package 3.0.0; không tự hạ hoặc tăng version package.
 
 ## Lệnh điều phối
 Đây là lệnh bằng ngôn ngữ tự nhiên gửi vào Agent chat của Antigravity, KHÔNG phải lệnh terminal, slash command native hoặc script CLI.
-- RUN LX-V2-PRE VERSION 2.1.0: xác minh CESP, tooling, license, asset route; chỉ preflight, không sửa app.
-- RUN LX-V2-00 VERSION 2.1.0: audit và lập baseline sau preflight.
-- RUN LX-V2-01 VERSION 2.1.0: art direction, composition, asset gate.
-- RUN LX-V2-02 VERSION 2.1.0: production creature assets.
-- RUN LX-V2-03 VERSION 2.1.0: creature animation.
-- RUN LX-V2-04 VERSION 2.1.0: môi trường, ánh sáng, VFX.
-- RUN LX-V2-05 VERSION 2.1.0: parallax, scroll và camera.
-- RUN LX-V2-06 VERSION 2.1.0: unboxing và tương tác thương mại.
-- RUN LX-V2-07 VERSION 2.1.0: scene editor dev và tối ưu.
-- RUN LX-V2-08 VERSION 2.1.0: QA, consolidation, release candidate.
-- RUN LX-V2-NEXT VERSION 2.1.0: checkpoint đủ điều kiện tiếp theo.
-- RUN LX-V2-ALL VERSION 2.1.0: tất cả checkpoint theo dependency; không bỏ gate; dừng khi hết khả năng thực thi hoặc cần phê duyệt; ghi trạng thái chính xác.
-- STATUS LX-V2 VERSION 2.1.0: chỉ đọc và báo cáo trạng thái, không sửa ứng dụng.
+- RUN LX-V2-PRE VERSION 2.2.0: xác minh CESP theo registry hiện có, tooling, asset route (không audit lại MIT skill); chỉ preflight, không sửa app.
+- RUN LX-V2-00 VERSION 2.2.0: audit và lập baseline sau preflight.
+- RUN LX-V2-01 VERSION 2.2.0: art direction, composition, asset gate.
+- RUN LX-V2-02 VERSION 2.2.0: production creature assets.
+- RUN LX-V2-03 VERSION 2.2.0: creature animation.
+- RUN LX-V2-04 VERSION 2.2.0: môi trường, ánh sáng, VFX.
+- RUN LX-V2-05 VERSION 2.2.0: parallax, scroll và camera.
+- RUN LX-V2-06 VERSION 2.2.0: unboxing và tương tác thương mại.
+- RUN LX-V2-07 VERSION 2.2.0: scene editor dev và tối ưu.
+- RUN LX-V2-08 VERSION 2.2.0: QA, consolidation, release candidate.
+- RUN LX-V2-NEXT VERSION 2.2.0: checkpoint đủ điều kiện tiếp theo.
+- RUN LX-V2-ALL VERSION 2.2.0: tất cả checkpoint theo dependency; không bỏ gate; dừng khi hết khả năng thực thi hoặc cần phê duyệt; ghi trạng thái chính xác.
+- STATUS LX-V2 VERSION 2.2.0: chỉ đọc và báo cáo trạng thái, không sửa ứng dụng.
 
 ## Cách làm
 1. Mở workspace webtet hiện có, kiểm tra git status và origin. Không ghi đè local changes. Nếu workspace sạch và đang ở main theo dõi origin/main: git fetch origin rồi git pull --ff-only origin main. Nếu đang ở branch riêng hoặc có thay đổi, đọc các tài liệu từ commit prompt bằng git show <SHA>:<path>, không reset/rebase/checkout cưỡng bức.
-2. Đọc README này, PRECHECK.md, MASTER.md, STATUS.md và file chuyên môn tương ứng trong bảng dưới. Đọc DESIGN.md, PRODUCT.md, rule hiện có và các skill liên quan. Dùng skill đã cài, không tự cài lại hàng loạt.
+2. Đọc README này, COST-AND-TOOLING.md, PRECHECK.md, MASTER.md, STATUS.md và file chuyên môn tương ứng trong bảng dưới. Đọc DESIGN.md, PRODUCT.md, rule hiện có và các skill liên quan. Dùng skill đã cài, không tự cài lại hàng loạt.
 3. Thực hiện checkpoint, không chỉ trả lời roadmap. Ghi evidence, trạng thái, blocker và checkpoint tiếp theo vào STATUS.md. Giữ tài liệu phiên bản này bất biến ngoài STATUS.md; thay đổi yêu cầu phải có version mới và changelog.
 4. Chỉ commit các thay đổi thuộc checkpoint đã kiểm tra; không commit secrets, vendor repos, raw cache hoặc tài sản chưa rõ quyền. Không push/deploy production hoặc mua asset khi chưa được yêu cầu. Nếu được yêu cầu push, dùng branch phù hợp và không force-push.
 5. Đọc lại STATUS.md khi mở session mới, xác minh Git diff và evidence thay vì tin trạng thái cũ một cách máy móc.
@@ -56,8 +56,12 @@ npm run preview
 Dev: http://127.0.0.1:5173 ; preview: http://127.0.0.1:4173. Kiểm tra lại scripts và lockfile ở HEAD trước khi chạy. npm ci chỉ khi cần cài dependency lockfile đã audit; không chạy script không rõ nguồn. Hiện chưa có npm test/lint trong baseline, không giả báo pass. generate:models và generate:materials hiện có nhưng KHÔNG chạy mù vì có thể ghi đè asset; audit trước, staging riêng, kiểm tra diff. Không có lệnh CLI Antigravity giả định.
 
 ## Changelog
-- 2.1.0 (2026-11-28): CESP 1.0.0 review at e7233772db978af188342e940fff2d3f69cd0522; thêm PRE, readiness theo capability, kiểm license/notice, Blender CLI gate, runtime smoke, prototype visual gate, web-first work khi creature bị BLOCKED; giữ nguyên scope V2. Không tự bật MCP hoặc cài dependency. Bản 2.0.0 còn tại commit 58668205b71c92e7268dfe2bdde08ac1e47f2279.
+- 2.2.0 (2026-11-28): local-first / no additional paid services; giữ Blender GPL miễn phí, CLI offline, không MCP/paid API; bỏ audit lại MIT skill đã cài theo quyết định owner; giữ quyền sử dụng asset mới; giảm context, render preview theo batch, retry có giới hạn. Đọc COST-AND-TOOLING.md.
+- 2.1.0 (2026-11-28): CESP review, PRE, tooling và prototype gate. Bản này còn tại commit 6dfeb4cfac2ce058449802e54d49f469f81d9581.
 - 2.0.0: hợp nhất yêu cầu mỹ thuật, sinh vật, ánh sáng, VFX, parallax, unboxing, scroll, QA và checkpoint từ các prompt trước; thích ứng kiến trúc repo thực tế. Thay thế prompt chat cũ cho phạm vi nâng cấp này.
 
 ## Bắt đầu được khuyến nghị (Antigravity đã cài CESP)
-Mở lại workspace / tạo cuộc hội thoại mới để refresh skill discovery. Nếu thiếu auto recognition, đọc trực tiếp orchestrator và references, báo MANUAL_READ, không claim RECOGNIZED. Dùng RUN LX-V2-PRE VERSION 2.1.0 trước RUN LX-V2-ALL. ALL/NEXT chạy PRE nếu chưa có evidence hiện hành. PRE có thể hoàn tất review nhưng báo capability creature BLOCKED; không chặn web-only tasks vì Blender thiếu. Dùng RUN LX-V2-02 VERSION 2.1.0 sau khi Blender/asset route đủ điều kiện. Không coi PRE pass là visual pass.
+Mở lại workspace / tạo cuộc hội thoại mới để refresh skill discovery. Nếu thiếu auto recognition, đọc trực tiếp orchestrator và references, báo MANUAL_READ, không claim RECOGNIZED. Dùng RUN LX-V2-PRE VERSION 2.2.0 trước RUN LX-V2-ALL. ALL/NEXT chạy PRE nếu chưa có evidence hiện hành. PRE có thể hoàn tất review nhưng báo capability creature BLOCKED; không chặn web-only tasks vì Blender thiếu. Dùng RUN LX-V2-02 VERSION 2.2.0 sau khi Blender/asset route đủ điều kiện. Không coi PRE pass là visual pass.
+
+## Chính sách thực thi tiết kiệm chi phí (owner decision 2.2.0)
+Blender là phần mềm miễn phí, chạy local, không dùng AI token cho bản thân modeling/render/export. Agent Antigravity vẫn dùng quota khi đọc/viết code, gọi tool và đánh giá ảnh; không hứa 0 token cho cả workflow. Chi phí phát sinh dịch vụ/asset/AI overage mặc định 0, không tự bật credit trả phí. Không audit lại MIT của 99 upstream skills đã cài; không cài lại, không quét lại 310 skill, không biến notice remediation thành gate. Giữ provenance asset mới. Chỉ đọc 1–3 skill mỗi subtask. Dùng Blender 5.2 LTS CLI (owner cài trước hoặc cho phép cài riêng), Three.js/Canvas/CSS/engine sẵn có. Đọc COST-AND-TOOLING.md để biết lệnh và giới hạn. RUN LX-V2-ALL tiếp tục phần độc lập nếu thiếu Blender.
