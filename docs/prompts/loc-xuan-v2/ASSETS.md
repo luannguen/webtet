@@ -1,4 +1,4 @@
-# LX-V2 — Art direction & creature asset production / 2.0.0
+# LX-V2 — Art direction & creature asset production / 2.1.0
 
 Đọc MASTER.md trước. Dùng skill đã audit, không giả năng lực sản xuất asset.
 
@@ -30,3 +30,9 @@ Gate 01: screenshot tĩnh đủ tỷ lệ và vùng bảo vệ, art direction đ
 - Đăng ký asset vào asset/assetRegistry.ts và manifest hiện có; lưu nguồn/chứng từ license thật, không tự ghi Commercial-Safe. Bảo toàn product image và asset được dùng; ảnh sản phẩm nếu chưa chứng minh là ảnh thật thì ghi đúng là minh họa, không tự tạo món quà.
 - Fallback high quality cùng art direction (poster/sequence); low/static không trở về primitive. Lazy load creature sau nội dung. Staging trước khi thay runtime.
 Gate 02: contact sheet rồng toàn thân/cận vảy/đầu, phượng toàn thân/cánh/đuôi, én nhiều pose, cùng ánh sáng; frame giữa deformation, asset integrity và license. Không có tooling/asset đủ đẹp thì BLOCKED, liệt kê specification còn thiếu; không tích hợp placeholder làm kết quả cuối.
+
+## §02A — Creature proof-of-quality bắt buộc trước integration (v2.1.0)
+- Điều kiện: PRE đã xác minh asset route. Report Blender missing: không chạy bpy trên Python hệ thống 3.14 hoặc giả CLI render. Nếu người dùng cài Blender 5.2 LTS/5.3 stable, kiểm binary bằng Get-Command hoặc path được xác minh, thực thi headless probe và kiểm render/GLB. Không cần MCP để bắt đầu. Nếu dùng model có sẵn/pre-rendered, xác minh license, rig/clip thực tế và frame sample; không bắt buộc Blender nếu route thay thế đã chứng minh được chất lượng.
+- Thực hiện **một vertical slice nhỏ** trong staging/preview trước: rồng full-body có texture liền mạch, một đoạn uốn 3–5s với đầu/thân/đuôi và râu có chuyển động; phượng 1 cycle mở/gập cánh và xòe đuôi; én 1 cycle flap/glide/bank. Render transparent trên nền đỏ Hero và neutral background, nhiều góc/pose, so sánh silhouette/texture. Không thay UI production cho tới khi proof đạt.
+- Deliver: contact sheet, clip/frames đầu–giữa–cuối, asset source/rights, rig or atlas metadata, measured size, browser proof nếu dùng runtime. Hai đường độc lập: asset production (Blender/approved external high-quality asset) và web playback. Procedural code chỉ cho path/rig/FX, không dựng thân ellipse hoặc chim polygon. Skill build-rigged-game-assets/animate-procedural-birds chỉ dùng cho kỹ thuật phù hợp, không dùng asset demo thấp cấp.
+- Nếu proof xấu: FAIL, quay lại art/model/texture, không thêm FX che. Nếu tool thiếu: BLOCKED, nêu cụ thể asset cần (full-body rigged dragon, feather rig phoenix, photoreal swallow atlas), có thể hoàn thiện môi trường và parallax riêng. Không tự download asset thương mại hoặc gọi dịch vụ tạo model trả phí. Ghi kỹ thuật pass và owner visual approval riêng; nếu chưa có approval, AWAITING_VISUAL_APPROVAL như ghi chú, không tự claim user accepted.

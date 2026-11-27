@@ -1,4 +1,4 @@
-# LX-V2 — Verification and consolidation / 2.0.0
+# LX-V2 — Verification and consolidation / 2.1.0
 
 ## §08 LX-V2-08 — Release candidate quality gate
 Run actual package scripts (README), record exact commands/exit code. Use browser testing skill and available browser tooling. If no Playwright dependency, use existing tool or approved temporary dev setup; do not pretend it is installed. No real purchase/order or deployment. Test desktop 1920×1080,1440×900,1366×768,1280×720; tablet 1024×768,768×1024; mobile 430×932,390×844,360×800. Chrome/Edge plus Firefox/Safari/mobile if available; label untested environments NOT_VERIFIED. No forced all-browser claims.
@@ -20,3 +20,8 @@ Remove obsolete V1 ellipse/primitive and other dead renderer code/assets only af
  
 ## Final report
 ID/version, base/head SHA, skills & tools, file changes, assets & rights, animation clips, before/after screenshots, video/frame evidence, performance conditions, test matrix actual pass/fail/not verified, blocker, remaining risks, next action. Update STATUS. Do not mark incomplete asset or motion as done. 
+
+## Bổ sung v2.1.0 — đối chiếu báo cáo CESP
+- Report CESP-01: static 100, 9 manual activated, 5/6 smoke PASS nhưng là blueprint/routing, Blender blocked. Report build/QA V1: Chromium 1440×900,1280×720,768×1024,390×844; không xác minh FPS, Lighthouse, Firefox/Safari, viewport khác. Dùng làm reported baseline, không thay kiểm thử mới. Screenshot V1 của owner vẫn bị từ chối về mỹ thuật dù chức năng pass.
+- Separate checks: skill recognition/manual read; runtime dependency actual; tool execution probe; visual asset proof; web integration; browser tests; measured performance; owner visual approval. Không gộp thành PASS duy nhất. Nếu browser subagent giới hạn evaluate, dùng DevTools/performance instrumentation dev-only hoặc công cụ khác đã được phép; nếu không đo được, NOT_VERIFIED.
+- License/provenance review của asset production và third-party notices là release gate. Không mở rộng publish nếu chưa xác minh quyền. Không đưa demos/skill assets/staging vào dist; kiểm production manifest và build output. 

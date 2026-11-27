@@ -1,4 +1,4 @@
-# LX-V2 — Interactive commerce & scene tooling / 2.0.0
+# LX-V2 — Interactive commerce & scene tooling / 2.1.0
 
 ## §06 LX-V2-06 — Product interactions
 - Giữ InteractiveGiftShowcase, GiftUnboxingStateMachine, GiftBox3DCanvas và các hook/service hiện có. Audit ảnh đóng/mở, GLB mechanism, catalog data; không tự tạo item/price/origin, không thay ảnh minh họa thành tuyên bố ảnh thật. 
@@ -17,3 +17,7 @@ Gate 06: test hover enter/leave nhanh, dwell, click lock, focus, keyboard, mobil
 - Tối ưu asset: phân biệt critical (HTML/ảnh hộp LCP, poster) và deferred creature assets, preloadDecorativeAssets audit, lazy load theo viewport, nén WebP/AVIF/KTX2/GLB nếu phù hợp; tránh eager load tất cả. Hashed URLs đúng immutable cache. Tổng trang trí mục tiêu initial <=1.5MB nếu khả thi; budget riêng deferred theo baseline và trải nghiệm. Không hy sinh art direction; ADR nếu cần vượt budget. Đo bundle trước/sau, draw calls, GPU memory ước tính nếu có, frame time và long tasks. 
 - Accessibility: toggle hiệu ứng có label, focus, contrast, pointer-safe, mobile touch targets >=44px, không autoplay sound, không flash. Content visible nếu renderer lỗi. 
 Gate 07: editor dev hoạt động và absent production, config round-trip, profile desktop/mobile, test memory qua nhiều remount, hidden/out-of-view pause, context error/reduced motion; không tự đánh giá PASS khi chưa đo.
+
+## Bổ sung v2.1.0 — runtime & tooling
+- Ưu tiên threejs-product-viewer / painted-product-showcase / reveal-hover-effect cho §06; không copy demo data. Report V1 đã có hover, 3D, Escape, 4 editions, validate form; đó là regression baseline, không làm lại luồng commerce. Verify mock/sandbox trước thao tác form, không gửi đơn thật hoặc giả SKU.
+- §07: threejs-performance / optimize-web-animations / optimize-3d-assets. Nếu cần glTF CLI, pin version, audit script/install, chạy staging, không npx unpinned tự động. Không bắt buộc R3F, GSAP, MCP, NumPy hoặc OpenCV cho dev editor. Editor optional advanced controls nếu core đạt. Không mở public admin/debug route. 
