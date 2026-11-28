@@ -1,0 +1,228 @@
+{
+  "timestamp": "2026-11-28T10:01:00.720Z",
+  "environment": {
+    "browser": "chrome.exe",
+    "webglBackend": "ANGLE SwiftShader (CPU Software Rasterizer — NOT hardware GPU!)",
+    "isSoftwareRendererDetected": true
+  },
+  "initialHeroAudit": {
+    "quality": "static",
+    "enabled": false,
+    "isSoftwareRenderer": true,
+    "canvasCount": 3,
+    "initialGlbPreloadCount": 0,
+    "initialGlbPreloadUrls": []
+  },
+  "lightingVerification": {
+    "previousIdenticalBlobRootCause": "HANDOFF-04 Stage B (cd2ab56) called window.__LX_ENGINE__?.updateConfig?.(...) BEFORE Stage C (04c027d) added updateConfig to __LX_ENGINE__, making the toggle a silent no-op during Stage B capture.",
+    "currentHeadVerification": {
+      "onSha256": "21441a8e169b88f1a132d8374caaa8d3cff4c6731186e2b2052c5999ded8322e",
+      "offSha256": "40b4d05e8f4203602ef8f430b32545ea9ae423e738777b5076c3f68dd1a5c5fa",
+      "restoredSha256": "8ad08a33d327c5ccaa369e87306aae02c866378be86e310ce23ac7e9f36eb71e",
+      "distinctOnOffHash": true,
+      "exactRestoreMatch": false,
+      "domOn": {
+        "lightingEnabled": true,
+        "quality": "high",
+        "cycleTime": 15,
+        "leftSpillOpacity": "0.261",
+        "rightSpillOpacity": "0.251",
+        "renderStats": {
+          "drawCalls": 27,
+          "triangles": 6554,
+          "geometries": 27,
+          "textures": 21,
+          "cameraPreset": "default",
+          "wireframe": false,
+          "landscapeReady": true,
+          "dragonReady": true,
+          "phoenixReady": true,
+          "goatReady": true,
+          "entranceState": "AMBIENT",
+          "entranceActiveSec": 8,
+          "entrancePlayCount": 1
+        }
+      },
+      "domOff": {
+        "lightingEnabled": false,
+        "quality": "high",
+        "cycleTime": 15,
+        "leftSpillOpacity": "0",
+        "rightSpillOpacity": "0",
+        "renderStats": {
+          "drawCalls": 26,
+          "triangles": 6552,
+          "geometries": 27,
+          "textures": 21,
+          "cameraPreset": "default",
+          "wireframe": false,
+          "landscapeReady": true,
+          "dragonReady": true,
+          "phoenixReady": true,
+          "goatReady": true,
+          "entranceState": "AMBIENT",
+          "entranceActiveSec": 8,
+          "entrancePlayCount": 1
+        }
+      },
+      "pixelMetrics": {
+        "fullFrame": {
+          "changedPixels": 215339,
+          "changedPct": 16.62,
+          "meanAbsRgb": 1.002,
+          "rmse": 4.027,
+          "maxChannelDelta": 87,
+          "meanLumaShiftOnMinusOff": 1.137
+        },
+        "leftLanternSpillAndPeach": {
+          "changedPixels": 51697,
+          "changedPct": 54.3,
+          "meanAbsRgb": 5.096,
+          "rmse": 10.721,
+          "maxChannelDelta": 87,
+          "meanLumaShiftOnMinusOff": 5.926
+        },
+        "valleySkyRaysAndCreatures": {
+          "changedPixels": 75424,
+          "changedPct": 26.82,
+          "meanAbsRgb": 0.94,
+          "rmse": 2.248,
+          "maxChannelDelta": 23,
+          "meanLumaShiftOnMinusOff": 1.076
+        },
+        "dinhLangWarmWindows": {
+          "changedPixels": 34652,
+          "changedPct": 45.84,
+          "meanAbsRgb": 2.486,
+          "rmse": 5.932,
+          "maxChannelDelta": 47,
+          "meanLumaShiftOnMinusOff": 2.908
+        },
+        "rightLanternSpillAndApricot": {
+          "changedPixels": 50788,
+          "changedPct": 53.35,
+          "meanAbsRgb": 3.571,
+          "rmse": 7.815,
+          "maxChannelDelta": 82,
+          "meanLumaShiftOnMinusOff": 3.816
+        }
+      },
+      "evidenceBoard": "docs/evidence/loc-xuan-v2/LX-V2-HANDOFF-05-AUDIT/sheet-lighting-on-off-verified.webp",
+      "evidenceBoardBytes": 251568
+    }
+  },
+  "heroOpenAudit": {
+    "stageRect": null,
+    "trayRect": null,
+    "trayCoversStagePct": 0
+  },
+  "benchmarksBaselineSeparate": {
+    "note": "Measured separately >=20s each under headless Chrome SwiftShader (software rasterizer). Static 60 FPS on fallback is NEVER conflated with animated WebGL FPS.",
+    "defaultHero": {
+      "mode": "static",
+      "durationMs": 20503,
+      "samples": 830,
+      "avgMs": 24.7,
+      "p95Ms": 16.7,
+      "p99Ms": 66.6,
+      "maxMs": 4064.6,
+      "effectiveFps": 40.48,
+      "activeCanvases": 2,
+      "webglCanvases": 1
+    },
+    "activeProduct3DViewer": {
+      "mode": "Chapter 04 GiftBox3DCanvas GLB + Hero WebGL High",
+      "glbRequestsObserved": [
+        "http://127.0.0.1:59907/assets/gift-box-son-son-Ciuk-QKD.glb"
+      ],
+      "durationMs": 21920,
+      "samples": 16,
+      "avgMs": 1370,
+      "p95Ms": 1699.2,
+      "p99Ms": 1699.2,
+      "maxMs": 1699.2,
+      "effectiveFps": 0.73,
+      "activeCanvases": 3,
+      "webglCanvases": 2
+    }
+  },
+  "assetInventory": [
+    {
+      "path": "asset/seasonal/spring-2027/product/edition-son-son.webp",
+      "bytes": 78510,
+      "sha256": "fe002cd8bf7ec2841c3cf15b69c2904906495d65fe0b52c824ab72708dae4573"
+    },
+    {
+      "path": "asset/seasonal/spring-2027/product/edition-ngoc-bich.webp",
+      "bytes": 91990,
+      "sha256": "83054ca1f759ad2b1834226e6094f2ef22259f0225003d42efdbd41c8fc7f547"
+    },
+    {
+      "path": "asset/seasonal/spring-2027/product/edition-hoang-kim.webp",
+      "bytes": 104608,
+      "sha256": "2df72ce3b64505022c9583f56ace19cf7599c4ef68f73cbb3f3859a42bb42681"
+    },
+    {
+      "path": "asset/seasonal/spring-2027/product/edition-tram-huong.webp",
+      "bytes": 88102,
+      "sha256": "699b115ba2cdd5ff2f9b598f41b58494324aeba48d1a7161f8271f5702e5e2e0"
+    },
+    {
+      "path": "asset/seasonal/spring-2027/product/opened-son-son.webp",
+      "bytes": 50256,
+      "sha256": "0596aac85c45cd85cc0309de8f8cd398135e1f6aefe63025d9cc46e2b0b03e49"
+    },
+    {
+      "path": "asset/seasonal/spring-2027/product/opened-ngoc-bich.webp",
+      "bytes": 47490,
+      "sha256": "6082e2f3a2d3c95cdea879bc10e731a911ce9392c3a5dff7700785e02225a351"
+    },
+    {
+      "path": "asset/seasonal/spring-2027/product/opened-hoang-kim.webp",
+      "bytes": 49070,
+      "sha256": "65e2cc98fdbf41e83801a6e7789ff418b78a063100d8651013f27501bfc789f4"
+    },
+    {
+      "path": "asset/seasonal/spring-2027/product/opened-tram-huong.webp",
+      "bytes": 43976,
+      "sha256": "cce65d1b0f9799c3793eec398201878268174cdd3d2ce5eac378b8a0c57ed2a2"
+    },
+    {
+      "path": "asset/models/gift-box-son-son.glb",
+      "bytes": 1224036,
+      "sha256": "9a16e8d7096f8a8eeff3aab106896abbc9f878efb6b325dfde7f4ee9d4d4a82e"
+    },
+    {
+      "path": "asset/models/gift-box-ngoc-bich.glb",
+      "bytes": 1235832,
+      "sha256": "288b1106480af3a6237bc659692ab21cc97f58a5f13ed884869382f414660a4e"
+    },
+    {
+      "path": "asset/models/gift-box-hoang-kim.glb",
+      "bytes": 1307784,
+      "sha256": "0aa8cb1ce265d72f2f46262abf8b82d5c34e3ffe40f51101b0d55ea0f6b18707"
+    },
+    {
+      "path": "asset/models/gift-box-tram-huong.glb",
+      "bytes": 1269680,
+      "sha256": "d9e7826c3b6278b9b356229fb62c4bd4752704768bf239814be2c20673304b97"
+    }
+  ],
+  "auditBoardBytes": 194158,
+  "highStats": {
+    "drawCalls": 27,
+    "triangles": 6554,
+    "geometries": 27,
+    "textures": 21,
+    "cameraPreset": "default",
+    "wireframe": false,
+    "landscapeReady": true,
+    "dragonReady": true,
+    "phoenixReady": true,
+    "goatReady": true,
+    "entranceState": "AMBIENT",
+    "entranceActiveSec": 8,
+    "entrancePlayCount": 1
+  },
+  "errors": []
+}
