@@ -1,0 +1,62 @@
+{
+  "status": "STAGE_D_PERF_PASS",
+  "timestamp": "2026-11-28T11:13:55.563Z",
+  "environmentNote": "Headless Chrome with ANGLE SwiftShader CPU software rasterizer (NOT hardware GPU). Static fallback 60 FPS is reported separately from active WebGL FPS and never conflated; hardware GPU FPS remains NOT_VERIFIED.",
+  "initialHygiene": {
+    "initialGlbs": [],
+    "initialStrips": [],
+    "leakedLetterAssets": [],
+    "obsoleteCreatureGlbs": [],
+    "engineQuality": "static",
+    "isSoftwareRenderer": true,
+    "initialGlbCount": 0,
+    "initialStripCount": 0,
+    "glbsBeforeProduct3DCount": 0
+  },
+  "benchmarksSeparate20s": {
+    "heroDefaultSoftwareSafeStatic": {
+      "durationMs": 20203,
+      "samples": 1014,
+      "avgMs": 19.92,
+      "p50Ms": 16.7,
+      "p95Ms": 16.7,
+      "p99Ms": 16.8,
+      "maxMs": 1882.3,
+      "effectiveFps": 50.19,
+      "activeCanvases": 1,
+      "productWebGLCanvases": 0
+    },
+    "heroWebGLHighSingleContext": {
+      "durationMs": 20697,
+      "samples": 38,
+      "avgMs": 544.66,
+      "p50Ms": 533.1,
+      "p95Ms": 599.7,
+      "p99Ms": 707,
+      "maxMs": 707,
+      "effectiveFps": 1.84,
+      "activeCanvases": 2,
+      "productWebGLCanvases": 0
+    },
+    "activeProduct3DViewerCh04": {
+      "ready": true,
+      "timeToInteractiveMs": 10322,
+      "glbLoadedUrls": [
+        "http://127.0.0.1:52061/assets/gift-box-son-son-CLztKWPz.glb"
+      ],
+      "disposedCleanlyAfterToggleOff": true,
+      "durationMs": 20718,
+      "samples": 19,
+      "avgMs": 1090.42,
+      "p50Ms": 1032.8,
+      "p95Ms": 2377,
+      "p99Ms": 2377,
+      "maxMs": 2377,
+      "effectiveFps": 0.92,
+      "activeCanvases": 3,
+      "productWebGLCanvases": 1
+    }
+  },
+  "errors": [],
+  "failedRequests": []
+}

@@ -1,0 +1,75 @@
+{
+  "status": "STAGE_D_PROD_PASS",
+  "timestamp": "2026-11-28T11:18:18.486Z",
+  "prodHygiene": {
+    "hasHeroDebug": false,
+    "hasEngineDebug": false,
+    "hasUnboxDebug": false,
+    "oldFormsInDatQua": 0,
+    "initialProductWebGL": 0
+  },
+  "prodInitialNetwork": {
+    "initialGlbCount": 0,
+    "leakedLetterAssetsCount": 0,
+    "obsoleteCreatureGlbsCount": 0
+  },
+  "ctaRoutes": [
+    {
+      "label": "1. Desktop Navbar CTA",
+      "clicked": true,
+      "opened": true,
+      "closed": true
+    },
+    {
+      "label": "2. Hero Personal CTA",
+      "clicked": true,
+      "opened": true,
+      "closed": true
+    },
+    {
+      "label": "3. Hero Corporate CTA",
+      "clicked": true,
+      "opened": true,
+      "closed": true
+    },
+    {
+      "label": "4. Hero Opened Tray CTA",
+      "clicked": true,
+      "opened": true,
+      "closed": true
+    },
+    {
+      "label": "5. Chapter 03 Collection CTA",
+      "clicked": true,
+      "opened": true,
+      "closed": true
+    },
+    {
+      "label": "6. Chapter 04 Unboxing CTA",
+      "clicked": true,
+      "opened": true,
+      "closed": true
+    },
+    {
+      "label": "7. Chapter 07 Closing CTA",
+      "clicked": true,
+      "opened": true,
+      "closed": true
+    },
+    {
+      "label": "8. Mobile 390x844 Navbar CTA",
+      "clicked": true,
+      "opened": true,
+      "closed": true
+    }
+  ],
+  "boxRemainsOpenAfterDialogEsc": true,
+  "all4PricesOk": true,
+  "quotaAlertVisible": true,
+  "receiptVisible": true,
+  "truthfulDemoReceipt": true,
+  "mobileOverflowX": 0,
+  "boardKB": 131,
+  "errors": [],
+  "failedRequests": []
+}
