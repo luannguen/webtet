@@ -373,6 +373,22 @@ export const OrderLetterDialog: React.FC<OrderLetterDialogProps> = ({
                 />
 
                 <header className="lx-letter-header">
+                  {/* Concept 15 subtle sepia mountain ink-wash silhouette behind calligraphy header */}
+                  <svg
+                    viewBox="0 0 420 96"
+                    className="lx-header-mountain-wash"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M8 86 Q68 38 118 58 Q166 20 218 44 Q266 14 316 48 Q364 26 412 86 Z"
+                      fill="rgba(162, 114, 58, 0.14)"
+                    />
+                    <path
+                      d="M36 86 Q102 52 158 68 Q210 38 264 62 Q324 38 386 86 Z"
+                      fill="rgba(139, 76, 36, 0.11)"
+                    />
+                  </svg>
                   <div className="lx-letter-title-wrap">
                     <h2 id="lx-letter-heading" className={titleArtFailed ? 'lx-letter-title' : 'sr-only'}>
                       Thư gửi Lộc Xuân

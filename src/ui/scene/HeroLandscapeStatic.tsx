@@ -66,20 +66,20 @@ export const HeroLandscapeStatic: React.FC<HeroLandscapeStaticProps> = React.mem
           decoding="sync"
         />
 
-        {/* 4. Winding Dawn River Water Plane spanning continuously to right bank */}
+        {/* 4. Winding Dawn River Water Plane with feathered right-bank integration */}
         <div
-          className="absolute left-[28%] right-0 top-[46%] h-[42%] overflow-hidden"
+          className="absolute left-[26%] right-0 top-[46%] h-[42%] overflow-hidden"
           style={{
             WebkitMaskImage:
-              'linear-gradient(90deg, transparent 0%, black 18%, black 100%)',
+              'linear-gradient(90deg, transparent 0%, black 16%, black 80%, rgba(0, 0, 0, 0.35) 94%, transparent 100%)',
             maskImage:
-              'linear-gradient(90deg, transparent 0%, black 18%, black 100%)',
+              'linear-gradient(90deg, transparent 0%, black 16%, black 80%, rgba(0, 0, 0, 0.35) 94%, transparent 100%)',
           }}
         >
           <img
             src={LANDSCAPE_ASSETS.waterReflectionSample}
             alt=""
-            className="h-full w-full object-cover opacity-92"
+            className="h-full w-full object-cover opacity-88"
             draggable={false}
             decoding="sync"
           />

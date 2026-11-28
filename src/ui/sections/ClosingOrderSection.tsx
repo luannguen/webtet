@@ -42,7 +42,7 @@ export const ClosingOrderSection: React.FC<ClosingOrderSectionProps> = ({
   return (
     <section
       id="dat-qua"
-      className="relative overflow-hidden bg-[#220305] pb-20 pt-20 sm:pb-28 sm:pt-28"
+      className="lx-section-seam relative overflow-hidden bg-[#220305] pb-20 pt-20 sm:pb-28 sm:pt-28"
       aria-labelledby="heading-dat-qua"
     >
       {/* Subtle Bottom Landscape Silhouette */}
@@ -51,12 +51,12 @@ export const ClosingOrderSection: React.FC<ClosingOrderSectionProps> = ({
         alt=""
         aria-hidden="true"
         loading="lazy"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-56 w-full object-cover object-bottom opacity-45"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-56 w-full object-cover object-bottom opacity-40"
       />
 
       <div className="relative z-10 mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
         <div className="mx-auto max-w-2xl text-center" data-reveal="fade-up">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E9B84D]">
+          <p className="lx-chapter-eyebrow text-[#E9B84D]">
             Chương 07 · Trao Lộc Xuân Đinh Mùi 2027
           </p>
           <h2
@@ -136,12 +136,18 @@ export const ClosingOrderSection: React.FC<ClosingOrderSectionProps> = ({
           </div>
 
           {/* Right: Order Letter Invitation + CTA Buttons + Local Demo Receipts */}
-          <div className="mat-lacquer-surface flex flex-col justify-between rounded-3xl p-6 sm:p-9 lg:col-span-7">
+          <div className="mat-lacquer-surface relative flex flex-col justify-between overflow-hidden rounded-3xl p-6 ring-1 ring-inset ring-[#E9B84D]/18 sm:p-9 lg:col-span-7">
             <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#E9B84D]/45 bg-[#3B0609]/85 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FFE4A0]">
-                <HeritageIcon.UnboxSparkle size={14} />
+              {/* Warm Dó-Paper & Wax-Seal Invitation Ribbon (lightweight CSS/SVG — zero eager letter chunk imports!) */}
+              <div className="inline-flex items-center gap-2.5 rounded-full border border-[#B8893B]/65 bg-[#F7E8CC] py-1 pl-2 pr-3.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#6B1216] shadow-sm">
+                <span
+                  aria-hidden="true"
+                  className="flex h-5 w-5 items-center justify-center rounded-full bg-gradient-to-b from-[#B7242A] to-[#6E0C10] text-[10px] font-bold text-[#FFE4A0] shadow-inner"
+                >
+                  ✦
+                </span>
                 <span>Thư gửi Lộc Xuân · Thiệp giấy dó tương tác</span>
-              </span>
+              </div>
 
               <h3
                 className="mt-4 text-2xl font-semibold leading-snug text-[#FFF1D6] sm:text-3xl"
@@ -149,24 +155,24 @@ export const ClosingOrderSection: React.FC<ClosingOrderSectionProps> = ({
               >
                 Gói trọn lời chúc đầu năm trên trang thư giấy dó
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[#FFF1D6]/82">
+              <p className="mt-3 text-sm leading-relaxed text-[#FFF1D6]/85">
                 Mọi thao tác chọn hộp quà, số lượng, ưu đãi và lời chúc đều thực hiện trực tiếp trong hộp thư tương tác ngay tại vị trí bạn đang xem — không làm mất nhịp khám phá trang.
               </p>
 
               {/* Current Draft / Pricing Preview */}
-              <div className="mt-6 grid grid-cols-1 gap-3 rounded-2xl border border-[#E9B84D]/25 bg-[#240305]/85 p-4 text-sm sm:grid-cols-3">
+              <div className="mt-6 grid grid-cols-1 gap-3 rounded-2xl border border-[#E9B84D]/28 bg-[#240305]/88 p-4 text-sm sm:grid-cols-3">
                 <div>
-                  <p className="text-xs text-[#FFF1D6]/65">Phiên bản đang chọn</p>
+                  <p className="text-xs text-[#FFF1D6]/68">Phiên bản đang chọn</p>
                   <p className="mt-0.5 font-semibold text-[#FFE4A0]">{activeEdition.name}</p>
                 </div>
                 <div>
-                  <p className="text-xs text-[#FFF1D6]/65">Tạm tính hiện tại</p>
+                  <p className="text-xs text-[#FFF1D6]/68">Tạm tính hiện tại</p>
                   <p className="mt-0.5 font-semibold text-[#FFF1D6]">
                     {quantity} hộp · {pricingSummary.finalTotalFormatted}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-[#FFF1D6]/65">Ưu đãi áp dụng</p>
+                  <p className="text-xs text-[#FFF1D6]/68">Ưu đãi áp dụng</p>
                   <p className="mt-0.5 font-semibold text-[#7BC9B8]">
                     {pricingSummary.discountPercent > 0
                       ? `Giảm ${pricingSummary.discountPercent}%`
@@ -175,13 +181,13 @@ export const ClosingOrderSection: React.FC<ClosingOrderSectionProps> = ({
                 </div>
               </div>
 
-              {/* Invitation CTAs opening the single OrderLetterDialog */}
+              {/* Invitation CTAs opening the single OrderLetterDialog — Clear Primary / Secondary Hierarchy */}
               <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <button
                   type="button"
                   onClick={() => onOpenPersonalLetter(activeEdition.id)}
                   data-closing-order-personal="true"
-                  className="lx-cta-primary mat-imperial-gold inline-flex min-h-[50px] flex-1 items-center justify-center gap-2 rounded-xl px-6 py-3 text-xs font-bold uppercase tracking-[0.12em] text-[#350507] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFE4A0]"
+                  className="lx-cta-primary mat-imperial-gold inline-flex min-h-[50px] flex-1 items-center justify-center gap-2 rounded-full px-6 py-3 text-xs font-bold uppercase tracking-[0.12em] text-[#350507] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFE4A0]"
                 >
                   <HeritageIcon.ShoppingBag size={16} />
                   <span>Viết thư đặt quà cá nhân</span>
@@ -190,7 +196,7 @@ export const ClosingOrderSection: React.FC<ClosingOrderSectionProps> = ({
                   type="button"
                   onClick={() => onOpenCorporateLetter(activeEdition.id)}
                   data-closing-order-corporate="true"
-                  className="inline-flex min-h-[50px] flex-1 items-center justify-center gap-2 rounded-xl border border-[#E9B84D]/55 bg-[#46070B]/80 px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#FFF1D6] transition hover:border-[#FFE4A0] hover:bg-[#6B0C11] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFE4A0]"
+                  className="lx-btn-secondary inline-flex min-h-[50px] flex-1 items-center justify-center gap-2 rounded-full px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFE4A0]"
                 >
                   <HeritageIcon.CorporateBriefcase size={16} className="text-[#E9B84D]" />
                   <span>Viết thư quà doanh nghiệp</span>
@@ -231,7 +237,8 @@ export const ClosingOrderSection: React.FC<ClosingOrderSectionProps> = ({
         </div>
 
         {/* Footer */}
-        <footer className="mt-16 border-t border-[#E9B84D]/22 pt-8 text-center text-xs text-[#FFF1D6]/65 sm:flex sm:items-center sm:justify-between sm:text-left">
+        <div className="mat-gold-hairline mt-16 opacity-65" />
+        <footer className="pt-8 text-center text-xs text-[#FFF1D6]/70 sm:flex sm:items-center sm:justify-between sm:text-left">
           <div className="flex items-center justify-center gap-2.5 sm:justify-start">
             <HeritageIcon.Monogram size={28} className="text-[#E9B84D]" />
             <span className="font-semibold text-[#FFE4A0]">Lộc Xuân · Xuân Đinh Mùi 2027</span>

@@ -20,7 +20,7 @@ export const HeritageStorySection: React.FC = () => {
   return (
     <section
       id="y-nghia"
-      className="relative overflow-hidden bg-[#2B0406] py-20 sm:py-28"
+      className="lx-section-seam relative overflow-hidden bg-[#2B0406] py-20 sm:py-28"
       aria-labelledby="heading-y-nghia"
     >
       {/* Subtle Đông Sơn SVG Line-Draw Arc Backdrop */}
@@ -71,7 +71,7 @@ export const HeritageStorySection: React.FC = () => {
       <div className="relative z-10 mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7" data-reveal="fade-up">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E9B84D]">
+            <p className="lx-chapter-eyebrow text-[#E9B84D]">
               Chương 02 · Hồn Việt Trong Từng Nếp Quà
             </p>
             <h2
@@ -83,7 +83,7 @@ export const HeritageStorySection: React.FC = () => {
             </h2>
           </div>
           <div className="lg:col-span-5" data-reveal="fade-up" data-reveal-delay="100">
-            <p className="text-sm leading-[1.75] text-[#FFF1D6]/82 sm:text-base">
+            <p className="text-sm leading-[1.78] text-[#FFF1D6]/85 sm:text-base">
               Mỗi hộp quà Lộc Xuân 2027 được hoàn thiện từ bàn tay nghệ nhân làng nghề: khung mây tre đan chắc chắn, phủ sơn son thẫm, điểm xuyết quai đồng cổ và nơ lụa thêu gấm. Hộp mở ra là đặc sản ba miền, khép lại vẫn là chiếc rương kỷ vật giữ trên bàn trà gia đình.
             </p>
           </div>
@@ -95,14 +95,22 @@ export const HeritageStorySection: React.FC = () => {
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURED_MATERIALS.map((item, idx) => {
             const mat = HERITAGE_MATERIALS[item.id];
+            const indexLabel = String(idx + 1).padStart(2, '0');
             return (
               <article
                 key={item.id}
                 data-reveal="fade-up"
-                data-reveal-delay={String(idx * 70)}
-                className="mat-lacquer-surface group flex items-start gap-4 rounded-2xl p-5 transition-transform duration-300 hover:-translate-y-1"
+                data-reveal-delay={String(idx * 65)}
+                className="mat-lacquer-surface group relative flex items-start gap-4 rounded-2xl p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#E9B84D]/55"
               >
-                <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-[#E9B84D]/45 shadow-inner">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-4 top-3.5 text-[11px] font-semibold tracking-[0.16em] text-[#E9B84D]/45"
+                  style={{ fontFamily: 'var(--lx-font-display)' }}
+                >
+                  {indexLabel}
+                </span>
+                <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-[#E9B84D]/55 shadow-inner ring-1 ring-[#FFE4A0]/20 ring-offset-2 ring-offset-[#2B0406]">
                   <img
                     src={mat.albedo}
                     alt={`Chất liệu ${mat.labelVi}`}
@@ -110,14 +118,14 @@ export const HeritageStorySection: React.FC = () => {
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
                   />
                 </div>
-                <div className="min-w-0">
+                <div className="min-w-0 pr-5">
                   <h3
                     className="text-base font-semibold text-[#FFE4A0]"
                     style={{ fontFamily: 'var(--lx-font-display)' }}
                   >
                     {mat.labelVi}
                   </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#FFF1D6]/80 sm:text-sm">
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#FFF1D6]/82 sm:text-sm">
                     {item.craftNote}
                   </p>
                 </div>
@@ -126,36 +134,47 @@ export const HeritageStorySection: React.FC = () => {
           })}
         </div>
 
-        {/* Craft Promise Row */}
+        {/* Craft Promise Imperial Crest Band */}
         <div
-          className="mt-12 grid grid-cols-1 gap-6 rounded-2xl border border-[#E9B84D]/25 bg-[#3B0609]/80 p-6 sm:grid-cols-3 sm:p-8"
+          className="mat-lacquer-surface mt-12 rounded-3xl p-6 sm:p-8"
           data-reveal="scale-reveal"
         >
-          <div className="flex items-start gap-3">
-            <HeritageIcon.CheckSeal size={22} className="mt-0.5 shrink-0 text-[#E9B84D]" />
-            <div>
-              <h3 className="text-sm font-semibold text-[#FFF1D6]">Tái sử dụng làm hộp kỷ vật</h3>
-              <p className="mt-1 text-xs leading-relaxed text-[#FFF1D6]/75">
-                Khung mây tre và bản lề đồng chắc chắn, dùng lưu giữ trà, trang sức hoặc mứt Tết sau kỳ lễ.
-              </p>
-            </div>
+          <div className="mb-6 flex items-center justify-center gap-3">
+            <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#E9B84D]/40" aria-hidden="true" />
+            <HeritageIcon.LotusDivider size={20} className="shrink-0 text-[#E9B84D]" />
+            <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#FFE4A0]/85">
+              Cam kết thủ công Lộc Xuân
+            </span>
+            <HeritageIcon.LotusDivider size={20} className="shrink-0 text-[#E9B84D]" />
+            <span className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#E9B84D]/40" aria-hidden="true" />
           </div>
-          <div className="flex items-start gap-3">
-            <HeritageIcon.CheckSeal size={22} className="mt-0.5 shrink-0 text-[#E9B84D]" />
-            <div>
-              <h3 className="text-sm font-semibold text-[#FFF1D6]">Đặc sản rõ vùng nguyên liệu</h3>
-              <p className="mt-1 text-xs leading-relaxed text-[#FFF1D6]/75">
-                Tuyển chọn trực tiếp từ 12 vùng sản vật Bắc Trung Nam, đóng gói mới cho mùa Tết Đinh Mùi.
-              </p>
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-[#E9B84D]/22">
+            <div className="flex items-start gap-3 sm:pr-6">
+              <HeritageIcon.CheckSeal size={22} className="mt-0.5 shrink-0 text-[#E9B84D]" />
+              <div>
+                <h3 className="text-sm font-semibold text-[#FFF1D6]">Tái sử dụng làm hộp kỷ vật</h3>
+                <p className="mt-1 text-xs leading-relaxed text-[#FFF1D6]/78">
+                  Khung mây tre và bản lề đồng chắc chắn, dùng lưu giữ trà, trang sức hoặc mứt Tết sau kỳ lễ.
+                </p>
+              </div>
             </div>
-          </div>
-          <div className="flex items-start gap-3">
-            <HeritageIcon.CheckSeal size={22} className="mt-0.5 shrink-0 text-[#E9B84D]" />
-            <div>
-              <h3 className="text-sm font-semibold text-[#FFF1D6]">Khắc triện doanh nghiệp tinh tế</h3>
-              <p className="mt-1 text-xs leading-relaxed text-[#FFF1D6]/75">
-                Hỗ trợ ép kim dấu ấn thương hiệu trên thiệp giấy dó và nơ lụa cho đơn từ 10 hộp.
-              </p>
+            <div className="flex items-start gap-3 sm:px-6">
+              <HeritageIcon.CheckSeal size={22} className="mt-0.5 shrink-0 text-[#E9B84D]" />
+              <div>
+                <h3 className="text-sm font-semibold text-[#FFF1D6]">Đặc sản rõ vùng nguyên liệu</h3>
+                <p className="mt-1 text-xs leading-relaxed text-[#FFF1D6]/78">
+                  Tuyển chọn trực tiếp từ 12 vùng sản vật Bắc Trung Nam, đóng gói mới cho mùa Tết Đinh Mùi.
+                </p>
+              </div>
+            </div>
+            <div className="flex items-start gap-3 sm:pl-6">
+              <HeritageIcon.CheckSeal size={22} className="mt-0.5 shrink-0 text-[#E9B84D]" />
+              <div>
+                <h3 className="text-sm font-semibold text-[#FFF1D6]">Khắc triện doanh nghiệp tinh tế</h3>
+                <p className="mt-1 text-xs leading-relaxed text-[#FFF1D6]/78">
+                  Hỗ trợ ép kim dấu ấn thương hiệu trên thiệp giấy dó và nơ lụa cho đơn từ 10 hộp.
+                </p>
+              </div>
             </div>
           </div>
         </div>

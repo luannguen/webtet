@@ -18,6 +18,13 @@ const NAV_ITEMS = [
   { href: '#phong-tuc', label: 'Phong tục' },
 ] as const;
 
+const QUALITY_LABELS_VI: Record<QualityLevel, string> = {
+  high: 'Cao',
+  balanced: 'Cân bằng',
+  low: 'Nhẹ',
+  static: 'Tĩnh',
+};
+
 export const HeritageNavbar: React.FC<HeritageNavbarProps> = ({
   isMotionActive,
   quality,
@@ -51,7 +58,10 @@ export const HeritageNavbar: React.FC<HeritageNavbarProps> = ({
   useEffect(() => {
     if (!mobileOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMobileOpen(false);
+      if (e.key !== 'Escape') return;
+      // Topmost modal precedence: never close nav drawer simultaneously while OrderLetterDialog is open
+      if (document.querySelector('dialog[open]')) return;
+      setMobileOpen(false);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -61,8 +71,8 @@ export const HeritageNavbar: React.FC<HeritageNavbarProps> = ({
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'border-b border-[#E9B84D]/30 bg-[#3B0609]/95 shadow-[0_12px_32px_rgba(16,2,3,0.65)] backdrop-blur-md'
-          : 'bg-gradient-to-b from-[#2A0406]/85 via-[#2A0406]/35 to-transparent'
+          ? 'border-b border-[#E9B84D]/35 bg-[#2E0407]/95 shadow-[0_12px_32px_rgba(14,2,3,0.72)] backdrop-blur-md'
+          : 'bg-gradient-to-b from-[#260306]/88 via-[#260306]/40 to-transparent'
       }`}
     >
       <div className="mx-auto flex h-18 max-w-[1360px] items-center justify-between gap-2 px-3.5 sm:gap-4 sm:px-6 lg:px-10">
@@ -180,13 +190,14 @@ export const HeritageNavbar: React.FC<HeritageNavbarProps> = ({
                   key={q}
                   type="button"
                   onClick={() => onChangeQuality(q)}
-                  className={`min-h-[40px] rounded-lg border text-xs font-medium capitalize ${
+                  aria-pressed={quality === q}
+                  className={`min-h-[44px] rounded-lg border text-xs font-medium transition ${
                     quality === q
                       ? 'border-[#FFE4A0] bg-[#E9B84D] text-[#350507]'
-                      : 'border-[#E9B84D]/25 bg-[#3B0609] text-[#FFF1D6]/80'
+                      : 'border-[#E9B84D]/25 bg-[#3B0609] text-[#FFF1D6]/85 hover:border-[#E9B84D]/65'
                   }`}
                 >
-                  {q}
+                  {QUALITY_LABELS_VI[q]}
                 </button>
               ))}
             </div>

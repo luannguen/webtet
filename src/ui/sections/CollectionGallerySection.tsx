@@ -53,14 +53,14 @@ export const CollectionGallerySection: React.FC<CollectionGallerySectionProps> =
   return (
     <section
       id="bo-suu-tap"
-      className="relative overflow-hidden py-20 transition-colors duration-700 sm:py-28"
+      className="lx-section-seam relative overflow-hidden py-20 transition-colors duration-700 sm:py-28"
       style={{ background: activeEdition.themeBg }}
       aria-labelledby="heading-bo-suu-tap"
     >
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end" data-reveal="fade-up">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#FFE4A0]">
+            <p className="lx-chapter-eyebrow text-[#FFE4A0]">
               Chương 03 · Sắc Xuân Đinh Mùi 2027
             </p>
             <h2
@@ -94,13 +94,18 @@ export const CollectionGallerySection: React.FC<CollectionGallerySectionProps> =
 
         {/* Active Spotlight Stage */}
         <div
-          className="mt-10 grid grid-cols-1 items-center gap-8 rounded-3xl border p-6 sm:p-10 lg:grid-cols-12"
+          className="relative mt-10 grid grid-cols-1 items-center gap-8 rounded-3xl border p-6 shadow-[0_24px_48px_-20px_rgba(12,2,3,0.75)] sm:p-10 lg:grid-cols-12"
           style={{
             borderColor: activeEdition.themeBorder,
-            backgroundColor: 'rgba(24, 3, 5, 0.45)',
+            backgroundColor: 'rgba(24, 3, 5, 0.5)',
           }}
           data-reveal="scale-reveal"
         >
+          {/* Ornamental Heritage Corner Hairlines */}
+          <span aria-hidden="true" className="pointer-events-none absolute left-3.5 top-3.5 h-5 w-5 rounded-tl-lg border-l border-t border-[#E9B84D]/45" />
+          <span aria-hidden="true" className="pointer-events-none absolute right-3.5 top-3.5 h-5 w-5 rounded-tr-lg border-r border-t border-[#E9B84D]/45" />
+          <span aria-hidden="true" className="pointer-events-none absolute bottom-3.5 left-3.5 h-5 w-5 rounded-bl-lg border-b border-l border-[#E9B84D]/45" />
+          <span aria-hidden="true" className="pointer-events-none absolute bottom-3.5 right-3.5 h-5 w-5 rounded-br-lg border-b border-r border-[#E9B84D]/45" />
           {/* Active Box Visual — Canonical Same-Model Preview (NO silent upright-to-3D crossfade, NO hover-only swap!) */}
           <div className="relative flex flex-col items-center lg:col-span-6">
             <div className="relative flex aspect-square w-full max-w-[390px] items-center justify-center">
@@ -234,7 +239,8 @@ export const CollectionGallerySection: React.FC<CollectionGallerySectionProps> =
               <button
                 type="button"
                 onClick={() => onOrderEdition(activeEdition.id)}
-                className="lx-cta-primary mat-imperial-gold inline-flex min-h-[48px] items-center gap-2 rounded-xl px-7 py-3 text-xs font-bold uppercase tracking-[0.12em] text-[#350507]"
+                data-collection-order-cta="true"
+                className="lx-cta-primary mat-imperial-gold inline-flex min-h-[48px] items-center gap-2 rounded-full px-7 py-3 text-xs font-bold uppercase tracking-[0.12em] text-[#350507]"
               >
                 <HeritageIcon.ShoppingBag size={16} />
                 <span>Chọn Hộp Quà Này</span>
@@ -260,12 +266,12 @@ export const CollectionGallerySection: React.FC<CollectionGallerySectionProps> =
                 data-reveal-delay={String(idx * 80)}
                 className={`group flex flex-col items-start rounded-2xl border p-4 text-left transition-all duration-300 hover:-translate-y-1.5 ${
                   selected
-                    ? 'border-[#FFE4A0] bg-[#350507]/90 shadow-[0_18px_36px_rgba(14,2,3,0.65)]'
+                    ? 'border-[#FFE4A0] bg-[#350507]/92 shadow-[0_18px_36px_rgba(14,2,3,0.68)] ring-1 ring-[#FFE4A0]/40'
                     : 'border-[#E9B84D]/25 bg-[#240305]/65 hover:border-[#E9B84D]/60'
                 }`}
                 aria-pressed={selected}
               >
-                <div className="relative mb-4 aspect-[1.15/1] w-full overflow-hidden rounded-xl bg-[#1D0305]/55 p-1.5">
+                <div className="relative mb-4 aspect-[1.15/1] w-full overflow-hidden rounded-xl bg-[#1D0305]/58 p-1.5">
                   <img
                     src={cardPres.primarySrc}
                     alt={cardPres.altVi}
@@ -273,6 +279,11 @@ export const CollectionGallerySection: React.FC<CollectionGallerySectionProps> =
                     loading="lazy"
                     className="h-full w-full scale-[1.18] object-contain transition-transform duration-500 group-hover:scale-[1.24]"
                   />
+                  {selected && (
+                    <span className="absolute left-2.5 top-2.5 rounded-full border border-[#FFE4A0]/70 bg-[#4B080C]/92 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#FFE4A0]">
+                      Đang chọn
+                    </span>
+                  )}
                   {ed.isSignature && (
                     <span className="absolute right-2.5 top-2.5 rounded-full bg-[#E9B84D] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#350507]">
                       Biểu trưng

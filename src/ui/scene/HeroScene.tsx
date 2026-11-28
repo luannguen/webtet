@@ -445,7 +445,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
       data-dragon-mode={dragonMode}
       data-phoenix-mode={phoenixMode}
       data-goat-mode={goatMode}
-      className="relative min-h-[100svh] w-full overflow-x-clip bg-[#2b0508] pb-14 pt-20 lg:h-[min(100svh,900px)] lg:min-h-[720px] lg:overflow-hidden lg:pb-0 lg:pt-[76px]"
+      className="relative min-h-[100svh] w-full overflow-x-clip bg-[#2b0508] pb-10 pt-[70px] lg:h-[min(100svh,900px)] lg:min-h-[720px] lg:overflow-hidden lg:pb-0 lg:pt-[76px]"
       aria-label="Lộc Xuân Đinh Mùi 2027 - Bộ Sưu Tập Quà Tết"
     >
       {/* LAYER 1 (z-1): Same-Scene Derived Static Vietnamese River Landscape (FCP + static/mobile/context-loss fallback) */}
@@ -453,12 +453,14 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
         <HeroLandscapeStatic visible={landscapeLayerVisible && !isLandscapeGpuActive} />
       </div>
 
-      {/* Mobile Portrait Hero Background Gradient (clean atmospheric crimson above portrait valley stage) */}
+      {/* Mobile Portrait Hero Background Gradient (atmospheric crimson-dawn halo bridging copy into valley) */}
       <div
         className="pointer-events-none absolute inset-0 z-[1] lg:hidden"
         style={{
-          background:
-            'linear-gradient(180deg, #3c070b 0%, #500b10 42%, #2f0609 100%)',
+          background: [
+            'radial-gradient(ellipse 92% 42% at 50% 42%, rgba(233, 184, 77, 0.14) 0%, transparent 72%)',
+            'linear-gradient(180deg, #3a060a 0%, #4e0a10 34%, #2b0508 100%)',
+          ].join(', '),
         }}
         aria-hidden="true"
       />
@@ -690,54 +692,56 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
       )}
 
       {/* LAYER 20 (z-20): ROCK-SOLID CONCEPT 16 CONTENT SAFE ZONE & CENTER-RIGHT GIFT PEDESTAL
-          Uses lg:items-start with fixed vertical anchor so opening/closing the gift box produces 0.0px text/CTA shift! */}
-      <div className="relative z-20 mx-auto grid h-full w-full max-w-[1380px] grid-cols-1 items-start gap-7 px-5 sm:px-8 lg:grid-cols-12 lg:gap-4 lg:px-14">
+          Mobile balances concise headline + dual CTAs with scenic valley & gift focal point INSIDE the first 844px viewport!
+          Desktop preserves exact Concept 16 left/right framing with 0.0px text/CTA shift when opening/closing. */}
+      <div className="relative z-20 mx-auto grid h-full w-full max-w-[1380px] grid-cols-1 items-start gap-3 px-4 sm:gap-5 sm:px-8 lg:grid-cols-12 lg:gap-4 lg:px-14">
         {/* Left Commercial Content Safe Zone (Concept 16 hierarchy, 0px pointer shift, 0px open/close shift) */}
-        <div className="relative z-20 flex flex-col items-start pt-2 lg:col-span-5 lg:pl-6 lg:pt-[clamp(10px,2.2vh,36px)] xl:pl-16">
-          <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#FFE4A0]/95 sm:text-xs">
+        <div className="relative z-20 flex flex-col items-start pt-0.5 lg:col-span-5 lg:pl-6 lg:pt-[clamp(10px,2.2vh,36px)] xl:pl-16">
+          <p className="mb-0.5 text-[10.5px] font-semibold uppercase tracking-[0.2em] text-[#FFE4A0]/95 sm:mb-1 sm:text-xs sm:tracking-[0.22em]">
             Bộ Sưu Tập Quà Tết · Xuân Đinh Mùi 2027
           </p>
 
           {/* Concept 16 Gold Calligraphic Hero Headline (Real semantic <h1>, deduplicated LX Hero Brush) */}
           <h1
             data-hero-headline="true"
-            className="lx-hero-calligraphy py-1 text-[clamp(4.15rem,7.2vw,6.65rem)] leading-[0.82] tracking-[0.01em]"
+            className="lx-hero-calligraphy py-0.5 text-[clamp(3.05rem,13vw,4.35rem)] leading-[0.83] tracking-[0.01em] lg:py-1 lg:text-[clamp(4.15rem,7.2vw,6.65rem)] lg:leading-[0.82]"
           >
             <span className="block whitespace-nowrap">Lộc Xuân</span>
-            <span className="block whitespace-nowrap pl-5 sm:pl-9">Đinh Mùi</span>
+            <span className="block whitespace-nowrap pl-4 sm:pl-9">Đinh Mùi</span>
           </h1>
 
           {/* Supporting Tagline */}
-          <p className="mt-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#FFE8B5] drop-shadow-[0_2px_10px_rgba(20,2,4,0.85)] sm:text-[13.5px]">
+          <p className="mt-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#FFE8B5] drop-shadow-[0_2px_10px_rgba(20,2,4,0.85)] sm:mt-2 sm:text-[13.5px] sm:tracking-[0.2em]">
             Gói trọn trao tay người thương
           </p>
-          <div className="mat-gold-hairline my-2.5 w-full max-w-[340px] opacity-80" aria-hidden="true" />
+          <div className="mat-gold-hairline my-2 hidden w-full max-w-[340px] opacity-80 lg:block" aria-hidden="true" />
 
-          <p className="max-w-[40ch] text-[13.5px] leading-[1.6] text-[#FFF1D6]/92 drop-shadow-[0_2px_12px_rgba(20,2,4,0.75)] sm:text-[14.5px]">
-            Hộp quà Tết đan mây sơn son, quai đồng và mặt dây nón lá — tinh tuyển đặc sản ba miền, gửi trọn lời chúc an khang thịnh vượng trong năm mới Đinh Mùi 2027.
+          <p className="mt-1 max-w-[40ch] text-[12.5px] leading-[1.52] text-[#FFF1D6]/90 drop-shadow-[0_2px_12px_rgba(20,2,4,0.75)] sm:text-[14px] lg:mt-0 lg:text-[14.5px] lg:leading-[1.6]">
+            Hộp quà Tết đan mây sơn son, quai đồng và mặt dây nón lá — tinh tuyển đặc sản ba miền, gửi trọn lời chúc an khang thịnh vượng năm Đinh Mùi 2027.
           </p>
 
-          {/* Primary Concept 16 CTA Row + Quick Corporate Trigger (all open canonical lazy OrderLetterDialog!) */}
+          {/* Primary Concept 16 CTA Row + Quick Corporate Trigger (compact 2-col on mobile so scenery + product shine in 1st viewport!) */}
           <div
             data-hero-cta-group="true"
-            className="mt-4 flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:items-center"
+            className="mt-3 grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-row sm:items-center sm:gap-2.5 lg:mt-4"
           >
             <a
               href="#bo-suu-tap"
-              className="lx-cta-primary mat-imperial-gold inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full px-6 py-2.5 text-xs font-bold uppercase tracking-[0.12em] text-[#350507] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFE4A0]"
+              className="lx-cta-primary mat-imperial-gold inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full px-3 py-2 text-[11px] font-bold uppercase tracking-[0.07em] text-[#350507] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFE4A0] sm:min-h-[46px] sm:gap-2 sm:px-6 sm:py-2.5 sm:text-xs sm:tracking-[0.12em]"
             >
-              <span>Khám Phá Bộ Sưu Tập</span>
-              <HeritageIcon.ArrowHeritage size={15} />
+              <span className="sm:hidden">Bộ Sưu Tập</span>
+              <span className="hidden sm:inline">Khám Phá Bộ Sưu Tập</span>
+              <HeritageIcon.ArrowHeritage size={14} className="shrink-0" />
             </a>
 
             <button
               type="button"
               onClick={onOrderPersonal}
               data-hero-order-cta="true"
-              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-[#E9B84D]/70 bg-[#3F060A]/88 px-6 py-2.5 text-xs font-bold uppercase tracking-[0.12em] text-[#FFE8B5] shadow-[0_8px_22px_rgba(18,2,4,0.65)] transition hover:border-[#FFE4A0] hover:bg-[#6B0C11] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFE4A0]"
+              className="lx-btn-secondary inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full px-3 py-2 text-[11px] font-bold uppercase tracking-[0.07em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFE4A0] sm:min-h-[46px] sm:gap-2 sm:px-6 sm:py-2.5 sm:text-xs sm:tracking-[0.12em]"
             >
-              <HeritageIcon.ShoppingBag size={15} className="text-[#E9B84D]" />
-              <span>Đặt Quà Ngay</span>
+              <HeritageIcon.ShoppingBag size={14} className="shrink-0 text-[#E9B84D]" />
+              <span className="truncate">Đặt Quà Ngay</span>
             </button>
           </div>
 
@@ -745,14 +749,14 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
             type="button"
             onClick={onOrderCorporate}
             data-hero-corporate-cta="true"
-            className="mt-2.5 inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[#E9B84D]/35 bg-[#290406]/72 px-3.5 py-1 text-[11.5px] font-medium text-[#FFE4A0]/92 transition hover:border-[#FFE4A0] hover:bg-[#4F090E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFE4A0]"
+            className="mt-2 inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-[#E9B84D]/35 bg-[#290406]/72 px-3 py-1 text-[11px] font-medium text-[#FFE4A0]/92 transition hover:border-[#FFE4A0] hover:bg-[#4F090E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFE4A0] lg:mt-2.5 lg:min-h-[38px] lg:px-3.5 lg:text-[11.5px]"
           >
             <HeritageIcon.CorporateBriefcase size={13} className="text-[#E9B84D]" />
             <span>Quà Doanh Nghiệp · Ưu đãi đến 18%</span>
           </button>
 
-          {/* Concept 16 Compact 4-Pillar Heritage Bar (100% factual catalog metrics, zero invented promises) */}
-          <dl className="mt-5 grid w-full max-w-[440px] grid-cols-2 gap-x-3 gap-y-2.5 rounded-2xl border border-[#E9B84D]/28 bg-[#240305]/68 px-3.5 py-3 backdrop-blur-[3px] sm:grid-cols-4">
+          {/* Concept 16 Compact 4-Pillar Heritage Bar (Desktop inline; moved below Gift Showcase on Mobile for 1st-viewport balance!) */}
+          <dl className="mt-4 hidden w-full max-w-[440px] grid-cols-4 gap-x-3 gap-y-2 rounded-2xl border border-[#E9B84D]/28 bg-[#240305]/70 px-3.5 py-2.5 backdrop-blur-[3px] lg:grid">
             <div className="flex flex-col items-start">
               <dt className="flex items-center gap-1 text-[11px] font-semibold text-[#FFE4A0]">
                 <HeritageIcon.GiftBox size={13} className="shrink-0 text-[#E9B84D]" />
@@ -760,21 +764,21 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
               </dt>
               <dd className="mt-0.5 text-[10.5px] leading-tight text-[#FFF1D6]/78">Đan mây sơn son</dd>
             </div>
-            <div className="flex flex-col items-start sm:border-l sm:border-[#E9B84D]/22 sm:pl-3">
+            <div className="flex flex-col items-start border-l border-[#E9B84D]/22 pl-3">
               <dt className="flex items-center gap-1 text-[11px] font-semibold text-[#FFE4A0]">
                 <HeritageIcon.SpecialtyLeaf size={13} className="shrink-0 text-[#E9B84D]" />
                 <span>12 đặc sản</span>
               </dt>
               <dd className="mt-0.5 text-[10.5px] leading-tight text-[#FFF1D6]/78">Tinh tuyển ba miền</dd>
             </div>
-            <div className="flex flex-col items-start sm:border-l sm:border-[#E9B84D]/22 sm:pl-3">
+            <div className="flex flex-col items-start border-l border-[#E9B84D]/22 pl-3">
               <dt className="flex items-center gap-1 text-[11px] font-semibold text-[#FFE4A0]">
                 <HeritageIcon.UnboxSparkle size={13} className="shrink-0 text-[#E9B84D]" />
                 <span>Ý nghĩa Tết</span>
               </dt>
               <dd className="mt-0.5 text-[10.5px] leading-tight text-[#FFF1D6]/78">Long Phụng · Đinh Mùi</dd>
             </div>
-            <div className="flex flex-col items-start sm:border-l sm:border-[#E9B84D]/22 sm:pl-3">
+            <div className="flex flex-col items-start border-l border-[#E9B84D]/22 pl-3">
               <dt className="flex items-center gap-1 text-[11px] font-semibold text-[#FFE4A0]">
                 <HeritageIcon.CalendarDelivery size={13} className="shrink-0 text-[#E9B84D]" />
                 <span>3 đợt giao</span>
@@ -783,20 +787,20 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
             </div>
           </dl>
 
-          {/* Subtle Master Choreography Status & Quality Control Bar (Desktop) */}
-          <div className="mt-3.5 hidden items-center gap-3 rounded-full border border-[#E9B84D]/24 bg-[#220305]/80 px-3.5 py-1.5 text-[11px] text-[#FFF1D6]/82 lg:inline-flex">
-            <span className="inline-block h-2 w-2 rounded-full bg-[#E9B84D]" />
+          {/* Visually Secondary Motion Quality Control Bar (Accessible, non-competing with Concept 16 headline/CTAs) */}
+          <div className="mt-2.5 hidden items-center gap-2.5 rounded-full border border-[#E9B84D]/20 bg-[#200305]/70 px-3 py-1 text-[10.5px] text-[#FFF1D6]/74 opacity-82 transition-opacity hover:opacity-100 focus-within:opacity-100 lg:inline-flex">
+            <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#E9B84D]/85" />
             <span>
-              Nhịp xuân: <strong className="font-medium text-[#FFE4A0]">{PHASE_LABELS_VI[activePhase]}</strong>
+              Nhịp xuân: <strong className="font-medium text-[#FFE4A0]/92">{PHASE_LABELS_VI[activePhase]}</strong>
             </span>
-            <span className="text-[#E9B84D]/40">|</span>
+            <span className="text-[#E9B84D]/35">|</span>
             <label className="inline-flex items-center gap-1.5">
               <span>Chất lượng:</span>
               <select
                 value={quality}
                 onChange={(e) => onChangeQuality(e.target.value as QualityLevel)}
                 aria-label="Chọn mức chất lượng hiệu ứng"
-                className="rounded bg-[#46070B] px-1.5 py-0.5 text-[11px] font-medium text-[#FFE4A0] outline-none"
+                className="rounded bg-[#3D060A] px-1.5 py-0.5 text-[10.5px] font-medium text-[#FFE4A0] outline-none focus-visible:ring-1 focus-visible:ring-[#FFE4A0]"
               >
                 <option value="high">Cao</option>
                 <option value="balanced">Cân bằng</option>
@@ -812,17 +816,26 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
           {/* Mobile / Tablet Cohesive Full-Bleed Portrait Valley Scene seamlessly joined to Gift + Low Bronze Plinth */}
           <div
             data-mobile-valley-stage="true"
-            className="relative -mx-5 mb-0 w-[calc(100%+2.5rem)] overflow-hidden sm:-mx-8 sm:w-[calc(100%+4rem)] lg:hidden"
+            className="relative -mx-4 mb-0 w-[calc(100%+2rem)] overflow-hidden sm:-mx-8 sm:w-[calc(100%+4rem)] lg:hidden"
           >
-            <div className="relative h-[285px] w-full overflow-hidden">
-              <HeroLandscapeStatic visible={landscapeLayerVisible} />
+            <div className="relative h-[220px] w-full overflow-hidden sm:h-[265px]">
+              {/* Seamless feathered top+bottom alpha mask melts valley into crimson lacquer with ZERO hard seam! */}
+              <div
+                className="absolute inset-0"
+                style={{
+                  WebkitMaskImage:
+                    'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.85) 14%, black 30%, black 66%, transparent 100%)',
+                  maskImage:
+                    'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.85) 14%, black 30%, black 66%, transparent 100%)',
+                }}
+              >
+                <HeroLandscapeStatic visible={landscapeLayerVisible} />
+              </div>
               <div
                 className="pointer-events-none absolute inset-0"
                 style={{
-                  background: [
-                    'linear-gradient(180deg, #3c070b 0%, rgba(60, 7, 11, 0.42) 18%, transparent 38%, rgba(36, 4, 7, 0.25) 74%, #2f0609 100%)',
-                    'radial-gradient(ellipse 85% 65% at 50% 88%, rgba(255, 200, 108, 0.16) 0%, transparent 70%)',
-                  ].join(', '),
+                  background:
+                    'radial-gradient(ellipse 85% 65% at 50% 82%, rgba(255, 200, 108, 0.16) 0%, transparent 70%)',
                 }}
               />
               {!isDesktopStage && (
@@ -830,7 +843,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
                   isStaticFallback={isCreatureStaticFallback}
                   layerVisible={dragonLayerVisible}
                   scale={dragonScale}
-                  className="absolute left-0 top-4 z-10 w-[56%]"
+                  className="absolute left-0 top-2 z-10 w-[54%]"
                 />
               )}
               {!isDesktopStage && (
@@ -838,7 +851,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
                   isStaticFallback={isCreatureStaticFallback}
                   layerVisible={phoenixLayerVisible}
                   scale={phoenixScale}
-                  className="absolute right-0 top-5 z-10 w-[46%]"
+                  className="absolute right-0 top-3 z-10 w-[44%]"
                 />
               )}
               {!isDesktopStage && landscapeLayerVisible && (
@@ -848,7 +861,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
                   aria-hidden="true"
                   data-artwork="goat-01-mobile"
                   data-facing="screen-left"
-                  className="pointer-events-none absolute bottom-[4%] right-[3%] z-[12] w-[26%] max-w-[104px] select-none object-contain drop-shadow-[0_8px_10px_rgba(12,6,4,0.72)]"
+                  className="pointer-events-none absolute bottom-[4%] right-[3%] z-[12] w-[24%] max-w-[96px] select-none object-contain drop-shadow-[0_8px_10px_rgba(12,6,4,0.72)]"
                   draggable={false}
                   decoding="async"
                 />
@@ -856,11 +869,11 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
             </div>
           </div>
 
-          {/* Gift Box seated on Antique Đông Sơn Bronze Drum Plinth (Concept 16 center-right balance) */}
+          {/* Gift Box seated on Antique Đông Sơn Bronze Drum Plinth (brought cleanly into Mobile 1st viewport!) */}
           <div
             ref={giftWrapRef}
             data-hero-gift-pedestal="true"
-            className="relative -mt-20 w-full max-w-[390px] will-change-transform lg:mt-0 lg:max-w-[440px]"
+            className="relative -mt-28 w-full max-w-[360px] will-change-transform sm:-mt-24 sm:max-w-[390px] lg:mt-0 lg:max-w-[440px]"
           >
             <InteractiveGiftShowcase
               edition={edition}
@@ -901,6 +914,38 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
               onOrderEdition={onOrderPersonal}
             />
           </div>
+
+          {/* Mobile Compact 4-Pillar Heritage Bar placed cleanly below Gift Showcase so first viewport prioritizes product & scenery */}
+          <dl className="mt-5 grid w-full max-w-[400px] grid-cols-2 gap-x-3 gap-y-2.5 rounded-2xl border border-[#E9B84D]/26 bg-[#240305]/74 px-4 py-3 lg:hidden">
+            <div className="flex flex-col items-start">
+              <dt className="flex items-center gap-1.5 text-[11.5px] font-semibold text-[#FFE4A0]">
+                <HeritageIcon.GiftBox size={13} className="shrink-0 text-[#E9B84D]" />
+                <span>4 sắc hộp</span>
+              </dt>
+              <dd className="mt-0.5 text-[11px] leading-tight text-[#FFF1D6]/78">Đan mây sơn son</dd>
+            </div>
+            <div className="flex flex-col items-start">
+              <dt className="flex items-center gap-1.5 text-[11.5px] font-semibold text-[#FFE4A0]">
+                <HeritageIcon.SpecialtyLeaf size={13} className="shrink-0 text-[#E9B84D]" />
+                <span>12 đặc sản</span>
+              </dt>
+              <dd className="mt-0.5 text-[11px] leading-tight text-[#FFF1D6]/78">Tinh tuyển ba miền</dd>
+            </div>
+            <div className="flex flex-col items-start">
+              <dt className="flex items-center gap-1.5 text-[11.5px] font-semibold text-[#FFE4A0]">
+                <HeritageIcon.UnboxSparkle size={13} className="shrink-0 text-[#E9B84D]" />
+                <span>Ý nghĩa Tết</span>
+              </dt>
+              <dd className="mt-0.5 text-[11px] leading-tight text-[#FFF1D6]/78">Long Phụng · Đinh Mùi</dd>
+            </div>
+            <div className="flex flex-col items-start">
+              <dt className="flex items-center gap-1.5 text-[11.5px] font-semibold text-[#FFE4A0]">
+                <HeritageIcon.CalendarDelivery size={13} className="shrink-0 text-[#E9B84D]" />
+                <span>3 đợt giao</span>
+              </dt>
+              <dd className="mt-0.5 text-[11px] leading-tight text-[#FFF1D6]/78">Trước 23 tháng Chạp</dd>
+            </div>
+          </dl>
         </div>
       </div>
 

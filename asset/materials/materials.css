@@ -1,5 +1,6 @@
 /* ==========================================================================
-   Lộc Xuân 2027 — Vietnamese Heritage Material System
+   Lộc Xuân 2027 — Vietnamese Heritage Material & Design System (LX-V2-COMPOSITION-01)
+   Unified Imperial Lacquer · Antique Bronze · Imperial Gold · Handmade Dó Paper
    ========================================================================== */
 
 :root {
@@ -34,19 +35,21 @@
 .mat-lacquer-red {
   background-color: var(--lx-deep-crimson);
   background-image:
-    radial-gradient(ellipse 70% 60% at 72% 48%, rgba(233, 184, 77, 0.14), transparent 64%),
-    radial-gradient(ellipse 65% 55% at 18% 25%, rgba(165, 21, 25, 0.42), transparent 70%),
-    linear-gradient(155deg, #4b080b 0%, #350507 48%, #220305 100%);
+    radial-gradient(ellipse 70% 56% at 74% 38%, rgba(233, 184, 77, 0.13), transparent 64%),
+    radial-gradient(ellipse 65% 55% at 18% 22%, rgba(165, 21, 25, 0.42), transparent 70%),
+    linear-gradient(155deg, #4b080b 0%, #350507 48%, #210305 100%);
   position: relative;
 }
 
 .mat-lacquer-surface {
   background:
-    linear-gradient(145deg, rgba(120, 12, 16, 0.88) 0%, rgba(53, 5, 7, 0.94) 100%);
-  border: 1px solid rgba(233, 184, 77, 0.24);
+    radial-gradient(ellipse 90% 60% at 50% 0%, rgba(233, 184, 77, 0.09), transparent 64%),
+    linear-gradient(150deg, rgba(114, 12, 16, 0.86) 0%, rgba(46, 5, 7, 0.95) 100%);
+  border: 1px solid rgba(233, 184, 77, 0.28);
   box-shadow:
-    inset 0 1px 0 rgba(255, 228, 160, 0.16),
-    0 20px 44px -18px rgba(15, 2, 3, 0.78);
+    inset 0 1px 0 rgba(255, 228, 160, 0.18),
+    inset 0 -1px 0 rgba(20, 2, 4, 0.55),
+    0 20px 44px -18px rgba(15, 2, 3, 0.8);
 }
 
 /* 2. Mây tre đan (Hand-woven Bamboo Pattern Overlay) */
@@ -78,22 +81,38 @@
 
 /* 4. Vàng kim (Imperial Gold Leaf CTA) */
 .mat-imperial-gold {
-  background: linear-gradient(180deg, #ffe4a0 0%, #e9b84d 55%, #c79234 100%);
+  background: linear-gradient(180deg, #ffe8ad 0%, #e9b84d 54%, #c79030 100%);
   color: #350507;
   box-shadow:
-    inset 0 1px 0 rgba(255, 248, 228, 0.72),
-    0 10px 28px -8px rgba(233, 184, 77, 0.45);
+    inset 0 1px 0 rgba(255, 250, 232, 0.78),
+    0 10px 28px -8px rgba(233, 184, 77, 0.46);
 }
 
 /* 5. Giấy dó truyền thống (Warm Vietnamese Handmade Do Paper) */
 .mat-do-paper {
   background-color: var(--lx-do-paper);
   background-image:
-    radial-gradient(circle at 20% 20%, rgba(255, 241, 214, 0.85), transparent 65%),
-    radial-gradient(circle at 80% 85%, rgba(184, 137, 59, 0.14), transparent 60%),
+    radial-gradient(ellipse 80% 50% at 18% 12%, rgba(255, 248, 232, 0.88), transparent 62%),
+    radial-gradient(ellipse 75% 65% at 86% 88%, rgba(184, 137, 59, 0.16), transparent 62%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(148, 102, 46, 0.018) 0px,
+      rgba(148, 102, 46, 0.018) 1px,
+      transparent 1px,
+      transparent 5px
+    ),
     linear-gradient(180deg, #fbf0da 0%, #f1dfb8 100%);
   color: #350507;
-  border: 1px solid rgba(184, 137, 59, 0.35);
+  border-top: 1px solid rgba(184, 137, 59, 0.42);
+  border-bottom: 1px solid rgba(184, 137, 59, 0.42);
+}
+
+.lx-do-folio-card {
+  background: linear-gradient(180deg, rgba(255, 250, 238, 0.94) 0%, rgba(248, 234, 206, 0.88) 100%);
+  border: 1px solid rgba(184, 137, 59, 0.46);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 252, 244, 0.85),
+    0 12px 28px -14px rgba(53, 5, 7, 0.24);
 }
 
 /* 6. Lụa đỏ Hà Đông (Crimson Silk) */
@@ -113,17 +132,76 @@
   border: 1px solid rgba(233, 184, 77, 0.25);
 }
 
-/* Engraved Gold Hairline Divider */
+/* Engraved Gold Hairline Divider & Unified Editorial Primitives */
 .mat-gold-hairline {
   height: 1px;
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(233, 184, 77, 0.55) 25%,
-    rgba(255, 228, 160, 0.85) 50%,
-    rgba(233, 184, 77, 0.55) 75%,
+    rgba(233, 184, 77, 0.55) 22%,
+    rgba(255, 228, 160, 0.88) 50%,
+    rgba(233, 184, 77, 0.55) 78%,
     transparent 100%
   );
+}
+
+.lx-section-seam {
+  position: relative;
+}
+
+.lx-section-seam::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(233, 184, 77, 0.28) 20%,
+    rgba(255, 228, 160, 0.52) 50%,
+    rgba(233, 184, 77, 0.28) 80%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.lx-chapter-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+.lx-chapter-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  background: currentColor;
+  opacity: 0.82;
+  flex-shrink: 0;
+}
+
+.lx-btn-secondary {
+  border: 1px solid rgba(233, 184, 77, 0.62);
+  background: rgba(63, 6, 10, 0.88);
+  color: #ffe8b5;
+  box-shadow: 0 8px 22px rgba(18, 2, 4, 0.55);
+  transition:
+    border-color 200ms ease,
+    background-color 200ms ease,
+    transform 200ms var(--lx-ease-out-expo);
+}
+
+.lx-btn-secondary:hover {
+  border-color: #ffe4a0;
+  background: #6b0c11;
+  transform: translate3d(0, -1px, 0);
 }
 
 /* Concept 16 Gold Calligraphic Hero Title (bold gold-leaf live semantic text matching Concept 16 hierarchy) */

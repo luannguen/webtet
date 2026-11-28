@@ -167,13 +167,13 @@ export const ScrollUnboxingSection: React.FC<ScrollUnboxingSectionProps> = ({
       ref={sectionRef}
       data-unbox-control-mode={isManual ? 'manual' : 'scroll'}
       data-unbox-viewer-mode={show3D ? '3d-glb' : 'strip-continuous'}
-      className="relative overflow-hidden bg-[#240305] py-20 sm:py-28"
+      className="lx-section-seam relative overflow-hidden bg-[#240305] py-20 sm:py-28"
       aria-labelledby="heading-ben-trong-hop"
     >
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end" data-reveal="fade-up">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E9B84D]">
+          <div className="max-w-2xl">
+            <p className="lx-chapter-eyebrow text-[#E9B84D]">
               Chương 04 · Mở Lộc Đầu Xuân
             </p>
             <h2
@@ -267,7 +267,11 @@ export const ScrollUnboxingSection: React.FC<ScrollUnboxingSectionProps> = ({
             </div>
 
             <div className="relative mt-4 aspect-square w-full max-w-[440px]">
-              {/* Subtle restrained warm tray glow & grounded studio contact shadow */}
+              {/* Engraved Đông Sơn subtle pedestal ring & restrained warm tray glow */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-4 rounded-full border border-dashed border-[#E9B84D]/18"
+              />
               <div
                 className="pointer-events-none absolute inset-6 rounded-full"
                 style={{
@@ -433,7 +437,7 @@ export const ScrollUnboxingSection: React.FC<ScrollUnboxingSectionProps> = ({
 
             {/* Active Item Tasting & Provenance Card */}
             {activeItem && (
-              <div className="mat-do-paper rounded-2xl p-6 shadow-[0_18px_36px_rgba(14,2,3,0.45)]">
+              <div className="mat-do-paper lx-do-folio-card relative rounded-2xl p-6 shadow-[0_18px_36px_rgba(14,2,3,0.45)] ring-1 ring-inset ring-[#B8893B]/35">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="rounded-full bg-[#780C10] px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#FFE4A0]">
                     {activeItem.regionLabel} · {activeItem.craftBadge}
@@ -455,8 +459,9 @@ export const ScrollUnboxingSection: React.FC<ScrollUnboxingSectionProps> = ({
                   </p>
                   <button
                     type="button"
+                    data-ch4-order-cta="true"
                     onClick={onOrderEdition}
-                    className="lx-cta-primary inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#780C10] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#FFE4A0]"
+                    className="lx-cta-primary inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#E9B84D]/55 bg-[#780C10] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#FFE4A0]"
                   >
                     <span>Đặt hộp {edition.name}</span>
                     <HeritageIcon.ArrowHeritage size={15} />

@@ -1,10 +1,10 @@
 import { useEffect } from 'react';
 
 /**
- * Progressive Enhancement Scroll Reveal Observer (§20).
+ * Progressive Enhancement Scroll Reveal Observer (§20, hardened in LX-V2-HANDOFF-06).
  * - Adds .lx-js-ready to root so content stays 100% visible if JS never initializes.
- * - Immediately reveals anything already in or above the viewport, and gracefully reveals
- *   elements as they enter the viewport.
+ * - Observes existing AND dynamically mounted `[data-reveal]` nodes (via MutationObserver)
+ *   so interactive filter/tab switches never leave newly inserted cards stuck at opacity: 0.
  */
 export function useScrollReveal(enabled: boolean): void {
   useEffect(() => {
@@ -37,16 +37,35 @@ export function useScrollReveal(enabled: boolean): void {
       { threshold: 0.02, rootMargin: '0px 0px 90px 0px' },
     );
 
-    for (const el of nodes) {
+    const registerNode = (el: HTMLElement) => {
+      if (el.classList.contains('is-revealed')) return;
       const rect = el.getBoundingClientRect();
       if (rect.top < window.innerHeight * 0.96) {
         el.classList.add('is-revealed');
       } else {
         observer.observe(el);
       }
+    };
+
+    for (const el of nodes) {
+      registerNode(el);
     }
 
+    const mo = new MutationObserver((mutations) => {
+      for (const m of mutations) {
+        for (const added of Array.from(m.addedNodes)) {
+          if (!(added instanceof HTMLElement)) continue;
+          if (added.hasAttribute('data-reveal')) {
+            registerNode(added);
+          }
+          added.querySelectorAll<HTMLElement>('[data-reveal]').forEach(registerNode);
+        }
+      }
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
+
     return () => {
+      mo.disconnect();
       observer.disconnect();
     };
   }, [enabled]);
