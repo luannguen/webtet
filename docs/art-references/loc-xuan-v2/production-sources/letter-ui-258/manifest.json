@@ -1,0 +1,83 @@
+{
+  "version": "letter-ui-258",
+  "status": "source/layout/prototype; not runtime",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 2618,
+      "sha256": "c3bf9109a1c66a6d36c8a402155f879bc913cc93bb2475744db4bd225f5c26bc",
+      "role": "documentation"
+    },
+    {
+      "path": "art/01-title-calligraphy.png",
+      "bytes": 45913,
+      "sha256": "8c184d0dc2e91037cd7bfc2290b136051013213f05634758074371c2e2446194",
+      "width": 554,
+      "height": 146,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "role": "source-candidate"
+    },
+    {
+      "path": "art/02-product-preview-concept-only.webp",
+      "bytes": 30970,
+      "sha256": "771933ce965fd7ad67e855916dcb1ecbc7f702dfec202e2998cb75a18dadf2c6",
+      "width": 347,
+      "height": 244,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "role": "design-only"
+    },
+    {
+      "path": "art/03-paper-corner.svg",
+      "bytes": 456,
+      "sha256": "5b649bb6803c2fa0a7163bbd25bdaa271e6c62cb7ebd58bea7aee4b1e073e908",
+      "role": "source-candidate"
+    },
+    {
+      "path": "art/04-receipt-divider.svg",
+      "bytes": 275,
+      "sha256": "5527f6aad77f1d7189f9c8643733b619115a37624a68763a44d7558917f7d7bb",
+      "role": "source-candidate"
+    },
+    {
+      "path": "layout.json",
+      "bytes": 1662,
+      "sha256": "40211853d9c5a8038061268233fb3e4cfcd37e4e95062ba6f11446b0743f7cc2",
+      "role": "documentation"
+    },
+    {
+      "path": "previews/01-desktop-art-layout.jpg",
+      "bytes": 408031,
+      "sha256": "2866a4f885952ae858a94515565bcdfbea6475854dd77a935680952d2c09d20b",
+      "width": 1440,
+      "height": 900,
+      "mode": "RGB",
+      "role": "design-only"
+    },
+    {
+      "path": "prototype/demo.js",
+      "bytes": 5071,
+      "sha256": "c37d800dc47c9ec0b6e535a6a7f8f14e1ae056974419c45a8d4624f6650744d3",
+      "role": "design-only"
+    },
+    {
+      "path": "prototype/index.html",
+      "bytes": 4966,
+      "sha256": "2cf0d4ebe46d37dc1750172ea59fbba7353a4ec3097b573255a326d28262c1af",
+      "role": "design-only"
+    },
+    {
+      "path": "prototype/style.css",
+      "bytes": 6831,
+      "sha256": "0f3203666f5ebfbefd245ca54ed6e50666cb0c4ee3ada66e9c9fc71523311ce7",
+      "role": "design-only"
+    }
+  ]
+}

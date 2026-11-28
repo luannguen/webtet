@@ -1,0 +1,980 @@
+{
+  "letter_257": {
+    "files": [
+      {
+        "path": "decor/01-peach-branch.png",
+        "role": "candidate",
+        "bytes": 52604,
+        "sha256": "d9721f863bc1491fad70a42dcc6f489d6009d18f35b9b6c13c770ebc41d530cb",
+        "width": 283,
+        "height": 92,
+        "mode": "RGBA",
+        "format": "PNG",
+        "alpha_extrema": [
+          0,
+          253
+        ],
+        "zero_pct": 46.23,
+        "low_res_1_15_px": 650,
+        "low_res_1_15_pct": 2.5,
+        "semi_1_249_pct": 48.98,
+        "opaque_250_255_pct": 4.79,
+        "edge_touch_a_gt15": {
+          "L": 0,
+          "R": 0,
+          "T": 5,
+          "B": 0
+        },
+        "bbox_a_gt0": [
+          8,
+          0,
+          276,
+          88
+        ],
+        "bbox_a_gt15": [
+          8,
+          0,
+          275,
+          87
+        ]
+      },
+      {
+        "path": "decor/02-apricot-branch.png",
+        "role": "candidate",
+        "bytes": 55879,
+        "sha256": "e868243dcf68aaab864df1bd7337358cec9b7c5ec9c53f93a98ed3f01cdcaf29",
+        "width": 320,
+        "height": 99,
+        "mode": "RGBA",
+        "format": "PNG",
+        "alpha_extrema": [
+          0,
+          252
+        ],
+        "zero_pct": 53.62,
+        "low_res_1_15_px": 1008,
+        "low_res_1_15_pct": 3.18,
+        "semi_1_249_pct": 41.37,
+        "opaque_250_255_pct": 5.01,
+        "edge_touch_a_gt15": {
+          "L": 12,
+          "R": 0,
+          "T": 1,
+          "B": 0
+        },
+        "bbox_a_gt0": [
+          0,
+          0,
+          315,
+          95
+        ],
+        "bbox_a_gt15": [
+          0,
+          0,
+          315,
+          94
+        ]
+      },
+      {
+        "path": "decor/03-gold-cloud-ornament.png",
+        "role": "candidate",
+        "bytes": 27580,
+        "sha256": "cb65881595d7e18f6749f1e0c08731468784db73c3946e84334954654aca0ed6",
+        "width": 164,
+        "height": 82,
+        "mode": "RGBA",
+        "format": "PNG",
+        "alpha_extrema": [
+          0,
+          253
+        ],
+        "zero_pct": 39.21,
+        "low_res_1_15_px": 212,
+        "low_res_1_15_pct": 1.58,
+        "semi_1_249_pct": 31.05,
+        "opaque_250_255_pct": 29.74,
+        "edge_touch_a_gt15": {
+          "L": 5,
+          "R": 1,
+          "T": 0,
+          "B": 1
+        },
+        "bbox_a_gt0": [
+          0,
+          3,
+          164,
+          82
+        ],
+        "bbox_a_gt15": [
+          0,
+          3,
+          164,
+          82
+        ]
+      },
+      {
+        "path": "envelope/01-open-reference.png",
+        "role": "reference",
+        "bytes": 207353,
+        "sha256": "2adf6ab9ab4e49db07e19faca22509576b440b57b40066141d5c1ec6875b0cbe",
+        "width": 288,
+        "height": 359,
+        "mode": "RGBA",
+        "format": "PNG",
+        "alpha_extrema": [
+          0,
+          254
+        ],
+        "zero_pct": 32.88,
+        "low_res_1_15_px": 44,
+        "low_res_1_15_pct": 0.04,
+        "semi_1_249_pct": 3.91,
+        "opaque_250_255_pct": 63.21,
+        "edge_touch_a_gt15": {
+          "L": 27,
+          "R": 0,
+          "T": 0,
+          "B": 0
+        },
+        "bbox_a_gt0": [
+          0,
+          7,
+          282,
+          356
+        ],
+        "bbox_a_gt15": [
+          0,
+          7,
+          282,
+          356
+        ]
+      },
+      {
+        "path": "envelope/02-closed-reference.png",
+        "role": "reference",
+        "bytes": 187829,
+        "sha256": "1f2db964bd7e51a68d30235e3e9838cb80b62a8794c1291b9dda41965c6a86e3",
+        "width": 321,
+        "height": 277,
+        "mode": "RGBA",
+        "format": "PNG",
+        "alpha_extrema": [
+          0,
+          253
+        ],
+        "zero_pct": 23.19,
+        "low_res_1_15_px": 31,
+        "low_res_1_15_pct": 0.03,
+        "semi_1_249_pct": 4.42,
+        "opaque_250_255_pct": 72.39,
+        "edge_touch_a_gt15": {
+          "L": 0,
+          "R": 0,
+          "T": 0,
+          "B": 0
+        },
+        "bbox_a_gt0": [
+          6,
+          7,
+          311,
+          263
+        ],
+        "bbox_a_gt15": [
+          6,
+          7,
+          311,
+          263
+        ]
+      },
+      {
+        "path": "envelope/03-back.svg",
+        "role": "editable-vector-candidate",
+        "bytes": 915,
+        "sha256": "ba58733037a9064de3535cb592cc63f0801bdac4e9a1a74c866bd2dc7aa631ce",
+        "svg": {
+          "valid_xml": true,
+          "viewBox": "0 0 800 480",
+          "element_count": 15,
+          "ids": [
+            "red",
+            "gold",
+            "motif"
+          ],
+          "unsafe_findings": [],
+          "editable_vector": true
+        }
+      },
+      {
+        "path": "envelope/04-front-pocket.svg",
+        "role": "editable-vector-candidate",
+        "bytes": 947,
+        "sha256": "53ef2826545b7448acee3e98cb996333264114ae35c4542c5c835e845f3b2e84",
+        "svg": {
+          "valid_xml": true,
+          "viewBox": "0 0 800 480",
+          "element_count": 15,
+          "ids": [
+            "red",
+            "gold",
+            "motif"
+          ],
+          "unsafe_findings": [],
+          "editable_vector": true
+        }
+      },
+      {
+        "path": "envelope/05-flap.svg",
+        "role": "editable-vector-candidate",
+        "bytes": 896,
+        "sha256": "a6ea4466ffdedc9755ea4655fd477620e07ee30122cc8c93ae240af6c0fd6da1",
+        "svg": {
+          "valid_xml": true,
+          "viewBox": "0 0 800 300",
+          "element_count": 15,
+          "ids": [
+            "red",
+            "gold",
+            "motif"
+          ],
+          "unsafe_findings": [],
+          "editable_vector": true
+        }
+      },
+      {
+        "path": "paper/01-blank-letter-reference.png",
+        "role": "reference",
+        "bytes": 357298,
+        "sha256": "526b32a928a1d8962f1e364bf712e36e937b74b9d61966ca65eb10ecd9b53a4b",
+        "width": 479,
+        "height": 377,
+        "mode": "RGBA",
+        "format": "PNG",
+        "alpha_extrema": [
+          0,
+          253
+        ],
+        "zero_pct": 20.98,
+        "low_res_1_15_px": 237,
+        "low_res_1_15_pct": 0.13,
+        "semi_1_249_pct": 7.43,
+        "opaque_250_255_pct": 71.59,
+        "edge_touch_a_gt15": {
+          "L": 0,
+          "R": 6,
+          "T": 0,
+          "B": 0
+        },
+        "bbox_a_gt0": [
+          5,
+          3,
+          479,
+          375
+        ],
+        "bbox_a_gt15": [
+          5,
+          3,
+          479,
+          375
+        ]
+      },
+      {
+        "path": "paper/02-paper-fiber-tile.png",
+        "role": "candidate",
+        "bytes": 184192,
+        "sha256": "3197f22f089d55b0d0f6eb0a2892ac69ec2d8a3a4fe34bf497c3ed1809c85386",
+        "width": 520,
+        "height": 244,
+        "mode": "RGB",
+        "format": "PNG",
+        "alpha_extrema": null
+      },
+      {
+        "path": "pen/01-fountain-pen-nib.png",
+        "role": "candidate",
+        "bytes": 98314,
+        "sha256": "9f65b97132b41a8dc8d2205c6e9cc3eb926411dc2b44af7d8f7bea90435bd1e9",
+        "width": 553,
+        "height": 93,
+        "mode": "RGBA",
+        "format": "PNG",
+        "alpha_extrema": [
+          0,
+          253
+        ],
+        "zero_pct": 57.85,
+        "low_res_1_15_px": 996,
+        "low_res_1_15_pct": 1.94,
+        "semi_1_249_pct": 12.83,
+        "opaque_250_255_pct": 29.32,
+        "edge_touch_a_gt15": {
+          "L": 0,
+          "R": 0,
+          "T": 0,
+          "B": 0
+        },
+        "bbox_a_gt0": [
+          8,
+          8,
+          546,
+          84
+        ],
+        "bbox_a_gt15": [
+          9,
+          9,
+          546,
+          82
+        ]
+      },
+      {
+        "path": "pen/02-cap.png",
+        "role": "candidate",
+        "bytes": 44101,
+        "sha256": "2fd387cd4d3b2791dc282daa5f92dac5f1eeb03149e3a8c2363143a5d60d4047",
+        "width": 250,
+        "height": 79,
+        "mode": "RGBA",
+        "format": "PNG",
+        "alpha_extrema": [
+          0,
+          253
+        ],
+        "zero_pct": 24.93,
+        "low_res_1_15_px": 469,
+        "low_res_1_15_pct": 2.37,
+        "semi_1_249_pct": 22.44,
+        "opaque_250_255_pct": 52.63,
+        "edge_touch_a_gt15": {
+          "L": 0,
+          "R": 0,
+          "T": 3,
+          "B": 0
+        },
+        "bbox_a_gt0": [
+          6,
+          0,
+          243,
+          77
+        ],
+        "bbox_a_gt15": [
+          7,
+          0,
+          242,
+          76
+        ]
+      },
+      {
+        "path": "reference/01-artwork-sheet.png",
+        "role": "provenance",
+        "bytes": 2848375,
+        "sha256": "86002ed8c262de8bc2a87416a580369aa9549459ae201c8ffa0b632405396d3d",
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGBA",
+        "format": "PNG",
+        "alpha_extrema": [
+          0,
+          254
+        ],
+        "zero_pct": 10.77,
+        "low_res_1_15_px": 556063,
+        "low_res_1_15_pct": 35.35,
+        "semi_1_249_pct": 52.34,
+        "opaque_250_255_pct": 36.9,
+        "edge_touch_a_gt15": {
+          "L": 0,
+          "R": 0,
+          "T": 0,
+          "B": 0
+        },
+        "bbox_a_gt0": [
+          0,
+          0,
+          1536,
+          1024
+        ],
+        "bbox_a_gt15": [
+          11,
+          6,
+          1523,
+          1013
+        ]
+      },
+      {
+        "path": "seal/01-red-loc-stamp-reference.png",
+        "role": "reference",
+        "bytes": 22501,
+        "sha256": "c896215ef6a5d9d8ea21413eea31fe71baa3645f519c281020bb64ac6e340596",
+        "width": 126,
+        "height": 110,
+        "mode": "RGBA",
+        "format": "PNG",
+        "alpha_extrema": [
+          0,
+          249
+        ],
+        "zero_pct": 73.7,
+        "low_res_1_15_px": 102,
+        "low_res_1_15_pct": 0.74,
+        "semi_1_249_pct": 26.3,
+        "opaque_250_255_pct": 0.0,
+        "edge_touch_a_gt15": {
+          "L": 0,
+          "R": 0,
+          "T": 0,
+          "B": 0
+        },
+        "bbox_a_gt0": [
+          10,
+          7,
+          106,
+          101
+        ],
+        "bbox_a_gt15": [
+          10,
+          7,
+          106,
+          101
+        ]
+      },
+      {
+        "path": "seal/02-goat-wax-seal.svg",
+        "role": "editable-vector-candidate",
+        "bytes": 1300,
+        "sha256": "37530e9ed1aeb8bdfa3f2273b4ab3bffbe2ad1a1011710c4e6bb09d7bcbeca0e",
+        "svg": {
+          "valid_xml": true,
+          "viewBox": "0 0 160 160",
+          "element_count": 18,
+          "ids": [
+            "wax",
+            "metal"
+          ],
+          "unsafe_findings": [],
+          "editable_vector": true
+        }
+      }
+    ],
+    "svgs": {
+      "envelope/03-back.svg": {
+        "valid_xml": true,
+        "viewBox": "0 0 800 480",
+        "element_count": 15,
+        "ids": [
+          "red",
+          "gold",
+          "motif"
+        ],
+        "unsafe_findings": [],
+        "editable_vector": true
+      },
+      "envelope/04-front-pocket.svg": {
+        "valid_xml": true,
+        "viewBox": "0 0 800 480",
+        "element_count": 15,
+        "ids": [
+          "red",
+          "gold",
+          "motif"
+        ],
+        "unsafe_findings": [],
+        "editable_vector": true
+      },
+      "envelope/05-flap.svg": {
+        "valid_xml": true,
+        "viewBox": "0 0 800 300",
+        "element_count": 15,
+        "ids": [
+          "red",
+          "gold",
+          "motif"
+        ],
+        "unsafe_findings": [],
+        "editable_vector": true
+      },
+      "seal/02-goat-wax-seal.svg": {
+        "valid_xml": true,
+        "viewBox": "0 0 160 160",
+        "element_count": 18,
+        "ids": [
+          "wax",
+          "metal"
+        ],
+        "unsafe_findings": [],
+        "editable_vector": true
+      }
+    },
+    "pen_nib": {
+      "candidate_manifest_px": [
+        8,
+        78
+      ],
+      "size": [
+        553,
+        93
+      ],
+      "leftmost_a_ge_1": {
+        "x": 8,
+        "y_min": 76,
+        "y_max": 78,
+        "y_mid": 77.0
+      },
+      "leftmost_a_ge_16": {
+        "x": 9,
+        "y_min": 76,
+        "y_max": 77,
+        "y_mid": 76.5
+      },
+      "leftmost_a_ge_64": {
+        "x": 10,
+        "y_min": 76,
+        "y_max": 76,
+        "y_mid": 76.0
+      },
+      "leftmost_a_ge_128": {
+        "x": 13,
+        "y_min": 75,
+        "y_max": 75,
+        "y_mid": 75.0
+      },
+      "leftmost_a_ge_200": {
+        "x": 24,
+        "y_min": 71,
+        "y_max": 71,
+        "y_mid": 71.0
+      },
+      "alpha_at_candidate_8_78": 2
+    },
+    "paper_tile_seams": {
+      "size": [
+        520,
+        244
+      ],
+      "lr_seam_mean_abs_diff": 0.0,
+      "lr_seam_max_abs_diff": 0,
+      "tb_seam_mean_abs_diff": 0.0,
+      "tb_seam_max_abs_diff": 0
+    },
+    "total_files": 17,
+    "manifest_assets": 15,
+    "envelope_shared_svg_ids": {
+      "red": [
+        "envelope/03-back.svg",
+        "envelope/04-front-pocket.svg",
+        "envelope/05-flap.svg"
+      ],
+      "gold": [
+        "envelope/03-back.svg",
+        "envelope/04-front-pocket.svg",
+        "envelope/05-flap.svg"
+      ],
+      "motif": [
+        "envelope/03-back.svg",
+        "envelope/04-front-pocket.svg",
+        "envelope/05-flap.svg"
+      ]
+    },
+    "envelope_flap_hinge_y9_present": true
+  },
+  "letter_ui_258": {
+    "files": [
+      {
+        "path": "README.md",
+        "role": "documentation",
+        "bytes": 2618,
+        "sha256": "c3bf9109a1c66a6d36c8a402155f879bc913cc93bb2475744db4bd225f5c26bc"
+      },
+      {
+        "path": "art/01-title-calligraphy.png",
+        "role": "source-candidate",
+        "bytes": 45913,
+        "sha256": "8c184d0dc2e91037cd7bfc2290b136051013213f05634758074371c2e2446194",
+        "width": 554,
+        "height": 146,
+        "mode": "RGBA",
+        "format": "PNG",
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "zero_pct": 80.08,
+        "low_res_1_15_px": 209,
+        "low_res_1_15_pct": 0.26,
+        "semi_1_249_pct": 3.56,
+        "opaque_250_255_pct": 16.36,
+        "edge_touch_a_gt15": {
+          "L": 3,
+          "R": 4,
+          "T": 0,
+          "B": 0
+        },
+        "bbox_a_gt0": [
+          0,
+          15,
+          554,
+          144
+        ],
+        "bbox_a_gt15": [
+          0,
+          15,
+          554,
+          142
+        ]
+      },
+      {
+        "path": "art/02-product-preview-concept-only.webp",
+        "role": "design-only",
+        "bytes": 30970,
+        "sha256": "771933ce965fd7ad67e855916dcb1ecbc7f702dfec202e2998cb75a18dadf2c6",
+        "width": 347,
+        "height": 244,
+        "mode": "RGBA",
+        "format": "WEBP",
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "zero_pct": 2.9,
+        "low_res_1_15_px": 46,
+        "low_res_1_15_pct": 0.05,
+        "semi_1_249_pct": 14.72,
+        "opaque_250_255_pct": 82.37,
+        "edge_touch_a_gt15": {
+          "L": 0,
+          "R": 0,
+          "T": 0,
+          "B": 0
+        },
+        "bbox_a_gt0": [
+          1,
+          1,
+          346,
+          243
+        ],
+        "bbox_a_gt15": [
+          1,
+          1,
+          346,
+          243
+        ]
+      },
+      {
+        "path": "art/03-paper-corner.svg",
+        "role": "source-candidate",
+        "bytes": 456,
+        "sha256": "5b649bb6803c2fa0a7163bbd25bdaa271e6c62cb7ebd58bea7aee4b1e073e908",
+        "svg": {
+          "valid_xml": true,
+          "viewBox": "0 0 140 140",
+          "element_count": 5,
+          "ids": [],
+          "unsafe_findings": [],
+          "editable_vector": true
+        }
+      },
+      {
+        "path": "art/04-receipt-divider.svg",
+        "role": "source-candidate",
+        "bytes": 275,
+        "sha256": "5527f6aad77f1d7189f9c8643733b619115a37624a68763a44d7558917f7d7bb",
+        "svg": {
+          "valid_xml": true,
+          "viewBox": "0 0 320 14",
+          "element_count": 6,
+          "ids": [],
+          "unsafe_findings": [],
+          "editable_vector": true
+        }
+      },
+      {
+        "path": "layout.json",
+        "role": "documentation",
+        "bytes": 1662,
+        "sha256": "40211853d9c5a8038061268233fb3e4cfcd37e4e95062ba6f11446b0743f7cc2",
+        "layout_keys": [
+          "concept",
+          "desktop",
+          "fonts",
+          "layers",
+          "mobile",
+          "notes",
+          "pen",
+          "product",
+          "reference_canvas",
+          "title",
+          "version"
+        ]
+      },
+      {
+        "path": "previews/01-desktop-art-layout.jpg",
+        "role": "design-only",
+        "bytes": 408031,
+        "sha256": "2866a4f885952ae858a94515565bcdfbea6475854dd77a935680952d2c09d20b",
+        "width": 1440,
+        "height": 900,
+        "mode": "RGB",
+        "format": "JPEG",
+        "alpha_extrema": null
+      },
+      {
+        "path": "prototype/demo.js",
+        "role": "design-only",
+        "bytes": 5071,
+        "sha256": "c37d800dc47c9ec0b6e535a6a7f8f14e1ae056974419c45a8d4624f6650744d3"
+      },
+      {
+        "path": "prototype/index.html",
+        "role": "design-only",
+        "bytes": 4966,
+        "sha256": "2cf0d4ebe46d37dc1750172ea59fbba7353a4ec3097b573255a326d28262c1af"
+      },
+      {
+        "path": "prototype/style.css",
+        "role": "design-only",
+        "bytes": 6831,
+        "sha256": "0f3203666f5ebfbefd245ca54ed6e50666cb0c4ee3ada66e9c9fc71523311ce7"
+      }
+    ],
+    "svgs": {
+      "art/03-paper-corner.svg": {
+        "valid_xml": true,
+        "viewBox": "0 0 140 140",
+        "element_count": 5,
+        "ids": [],
+        "unsafe_findings": [],
+        "editable_vector": true
+      },
+      "art/04-receipt-divider.svg": {
+        "valid_xml": true,
+        "viewBox": "0 0 320 14",
+        "element_count": 6,
+        "ids": [],
+        "unsafe_findings": [],
+        "editable_vector": true
+      }
+    },
+    "path_resolution": [
+      {
+        "from": "prototype/index.html",
+        "ref": "style.css",
+        "resolved_rel": "docs/art-references/loc-xuan-v2/production-sources/letter-ui-258/prototype/style.css",
+        "exists": true
+      },
+      {
+        "from": "prototype/index.html",
+        "ref": "../../letter-257/envelope/03-back.svg",
+        "resolved_rel": "docs/art-references/loc-xuan-v2/production-sources/letter-257/envelope/03-back.svg",
+        "exists": true
+      },
+      {
+        "from": "prototype/index.html",
+        "ref": "../../letter-257/envelope/05-flap.svg",
+        "resolved_rel": "docs/art-references/loc-xuan-v2/production-sources/letter-257/envelope/05-flap.svg",
+        "exists": true
+      },
+      {
+        "from": "prototype/index.html",
+        "ref": "../../letter-257/envelope/04-front-pocket.svg",
+        "resolved_rel": "docs/art-references/loc-xuan-v2/production-sources/letter-257/envelope/04-front-pocket.svg",
+        "exists": true
+      },
+      {
+        "from": "prototype/index.html",
+        "ref": "../../letter-257/seal/02-goat-wax-seal.svg",
+        "resolved_rel": "docs/art-references/loc-xuan-v2/production-sources/letter-257/seal/02-goat-wax-seal.svg",
+        "exists": true
+      },
+      {
+        "from": "prototype/index.html",
+        "ref": "../../letter-257/decor/01-peach-branch.png",
+        "resolved_rel": "docs/art-references/loc-xuan-v2/production-sources/letter-257/decor/01-peach-branch.png",
+        "exists": true
+      },
+      {
+        "from": "prototype/index.html",
+        "ref": "../../letter-257/decor/02-apricot-branch.png",
+        "resolved_rel": "docs/art-references/loc-xuan-v2/production-sources/letter-257/decor/02-apricot-branch.png",
+        "exists": true
+      },
+      {
+        "from": "prototype/index.html",
+        "ref": "../art/01-title-calligraphy.png",
+        "resolved_rel": "docs/art-references/loc-xuan-v2/production-sources/letter-ui-258/art/01-title-calligraphy.png",
+        "exists": true
+      },
+      {
+        "from": "prototype/index.html",
+        "ref": "../../letter-257/pen/01-fountain-pen-nib.png",
+        "resolved_rel": "docs/art-references/loc-xuan-v2/production-sources/letter-257/pen/01-fountain-pen-nib.png",
+        "exists": true
+      },
+      {
+        "from": "prototype/index.html",
+        "ref": "../art/02-product-preview-concept-only.webp",
+        "resolved_rel": "docs/art-references/loc-xuan-v2/production-sources/letter-ui-258/art/02-product-preview-concept-only.webp",
+        "exists": true
+      },
+      {
+        "from": "prototype/index.html",
+        "ref": "../../letter-257/envelope/02-closed-reference.png",
+        "resolved_rel": "docs/art-references/loc-xuan-v2/production-sources/letter-257/envelope/02-closed-reference.png",
+        "exists": true
+      },
+      {
+        "from": "prototype/index.html",
+        "ref": "../../letter-257/seal/02-goat-wax-seal.svg",
+        "resolved_rel": "docs/art-references/loc-xuan-v2/production-sources/letter-257/seal/02-goat-wax-seal.svg",
+        "exists": true
+      },
+      {
+        "from": "prototype/index.html",
+        "ref": "demo.js",
+        "resolved_rel": "docs/art-references/loc-xuan-v2/production-sources/letter-ui-258/prototype/demo.js",
+        "exists": true
+      },
+      {
+        "from": "prototype/style.css",
+        "ref": "../../letter-257/paper/02-paper-fiber-tile.png",
+        "resolved_rel": "docs/art-references/loc-xuan-v2/production-sources/letter-257/paper/02-paper-fiber-tile.png",
+        "exists": true
+      },
+      {
+        "from": "prototype/style.css",
+        "ref": "../art/03-paper-corner.svg",
+        "resolved_rel": "docs/art-references/loc-xuan-v2/production-sources/letter-ui-258/art/03-paper-corner.svg",
+        "exists": true
+      },
+      {
+        "from": "prototype/style.css",
+        "ref": "../art/04-receipt-divider.svg",
+        "resolved_rel": "docs/art-references/loc-xuan-v2/production-sources/letter-ui-258/art/04-receipt-divider.svg",
+        "exists": true
+      },
+      {
+        "from": "layout.json:title.path",
+        "ref": "art/01-title-calligraphy.png",
+        "resolved_rel": "docs/art-references/loc-xuan-v2/production-sources/letter-ui-258/art/01-title-calligraphy.png",
+        "exists": true
+      },
+      {
+        "from": "layout.json:product.path",
+        "ref": "art/02-product-preview-concept-only.webp",
+        "resolved_rel": "docs/art-references/loc-xuan-v2/production-sources/letter-ui-258/art/02-product-preview-concept-only.webp",
+        "exists": true
+      },
+      {
+        "from": "layout.json:pen.source",
+        "ref": "../letter-257/pen/01-fountain-pen-nib.png",
+        "resolved_rel": "docs/art-references/loc-xuan-v2/production-sources/letter-257/pen/01-fountain-pen-nib.png",
+        "exists": true
+      },
+      {
+        "from": "layout.json:fonts.actual_project_css",
+        "ref": "asset/fonts/letter/letter-fonts.css",
+        "resolved_rel": "asset/fonts/letter/letter-fonts.css",
+        "exists": true
+      }
+    ],
+    "js_syntax_ok": true,
+    "total_files": 11,
+    "manifest_records": 10
+  },
+  "fonts": {
+    "KolkerBrush-Regular.ttf": {
+      "bytes": 268272,
+      "sha256": "c0914812bc5b224cc0e8321de70021a33a1a766b9efaf525f7463200f82300f4",
+      "git_blob_sha1": "f2d5f2712cb1871548de8bb66adf7b7462492ab7"
+    },
+    "OFL-KolkerBrush.txt": {
+      "bytes": 4491,
+      "sha256": "eaf6e26ee38b1c6293a91d539277500551ffc91ba0b0891f002ec479130b186e",
+      "git_blob_sha1": "4f0cd0e94ed5d0ba022f81588c0b30037974ccc4"
+    },
+    "OFL-PlaywriteVN.txt": {
+      "bytes": 4486,
+      "sha256": "4fff281412a07fd6ddfbc5143bf7dd2ce89b0dcd6663d68a9b025d4297db5235",
+      "git_blob_sha1": "ce6b9c6e58ce4d0b58763b234aa5145d97e767a1"
+    },
+    "PlaywriteVN-Variable.ttf": {
+      "bytes": 340324,
+      "sha256": "da510f64ce3e9844f169f7c742a9f1370ade81bcf9ad17c7409137ba3f3d604c",
+      "git_blob_sha1": "84c2db70686f333871026d9f2334830ecae9b620"
+    },
+    "README.md": {
+      "bytes": 3305,
+      "sha256": "f4ec287ab7c2101c396d5b157148b230b137c4da2cb6b3ce3e48e5046326d87d",
+      "git_blob_sha1": "25343c48701527b145ae454104b23381e241fdec"
+    },
+    "letter-fonts.css": {
+      "bytes": 1528,
+      "sha256": "f84de4496519f8854f45e4c4bcd00298a484363a673900cb2ed4e6b526ade0f2",
+      "git_blob_sha1": "e8d1d4518523436a1a8ea2322ed44dd34cb90f8f"
+    }
+  },
+  "prior_integrity": {
+    "concepts_16_ok": true,
+    "sources_19_ok": true,
+    "supplement_10_ok": true,
+    "fonts_ok": true,
+    "deployed_creatures_and_plinth": {
+      "dragon_hero": {
+        "path": "asset/seasonal/spring-2027/dragon/dragon-artwork-v243-hero.webp",
+        "bytes": 359880,
+        "sha256": "4203b666320b1437b06ab0b80efd06be6eb9c8152a9dac8222483328cdcb89d3"
+      },
+      "phoenix_hero": {
+        "path": "asset/seasonal/spring-2027/phoenix/phoenix-artwork-v255-hero.webp",
+        "bytes": 123494,
+        "sha256": "eb50fceccde3a4b73eebe0160405495b0578a24b0f7fec1d9df7ddcc6e35e477"
+      },
+      "swallow_atlas": {
+        "path": "asset/seasonal/spring-2027/swallows/swallow-atlas-v255.webp",
+        "bytes": 85718,
+        "sha256": "0624618c90ab339e1ec9cf1d2fa959c2d87ac4939e4743e56cb9f4b585bd5bb6"
+      },
+      "bronze_plinth_webp": {
+        "path": "asset/seasonal/spring-2027/bronze-drum/drum-plinth-v255.webp",
+        "bytes": 140262,
+        "sha256": "1f907b7418940766986bd8ffac10df54da6d42e3359e98a524853a92f35ef215"
+      },
+      "bronze_plinth_glb": {
+        "path": "asset/models/dong-son-bronze-plinth.glb",
+        "bytes": 557200,
+        "sha256": "3f68f986a1f4541f18f9c6cbcd17dfd4f2e13dfe6d34409833119ec6f802f929"
+      },
+      "concept_15_letter": {
+        "path": "docs/art-references/loc-xuan-v2/15-handwritten-order-concept.png",
+        "bytes": 2477887,
+        "sha256": "3f11aa9757823dfd355b575bd5c15036de76b1e2f2fd0a822cfda2ac14dbfb81"
+      }
+    }
+  },
+  "evidence_sheets": [
+    {
+      "file": "01-letter-257-alpha-4grounds-audit.webp",
+      "size": [
+        1486,
+        1416
+      ],
+      "bytes": 207330,
+      "sha256": "3ddbb6b978fe015d4307342a71e864f9b37053f8db0a4a805b5e1bad4105837b"
+    },
+    {
+      "file": "02-letter-ui-258-title-and-art-4grounds-audit.webp",
+      "size": [
+        1486,
+        697
+      ],
+      "bytes": 134502,
+      "sha256": "cddaefecf3e736828d1badc73a8f314ab1f40afdccf4a63c275c4920560d7d3f"
+    },
+    {
+      "file": "03-edge-200pct-nib-and-tile-audit.webp",
+      "size": [
+        1440,
+        790
+      ],
+      "bytes": 134978,
+      "sha256": "b7747917512668b1a987fe4d5e4fed9e6cf5fea3ffa962c4886f998f0db81544"
+    }
+  ]
+}

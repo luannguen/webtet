@@ -1,0 +1,77 @@
+{
+  "version": "letter-ui-258",
+  "concept": "15-handwritten-order-concept.png",
+  "reference_canvas": [
+    1440,
+    900
+  ],
+  "desktop": {
+    "paper_rect": [
+      185,
+      91,
+      755,
+      760
+    ],
+    "receipt_rect": [
+      933,
+      91,
+      414,
+      760
+    ],
+    "layout_ratio": [
+      1.65,
+      1
+    ],
+    "max_dialog_css_px": 1200
+  },
+  "mobile": {
+    "breakpoint_css_px": 760,
+    "columns": 1,
+    "paper_padding_css_px": 22,
+    "pen_hidden_when_interferes": true
+  },
+  "title": {
+    "path": "art/01-title-calligraphy.png",
+    "text": "Thư gửi Lộc Xuân",
+    "source_crop_xyxy": [
+      426,
+      112,
+      980,
+      258
+    ],
+    "type": "native alpha decorative title only; semantic heading required"
+  },
+  "product": {
+    "path": "art/02-product-preview-concept-only.webp",
+    "runtime_allowed": false,
+    "replace_with": "selected catalog image"
+  },
+  "fonts": {
+    "title_fallback": "LX Letter Brush",
+    "handwriting": "LX Letter Hand",
+    "actual_project_css": "asset/fonts/letter/letter-fonts.css"
+  },
+  "layers": [
+    "backdrop",
+    "envelope back",
+    "flap",
+    "front pocket",
+    "paper texture",
+    "corner ornament",
+    "blossoms",
+    "semantic fields",
+    "pen at caret",
+    "receipt",
+    "close control",
+    "seal after actual success"
+  ],
+  "pen": {
+    "source": "../letter-257/pen/01-fountain-pen-nib.png",
+    "candidate_anchor_native_px": [
+      8,
+      78
+    ],
+    "verify_before_integration": true
+  },
+  "notes": "Prototype only. No storage/network. Actual order data from canonical project services. Coordinates illustrative, not hardcoded production values."
+}

@@ -1,0 +1,434 @@
+{
+  "consoleErrors": [],
+  "pageExceptions": [],
+  "failedRequests": [],
+  "loadedUrls": [
+    "http://127.0.0.1:4193/letter-ui-258/prototype/index.html",
+    "http://127.0.0.1:4193/letter-ui-258/prototype/style.css",
+    "http://127.0.0.1:4193/letter-257/envelope/03-back.svg",
+    "http://127.0.0.1:4193/letter-257/envelope/05-flap.svg",
+    "http://127.0.0.1:4193/letter-257/envelope/04-front-pocket.svg",
+    "http://127.0.0.1:4193/letter-257/seal/02-goat-wax-seal.svg",
+    "http://127.0.0.1:4193/letter-257/decor/01-peach-branch.png",
+    "http://127.0.0.1:4193/letter-257/decor/02-apricot-branch.png",
+    "http://127.0.0.1:4193/letter-ui-258/art/01-title-calligraphy.png",
+    "http://127.0.0.1:4193/letter-257/pen/01-fountain-pen-nib.png",
+    "http://127.0.0.1:4193/letter-ui-258/art/02-product-preview-concept-only.webp",
+    "http://127.0.0.1:4193/letter-257/envelope/02-closed-reference.png",
+    "http://127.0.0.1:4193/letter-ui-258/prototype/demo.js",
+    "http://127.0.0.1:4193/letter-257/paper/02-paper-fiber-tile.png",
+    "http://127.0.0.1:4193/letter-ui-258/art/03-paper-corner.svg",
+    "http://127.0.0.1:4193/letter-ui-258/art/04-receipt-divider.svg",
+    "http://127.0.0.1:4193/letter-ui-258/prototype/index.html",
+    "http://127.0.0.1:4193/letter-ui-258/prototype/style.css",
+    "http://127.0.0.1:4193/letter-257/envelope/03-back.svg",
+    "http://127.0.0.1:4193/letter-257/envelope/05-flap.svg",
+    "http://127.0.0.1:4193/letter-257/envelope/04-front-pocket.svg",
+    "http://127.0.0.1:4193/letter-257/seal/02-goat-wax-seal.svg",
+    "http://127.0.0.1:4193/letter-257/decor/01-peach-branch.png",
+    "http://127.0.0.1:4193/letter-257/decor/02-apricot-branch.png",
+    "http://127.0.0.1:4193/letter-ui-258/art/01-title-calligraphy.png",
+    "http://127.0.0.1:4193/letter-257/pen/01-fountain-pen-nib.png",
+    "http://127.0.0.1:4193/letter-ui-258/art/02-product-preview-concept-only.webp",
+    "http://127.0.0.1:4193/letter-257/envelope/02-closed-reference.png",
+    "http://127.0.0.1:4193/letter-ui-258/prototype/demo.js",
+    "http://127.0.0.1:4193/letter-257/paper/02-paper-fiber-tile.png",
+    "http://127.0.0.1:4193/letter-ui-258/art/03-paper-corner.svg",
+    "http://127.0.0.1:4193/letter-ui-258/art/04-receipt-divider.svg",
+    "http://127.0.0.1:4193/favicon.ico",
+    "http://127.0.0.1:4193/letter-ui-258/prototype/index.html",
+    "http://127.0.0.1:4193/letter-ui-258/prototype/style.css",
+    "http://127.0.0.1:4193/letter-257/envelope/03-back.svg",
+    "http://127.0.0.1:4193/letter-257/envelope/05-flap.svg",
+    "http://127.0.0.1:4193/letter-257/envelope/04-front-pocket.svg",
+    "http://127.0.0.1:4193/letter-257/seal/02-goat-wax-seal.svg",
+    "http://127.0.0.1:4193/letter-257/decor/01-peach-branch.png",
+    "http://127.0.0.1:4193/letter-257/decor/02-apricot-branch.png",
+    "http://127.0.0.1:4193/letter-ui-258/art/01-title-calligraphy.png",
+    "http://127.0.0.1:4193/letter-257/pen/01-fountain-pen-nib.png",
+    "http://127.0.0.1:4193/letter-ui-258/art/02-product-preview-concept-only.webp",
+    "http://127.0.0.1:4193/letter-257/envelope/02-closed-reference.png",
+    "http://127.0.0.1:4193/letter-ui-258/prototype/demo.js",
+    "http://127.0.0.1:4193/letter-257/paper/02-paper-fiber-tile.png",
+    "http://127.0.0.1:4193/letter-ui-258/art/03-paper-corner.svg",
+    "http://127.0.0.1:4193/letter-ui-258/art/04-receipt-divider.svg",
+    "http://127.0.0.1:4193/favicon.ico"
+  ],
+  "svgGalleryOk": true,
+  "desktop": {
+    "initial": {
+      "dialogOpen": true,
+      "allImgsLoaded": true,
+      "imgCount": 11,
+      "imgs": [
+        {
+          "src": "../../letter-257/envelope/03-back.svg",
+          "complete": true,
+          "natural": [
+            250,
+            150
+          ],
+          "visible": true
+        },
+        {
+          "src": "../../letter-257/envelope/05-flap.svg",
+          "complete": true,
+          "natural": [
+            300,
+            113
+          ],
+          "visible": true
+        },
+        {
+          "src": "../../letter-257/envelope/04-front-pocket.svg",
+          "complete": true,
+          "natural": [
+            250,
+            150
+          ],
+          "visible": true
+        },
+        {
+          "src": "../../letter-257/seal/02-goat-wax-seal.svg",
+          "complete": true,
+          "natural": [
+            150,
+            150
+          ],
+          "visible": true
+        },
+        {
+          "src": "../../letter-257/decor/01-peach-branch.png",
+          "complete": true,
+          "natural": [
+            283,
+            92
+          ],
+          "visible": true
+        },
+        {
+          "src": "../../letter-257/decor/02-apricot-branch.png",
+          "complete": true,
+          "natural": [
+            320,
+            99
+          ],
+          "visible": true
+        },
+        {
+          "src": "../art/01-title-calligraphy.png",
+          "complete": true,
+          "natural": [
+            554,
+            146
+          ],
+          "visible": true
+        },
+        {
+          "src": "../../letter-257/pen/01-fountain-pen-nib.png",
+          "complete": true,
+          "natural": [
+            553,
+            93
+          ],
+          "visible": true
+        },
+        {
+          "src": "../art/02-product-preview-concept-only.webp",
+          "complete": true,
+          "natural": [
+            347,
+            244
+          ],
+          "visible": true
+        },
+        {
+          "src": "../../letter-257/envelope/02-closed-reference.png",
+          "complete": true,
+          "natural": [
+            321,
+            277
+          ],
+          "visible": true
+        },
+        {
+          "src": "../../letter-257/seal/02-goat-wax-seal.svg",
+          "complete": true,
+          "natural": [
+            150,
+            150
+          ],
+          "visible": true
+        }
+      ],
+      "paperW": 675,
+      "receiptW": 409,
+      "ratio": 1.65,
+      "penVisible": true,
+      "penLeft": "413.092px",
+      "penTop": "554.527px",
+      "penRect": {
+        "l": 594,
+        "t": 560,
+        "w": 146,
+        "h": 114
+      },
+      "unitText": "1.850.000 đ",
+      "totalText": "3.700.000 đ",
+      "localStorageLen": 0
+    }
+  },
+  "typingAndPen": {
+    "frames": [
+      {
+        "idx": 0,
+        "chunk": "<empty>",
+        "pen": {
+          "activeName": "giftMessage",
+          "valueLen": 0,
+          "selEnd": 0,
+          "visible": true,
+          "left": 49.6854,
+          "top": 554.527
+        }
+      },
+      {
+        "idx": 1,
+        "chunk": "Kính chúc ",
+        "pen": {
+          "activeName": "giftMessage",
+          "valueLen": 10,
+          "selEnd": 10,
+          "visible": true,
+          "left": 147.795,
+          "top": 554.527
+        }
+      },
+      {
+        "idx": 2,
+        "chunk": "Quý khách ",
+        "pen": {
+          "activeName": "giftMessage",
+          "valueLen": 20,
+          "selEnd": 20,
+          "visible": true,
+          "left": 253.357,
+          "top": 554.527
+        }
+      },
+      {
+        "idx": 3,
+        "chunk": "năm mới ",
+        "pen": {
+          "activeName": "giftMessage",
+          "valueLen": 28,
+          "selEnd": 28,
+          "visible": true,
+          "left": 342.295,
+          "top": 554.527
+        }
+      },
+      {
+        "idx": 4,
+        "chunk": "Đinh Mùi 2027",
+        "pen": {
+          "activeName": "giftMessage",
+          "valueLen": 41,
+          "selEnd": 41,
+          "visible": true,
+          "left": 483.17,
+          "top": 554.527
+        }
+      },
+      {
+        "idx": 5,
+        "chunk": "\n",
+        "pen": {
+          "activeName": "giftMessage",
+          "valueLen": 41,
+          "selEnd": 41,
+          "visible": true,
+          "left": 483.17,
+          "top": 554.527
+        }
+      },
+      {
+        "idx": 6,
+        "chunk": "An khang ",
+        "pen": {
+          "activeName": "giftMessage",
+          "valueLen": 50,
+          "selEnd": 50,
+          "visible": true,
+          "left": 579.107,
+          "top": 554.527
+        }
+      },
+      {
+        "idx": 7,
+        "chunk": "thịnh vượng, ",
+        "pen": {
+          "activeName": "giftMessage",
+          "valueLen": 63,
+          "selEnd": 63,
+          "visible": true,
+          "left": 172.998,
+          "top": 590.23
+        }
+      },
+      {
+        "idx": 8,
+        "chunk": "vạn sự ",
+        "pen": {
+          "activeName": "giftMessage",
+          "valueLen": 70,
+          "selEnd": 70,
+          "visible": true,
+          "left": 237.826,
+          "top": 590.23
+        }
+      },
+      {
+        "idx": 9,
+        "chunk": "như ý!",
+        "pen": {
+          "activeName": "giftMessage",
+          "valueLen": 76,
+          "selEnd": 76,
+          "visible": true,
+          "left": 297.248,
+          "top": 590.23
+        }
+      },
+      {
+        "idx": 10,
+        "chunk": "\n",
+        "pen": {
+          "activeName": "giftMessage",
+          "valueLen": 76,
+          "selEnd": 76,
+          "visible": true,
+          "left": 297.248,
+          "top": 590.23
+        }
+      },
+      {
+        "idx": 11,
+        "chunk": "Ấm áp sum vầy ",
+        "pen": {
+          "activeName": "giftMessage",
+          "valueLen": 90,
+          "selEnd": 90,
+          "visible": true,
+          "left": 469.904,
+          "top": 590.23
+        }
+      },
+      {
+        "idx": 12,
+        "chunk": "bên gia đình ",
+        "pen": {
+          "activeName": "giftMessage",
+          "valueLen": 103,
+          "selEnd": 103,
+          "visible": true,
+          "left": 591.842,
+          "top": 590.23
+        }
+      },
+      {
+        "idx": 13,
+        "chunk": "thân yêu.",
+        "pen": {
+          "activeName": "giftMessage",
+          "valueLen": 112,
+          "selEnd": 112,
+          "visible": true,
+          "left": 137.67,
+          "top": 625.933
+        }
+      },
+      {
+        "idx": 14,
+        "chunk": "<backspace x3>",
+        "pen": {
+          "activeName": "giftMessage",
+          "valueLen": 109,
+          "selEnd": 109,
+          "visible": true,
+          "left": 110.029,
+          "top": 625.933
+        }
+      }
+    ],
+    "customerName": {
+      "start": {
+        "activeName": "customerName",
+        "valueLen": 0,
+        "selEnd": 0,
+        "visible": true,
+        "left": 194.685,
+        "top": 243.839
+      },
+      "end": {
+        "activeName": "customerName",
+        "valueLen": 20,
+        "selEnd": 20,
+        "visible": true,
+        "left": 415.295,
+        "top": 243.839
+      },
+      "movedX": 220.6
+    },
+    "counterText": "109/260",
+    "multilineWrapTopSpan": 71.4
+  },
+  "imeSynthetic": {
+    "before": true,
+    "during": false,
+    "after": true,
+    "note": "Synthetic CompositionEvent (not physical OS IME driver)"
+  },
+  "validationAndSeal": {
+    "corporate": {
+      "companyHidden": false,
+      "qty": "20",
+      "discount": "10%",
+      "total": "33.300.000 đ"
+    },
+    "editionSwitch": {
+      "titleNgoc": "Ngọc Bích An Khang",
+      "productVisibilityOnNonSonSon": "hidden"
+    },
+    "emptySubmit": {
+      "errorText": "Vui lòng hoàn thành thông tin mẫu.",
+      "focusedName": "phone",
+      "doneClass": false
+    },
+    "validSubmit": {
+      "doneClass": true,
+      "sealedHidden": false,
+      "sealedTitle": "Thư đã hoàn thành",
+      "localStorageLen": 0
+    },
+    "reopenFlow": {
+      "afterAgainSealedHidden": true,
+      "afterCloseDialogOpen": false,
+      "afterReopenDialogOpen": true
+    }
+  },
+  "mobile": {
+    "dialogOpen": true,
+    "overflowX": false,
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "singleColumnStacked": true,
+    "envDisplay": "none",
+    "penVisible": false,
+    "inputFontSizePx": 16
+  },
+  "reducedMotion": {
+    "penDisplay": "none",
+    "flapAnimName": "none"
+  }
+}

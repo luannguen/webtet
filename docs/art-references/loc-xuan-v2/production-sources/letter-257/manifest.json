@@ -1,0 +1,250 @@
+{
+  "version": "letter-source-257",
+  "source": "ChatGPT image generation 717ca004-ed54-4e32-a1f1-021fb20dc6e7; crops at native resolution; separate hand-authored SVG technical candidates",
+  "status": "source candidates; not integrated runtime",
+  "pen_nib_anchor_candidate_px": [
+    8,
+    78
+  ],
+  "files": [
+    {
+      "role": "candidate",
+      "source_crop_xyxy": [
+        5,
+        678,
+        288,
+        770
+      ],
+      "notes": "Native alpha crop; inspect tips and local haze.",
+      "path": "decor/01-peach-branch.png",
+      "bytes": 52604,
+      "sha256": "d9721f863bc1491fad70a42dcc6f489d6009d18f35b9b6c13c770ebc41d530cb",
+      "width": 283,
+      "height": 92,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        253
+      ]
+    },
+    {
+      "role": "candidate",
+      "source_crop_xyxy": [
+        329,
+        674,
+        649,
+        773
+      ],
+      "notes": "Native alpha crop; some separate petals intentional.",
+      "path": "decor/02-apricot-branch.png",
+      "bytes": 55879,
+      "sha256": "e868243dcf68aaab864df1bd7337358cec9b7c5ec9c53f93a98ed3f01cdcaf29",
+      "width": 320,
+      "height": 99,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        252
+      ]
+    },
+    {
+      "role": "candidate",
+      "source_crop_xyxy": [
+        1055,
+        686,
+        1219,
+        768
+      ],
+      "notes": "Local decorative accent, verify no neighbor fragments.",
+      "path": "decor/03-gold-cloud-ornament.png",
+      "bytes": 27580,
+      "sha256": "cb65881595d7e18f6749f1e0c08731468784db73c3946e84334954654aca0ed6",
+      "width": 164,
+      "height": 82,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        253
+      ]
+    },
+    {
+      "role": "reference",
+      "source_crop_xyxy": [
+        922,
+        10,
+        1210,
+        369
+      ],
+      "notes": "Composite open state, reference only; do not crossfade full images.",
+      "path": "envelope/01-open-reference.png",
+      "bytes": 207353,
+      "sha256": "2adf6ab9ab4e49db07e19faca22509576b440b57b40066141d5c1ec6875b0cbe",
+      "width": 288,
+      "height": 359,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        254
+      ]
+    },
+    {
+      "role": "reference",
+      "source_crop_xyxy": [
+        1211,
+        88,
+        1532,
+        365
+      ],
+      "notes": "Composite closed state, reference only.",
+      "path": "envelope/02-closed-reference.png",
+      "bytes": 187829,
+      "sha256": "1f2db964bd7e51a68d30235e3e9838cb80b62a8794c1291b9dda41965c6a86e3",
+      "width": 321,
+      "height": 277,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        253
+      ]
+    },
+    {
+      "role": "editable-vector-candidate",
+      "notes": "Envelope backing 800×480 viewBox; paper slides above this layer.",
+      "path": "envelope/03-back.svg",
+      "bytes": 915,
+      "sha256": "ba58733037a9064de3535cb592cc63f0801bdac4e9a1a74c866bd2dc7aa631ce"
+    },
+    {
+      "role": "editable-vector-candidate",
+      "notes": "Front pocket; drawn above letter, independent backing.",
+      "path": "envelope/04-front-pocket.svg",
+      "bytes": 947,
+      "sha256": "53ef2826545b7448acee3e98cb996333264114ae35c4542c5c835e845f3b2e84"
+    },
+    {
+      "role": "editable-vector-candidate",
+      "notes": "Closed flap, hinge line y=9 in local coordinates; animate rotateX with proper open layer order, not whole-envelope crossfade.",
+      "path": "envelope/05-flap.svg",
+      "bytes": 896,
+      "sha256": "a6ea4466ffdedc9755ea4655fd477620e07ee30122cc8c93ae240af6c0fd6da1"
+    },
+    {
+      "role": "reference",
+      "source_crop_xyxy": [
+        15,
+        3,
+        494,
+        380
+      ],
+      "notes": "Blank decorated square sheet; reference only, not responsive form background.",
+      "path": "paper/01-blank-letter-reference.png",
+      "bytes": 357298,
+      "sha256": "526b32a928a1d8962f1e364bf712e36e937b74b9d61966ca65eb10ecd9b53a4b",
+      "width": 479,
+      "height": 377,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        253
+      ]
+    },
+    {
+      "role": "candidate",
+      "source_crop_xyxy": [
+        125,
+        113,
+        385,
+        235
+      ],
+      "notes": "Mirror-extended native paper crop, repeatable, no upscaling; subtle variation, not a scanned historical paper.",
+      "path": "paper/02-paper-fiber-tile.png",
+      "bytes": 184192,
+      "sha256": "3197f22f089d55b0d0f6eb0a2892ac69ec2d8a3a4fe34bf497c3ed1809c85386",
+      "width": 520,
+      "height": 244,
+      "mode": "RGB",
+      "alpha_extrema": null
+    },
+    {
+      "role": "candidate",
+      "source_crop_xyxy": [
+        25,
+        382,
+        578,
+        475
+      ],
+      "notes": "Uncapped red lacquer and gold pen, native crop, manually bounded alpha. Nib tip near (8,78) in crop; verify actual alpha and calibrate final anchor.",
+      "path": "pen/01-fountain-pen-nib.png",
+      "bytes": 98314,
+      "sha256": "9f65b97132b41a8dc8d2205c6e9cc3eb926411dc2b44af7d8f7bea90435bd1e9",
+      "width": 553,
+      "height": 93,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        253
+      ]
+    },
+    {
+      "role": "candidate",
+      "source_crop_xyxy": [
+        318,
+        469,
+        568,
+        548
+      ],
+      "notes": "Separate cap source; optional decoration, not attached while writing.",
+      "path": "pen/02-cap.png",
+      "bytes": 44101,
+      "sha256": "2fd387cd4d3b2791dc282daa5f92dac5f1eeb03149e3a8c2363143a5d60d4047",
+      "width": 250,
+      "height": 79,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        253
+      ]
+    },
+    {
+      "role": "provenance",
+      "notes": "Original generated source board, not runtime.",
+      "path": "reference/01-artwork-sheet.png",
+      "bytes": 2848375,
+      "sha256": "86002ed8c262de8bc2a87416a580369aa9549459ae201c8ffa0b632405396d3d",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        254
+      ]
+    },
+    {
+      "role": "reference",
+      "source_crop_xyxy": [
+        859,
+        564,
+        985,
+        674
+      ],
+      "notes": "Round ink stamp lettering only, not goat wax seal; optional reference.",
+      "path": "seal/01-red-loc-stamp-reference.png",
+      "bytes": 22501,
+      "sha256": "c896215ef6a5d9d8ea21413eea31fe71baa3645f519c281020bb64ac6e340596",
+      "width": 126,
+      "height": 110,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        249
+      ]
+    },
+    {
+      "role": "editable-vector-candidate",
+      "notes": "Original stylized left-facing goat emblem vector, not historical seal or official company logo; decorative wax seal candidate.",
+      "path": "seal/02-goat-wax-seal.svg",
+      "bytes": 1300,
+      "sha256": "37530e9ed1aeb8bdfa3f2273b4ab3bffbe2ad1a1011710c4e6bb09d7bcbeca0e"
+    }
+  ]
+}
