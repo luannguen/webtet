@@ -14,3 +14,6 @@ DRAGON-03 deployed c9e9d15. Do not repeat. Complete CONCEPT-SYNC-01 and publish 
 
 ## Latest executable handoff
 RUN LX-V2-HANDOFF-01 VERSION 2.5.3 — [HANDOFF-01.md](HANDOFF-01.md). Reconcile verified concept review cd79620054bd8d8b059d2b8f3acf078feb07e6d8, add mandatory 16 PNG, then PHOENIX-01 and PHOENIX-02 in order under direct-main policy. No manual review stop between passing stages.
+
+## ACTIVE 2.5.4 — source gate
+Read [ART-SOURCE-GATE-254.md](ART-SOURCE-GATE-254.md) first. Owner requires ChatGPT/owner supplied standalone art, not Antigravity inventing new principal visuals. HANDOFF-01 stage A is already published at f9b00124f61b6933fbeece4db32ba6a4bc306f0d. B/PHOENIX-01 waits for actual independent source; C depends on B. Preserve any local work, do not automatically revert published results. Existing DRAGON-03 remains. Direct-main technical publication unchanged. No new artwork created by this documentation update.

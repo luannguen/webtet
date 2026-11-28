@@ -14,3 +14,6 @@ Proof: source + alpha review, full-body burgundy, head/wing/feather/tail detail,
 
 ## 2.5.3 preparation and integration
 Under DIRECT-MAIN-253, integrate passing art into existing registry/Hero desktop/mobile, replace old default phoenix GLB loading while maintaining same-art fallback; do not wait for manual merge. Prepare compatible wing-layer/pose source for PHOENIX-02 and future roof launch ENTRANCE-01 (same identity and feather markings, crest/tail, wing root). A static image is not flight. No need to produce full intro yet.
+
+## ACTIVE 2.5.4 — source gate
+Read [ART-SOURCE-GATE-254.md](ART-SOURCE-GATE-254.md) first. Owner requires ChatGPT/owner supplied standalone art, not Antigravity inventing new principal visuals. HANDOFF-01 stage A is already published at f9b00124f61b6933fbeece4db32ba6a4bc306f0d. B/PHOENIX-01 waits for actual independent source; C depends on B. Preserve any local work, do not automatically revert published results. Existing DRAGON-03 remains. Direct-main technical publication unchanged. No new artwork created by this documentation update.
