@@ -20,3 +20,6 @@ Owner already downloaded both new concepts into original local art-reference dir
 
 ## 2.5.3 zodiac concept and choreography
 New chat concept shows white goat with curved horns and restrained red ornament lower right near riverbank, bronze plinth and gift centered right, pavilion roof behind it, dragon upper left of art, phoenix upper right. Use optional 16-zodiac-hero-concept if synced; do not copy generated UI text or literal price. Owner requests dragon rises from lower-left ground and phoenix from roof, both grow to current sky poses, goat looks up following them; canonical timing/anchors in ENTRANCE-01. Keep final art and real 3D scenic depth.
+
+## Latest owner concept replacement
+`Lộc Xuân Đinh Mùi 2027.png` is the owner-reported local replacement for the old no-goat Hero concept. Next Antigravity handoff must include mandatory sync to main as 16-zodiac-hero-concept.png under the latest instruction in [CONCEPT-SYNC-01.md](CONCEPT-SYNC-01.md). Use 16 as primary Hero reference; 14 is historical only and not required if absent; 15 letter remains independent. Local bytes not yet verified or committed by prompt author. No runtime change.

@@ -8,3 +8,6 @@ No ongoing monitoring or automatic execution claimed. Antigravity reports actual
 
 ## ACTIVE handoff override 2.5.3
 DRAGON-03 deployed c9e9d15. Do not repeat. Complete CONCEPT-SYNC-01 and publish to main per DIRECT-MAIN-253.md, reconcile any already completed review branch safely. Next requested sequence may proceed without human review: PHOENIX-01 2.5.0, PHOENIX-02 2.5.2, SWALLOW-01/BRONZE-01 2.5.2, LANDSCAPE-01/ZODIAC-01 2.5.1, then ENTRANCE-01 2.5.3 after prerequisites. No implicit ALL. All old review-branch requirements superseded, not quality gates. Include new goat concept (16) if actually present in original workspace, never invent file.
+
+## Latest owner concept replacement
+`Lộc Xuân Đinh Mùi 2027.png` is the owner-reported local replacement for the old no-goat Hero concept. Next Antigravity handoff must include mandatory sync to main as 16-zodiac-hero-concept.png under the latest instruction in [CONCEPT-SYNC-01.md](CONCEPT-SYNC-01.md). Use 16 as primary Hero reference; 14 is historical only and not required if absent; 15 letter remains independent. Local bytes not yet verified or committed by prompt author. No runtime change.
