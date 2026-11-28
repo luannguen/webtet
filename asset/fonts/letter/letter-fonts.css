@@ -1,0 +1,46 @@
+/* Local fonts for the order-letter dialog only. Import in the lazy dialog chunk.
+   Do not preload from the Hero or change global typography. OFL notices beside fonts. */
+@font-face {
+  font-family: "LX Letter Brush";
+  src: url("./KolkerBrush-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "LX Letter Hand";
+  src: url("./PlaywriteVN-Variable.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 400;
+  font-display: swap;
+}
+.lx-order-letter {
+  --lx-letter-title-font: "LX Letter Brush", "Noto Serif Display", Georgia, serif;
+  --lx-letter-hand-font: "LX Letter Hand", "Be Vietnam Pro", system-ui, sans-serif;
+  --lx-letter-ui-font: var(--lx-font-body, "Be Vietnam Pro", system-ui, sans-serif);
+  --lx-letter-ink: #40291f;
+  --lx-letter-heading-ink: #821a1c;
+}
+.lx-order-letter .lx-letter-title {
+  font-family: var(--lx-letter-title-font);
+  font-size: clamp(2.65rem, 5.2vw, 4.6rem);
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--lx-letter-heading-ink);
+  letter-spacing: normal;
+  text-transform: none;
+  font-synthesis: none;
+}
+.lx-order-letter .lx-letter-hand {
+  font-family: var(--lx-letter-hand-font);
+  font-weight: 300;
+  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+  line-height: 2;
+  letter-spacing: normal;
+  color: var(--lx-letter-ink);
+  font-synthesis: none;
+}
+.lx-order-letter .lx-letter-ui {
+  font-family: var(--lx-letter-ui-font);
+  line-height: 1.55;
+}

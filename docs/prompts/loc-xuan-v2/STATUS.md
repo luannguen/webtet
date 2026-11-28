@@ -109,3 +109,6 @@ Owner approves cinematic Hero concept generated in chat (2026-11-28), requests g
 | UNBOX-01 / 2.5.1 | PROMPT_READY, awaiting invocation |
 | LETTER-01 / 2.5.1 | PROMPT_READY, awaiting invocation |
 No production code, image upload, build or deploy by author in this extension. Do not restart DRAGON-03 or reset its evidence.
+
+## LETTER-01 typography preparation
+Added two exact upstream OFL fonts and scoped lazy-load CSS in asset/fonts/letter/, plus design guidance. Title brush baseline Kolker Brush; handwritten input Playwrite Việt Nam. No production import, runtime changes, font render test or deploy by author. LETTER-01 remains PROMPT_READY; DRAGON-03 unchanged. 
