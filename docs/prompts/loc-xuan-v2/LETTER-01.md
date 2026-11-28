@@ -25,3 +25,6 @@ Use committed `asset/fonts/letter/` and its README, local CSS. Title "Thư gửi
 
 ## Reference intake addendum (2.5.2; existing task version unchanged)
 Owner already downloaded both new concepts into original local art-reference directory. Use canonical filenames/actual extension recorded in manifest by CONCEPT-SYNC-01, and read CONCEPT-VISUAL-252.md for detailed visual contract before execution. No assumption that images are already remote until verified. No regenerate/reference screenshot used as runtime background. Preserve existing task scope.
+
+## Letter art source preparation (2.5.7, docs-only)
+Owner requested prepare paper/envelope/pen/wax seal/decor before landscape execution. [LETTER-SOURCE-01.md](LETTER-SOURCE-01.md) defines optional independent source-only intake of Loc_Xuan_Letter_Artwork_Source_257.zip into production-sources/letter-257/. It contains 15 source assets (11 PNG, 4 SVG) with manifest/README; not yet on main or verified extracted. Actual font binaries already in asset/fonts/letter; do not duplicate. Candidate pen nib anchor and envelope layers are described, not runtime tested. Concept 15 still canonical. LETTER-01 remains future task; HANDOFF-03 2.5.6 unchanged. Do not integrate letter assets in landscape checkpoint. No runtime changes by author.

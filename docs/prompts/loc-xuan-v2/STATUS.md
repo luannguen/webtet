@@ -177,3 +177,6 @@ Owner explicitly confirms that the goat on the lower-right riverbank must face S
   - `phoenix/01-wing-layer-reference.png` (`394x226`, `35.31%` low-alpha residue, `edgeTouch.R=82`): wing structure reference only — NOT a `>=1200px` master or compatible underwing texture. Deployed Phoenix (`c366e01d`) retained 100% unchanged.
   - `reference-sheet.png` (`1774x887`, labeled provenance sheet only, `46.08%` low-alpha haze): never runtime.
 - **Next authorized command (not yet invoked)**: `RUN LX-V2-HANDOFF-03 VERSION 2.5.6`.
+
+## Letter art source preparation (2.5.7, docs-only)
+Owner requested prepare paper/envelope/pen/wax seal/decor before landscape execution. [LETTER-SOURCE-01.md](LETTER-SOURCE-01.md) defines optional independent source-only intake of Loc_Xuan_Letter_Artwork_Source_257.zip into production-sources/letter-257/. It contains 15 source assets (11 PNG, 4 SVG) with manifest/README; not yet on main or verified extracted. Actual font binaries already in asset/fonts/letter; do not duplicate. Candidate pen nib anchor and envelope layers are described, not runtime tested. Concept 15 still canonical. LETTER-01 remains future task; HANDOFF-03 2.5.6 unchanged. Do not integrate letter assets in landscape checkpoint. No runtime changes by author.
