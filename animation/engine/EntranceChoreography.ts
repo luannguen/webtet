@@ -299,6 +299,7 @@ export class EntranceChoreographyController {
   private state: EntrancePhaseState = 'WAIT_READY';
   private introActiveSec = 0;
   private waitVisibleSec = 0;
+  private sustainedSlowIntroFrames = 0;
   private playCount = 0;
   private skipReason: string | null = null;
   private lastTargets: EntranceSnapshot['targets'] = {
@@ -332,7 +333,7 @@ export class EntranceChoreographyController {
   public forceAmbient(reason: string): void {
     this.state = 'AMBIENT';
     this.introActiveSec = ENTRANCE_DURATION_SEC;
-    if (!this.skipReason && this.playCount === 0) {
+    if (!this.skipReason) {
       this.skipReason = reason;
     }
   }
@@ -369,6 +370,8 @@ export class EntranceChoreographyController {
 
   public step(params: {
     dtSec: number;
+    /** Active real wall-clock delta (0 on tab resume spikes >1.2s, max 0.55s) so 2fps devices NEVER drag intro to 80-120s! */
+    wallDtSec?: number;
     isVisible: boolean;
     isHidden: boolean;
     isReducedMotion: boolean;
@@ -381,6 +384,7 @@ export class EntranceChoreographyController {
   }): EntranceSnapshot {
     const {
       dtSec,
+      wallDtSec,
       isVisible,
       isHidden,
       isReducedMotion,
@@ -422,7 +426,11 @@ export class EntranceChoreographyController {
       };
     }
 
-    const safeDt = Math.min(0.05, Math.max(0, dtSec));
+    // Use real active visible wall-clock delta (capped <=0.55s, 0 on hidden tab resume) so intro NEVER stretches beyond ~8-9s wall time
+    const activeStepSec = Math.min(
+      0.55,
+      Math.max(0, typeof wallDtSec === 'number' ? wallDtSec : Math.min(0.05, dtSec)),
+    );
 
     if (this.state === 'WAIT_READY') {
       // If user already scrolled past top Hero before assets became ready, skip straight to AMBIENT
@@ -435,12 +443,13 @@ export class EntranceChoreographyController {
           this.state = 'INTRO';
           this.playCount = 1;
           this.introActiveSec = 0;
+          this.sustainedSlowIntroFrames = 0;
         } else {
           this.forceAmbient('already-played');
           return this.buildAmbientSnapshot(anchors, viewportW);
         }
       } else {
-        this.waitVisibleSec += safeDt;
+        this.waitVisibleSec += activeStepSec;
         if (this.waitVisibleSec > LATE_READY_CUTOFF_SEC) {
           this.forceAmbient('late-readiness-cutoff');
           return this.buildAmbientSnapshot(anchors, viewportW);
@@ -449,8 +458,19 @@ export class EntranceChoreographyController {
       }
     }
 
-    // Active INTRO state: advance monotonically from 0 -> 8.0s, then lock permanently into AMBIENT
-    this.introActiveSec += safeDt;
+    // Sustained severe frame overload during INTRO (> 240ms/frame for 4+ frames) -> settle gracefully to AMBIENT
+    if (activeStepSec > 0.24) {
+      this.sustainedSlowIntroFrames += 1;
+      if (this.sustainedSlowIntroFrames >= 4) {
+        this.forceAmbient('sustained-low-fps-settle');
+        return this.buildAmbientSnapshot(anchors, viewportW);
+      }
+    } else if (this.sustainedSlowIntroFrames > 0) {
+      this.sustainedSlowIntroFrames = 0;
+    }
+
+    // Active INTRO state: advance monotonically from 0 -> 8.0s real visible elapsed time, then lock permanently into AMBIENT
+    this.introActiveSec += activeStepSec;
     if (this.introActiveSec >= ENTRANCE_DURATION_SEC) {
       this.introActiveSec = ENTRANCE_DURATION_SEC;
       this.state = 'AMBIENT';

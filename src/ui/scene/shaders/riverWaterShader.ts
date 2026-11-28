@@ -80,21 +80,21 @@ void main() {
 
   float t = uTime * uMotion;
 
-  // 2. Dual-octave low-amplitude water ripple slope (gentle downstream current along +vUv.y)
-  vec2 flowUv1 = vec2(vUv.x * 13.0, vUv.y * 28.0 - t * 0.55);
-  float r1 = vnoise(flowUv1) - 0.5;
-  float r2 = 0.0;
-  float rippleGradX = 0.0;
+  // 2. Quality-tiered low-ALU water ripple slope (analytic capillary waves + optional 1-octave noise at High;
+  // cuts ~75% fragment hash cost vs 6-sample noise while keeping smoother sunrise glints!)
+  float wave1 = sin(vUv.y * 32.0 - t * 1.35 + vUv.x * 11.0);
+  float wave2 = cos(vUv.y * 54.0 - t * 2.05 - vUv.x * 19.0) * 0.55;
+  float rippleGradX = (wave1 * 0.36 + wave2 * 0.24);
+  float wave = (wave1 * 0.28 + wave2 * 0.18);
   if (uQuality > 1.5) {
-    vec2 flowUv2 = vec2(vUv.x * 26.0 + t * 0.18, vUv.y * 46.0 - t * 0.92);
-    r2 = (vnoise(flowUv2) - 0.5) * 0.62;
-    rippleGradX = (vnoise(flowUv1 + vec2(0.18, 0.0)) - vnoise(flowUv1 - vec2(0.18, 0.0)))
-                + (vnoise(flowUv2 + vec2(0.14, 0.0)) - vnoise(flowUv2 - vec2(0.14, 0.0))) * 0.5;
-  } else if (uQuality > 0.5) {
-    rippleGradX = (vnoise(flowUv1 + vec2(0.20, 0.0)) - vnoise(flowUv1 - vec2(0.20, 0.0)));
+    vec2 flowUv = vec2(vUv.x * 14.0, vUv.y * 30.0 - t * 0.62);
+    float n = vnoise(flowUv) - 0.5;
+    wave = wave * 0.65 + n * 0.72;
+    rippleGradX = rippleGradX * 0.65 + (n * 1.15);
+  } else if (uQuality < 0.5) {
+    wave *= 0.45;
+    rippleGradX *= 0.45;
   }
-
-  float wave = r1 + r2;
 
   // Perspective-scaled UV distortion (stronger near camera, calm & low-contrast upstream)
   float nearFactor = smoothstep(0.08, 0.88, vUv.y);

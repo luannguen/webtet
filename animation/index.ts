@@ -1,5 +1,13 @@
 export * from './engine/types';
 export * from './engine/sceneConfig';
+export {
+  AdaptiveBudgetGuard,
+  getCanvas2DRenderScale,
+  getQualityRenderScale,
+  getRenderBudgetProfile,
+  isSoftwareWebGLRenderer,
+} from './engine/renderBudget';
+export type { RenderBudgetProfile } from './engine/renderBudget';
 export { TimelineController } from './engine/TimelineController';
 export { MotionPathController } from './engine/MotionPathController';
 export { ParallaxController, HERO_PARALLAX_LAYERS } from './engine/ParallaxController';

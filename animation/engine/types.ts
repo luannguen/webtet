@@ -171,6 +171,8 @@ export interface MasterTimelineSnapshot {
 export interface EngineFrameContext {
   nowMs: number;
   dtSec: number;
+  /** Real active wall-clock delta in seconds (0 on tab-resume spikes >1.2s or reduced motion; max 0.55s). */
+  wallDtSec: number;
   elapsedSec: number;
   timeline: MasterTimelineSnapshot;
   pointer: PointerState;

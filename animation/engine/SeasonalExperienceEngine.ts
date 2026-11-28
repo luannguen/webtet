@@ -10,8 +10,9 @@ import { createSceneConfig, detectOptimalQuality, validateSceneConfigImport } fr
 import { TimelineController } from './TimelineController';
 import { AccessibilityController } from './AccessibilityController';
 import { ScrollController } from './ScrollController';
+import { AdaptiveBudgetGuard } from './renderBudget';
 
-const QUALITY_ORDER: readonly QualityLevel[] = ['high', 'balanced', 'low', 'static'];
+const ENABLE_QA_HOOKS = Boolean(import.meta.env.DEV || import.meta.env.VITE_LX_QA === '1');
 
 /**
  * Single unified requestAnimationFrame scheduler & Seasonal Experience Engine facade (LX-V2.3.0).
@@ -35,12 +36,12 @@ export class SeasonalExperienceEngine {
   private isRunning = false;
   private isPausedByVisibility = false;
   private isPausedByUser = false;
+  private isPausedByOverlay = false;
   private lastFrameMs = 0;
   private elapsedSec = 0;
   private heroExitProgress = 0;
 
-  private slowFrameStreak = 0;
-  private lastQualityChangeMs = 0;
+  private readonly budgetGuard = new AdaptiveBudgetGuard();
   private lastFrameMsMetric = 16.6;
 
   private viewport: ViewportMetrics = {
@@ -100,22 +101,34 @@ export class SeasonalExperienceEngine {
     document.addEventListener('visibilitychange', this.boundVisibilityChange);
     window.addEventListener('resize', this.boundResize, { passive: true });
 
-    // Expose deterministic QA seek/telemetry handle (read-only/seek/quality)
-    (window as unknown as Record<string, unknown>).__LX_ENGINE__ = {
-      seek: (s: number) => this.seek(s),
-      pause: () => this.setUserPaused(true),
-      play: () => this.setUserPaused(false),
-      changeQuality: (q: QualityLevel) => this.changeQuality(q),
-      getConfig: () => this.getConfig(),
-      getTimeline: () => this.timeline.evaluate(this.timeline.getTime()),
-      getLastFrameMs: () => this.lastFrameMsMetric,
-    };
+    // Mutating QA hooks strictly gated to DEV or explicit test-only build (`VITE_LX_QA=1`), absent in production dist!
+    if (ENABLE_QA_HOOKS) {
+      (window as unknown as Record<string, unknown>).__LX_ENGINE__ = {
+        seek: (s: number) => this.seek(s),
+        pause: () => this.setUserPaused(true),
+        play: () => this.setUserPaused(false),
+        changeQuality: (q: QualityLevel) => this.changeQuality(q, true),
+        getConfig: () => this.getConfig(),
+        getTimeline: () => this.timeline.evaluate(this.timeline.getTime()),
+        getLastFrameMs: () => this.lastFrameMsMetric,
+        isSoftwareRenderer: () => this.budgetGuard.isSoftwareRenderer(),
+        isOverlayPaused: () => this.isPausedByOverlay,
+      };
+    }
 
     this.play();
   }
 
   public play(): void {
-    if (typeof window === 'undefined' || this.isRunning || this.isPausedByUser) return;
+    if (
+      typeof window === 'undefined' ||
+      this.isRunning ||
+      this.isPausedByUser ||
+      this.isPausedByVisibility ||
+      this.isPausedByOverlay
+    ) {
+      return;
+    }
     this.isRunning = true;
     this.lastFrameMs = performance.now();
     const tick = (nowMs: number) => {
@@ -123,8 +136,9 @@ export class SeasonalExperienceEngine {
       const rawMs = nowMs - this.lastFrameMs;
       this.lastFrameMs = nowMs;
       this.lastFrameMsMetric = rawMs;
-      // Clamp dt to <= 1/30s so background tabs never cause motion jumps
+      // Clamp physics dt to <= 1/30s for smooth motion, and wallDtSec to <= 0.55s (0 on tab-resume spikes >1.2s)
       const dtSec = Math.min(1 / 30, Math.max(0.001, rawMs / 1000));
+      const wallDtSec = rawMs > 1200 ? 0 : Math.min(0.55, Math.max(0.001, rawMs / 1000));
 
       this.evaluateFrameBudget(rawMs, nowMs);
 
@@ -143,6 +157,7 @@ export class SeasonalExperienceEngine {
       const frameCtx: EngineFrameContext = {
         nowMs,
         dtSec: reduced ? 0 : dtSec,
+        wallDtSec: reduced ? 0 : wallDtSec,
         elapsedSec: this.elapsedSec,
         timeline: snapshot,
         pointer: this.pointer,
@@ -156,7 +171,7 @@ export class SeasonalExperienceEngine {
         sub(frameCtx);
       }
 
-      if (!reduced) {
+      if (!reduced && this.isRunning) {
         this.rafId = window.requestAnimationFrame(tick);
       } else {
         this.isRunning = false;
@@ -179,9 +194,40 @@ export class SeasonalExperienceEngine {
     this.isPausedByUser = paused;
     if (paused) {
       this.pause();
-    } else if (!this.isPausedByVisibility) {
+    } else if (!this.isPausedByVisibility && !this.isPausedByOverlay) {
       this.play();
     }
+  }
+
+  /**
+   * Pauses background Hero WebGL/Canvas2D ticks while an opaque modal (e.g. OrderLetterDialog) covers the Hero,
+   * then resumes seamlessly at exact elapsed/timeline coordinates without restart or catch-up jump.
+   */
+  public setExternalOverlayPaused(paused: boolean): void {
+    if (this.isPausedByOverlay === paused) return;
+    this.isPausedByOverlay = paused;
+    if (paused) {
+      this.pause();
+    } else if (!this.isPausedByVisibility && !this.isPausedByUser && this.config.enabled && !this.accessibility.isReducedMotion()) {
+      this.play();
+    }
+  }
+
+  public setSoftwareRendererDetected(isSoftware: boolean): void {
+    this.budgetGuard.setSoftwareRenderer(isSoftware);
+    // On CPU software rasterizers (e.g. SwiftShader/llvmpipe), prefer same-art static fallback by default
+    // so commerce & OrderLetterDialog stay responsive at 60fps; user manual override still enables any WebGL tier!
+    if (isSoftware && !this.budgetGuard.isManualOverride() && this.config.quality !== 'static') {
+      this.changeQuality('static', false);
+    }
+  }
+
+  public isManualQualityOverride(): boolean {
+    return this.budgetGuard.isManualOverride();
+  }
+
+  public isSoftwareRendererDetected(): boolean {
+    return this.budgetGuard.isSoftwareRenderer();
   }
 
   public isUserPaused(): boolean {
@@ -189,7 +235,7 @@ export class SeasonalExperienceEngine {
   }
 
   public resume(): void {
-    if (!this.isPausedByVisibility && !this.isPausedByUser && !this.isRunning) {
+    if (!this.isPausedByVisibility && !this.isPausedByUser && !this.isPausedByOverlay && !this.isRunning) {
       this.play();
     }
   }
@@ -204,13 +250,17 @@ export class SeasonalExperienceEngine {
     return this.timeline.getTime();
   }
 
-  public changeQuality(quality: QualityLevel): void {
+  public changeQuality(quality: QualityLevel, isManualOverride = true): void {
     const enabled = quality !== 'static' && !this.accessibility.isReducedMotion();
+    if (isManualOverride) {
+      this.budgetGuard.setManualOverride(true);
+    }
+    this.budgetGuard.resetWindow(typeof performance !== 'undefined' ? performance.now() : 0);
     this.config = createSceneConfig(quality, enabled);
-    this.lastQualityChangeMs = typeof performance !== 'undefined' ? performance.now() : 0;
-    this.slowFrameStreak = 0;
     this.emitConfig();
-    if (enabled && !this.isRunning && !this.isPausedByUser) this.play();
+    if (enabled && !this.isRunning && !this.isPausedByUser && !this.isPausedByOverlay && !this.isPausedByVisibility) {
+      this.play();
+    }
     if (!enabled) this.emitSingleStaticFrame();
   }
 
@@ -343,18 +393,9 @@ export class SeasonalExperienceEngine {
   }
 
   private evaluateFrameBudget(frameMs: number, nowMs: number): void {
-    if (this.config.quality === 'low' || this.config.quality === 'static') return;
-    if (nowMs - this.lastQualityChangeMs < 10000) return;
-
-    if (frameMs > 48) {
-      this.slowFrameStreak += 1;
-      if (this.slowFrameStreak >= 60) {
-        const idx = QUALITY_ORDER.indexOf(this.config.quality);
-        const next = QUALITY_ORDER[Math.min(QUALITY_ORDER.length - 2, idx + 1)];
-        this.changeQuality(next);
-      }
-    } else if (this.slowFrameStreak > 0) {
-      this.slowFrameStreak = Math.max(0, this.slowFrameStreak - 2);
+    const nextQuality = this.budgetGuard.sample(frameMs, nowMs, this.config.quality);
+    if (nextQuality && nextQuality !== this.config.quality) {
+      this.changeQuality(nextQuality, false);
     }
   }
 
@@ -365,7 +406,7 @@ export class SeasonalExperienceEngine {
       this.pause();
     } else {
       this.isPausedByVisibility = false;
-      if (!this.accessibility.isReducedMotion() && this.config.enabled && !this.isPausedByUser) {
+      if (!this.accessibility.isReducedMotion() && this.config.enabled && !this.isPausedByUser && !this.isPausedByOverlay) {
         this.play();
       }
     }
@@ -379,6 +420,7 @@ export class SeasonalExperienceEngine {
     const ctx: EngineFrameContext = {
       nowMs: typeof performance !== 'undefined' ? performance.now() : 0,
       dtSec: 0,
+      wallDtSec: 0,
       elapsedSec: this.elapsedSec,
       timeline: snapshot,
       pointer: this.pointer,

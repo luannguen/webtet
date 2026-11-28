@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { ASSET_REGISTRY } from '@asset/assetRegistry';
 import {
+  getCanvas2DRenderScale,
   LacBirdFormation,
   PetalParticleSystem,
   SwallowFlock,
@@ -66,20 +67,35 @@ export const BirdsAndPetalsLayer: React.FC<BirdsAndPetalsLayerProps> = React.mem
 
       let cachedW = 1280;
       let cachedH = 720;
+      let appliedScale = getCanvas2DRenderScale(seasonalEngine.getConfig().quality, window.devicePixelRatio || 1);
+      let isInView = true;
 
       const resize = () => {
         const rect = canvas.getBoundingClientRect();
         cachedW = Math.max(1, rect.width);
         cachedH = Math.max(1, rect.height);
-        const dpr = Math.min(2, window.devicePixelRatio || 1);
-        canvas.width = Math.round(cachedW * dpr);
-        canvas.height = Math.round(cachedH * dpr);
-        ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+        appliedScale = getCanvas2DRenderScale(seasonalEngine.getConfig().quality, window.devicePixelRatio || 1);
+        canvas.width = Math.round(cachedW * appliedScale);
+        canvas.height = Math.round(cachedH * appliedScale);
+        ctx2d.setTransform(appliedScale, 0, 0, appliedScale, 0, 0);
         petalsRef.current!.resize(cachedW, cachedH);
       };
       resize();
       const ro = new ResizeObserver(resize);
       ro.observe(canvas);
+      const io = new IntersectionObserver(
+        (entries) => {
+          isInView = Boolean(entries[0]?.isIntersecting);
+        },
+        { rootMargin: '120px' },
+      );
+      io.observe(canvas);
+      const unsubCfg = seasonalEngine.subscribeConfig((cfg) => {
+        const nextScale = getCanvas2DRenderScale(cfg.quality, window.devicePixelRatio || 1);
+        if (Math.abs(nextScale - appliedScale) > 0.01) {
+          resize();
+        }
+      });
 
       const drawLacBird = (
         c: CanvasRenderingContext2D,
@@ -137,6 +153,7 @@ export const BirdsAndPetalsLayer: React.FC<BirdsAndPetalsLayerProps> = React.mem
       };
 
       const unsub = seasonalEngine.subscribeFrame((frame) => {
+        if (!isInView || document.hidden) return;
         const w = cachedW;
         const h = cachedH;
         if (w <= 0 || h <= 0) return;
@@ -238,7 +255,9 @@ export const BirdsAndPetalsLayer: React.FC<BirdsAndPetalsLayerProps> = React.mem
 
       return () => {
         unsub();
+        unsubCfg();
         ro.disconnect();
+        io.disconnect();
       };
     }, []);
 

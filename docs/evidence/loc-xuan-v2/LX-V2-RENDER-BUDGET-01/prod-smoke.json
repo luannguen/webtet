@@ -1,0 +1,24 @@
+{
+  "mode": "prod-smoke",
+  "viewport": "1440x900",
+  "dpr": 1,
+  "consoleErrors": [],
+  "pageExceptions": [],
+  "failedRequests": [],
+  "firstVisualReadyMs": 643,
+  "firstReadyDetail": {
+    "elapsedMs": 387,
+    "landscapeMode": "static-fallback"
+  },
+  "prodSecurity": {
+    "hasHeroDebug": false,
+    "hasEngineDebug": false,
+    "landscapeMode": "static-fallback",
+    "goatMode": "static-poster",
+    "h1Text": "Lộc XuânĐinh Mùi"
+  },
+  "userSmoke": {
+    "dialogOpened": true,
+    "dialogClosed": true
+  }
+}

@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { ATMOSPHERE_ASSETS, LANDSCAPE_ASSETS } from '@asset/landscapeAssets';
 import {
   getCameraPoseForPreset,
+  getRenderBudgetProfile,
   HERO_WORLD_ANCHORS,
   type EngineFrameContext,
   type HeroCameraPreset,
@@ -113,7 +114,9 @@ export class HeroLandscapePass {
   private readonly boatGroup = new THREE.Group();
   private readonly riverMesh: THREE.Mesh;
   private readonly riverMat: THREE.ShaderMaterial;
+  private readonly farFogMesh: THREE.Mesh;
   private readonly farFogMat: THREE.ShaderMaterial;
+  private readonly sunShaftsMesh: THREE.Mesh;
   private readonly sunShaftsMat: THREE.ShaderMaterial;
   private readonly atmosphereDriftItems: {
     mesh: THREE.Mesh;
@@ -134,21 +137,26 @@ export class HeroLandscapePass {
   private smoothedPtrX = 0;
   private smoothedPtrY = 0;
   private loadedTextures = 0;
+  private failedTextures = 0;
+  private totalTrackedTextures = 0;
   private ready = false;
   private disposed = false;
   private visible = true;
 
   private readonly onReadyCb: () => void;
+  private readonly onErrorCb?: () => void;
 
   constructor(
     renderer: THREE.WebGLRenderer,
     initW: number,
     initH: number,
     onReady: () => void,
+    onError?: () => void,
   ) {
     this.stageW = Math.max(320, initW);
     this.stageH = Math.max(320, initH);
     this.onReadyCb = onReady;
+    this.onErrorCb = onError;
 
     const camSpec = HERO_WORLD_ANCHORS.camera;
     this.camera = new THREE.PerspectiveCamera(
@@ -178,6 +186,8 @@ export class HeroLandscapePass {
     const skyMesh = new THREE.Mesh(skyGeo, this.skyMat);
     skyMesh.position.set(0, 4.5, -66);
     skyMesh.renderOrder = -10;
+    skyMesh.matrixAutoUpdate = false;
+    skyMesh.updateMatrix();
     this.scene.add(skyMesh);
 
     const loader = new THREE.TextureLoader();
@@ -398,12 +408,14 @@ export class HeroLandscapePass {
         premultipliedAlpha: true,
       }),
     );
-    const farFogMesh = new THREE.Mesh(farFogGeo, this.farFogMat);
-    farFogMesh.position.set(2.0, 2.55, -42.5);
-    farFogMesh.renderOrder = 2;
-    this.scene.add(farFogMesh);
+    this.farFogMesh = new THREE.Mesh(farFogGeo, this.farFogMat);
+    this.farFogMesh.position.set(2.0, 2.55, -42.5);
+    this.farFogMesh.renderOrder = 2;
+    this.farFogMesh.matrixAutoUpdate = false;
+    this.farFogMesh.updateMatrix();
+    this.scene.add(this.farFogMesh);
 
-    // 16. LX-V2-ATMOSPHERE-01: Restrained Sun Shafts Through Valley Mist (z = -31, behind pavilion & gift box)
+    // 16. LX-V2-ATMOSPHERE-01: Restrained Sun Shafts Through Valley Mist (z = -31, high tier only)
     const shaftsGeo = this.trackGeo(new THREE.PlaneGeometry(52, 24));
     this.sunShaftsMat = this.trackMat(
       new THREE.ShaderMaterial({
@@ -421,10 +433,12 @@ export class HeroLandscapePass {
         blending: THREE.AdditiveBlending,
       }),
     );
-    const shaftsMesh = new THREE.Mesh(shaftsGeo, this.sunShaftsMat);
-    shaftsMesh.position.set(1.5, 2.2, -31.0);
-    shaftsMesh.renderOrder = 3;
-    this.scene.add(shaftsMesh);
+    this.sunShaftsMesh = new THREE.Mesh(shaftsGeo, this.sunShaftsMat);
+    this.sunShaftsMesh.position.set(1.5, 2.2, -31.0);
+    this.sunShaftsMesh.renderOrder = 3;
+    this.sunShaftsMesh.matrixAutoUpdate = false;
+    this.sunShaftsMesh.updateMatrix();
+    this.scene.add(this.sunShaftsMesh);
 
     // 17. LX-V2-ATMOSPHERE-01: Supplement-256 Clean Alpha Mist Wisps & Auspicious Clouds (slow 18–36s drift)
     this.addDriftingAtmospherePlate(loader, maxAniso, ATMOSPHERE_ASSETS.mistValleyLow, {
@@ -499,6 +513,7 @@ export class HeroLandscapePass {
     url: string,
     onLoaded: (tex: THREE.Texture) => void,
   ): void {
+    this.totalTrackedTextures += 1;
     loader.load(
       url,
       (tex) => {
@@ -524,8 +539,14 @@ export class HeroLandscapePass {
       },
       undefined,
       () => {
-        this.loadedTextures += 1;
-        if (this.loadedTextures >= 4) this.onReadyCb();
+        if (this.disposed) return;
+        this.failedTextures += 1;
+        // If all landscape plates fail to load, safely fall back to static HeroLandscapeStatic rather than showing empty canvas
+        if (this.loadedTextures === 0 && this.failedTextures >= Math.max(4, this.totalTrackedTextures)) {
+          this.ready = false;
+          this.visible = false;
+          this.onErrorCb?.();
+        }
       },
     );
   }
@@ -588,6 +609,10 @@ export class HeroLandscapePass {
     mesh.position.set(spec.x, spec.y, spec.z);
     mesh.renderOrder = spec.renderOrder;
     mesh.visible = false;
+    if (!spec.parent) {
+      mesh.matrixAutoUpdate = false;
+      mesh.updateMatrix();
+    }
     (spec.parent ?? this.scene).add(mesh);
 
     if (spec.trackWireframe !== false) {
@@ -708,6 +733,8 @@ export class HeroLandscapePass {
     const riverMesh = new THREE.Mesh(riverGeo, riverMat);
     riverMesh.position.set(1.3, -2.65, -18.6);
     riverMesh.renderOrder = 3;
+    riverMesh.matrixAutoUpdate = false;
+    riverMesh.updateMatrix();
     this.scene.add(riverMesh);
     this.wireframeTargets.push(riverMesh);
 
@@ -799,27 +826,39 @@ export class HeroLandscapePass {
     this.applyCameraPose();
 
     const t = ctx.isReducedMotion ? 0 : ctx.elapsedSec;
+    const budget = getRenderBudgetProfile(ctx.config.quality, ctx.viewport.devicePixelRatio);
     this.skyMat.uniforms.uTime.value = t;
     this.riverMat.uniforms.uTime.value = t;
     this.riverMat.uniforms.uMotion.value = ctx.isReducedMotion ? 0.0 : 1.0;
-    this.riverMat.uniforms.uQuality.value =
-      ctx.config.quality === 'high' ? 2.0 : ctx.config.quality === 'balanced' ? 1.0 : 0.0;
+    this.riverMat.uniforms.uQuality.value = budget.waterShaderTier;
 
-    // LX-V2-ATMOSPHERE-01: Depth fog, sun rays through mist & drifting clouds/wisps (18-36s gentle cycles)
+    // LX-V2-ATMOSPHERE-01 + RENDER-BUDGET-01: Quality-tiered pass culling cuts full-screen alpha overdraw on balanced/low
     const fogFactor = ctx.config.layers.landscape ? ctx.config.lighting.fogOpacity : 0;
-    this.farFogMat.uniforms.uTime.value = t;
-    this.farFogMat.uniforms.uOpacity.value = Math.min(0.52, fogFactor * 0.68);
-    this.sunShaftsMat.uniforms.uTime.value = t;
-    this.sunShaftsMat.uniforms.uIntensity.value =
-      ctx.config.lighting.enabled && ctx.config.quality !== 'low'
-        ? Math.min(0.28, ctx.config.lighting.skyRaysIntensity * 0.24)
-        : 0;
+    const showFarFog = budget.enableFarFogPass && fogFactor > 0.02;
+    this.farFogMesh.visible = showFarFog;
+    if (showFarFog) {
+      this.farFogMat.uniforms.uTime.value = t;
+      this.farFogMat.uniforms.uOpacity.value = Math.min(0.52, fogFactor * 0.68);
+    }
 
-    for (const item of this.atmosphereDriftItems) {
+    const showShafts =
+      budget.enableSunShaftsPass && ctx.config.lighting.enabled && ctx.config.lighting.skyRaysIntensity > 0.02;
+    this.sunShaftsMesh.visible = showShafts;
+    if (showShafts) {
+      this.sunShaftsMat.uniforms.uTime.value = t;
+      this.sunShaftsMat.uniforms.uIntensity.value = Math.min(0.28, ctx.config.lighting.skyRaysIntensity * 0.24);
+    }
+
+    // Prioritize clouds/foreground mist within quality plate budget (high: 4, balanced: 3, low: 2)
+    let activePlates = 0;
+    for (let i = this.atmosphereDriftItems.length - 1; i >= 0; i--) {
+      const item = this.atmosphereDriftItems[i];
       const layerOn = item.isCloud ? ctx.config.layers.clouds : ctx.config.layers.landscape;
       const hasTex = Boolean(item.mat.uniforms.uMap.value);
-      item.mesh.visible = hasTex && layerOn;
+      const withinBudget = activePlates < budget.maxAtmosphereDriftPlates;
+      item.mesh.visible = hasTex && layerOn && withinBudget;
       if (!item.mesh.visible) continue;
+      activePlates += 1;
       if (!ctx.isReducedMotion) {
         const ang = (t / item.periodSec) * Math.PI * 2 + item.phase;
         item.mesh.position.x = item.baseX + Math.sin(ang) * item.driftAmpX;

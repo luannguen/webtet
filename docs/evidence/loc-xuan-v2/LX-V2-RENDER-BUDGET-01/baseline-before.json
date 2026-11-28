@@ -1,0 +1,150 @@
+{
+  "mode": "baseline",
+  "viewport": "1440x900",
+  "dpr": 1,
+  "consoleErrors": [],
+  "pageExceptions": [],
+  "failedRequests": [],
+  "firstVisualReadyMs": 1376,
+  "firstReadyDetail": {
+    "elapsedMs": 1148,
+    "landscapeMode": "static-fallback"
+  },
+  "realPlaybackEntrance": {
+    "finalState": "STATIC_FALLBACK",
+    "wallMs": 0,
+    "finalActiveSec": 0,
+    "quality": "high",
+    "samplesCount": 1,
+    "sampleHead": [
+      {
+        "wallMs": 0,
+        "state": "STATIC_FALLBACK",
+        "activeSec": 0,
+        "quality": "high"
+      }
+    ],
+    "sampleTail": [
+      {
+        "wallMs": 0,
+        "state": "STATIC_FALLBACK",
+        "activeSec": 0,
+        "quality": "high"
+      }
+    ]
+  },
+  "tiers": {
+    "high": {
+      "tier": "high",
+      "actualQuality": "high",
+      "landscapeMode": "static-fallback",
+      "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "drawingBuffer": "1425x900",
+      "bufPixels": 1282500,
+      "renderStats": {
+        "drawCalls": 4,
+        "triangles": 1638,
+        "geometries": 4,
+        "textures": 0,
+        "cameraPreset": "default",
+        "wireframe": false,
+        "landscapeReady": true,
+        "dragonReady": false,
+        "phoenixReady": false,
+        "goatReady": false,
+        "entranceState": "WAIT_READY",
+        "entranceActiveSec": 0,
+        "entrancePlayCount": 0
+      },
+      "durationMs": 20426,
+      "sampleCount": 20,
+      "meanMs": 1021.28,
+      "p50Ms": 499.8,
+      "p95Ms": 5930.2,
+      "maxMs": 5930.2,
+      "gapsOver50": 18
+    },
+    "balanced": {
+      "tier": "balanced",
+      "actualQuality": "balanced",
+      "landscapeMode": "webgl-3d",
+      "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "drawingBuffer": "1425x900",
+      "bufPixels": 1282500,
+      "renderStats": {
+        "drawCalls": 24,
+        "triangles": 6470,
+        "geometries": 24,
+        "textures": 20,
+        "cameraPreset": "default",
+        "wireframe": false,
+        "landscapeReady": true,
+        "dragonReady": true,
+        "phoenixReady": true,
+        "goatReady": true,
+        "entranceState": "AMBIENT",
+        "entranceActiveSec": 8,
+        "entrancePlayCount": 1
+      },
+      "durationMs": 20493,
+      "sampleCount": 40,
+      "meanMs": 512.33,
+      "p50Ms": 499.7,
+      "p95Ms": 583,
+      "maxMs": 1136.4,
+      "gapsOver50": 40
+    },
+    "low": {
+      "tier": "low",
+      "actualQuality": "low",
+      "landscapeMode": "webgl-3d",
+      "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "drawingBuffer": "1425x900",
+      "bufPixels": 1282500,
+      "renderStats": {
+        "drawCalls": 24,
+        "triangles": 6470,
+        "geometries": 24,
+        "textures": 20,
+        "cameraPreset": "default",
+        "wireframe": false,
+        "landscapeReady": true,
+        "dragonReady": true,
+        "phoenixReady": true,
+        "goatReady": true,
+        "entranceState": "AMBIENT",
+        "entranceActiveSec": 8,
+        "entrancePlayCount": 1
+      },
+      "durationMs": 20444,
+      "sampleCount": 42,
+      "meanMs": 486.77,
+      "p50Ms": 466.5,
+      "p95Ms": 549.7,
+      "maxMs": 837.6,
+      "gapsOver50": 42
+    },
+    "static": {
+      "tier": "static",
+      "actualQuality": "static",
+      "landscapeMode": "static-fallback",
+      "glRenderer": "none",
+      "drawingBuffer": "0x0",
+      "bufPixels": 0,
+      "renderStats": null,
+      "durationMs": 20202,
+      "sampleCount": 826,
+      "meanMs": 24.46,
+      "p50Ms": 16.7,
+      "p95Ms": 16.7,
+      "maxMs": 1715.7,
+      "gapsOver50": 8
+    }
+  },
+  "dialogPauseCheck": {
+    "dialogOpened": true,
+    "timelineDeltaWhileOpenSec": 0,
+    "timelineResumedAfterClose": true
+  },
+  "transferBytes": 4374064
+}

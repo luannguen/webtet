@@ -1,4 +1,5 @@
-import React, { lazy, Suspense, useMemo } from 'react';
+import React, { lazy, Suspense, useEffect, useMemo } from 'react';
+import { seasonalEngine } from '@animation/index';
 import { computeOrderPricing } from '@/services/orderService';
 import { useSeasonalEngine } from '@/hooks/useSeasonalEngine';
 import { useGiftCatalog } from '@/hooks/useGiftCatalog';
@@ -39,6 +40,13 @@ export const App: React.FC = () => {
   );
 
   useScrollReveal(isMotionActive);
+
+  // Pause background Hero WebGL/Canvas2D engine while opaque OrderLetterDialog covers the viewport;
+  // resumes cleanly on close without restarting entrance or jumping timeline!
+  useEffect(() => {
+    seasonalEngine.setExternalOverlayPaused(orderFlow.isDialogOpen);
+    return () => seasonalEngine.setExternalOverlayPaused(false);
+  }, [orderFlow.isDialogOpen]);
 
   return (
     <div className="min-h-screen bg-[#350507] text-[#FFF1D6]">
