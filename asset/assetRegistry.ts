@@ -4,7 +4,7 @@ import dragonMobileUrl from './seasonal/spring-2027/dragon/dragon-artwork-v243-m
 import phoenixBodyUrl from './seasonal/spring-2027/phoenix/body.webp';
 import phoenixPosterUrl from './seasonal/spring-2027/phoenix/phoenix-artwork-v255-hero.webp';
 import phoenixMobileUrl from './seasonal/spring-2027/phoenix/phoenix-artwork-v255-mobile.webp';
-import swallowAtlasUrl from './seasonal/spring-2027/swallows/swallow-atlas.webp';
+import swallowAtlasUrl from './seasonal/spring-2027/swallows/swallow-atlas-v255.webp';
 
 import peachTopLeftUrl from './seasonal/spring-2027/peach-blossoms/branch-top-left.webp';
 import peachBottomLeftUrl from './seasonal/spring-2027/peach-blossoms/branch-bottom-left.webp';
@@ -140,7 +140,7 @@ export const ASSET_MANIFEST: AssetProvenance[] = [
   { id: 'model-dragon', url: dragonModelUrl, kind: 'glb', origin: 'blender-5.3-local', representation: 'decorative-heritage-art', license: 'Project-Original (Local Blender / Repo Asset)' },
   { id: 'model-phoenix', url: phoenixModelUrl, kind: 'glb', origin: 'blender-5.3-local', representation: 'decorative-heritage-art', license: 'Project-Original (Local Blender / Repo Asset)' },
   { id: 'model-swallow', url: swallowModelUrl, kind: 'glb', origin: 'blender-5.3-local', representation: 'decorative-heritage-art', license: 'Project-Original (Local Blender / Repo Asset)' },
-  { id: 'swallow-atlas', url: swallowAtlasUrl, kind: 'webp', origin: 'blender-5.3-local', representation: 'decorative-heritage-art', license: 'Project-Original (Local Blender / Repo Asset)' },
+  { id: 'swallow-atlas-v255', url: swallowAtlasUrl, kind: 'webp', origin: 'project-concept-art', representation: 'decorative-heritage-art', license: 'Project-Original (Supplied Native Crop / Alpha WebP)' },
   { id: 'model-bronze-drum', url: bronzeDrumModelUrl, kind: 'glb', origin: 'blender-5.3-local', representation: 'decorative-heritage-art', license: 'Project-Original (Local Blender / Repo Asset)' },
   { id: 'model-palace-lantern', url: palaceLanternModelUrl, kind: 'glb', origin: 'blender-5.3-local', representation: 'decorative-heritage-art', license: 'Project-Original (Local Blender / Repo Asset)' },
   { id: 'model-gift-son-son', url: giftBoxSonSonUrl, kind: 'glb', origin: 'blender-5.3-local', representation: 'illustrative-design-render', license: 'Project-Original (Local Blender / Repo Asset)' },

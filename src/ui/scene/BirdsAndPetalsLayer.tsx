@@ -181,33 +181,34 @@ export const BirdsAndPetalsLayer: React.FC<BirdsAndPetalsLayerProps> = React.mem
           }
         }
 
-        // 4. Photoreal 3D-Rendered Barn Swallows from Blender 5.3 Sprite Atlas (4x2 grid of 256x256 cells)
+        // 4. Natural Barn Swallows from torso-registered 4x2 supplied-artwork atlas (LX-V2-SWALLOW-01 / 2.5.5)
+        // Distinct from distant antique-gold Đông Sơn Lạc birds above: blue-black back, red throat, ivory belly, fork tail.
         const atlas = atlasImgRef.current;
-        if (frame.config.layers.swallows && frame.config.birds.enabled && atlas) {
+        if (frame.config.layers.swallows && (frame.config.birds.enabled || frame.isReducedMotion) && atlas) {
           const swallows = swallowsRef.current!.evaluate(frame);
           const isMobile = w < 768;
-          const baseDrawPx = isMobile ? 54 : Math.max(64, Math.min(104, w * 0.064));
+          const baseDrawPx = isMobile ? 56 : Math.max(70, Math.min(114, w * 0.072));
+          const cellW = Math.floor(atlas.naturalWidth / 4) || 320;
+          const cellH = Math.floor(atlas.naturalHeight / 2) || 320;
 
           for (let i = 0; i < swallows.length; i++) {
             const sw = swallows[i];
-            // Safe-zone guard: on mobile keep swallows strictly in bottom artwork band (y >= 64%) so copy/stats stay 100% clean!
+            // Safe-zone guard: on mobile keep swallows strictly in bottom artwork band so copy/stats stay 100% clean!
             const sx = (sw.x / 100) * w;
             const sy = isMobile ? h * (0.68 + (sw.y / 100) * 0.24) : (sw.y / 100) * h;
 
-            // Desktop Content Safe Zone guard (x < 43% & y in 14..78%): fade smoothly if near edge
+            // Desktop Content Safe Zone guard (x < 43.5% & y in 13..80%)
             const inDesktopTextZone = !isMobile && sx < w * 0.435 && sy > h * 0.13 && sy < h * 0.80;
             if (inDesktopTextZone) continue;
 
-            // Select crisp 3D-rendered pose cell from 8-frame atlas (0..5 flap cycle, 6 soar glide, 7 bank)
+            // Select torso-registered pose cell (0..5 continuous 6-frame flap, 6 sleek soar glide, 7 banking turn)
             let cellIdx = 6;
-            if (sw.state === 'Gliding') {
+            if (sw.state === 'Gliding' || frame.isReducedMotion) {
               cellIdx = 6;
-            } else if (Math.abs(sw.angleDeg) > 16) {
+            } else if (sw.isBanking) {
               cellIdx = 7;
             } else {
-              // Map continuous wing beat phase smoothly across 6 flapping frames
-              const beat = ((frame.elapsedSec * 9.5 + i * 1.9) % 6 + 6) % 6;
-              cellIdx = Math.floor(beat) % 6;
+              cellIdx = Math.floor(sw.flapPhase01 * 6) % 6;
             }
 
             const srcCol = cellIdx % 4;
@@ -221,10 +222,10 @@ export const BirdsAndPetalsLayer: React.FC<BirdsAndPetalsLayerProps> = React.mem
             ctx2d.scale(sw.flipX ? -1 : 1, 1);
             ctx2d.drawImage(
               atlas,
-              srcCol * 256,
-              srcRow * 256,
-              256,
-              256,
+              srcCol * cellW,
+              srcRow * cellH,
+              cellW,
+              cellH,
               -drawSize * 0.5,
               -drawSize * 0.5,
               drawSize,
