@@ -1,0 +1,78 @@
+{
+  "verifiedAtIso": "2026-11-28T13:43:27.938Z",
+  "buildType": "clean-production",
+  "pricingMatrix": [
+    {
+      "ed": "son-son",
+      "type": "personal",
+      "qty": 1,
+      "editionTitle": "Sơn Son Hồng Phúc",
+      "unit": "1.850.000đ",
+      "discount": "0%",
+      "total": "1.850.000đ"
+    },
+    {
+      "ed": "son-son",
+      "type": "personal",
+      "qty": 5,
+      "editionTitle": "Sơn Son Hồng Phúc",
+      "unit": "1.850.000đ",
+      "discount": "-5%",
+      "total": "8.787.500đ"
+    },
+    {
+      "ed": "ngoc-bich",
+      "type": "corporate",
+      "qty": 10,
+      "editionTitle": "Ngọc Bích An Khang",
+      "unit": "2.250.000đ",
+      "discount": "-6%",
+      "total": "21.150.000đ"
+    },
+    {
+      "ed": "hoang-kim",
+      "type": "corporate",
+      "qty": 20,
+      "editionTitle": "Hoàng Kim Thịnh Vượng",
+      "unit": "2.850.000đ",
+      "discount": "-10%",
+      "total": "51.300.000đ"
+    },
+    {
+      "ed": "tram-huong",
+      "type": "corporate",
+      "qty": 50,
+      "editionTitle": "Trầm Hương Phú Quý",
+      "unit": "3.650.000đ",
+      "discount": "-14%",
+      "total": "156.950.000đ"
+    },
+    {
+      "ed": "tram-huong",
+      "type": "corporate",
+      "qty": 100,
+      "editionTitle": "Trầm Hương Phú Quý",
+      "unit": "3.650.000đ",
+      "discount": "-18%",
+      "total": "299.300.000đ"
+    }
+  ],
+  "effectsOffText": "Hiệu ứng: Tắt",
+  "spriteErrorFallback": {
+    "stripStatus": "error",
+    "fallbackImgLoaded": true
+  },
+  "glbErrorFallback": {
+    "stillShowsFallbackStrip": true,
+    "appAlive": true
+  },
+  "prodLazyErr": {
+    "state": "error",
+    "hasRetry": true
+  },
+  "prodLazyRecovered": true,
+  "clipFrameCount": 14,
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": []
+}

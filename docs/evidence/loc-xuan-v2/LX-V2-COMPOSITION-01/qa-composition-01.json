@@ -1,0 +1,75 @@
+{
+  "verifiedAtIso": "2026-11-28T13:43:27.937Z",
+  "buildType": "clean-production",
+  "prodPurity": {
+    "hasHeroDebug": false,
+    "hasEngineDebug": false,
+    "hasUnboxDebug": false,
+    "oldFormsInClosing": 0
+  },
+  "initialLeaks": {
+    "glbRequests": [],
+    "stripRequests": [],
+    "letterRequests": [],
+    "obsoleteCreatureGlbs": []
+  },
+  "openMetrics1440": {
+    "h1ShiftPx": 0,
+    "ctaShiftPx": 0,
+    "giftToPlinthWidthRatio": 0.847,
+    "trayOverlapGoat": 0,
+    "trayOverlapGift": 0,
+    "trayOverlapCta": 0,
+    "trayOverlapH1": 0,
+    "visibleSpecialtiesInTray": 6
+  },
+  "desktopSweep": {
+    "1920x1080": {
+      "overflowX": -15,
+      "h1Visible": true
+    },
+    "1440x900": {
+      "overflowX": -15,
+      "h1Visible": true
+    },
+    "1280x800": {
+      "overflowX": -15,
+      "h1Visible": true
+    },
+    "1024x768": {
+      "overflowX": -15,
+      "h1Visible": true
+    }
+  },
+  "mobileSweep": {
+    "430x932": {
+      "overflowX": 0,
+      "giftTop": 490,
+      "giftBottom": 738,
+      "giftInFirstViewport": true
+    },
+    "390x844": {
+      "overflowX": 0,
+      "giftTop": 481,
+      "giftBottom": 729,
+      "giftInFirstViewport": true
+    },
+    "360x800": {
+      "overflowX": 0,
+      "giftTop": 478,
+      "giftBottom": 726,
+      "giftInFirstViewport": true
+    }
+  },
+  "mobileLetterCheck": {
+    "open": true,
+    "overflowX": 0,
+    "minInputFontSizePx": 16
+  },
+  "zoom200Check": {
+    "overflowX": -15
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": []
+}
