@@ -4,12 +4,15 @@ import {
   resolveHeroSceneAnchors,
   seasonalEngine,
   type EngineFrameContext,
+  type GoatGazeMode,
+  type GoatGazeOverride,
   type HeroCameraPreset,
   type ResolvedHeroAnchors,
 } from '@animation/index';
 import { HeroLandscapePass } from './HeroLandscapePass';
 import { DragonWebGLOverlay } from './DragonWebGLOverlay';
 import { PhoenixWebGLOverlay } from './PhoenixWebGLOverlay';
+import { GoatWebGLOverlay } from './GoatWebGLOverlay';
 
 export interface HeroRenderTelemetry {
   drawCalls: number;
@@ -21,6 +24,7 @@ export interface HeroRenderTelemetry {
   landscapeReady: boolean;
   dragonReady: boolean;
   phoenixReady: boolean;
+  goatReady: boolean;
 }
 
 interface HeroCreatureStageProps {
@@ -29,6 +33,7 @@ interface HeroCreatureStageProps {
   onLandscapeGpuActiveChange?: (active: boolean) => void;
   onDragonGpuActiveChange?: (active: boolean) => void;
   onPhoenixGpuActiveChange?: (active: boolean) => void;
+  onGoatGpuActiveChange?: (active: boolean) => void;
   onAnchorsResolved?: (anchors: ResolvedHeroAnchors) => void;
   onToggleAnchorDebug?: (enabled: boolean) => void;
 }
@@ -50,6 +55,7 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
     onLandscapeGpuActiveChange,
     onDragonGpuActiveChange,
     onPhoenixGpuActiveChange,
+    onGoatGpuActiveChange,
     onAnchorsResolved,
     onToggleAnchorDebug,
   }) => {
@@ -57,12 +63,14 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
     const onLandscapeGpuActiveRef = useRef(onLandscapeGpuActiveChange);
     const onDragonGpuActiveRef = useRef(onDragonGpuActiveChange);
     const onPhoenixGpuActiveRef = useRef(onPhoenixGpuActiveChange);
+    const onGoatGpuActiveRef = useRef(onGoatGpuActiveChange);
     const onAnchorsResolvedRef = useRef(onAnchorsResolved);
     const onToggleAnchorDebugRef = useRef(onToggleAnchorDebug);
 
     onLandscapeGpuActiveRef.current = onLandscapeGpuActiveChange;
     onDragonGpuActiveRef.current = onDragonGpuActiveChange;
     onPhoenixGpuActiveRef.current = onPhoenixGpuActiveChange;
+    onGoatGpuActiveRef.current = onGoatGpuActiveChange;
     onAnchorsResolvedRef.current = onAnchorsResolved;
     onToggleAnchorDebugRef.current = onToggleAnchorDebug;
 
@@ -75,6 +83,7 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
         onLandscapeGpuActiveRef.current?.(false);
         onDragonGpuActiveRef.current?.(false);
         onPhoenixGpuActiveRef.current?.(false);
+        onGoatGpuActiveRef.current?.(false);
         return;
       }
 
@@ -95,6 +104,7 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
         onLandscapeGpuActiveRef.current?.(false);
         onDragonGpuActiveRef.current?.(false);
         onPhoenixGpuActiveRef.current?.(false);
+        onGoatGpuActiveRef.current?.(false);
         return;
       }
 
@@ -115,6 +125,7 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
       let isWireframe = false;
       let lastCompositeCalls = 0;
       let lastCompositeTriangles = 0;
+      let manualGoatGaze: GoatGazeOverride | null = null;
 
       const onContextLost = (e: Event) => {
         e.preventDefault();
@@ -123,6 +134,7 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
         onLandscapeGpuActiveRef.current?.(false);
         onDragonGpuActiveRef.current?.(false);
         onPhoenixGpuActiveRef.current?.(false);
+        onGoatGpuActiveRef.current?.(false);
       };
       renderer.domElement.addEventListener('webglcontextlost', onContextLost, false);
 
@@ -145,6 +157,12 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
         if (phoenixOverlay.isVisible()) {
           renderer.clearDepth();
           renderer.render(phoenixOverlay.scene, phoenixOverlay.camera);
+          calls += renderer.info.render.calls;
+          tris += renderer.info.render.triangles;
+        }
+        if (goatOverlay.isVisible()) {
+          renderer.clearDepth();
+          renderer.render(goatOverlay.scene, goatOverlay.camera);
           calls += renderer.info.render.calls;
           tris += renderer.info.render.triangles;
         }
@@ -183,11 +201,14 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
         isReducedMotion: seasonalEngine.accessibility.isReducedMotion() || !seasonalEngine.getConfig().enabled,
       });
 
-      const emitResolvedAnchors = (): ResolvedHeroAnchors => {
-        const anchors = resolveHeroSceneAnchors(stageW, stageH, {
+      const resolveCurrentAnchors = (): ResolvedHeroAnchors =>
+        resolveHeroSceneAnchors(stageW, stageH, {
           cameraPreset: landscapePass.getCameraPreset(),
           projectWorld: (pt) => landscapePass.projectWorld(pt),
         });
+
+      const emitResolvedAnchors = (): ResolvedHeroAnchors => {
+        const anchors = resolveCurrentAnchors();
         onAnchorsResolvedRef.current?.(anchors);
         return anchors;
       };
@@ -196,8 +217,9 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
         if (disposed) return;
         const ctx = lastFrameCtx ?? buildFallbackCtx();
         landscapePass.update(ctx);
+        const anchors = emitResolvedAnchors();
+        goatOverlay.update(ctx, anchors, manualGoatGaze, true);
         renderComposite();
-        emitResolvedAnchors();
         setCanvasVisible(true);
         onLandscapeGpuActiveRef.current?.(true);
       });
@@ -238,12 +260,32 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
         },
       );
 
-      // Deterministic QA / Visual Proof handle for multi-camera perspective, wireframe & anchor inspection
+      const goatOverlay = new GoatWebGLOverlay(
+        renderer,
+        initW,
+        initH,
+        () => {
+          if (disposed) return;
+          const ctx = lastFrameCtx ?? buildFallbackCtx();
+          goatOverlay.update(ctx, resolveCurrentAnchors(), manualGoatGaze, true);
+          renderComposite();
+          setCanvasVisible(true);
+          onGoatGpuActiveRef.current?.(true);
+        },
+        () => {
+          if (disposed) return;
+          onGoatGpuActiveRef.current?.(false);
+        },
+      );
+
+      // Deterministic QA / Visual Proof handle for multi-camera perspective, wireframe, water, goat gaze & anchors
       (window as unknown as Record<string, unknown>).__LX_HERO_DEBUG__ = {
         setCameraPreset: (preset: HeroCameraPreset) => {
           landscapePass.setCameraPreset(preset);
+          const anchors = emitResolvedAnchors();
+          goatOverlay.update(lastFrameCtx ?? buildFallbackCtx(), anchors, manualGoatGaze, true);
           renderComposite();
-          return emitResolvedAnchors();
+          return anchors;
         },
         setWireframe: (enabled: boolean) => {
           isWireframe = Boolean(enabled);
@@ -260,6 +302,38 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
           onToggleAnchorDebugRef.current?.(Boolean(enabled));
           return emitResolvedAnchors();
         },
+        setGoatGazeTarget: (normX: number | null, normY: number | null, mode?: GoatGazeMode) => {
+          if (normX === null || normY === null) {
+            manualGoatGaze = null;
+          } else {
+            manualGoatGaze = {
+              targetNormX: normX,
+              targetNormY: normY,
+              blendWeight: 1.0,
+              mode: mode ?? 'manual',
+              earAlertness: 1.15,
+            };
+          }
+          const ctx = lastFrameCtx ?? buildFallbackCtx();
+          goatOverlay.update(ctx, resolveCurrentAnchors(), manualGoatGaze, true);
+          renderComposite();
+          return goatOverlay.getTelemetry();
+        },
+        setGoatNeutral: () => {
+          manualGoatGaze = {
+            targetNormX: 0.05,
+            targetNormY: 0.85,
+            blendWeight: 1.0,
+            mode: 'neutral',
+            earAlertness: 0.2,
+          };
+          const ctx = lastFrameCtx ?? buildFallbackCtx();
+          goatOverlay.deformer.resetSmoothing(0, 0);
+          goatOverlay.update(ctx, resolveCurrentAnchors(), manualGoatGaze, true);
+          renderComposite();
+          return goatOverlay.getTelemetry();
+        },
+        getGoatTelemetry: () => goatOverlay.getTelemetry(),
         getAnchors: () => emitResolvedAnchors(),
         getRenderStats: (): HeroRenderTelemetry => ({
           drawCalls: lastCompositeCalls,
@@ -271,6 +345,7 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
           landscapeReady: landscapePass.isReady(),
           dragonReady: dragonOverlay.isReady(),
           phoenixReady: phoenixOverlay.isReady(),
+          goatReady: goatOverlay.isReady(),
         }),
       };
 
@@ -283,13 +358,15 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
         landscapePass.setSize(stageW, stageH);
         dragonOverlay.setSize(stageW, stageH);
         phoenixOverlay.setSize(stageW, stageH);
+        goatOverlay.setSize(stageW, stageH);
+        const anchors = emitResolvedAnchors();
         if (lastFrameCtx) {
           landscapePass.update(lastFrameCtx);
           dragonOverlay.update(lastFrameCtx);
           phoenixOverlay.update(lastFrameCtx);
+          goatOverlay.update(lastFrameCtx, anchors, manualGoatGaze, true);
           renderComposite();
         }
-        emitResolvedAnchors();
       });
       ro.observe(host);
 
@@ -306,12 +383,14 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
         landscapePass.setVisibleFromConfig(cfg.layers.landscape);
         dragonOverlay.setVisibleFromConfig(cfg.layers.dragon);
         phoenixOverlay.setVisibleFromConfig(cfg.layers.phoenix);
+        goatOverlay.setVisibleFromConfig(cfg.layers.landscape);
         if (lastFrameCtx) {
           const updatedCtx: EngineFrameContext = { ...lastFrameCtx, config: cfg };
           lastFrameCtx = updatedCtx;
           landscapePass.update(updatedCtx);
           dragonOverlay.update(updatedCtx);
           phoenixOverlay.update(updatedCtx);
+          goatOverlay.update(updatedCtx, resolveCurrentAnchors(), manualGoatGaze, false);
           renderComposite();
         }
       });
@@ -322,6 +401,7 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
         landscapePass.update(ctx);
         dragonOverlay.update(ctx);
         phoenixOverlay.update(ctx);
+        goatOverlay.update(ctx, resolveCurrentAnchors(), manualGoatGaze, false);
         renderComposite();
       });
 
@@ -331,6 +411,7 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
         onLandscapeGpuActiveRef.current?.(false);
         onDragonGpuActiveRef.current?.(false);
         onPhoenixGpuActiveRef.current?.(false);
+        onGoatGpuActiveRef.current?.(false);
         unsub();
         unsubCfg();
         ro.disconnect();
@@ -339,6 +420,7 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
         landscapePass.dispose();
         dragonOverlay.dispose();
         phoenixOverlay.dispose();
+        goatOverlay.dispose();
         renderer?.dispose();
         if (renderer?.domElement.parentNode === host) {
           host.removeChild(renderer.domElement);

@@ -1,0 +1,56 @@
+{
+  "stage": "LX-V2-ZODIAC-01",
+  "consoleErrors": [],
+  "pageExceptions": [],
+  "failedRequests": [],
+  "metrics": {
+    "landscapeMode": "webgl-3d",
+    "dragonMode": "webgl-mesh",
+    "phoenixMode": "webgl-mesh",
+    "goatMode": "webgl-mesh",
+    "webglCanvases": 1,
+    "renderStats": {
+      "drawCalls": 24,
+      "triangles": 6470,
+      "geometries": 24,
+      "textures": 20,
+      "cameraPreset": "default",
+      "wireframe": false,
+      "landscapeReady": true,
+      "dragonReady": true,
+      "phoenixReady": true,
+      "goatReady": true
+    }
+  },
+  "poses": {
+    "neutralPitchDeg": -6,
+    "dragonPitchDeg": 12.88,
+    "phoenixPitchDeg": 22,
+    "facing": "screen-left",
+    "boxRect": {
+      "left": 1094.4,
+      "top": 554.3,
+      "width": 206.6,
+      "height": 220.2
+    },
+    "maxHoofShiftPx": 0
+  },
+  "staticFallback": {
+    "present": true,
+    "facingAttr": "screen-left",
+    "imgTransform": "none",
+    "wrapTransform": "none"
+  },
+  "mobile": {
+    "overflowX": false,
+    "present": true,
+    "facingAttr": "screen-left",
+    "transform": "none",
+    "rect": {
+      "x": 272,
+      "y": 784,
+      "w": 84,
+      "h": 89
+    }
+  }
+}

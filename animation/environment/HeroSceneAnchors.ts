@@ -81,7 +81,7 @@ export const HERO_WORLD_ANCHORS = {
   pavilionRoof: { x: 12.05, y: 1.95, z: -18.8 } as Vec3Tuple,
   pavilionRoofWidthWorld: 5.4,
   stoneBridge: { x: 8.15, y: -0.92, z: -17.8 } as Vec3Tuple,
-  goatGround: { x: 8.85, y: -4.05, z: -11.0 } as Vec3Tuple,
+  goatGround: { x: 10.25, y: -5.12, z: -11.0 } as Vec3Tuple,
 } as const;
 
 /**
@@ -106,8 +106,8 @@ export const GOAT_LEFT_CALIBRATION = {
     hindFar: { x: 0.5912, y: 0.9447 },
     hindNear: { x: 0.8864, y: 0.9660 },
   },
-  /** Desktop secondary mascot width as fraction of Hero stage width (Concept 16 scale ~12–14% w/ safe margin). */
-  stageWidthFrac: 0.132,
+  /** Desktop secondary mascot width as fraction of Hero stage width (Concept 16 lower-right scale). */
+  stageWidthFrac: 0.145,
 } as const;
 
 export const HERO_NORMALIZED_DEFAULTS = {

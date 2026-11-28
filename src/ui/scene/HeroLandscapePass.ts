@@ -353,12 +353,12 @@ export class HeroLandscapePass {
 
     // 13. Near Lower-Right Wide Mossy Rock Plinth (Seats Left-Facing Đinh Mùi Goat at z = -11.0!)
     this.addSculptedReliefMesh(loader, maxAniso, LANDSCAPE_ASSETS.mossyRocksWide, {
-      width: 6.8,
-      height: 1.75,
+      width: 7.4,
+      height: 1.95,
       segX: 16,
       segY: 6,
-      x: HERO_WORLD_ANCHORS.goatGround.x - 0.15,
-      y: HERO_WORLD_ANCHORS.goatGround.y - 0.12,
+      x: HERO_WORLD_ANCHORS.goatGround.x - 0.18,
+      y: HERO_WORLD_ANCHORS.goatGround.y - 0.36,
       z: HERO_WORLD_ANCHORS.goatGround.z,
       displace: (lx, ly) => ({ dz: (1.0 - lx * lx) * 0.85 - ly * 0.55, dy: 0 }),
       fogStrength: 0.02,

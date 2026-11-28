@@ -1,9 +1,10 @@
 import React, { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { ASSET_REGISTRY } from '@asset/assetRegistry';
-import { ATMOSPHERE_ASSETS } from '@asset/landscapeAssets';
+import { ATMOSPHERE_ASSETS, ZODIAC_ASSETS } from '@asset/landscapeAssets';
 import { HeritageIcon } from '@asset/icons/icons';
 import {
   evaluateBotanicalAndLanternPose,
+  GOAT_LEFT_CALIBRATION,
   ParallaxController,
   resolveHeroSceneAnchors,
   seasonalEngine,
@@ -149,6 +150,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
   const [isLandscapeGpuActive, setIsLandscapeGpuActive] = useState<boolean>(false);
   const [isDragonGpuActive, setIsDragonGpuActive] = useState<boolean>(false);
   const [isPhoenixGpuActive, setIsPhoenixGpuActive] = useState<boolean>(false);
+  const [isGoatGpuActive, setIsGoatGpuActive] = useState<boolean>(false);
   const [anchorDebugVisible, setAnchorDebugVisible] = useState<boolean>(false);
   const [resolvedAnchors, setResolvedAnchors] = useState<ResolvedHeroAnchors | null>(null);
 
@@ -168,6 +170,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
         setIsLandscapeGpuActive(false);
         setIsDragonGpuActive(false);
         setIsPhoenixGpuActive(false);
+        setIsGoatGpuActive(false);
       }
     };
     onChange();
@@ -192,6 +195,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
       setIsLandscapeGpuActive(false);
       setIsDragonGpuActive(false);
       setIsPhoenixGpuActive(false);
+      setIsGoatGpuActive(false);
     }
   }, [isCreatureStaticFallback]);
 
@@ -203,6 +207,9 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
   }, []);
   const handlePhoenixGpuActiveChange = useCallback((active: boolean) => {
     setIsPhoenixGpuActive(active);
+  }, []);
+  const handleGoatGpuActiveChange = useCallback((active: boolean) => {
+    setIsGoatGpuActive(active);
   }, []);
   const handleAnchorsResolved = useCallback((anchors: ResolvedHeroAnchors) => {
     setResolvedAnchors(anchors);
@@ -365,6 +372,18 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
   const landscapeMode = isDesktopStage && isLandscapeGpuActive && !isCreatureStaticFallback ? 'webgl-3d' : 'static-fallback';
   const dragonMode = isDesktopStage && isDragonGpuActive && !isCreatureStaticFallback ? 'webgl-mesh' : 'static-poster';
   const phoenixMode = isDesktopStage && isPhoenixGpuActive && !isCreatureStaticFallback ? 'webgl-mesh' : 'static-poster';
+  const goatMode = isDesktopStage && isGoatGpuActive && !isCreatureStaticFallback ? 'webgl-mesh' : 'static-poster';
+
+  const staticGoatStyle: React.CSSProperties | undefined = (() => {
+    if (!resolvedAnchors) return undefined;
+    const sw = resolvedAnchors.stageWidth;
+    const sh = resolvedAnchors.stageHeight;
+    const gw = Math.min(224, Math.max(126, sw * GOAT_LEFT_CALIBRATION.stageWidthFrac));
+    const gh = gw * (GOAT_LEFT_CALIBRATION.nativeHeight / GOAT_LEFT_CALIBRATION.nativeWidth);
+    const left = Math.min(sw - gw - 16, Math.max(sw * 0.68, resolvedAnchors.points.goatGround.cssX - gw * GOAT_LEFT_CALIBRATION.stanceCenterNormX));
+    const top = Math.min(sh - gh - 6, resolvedAnchors.points.goatGround.cssY - gh * GOAT_LEFT_CALIBRATION.groundLineNormY);
+    return { left: `${left.toFixed(1)}px`, top: `${top.toFixed(1)}px`, width: `${gw.toFixed(1)}px`, height: `${gh.toFixed(1)}px` };
+  })();
 
   return (
     <section
@@ -376,6 +395,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
       data-landscape-mode={landscapeMode}
       data-dragon-mode={dragonMode}
       data-phoenix-mode={phoenixMode}
+      data-goat-mode={goatMode}
       className="relative min-h-[100svh] w-full overflow-x-clip bg-[#2b0508] pb-14 pt-20 lg:h-[min(100svh,900px)] lg:min-h-[720px] lg:overflow-hidden lg:pb-0 lg:pt-[76px]"
       aria-label="Lộc Xuân Đinh Mùi 2027 - Bộ Sưu Tập Quà Tết"
     >
@@ -408,6 +428,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
               onLandscapeGpuActiveChange={handleLandscapeGpuActiveChange}
               onDragonGpuActiveChange={handleDragonGpuActiveChange}
               onPhoenixGpuActiveChange={handlePhoenixGpuActiveChange}
+              onGoatGpuActiveChange={handleGoatGpuActiveChange}
               onAnchorsResolved={handleAnchorsResolved}
               onToggleAnchorDebug={handleToggleAnchorDebug}
             />
@@ -497,6 +518,37 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
             draggable={false}
             decoding="async"
           />
+        )}
+        {isDesktopStage && landscapeLayerVisible && (!isGoatGpuActive || isCreatureStaticFallback) && (
+          <div
+            data-artwork="goat-01-fallback"
+            data-facing="screen-left"
+            className="pointer-events-none absolute select-none"
+            style={
+              staticGoatStyle ?? {
+                right: '4%',
+                bottom: '4%',
+                width: '14.5vw',
+                maxWidth: '224px',
+              }
+            }
+          >
+            <div
+              className="pointer-events-none absolute bottom-[2%] left-[14%] h-[11%] w-[78%] rounded-full"
+              style={{
+                background:
+                  'radial-gradient(ellipse at center, rgba(16, 10, 8, 0.56) 0%, rgba(16, 10, 8, 0.22) 55%, transparent 78%)',
+              }}
+            />
+            <img
+              src={ZODIAC_ASSETS.goatDinhMuiLeft}
+              alt=""
+              aria-hidden="true"
+              className="relative h-full w-full object-contain"
+              draggable={false}
+              decoding="async"
+            />
+          </div>
         )}
       </div>
 
@@ -728,6 +780,18 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
                   layerVisible={phoenixLayerVisible}
                   scale={phoenixScale}
                   className="absolute right-1 top-3 z-10 w-[45%]"
+                />
+              )}
+              {!isDesktopStage && landscapeLayerVisible && (
+                <img
+                  src={ZODIAC_ASSETS.goatDinhMuiLeft}
+                  alt=""
+                  aria-hidden="true"
+                  data-artwork="goat-01-mobile"
+                  data-facing="screen-left"
+                  className="pointer-events-none absolute bottom-[3%] right-[4%] z-[12] w-[24%] max-w-[92px] select-none object-contain drop-shadow-[0_6px_8px_rgba(12,6,4,0.65)]"
+                  draggable={false}
+                  decoding="async"
                 />
               )}
             </div>

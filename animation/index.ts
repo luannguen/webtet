@@ -37,6 +37,17 @@ export {
 } from './creatures/PhoenixMeshRig';
 export type { PhoenixEntranceOverride, PhoenixMotionFrame } from './creatures/PhoenixMeshRig';
 
+export {
+  GoatMeshDeformer,
+  computeGoatGazePitchDeg,
+  evaluateGoatMotionFrame,
+  GOAT_PITCH_LIMITS_DEG,
+  GOAT_MESH_META,
+  GOAT_MESH_PACKED_VERTS,
+  GOAT_MESH_INDICES,
+} from './creatures/GoatMeshRig';
+export type { GoatGazeMode, GoatGazeOverride, GoatMotionFrame } from './creatures/GoatMeshRig';
+
 export { SwallowFlock } from './creatures/SwallowFlock';
 export type { SwallowPose } from './creatures/SwallowFlock';
 
