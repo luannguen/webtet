@@ -1,6 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { HeritageIcon } from '@asset/icons/icons';
+import { resolveProductPresentation } from '@/services/productPresentation';
 import type { EditionSlug, GiftEditionDTO, RegionalSpecialtyDTO } from '@/services/types';
+
+type CollectionViewMode = 'model-closed' | 'model-opened' | 'concept-art';
 
 interface CollectionGallerySectionProps {
   editions: GiftEditionDTO[];
@@ -13,9 +16,11 @@ interface CollectionGallerySectionProps {
 }
 
 /**
- * Chapter 03 — Sắc Xuân · Bộ Sưu Tập 4 Sắc Hộp Quà (§22).
- * Interactive theme-shifting spotlight stage + 4-edition selectable cards with closed/opened peek,
- * keyboard navigation, and direct ordering CTA.
+ * Chapter 03 — Sắc Xuân · Bộ Sưu Tập 4 Sắc Hộp Quà (LX-V2-HANDOFF-06).
+ * Uses canonical `resolveProductPresentation` so Hero, Collection, Ch.04, Ch.07 & OrderLetterDialog
+ * display the exact same hamper identity (`studio-closed` / `opened`), with an explicit labeled tab
+ * to inspect the preserved original upright concept illustration (`edition-*.webp`) — ZERO silent
+ * crossfade between conflicting designs and ZERO confusing hover-only swap!
  */
 export const CollectionGallerySection: React.FC<CollectionGallerySectionProps> = ({
   editions,
@@ -26,7 +31,24 @@ export const CollectionGallerySection: React.FC<CollectionGallerySectionProps> =
   onNextEdition,
   onOrderEdition,
 }) => {
-  const [peekOpened, setPeekOpened] = useState(false);
+  const [viewMode, setViewMode] = useState<CollectionViewMode>('model-closed');
+
+  // Always reset cleanly to same-model closed view when edition switches via cards OR prev/next arrows
+  useEffect(() => {
+    setViewMode('model-closed');
+  }, [activeEdition.id]);
+
+  const activePresentation = resolveProductPresentation(
+    activeEdition,
+    'collection-spotlight',
+    viewMode === 'concept-art' ? 'concept-artwork' : 'model-render',
+  );
+  const displaySrc =
+    viewMode === 'model-opened'
+      ? activePresentation.modelOpenedSrc
+      : viewMode === 'concept-art'
+        ? activePresentation.conceptArtworkSrc
+        : activePresentation.modelClosedSrc;
 
   return (
     <section
@@ -79,50 +101,90 @@ export const CollectionGallerySection: React.FC<CollectionGallerySectionProps> =
           }}
           data-reveal="scale-reveal"
         >
-          {/* Active Box Visual with Closed/Opened Crossfade */}
+          {/* Active Box Visual — Canonical Same-Model Preview (NO silent upright-to-3D crossfade, NO hover-only swap!) */}
           <div className="relative flex flex-col items-center lg:col-span-6">
-            <div
-              className="relative aspect-[1.06/1] w-full max-w-[400px] cursor-pointer"
-              onMouseEnter={() => setPeekOpened(true)}
-              onMouseLeave={() => setPeekOpened(false)}
-              onClick={() => setPeekOpened((v) => !v)}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  setPeekOpened((v) => !v);
-                }
-              }}
-              aria-label={`Chuyển ảnh đóng và mở hộp ${activeEdition.name}`}
-            >
-              <img
-                src={activeEdition.imageClosed}
-                alt={`Hộp quà ${activeEdition.name}`}
-                className="absolute inset-0 h-full w-full object-contain drop-shadow-[0_24px_40px_rgba(12,2,3,0.7)] transition-all duration-500"
+            <div className="relative flex aspect-square w-full max-w-[390px] items-center justify-center">
+              {/* Warm studio pedestal ambient glow */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-6 rounded-full"
                 style={{
-                  opacity: peekOpened ? 0 : 1,
-                  transform: peekOpened ? 'scale(0.96)' : 'scale(1)',
+                  background:
+                    'radial-gradient(ellipse 72% 58% at 50% 62%, rgba(255, 224, 148, 0.24) 0%, rgba(233, 184, 77, 0.06) 54%, transparent 78%)',
+                }}
+              />
+              {/* Grounded contact shadow ellipse under model */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-[14%] left-1/2 h-[10%] w-[72%] -translate-x-1/2 rounded-full blur-md"
+                style={{
+                  background:
+                    'radial-gradient(ellipse at center, rgba(12, 2, 3, 0.72) 0%, transparent 76%)',
                 }}
               />
               <img
-                src={activeEdition.imageOpened}
-                alt={`Hộp quà ${activeEdition.name} khi mở nắp`}
-                className="absolute inset-0 h-full w-full object-contain drop-shadow-[0_28px_46px_rgba(233,184,77,0.3)] transition-all duration-500"
-                style={{
-                  opacity: peekOpened ? 1 : 0,
-                  transform: peekOpened ? 'scale(1.03)' : 'scale(0.94)',
-                }}
+                key={`${activeEdition.id}-${viewMode}`}
+                src={displaySrc}
+                alt={
+                  viewMode === 'model-opened'
+                    ? `Mô hình minh họa thiết kế hộp quà ${activeEdition.name} khi mở nắp (${activeEdition.itemCount} đặc sản)`
+                    : activePresentation.altVi
+                }
+                data-collection-preview-mode={viewMode}
+                data-product-representation={activePresentation.representation}
+                className="relative z-10 h-full w-full object-contain drop-shadow-[0_20px_36px_rgba(12,2,3,0.68)] transition-opacity duration-300"
+                draggable={false}
               />
             </div>
-            <button
-              type="button"
-              onClick={() => setPeekOpened((v) => !v)}
-              className="mt-3 inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#E9B84D]/40 bg-[#250305]/70 px-4 py-2 text-xs font-medium text-[#FFE4A0] hover:border-[#FFE4A0]"
+
+            <p className="mt-1 text-[11px] font-medium tracking-wide text-[#FFE4A0]/78">
+              {activePresentation.disclosureLabelVi}
+            </p>
+
+            {/* Explicit Click / Tap / Keyboard Presentation Switcher */}
+            <div
+              className="mt-3 inline-flex flex-wrap items-center justify-center gap-1.5 rounded-full border border-[#E9B84D]/35 bg-[#200305]/80 p-1"
+              role="group"
+              aria-label={`Chọn góc nhìn cho hộp quà ${activeEdition.name}`}
             >
-              <HeritageIcon.UnboxSparkle size={14} />
-              <span>{peekOpened ? 'Xem dáng hộp khi đóng' : `Xem minh họa mở nắp (${activeEdition.itemCount} món)`}</span>
-            </button>
+              <button
+                type="button"
+                aria-pressed={viewMode === 'model-closed'}
+                onClick={() => setViewMode('model-closed')}
+                className={`min-h-[40px] rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                  viewMode === 'model-closed'
+                    ? 'bg-[#E9B84D] text-[#350507]'
+                    : 'text-[#FFF1D6]/85 hover:text-[#FFE4A0]'
+                }`}
+              >
+                Hộp đóng
+              </button>
+              <button
+                type="button"
+                aria-pressed={viewMode === 'model-opened'}
+                onClick={() => setViewMode('model-opened')}
+                className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                  viewMode === 'model-opened'
+                    ? 'bg-[#E9B84D] text-[#350507]'
+                    : 'text-[#FFF1D6]/85 hover:text-[#FFE4A0]'
+                }`}
+              >
+                <HeritageIcon.UnboxSparkle size={13} />
+                <span>Mở nắp ({activeEdition.itemCount} món)</span>
+              </button>
+              <button
+                type="button"
+                aria-pressed={viewMode === 'concept-art'}
+                onClick={() => setViewMode('concept-art')}
+                className={`min-h-[40px] rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
+                  viewMode === 'concept-art'
+                    ? 'bg-[#E9B84D] text-[#350507]'
+                    : 'text-[#FFF1D6]/75 hover:text-[#FFE4A0]'
+                }`}
+              >
+                Ý tưởng gốc
+              </button>
+            </div>
           </div>
 
           {/* Active Edition Details */}
@@ -181,17 +243,18 @@ export const CollectionGallerySection: React.FC<CollectionGallerySectionProps> =
           </div>
         </div>
 
-        {/* 4 Selectable Edition Cards */}
+        {/* 4 Selectable Edition Cards (Unified Same-Model Presentation matching Hero, Ch.04 & Letter!) */}
         <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {editions.map((ed, idx) => {
             const selected = ed.id === activeEdition.id;
+            const cardPres = resolveProductPresentation(ed, 'collection-card');
             return (
               <button
                 key={ed.id}
                 type="button"
                 onClick={() => {
                   onSelectEdition(ed.id);
-                  setPeekOpened(false);
+                  setViewMode('model-closed');
                 }}
                 data-reveal="fade-up"
                 data-reveal-delay={String(idx * 80)}
@@ -202,12 +265,13 @@ export const CollectionGallerySection: React.FC<CollectionGallerySectionProps> =
                 }`}
                 aria-pressed={selected}
               >
-                <div className="relative mb-4 aspect-[1.15/1] w-full overflow-hidden rounded-xl bg-[#1D0305]/45 p-3">
+                <div className="relative mb-4 aspect-[1.15/1] w-full overflow-hidden rounded-xl bg-[#1D0305]/55 p-1.5">
                   <img
-                    src={ed.imageClosed}
-                    alt={`Hộp quà ${ed.name}`}
+                    src={cardPres.primarySrc}
+                    alt={cardPres.altVi}
+                    data-product-representation={cardPres.representation}
                     loading="lazy"
-                    className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
+                    className="h-full w-full scale-[1.18] object-contain transition-transform duration-500 group-hover:scale-[1.24]"
                   />
                   {ed.isSignature && (
                     <span className="absolute right-2.5 top-2.5 rounded-full bg-[#E9B84D] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#350507]">

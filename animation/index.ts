@@ -117,3 +117,11 @@ export type {
 } from './product/GiftUnboxingStateMachine';
 export { ProductTiltController } from './product/ProductTiltController';
 export type { TiltPose } from './product/ProductTiltController';
+export {
+  BLENDER_PRODUCT_FOV_DEG,
+  BRONZE_PLINTH_SEAT_GEOMETRY,
+  evaluateProductSeatPose,
+} from './product/productSeatCalibration';
+export type { ProductEditionId, ProjectedProductSeatPose } from './product/productSeatCalibration';
+export { BoundedStripCache, sharedUnboxStripCache } from './product/unboxStripCache';
+export type { StripCacheEntry } from './product/unboxStripCache';

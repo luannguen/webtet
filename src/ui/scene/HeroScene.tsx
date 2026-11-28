@@ -17,7 +17,7 @@ import type { GiftEditionDTO, RegionalSpecialtyDTO } from '@/services/types';
 import type { UnboxingSnapshot, UnboxingVisualListener } from '@animation/index';
 import { BronzeDrumArtifact } from './BronzeDrumArtifact';
 import { BirdsAndPetalsLayer, type EntranceVfxFrameState } from './BirdsAndPetalsLayer';
-import { InteractiveGiftShowcase } from './InteractiveGiftShowcase';
+import { HeroInspectionTray, InteractiveGiftShowcase } from './InteractiveGiftShowcase';
 import { SwayingBlossomBranch } from './SwayingBlossomBranch';
 import { PalaceLanternRig } from './PalaceLanternRig';
 import { DragonMobileCanvas } from './DragonMobileCanvas';
@@ -233,6 +233,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
     if (!hero) return;
     const measure = () => {
       const rect = hero.getBoundingClientRect();
+      if (rect.width < 320 || rect.height < 320) return;
       heroRectRef.current = rect;
       const progress = Math.min(1, Math.max(0, -rect.top / Math.max(1, rect.height * 0.92)));
       seasonalEngine.setScrollProgress(progress);
@@ -420,13 +421,16 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
   const goatMode = isDesktopStage && isGoatGpuActive && !isCreatureStaticFallback ? 'webgl-mesh' : 'static-poster';
 
   const staticGoatStyle: React.CSSProperties | undefined = (() => {
-    if (!resolvedAnchors) return undefined;
+    // Guard against collapsed/transient <900px anchor measurements (fixes static goat teleport bug!)
+    if (!resolvedAnchors || resolvedAnchors.stageWidth < 900 || resolvedAnchors.stageHeight < 500) {
+      return undefined;
+    }
     const sw = resolvedAnchors.stageWidth;
     const sh = resolvedAnchors.stageHeight;
-    const gw = Math.min(248, Math.max(128, sw * GOAT_LEFT_CALIBRATION.stageWidthFrac));
+    const gw = Math.min(248, Math.max(148, sw * GOAT_LEFT_CALIBRATION.stageWidthFrac));
     const gh = gw * (GOAT_LEFT_CALIBRATION.nativeHeight / GOAT_LEFT_CALIBRATION.nativeWidth);
-    const left = Math.min(sw - gw - 16, Math.max(sw * 0.68, resolvedAnchors.points.goatGround.cssX - gw * GOAT_LEFT_CALIBRATION.stanceCenterNormX));
-    const top = Math.min(sh - gh - 6, resolvedAnchors.points.goatGround.cssY - gh * GOAT_LEFT_CALIBRATION.groundLineNormY);
+    const left = Math.min(sw - gw - 16, Math.max(sw * 0.72, resolvedAnchors.points.goatGround.cssX - gw * GOAT_LEFT_CALIBRATION.stanceCenterNormX));
+    const top = Math.min(sh - gh - 6, Math.max(sh * 0.45, resolvedAnchors.points.goatGround.cssY - gh * GOAT_LEFT_CALIBRATION.groundLineNormY));
     return { left: `${left.toFixed(1)}px`, top: `${top.toFixed(1)}px`, width: `${gw.toFixed(1)}px`, height: `${gh.toFixed(1)}px` };
   })();
 
@@ -689,7 +693,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
           Uses lg:items-start with fixed vertical anchor so opening/closing the gift box produces 0.0px text/CTA shift! */}
       <div className="relative z-20 mx-auto grid h-full w-full max-w-[1380px] grid-cols-1 items-start gap-7 px-5 sm:px-8 lg:grid-cols-12 lg:gap-4 lg:px-14">
         {/* Left Commercial Content Safe Zone (Concept 16 hierarchy, 0px pointer shift, 0px open/close shift) */}
-        <div className="relative z-20 flex flex-col items-start pt-2 lg:col-span-5 lg:pl-8 lg:pt-[clamp(18px,3.2vh,44px)] xl:pl-16">
+        <div className="relative z-20 flex flex-col items-start pt-2 lg:col-span-5 lg:pl-6 lg:pt-[clamp(10px,2.2vh,36px)] xl:pl-16">
           <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#FFE4A0]/95 sm:text-xs">
             Bộ Sưu Tập Quà Tết · Xuân Đinh Mùi 2027
           </p>
@@ -803,8 +807,8 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
           </div>
         </div>
 
-        {/* Right Scenic Focal Stage: Center-Right Gift Box seated on Antique Bronze Drum Plinth (Concept 16 proportions) */}
-        <div className="relative z-20 flex flex-col items-center lg:col-span-7 lg:items-start lg:pl-[3%] lg:pt-[clamp(215px,31.5vh,282px)]">
+        {/* Right Scenic Focal Stage: Center-Right Commanding Gift Box seated flush on Low Antique Bronze Drum Plinth */}
+        <div className="relative z-20 flex flex-col items-center lg:col-span-7 lg:items-start lg:pl-[3%] lg:pt-[clamp(165px,23.5vh,228px)]">
           {/* Mobile / Tablet Cohesive Full-Bleed Portrait Valley Scene seamlessly joined to Gift + Low Bronze Plinth */}
           <div
             data-mobile-valley-stage="true"
@@ -856,7 +860,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
           <div
             ref={giftWrapRef}
             data-hero-gift-pedestal="true"
-            className="relative -mt-20 w-full max-w-[390px] will-change-transform lg:mt-0 lg:max-w-[408px]"
+            className="relative -mt-20 w-full max-w-[390px] will-change-transform lg:mt-0 lg:max-w-[440px]"
           >
             <InteractiveGiftShowcase
               edition={edition}
@@ -865,6 +869,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
               isOpen={isOpen}
               isMotionActive={isMotionActive}
               enable3DModel={true}
+              externalDesktopInspection={true}
               subscribeVisualProgress={subscribeVisualProgress}
               pedestal={
                 <div className="relative w-full">
@@ -874,7 +879,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
                     src={ATMOSPHERE_ASSETS.cloudAuspiciousLarge}
                     alt=""
                     aria-hidden="true"
-                    className="pointer-events-none absolute -bottom-4 -left-16 z-[14] w-[48%] max-w-[198px] opacity-94 drop-shadow-[0_12px_22px_rgba(20,2,4,0.42)] will-change-transform"
+                    className="pointer-events-none absolute bottom-[6%] -left-14 z-[14] w-[46%] max-w-[192px] opacity-92 drop-shadow-[0_12px_22px_rgba(20,2,4,0.42)] will-change-transform"
                     draggable={false}
                   />
                   <img
@@ -882,7 +887,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
                     src={ATMOSPHERE_ASSETS.cloudAuspiciousWide}
                     alt=""
                     aria-hidden="true"
-                    className="pointer-events-none absolute -bottom-3 -right-16 z-[14] w-[46%] max-w-[190px] opacity-94 drop-shadow-[0_12px_22px_rgba(20,2,4,0.42)] will-change-transform"
+                    className="pointer-events-none absolute bottom-[7%] -right-14 z-[14] w-[44%] max-w-[184px] opacity-92 drop-shadow-[0_12px_22px_rgba(20,2,4,0.42)] will-change-transform"
                     draggable={false}
                   />
                 </div>
@@ -898,6 +903,24 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
           </div>
         </div>
       </div>
+
+      {/* Desktop Non-Obscuring Inspection Tray docked in Lower-Left Crimson Lacquer Safe Alcove:
+          0.0% overlap on Goat, Đình Làng Pavilion, Gift Box, Bronze Drum, H1, or CTA Group; 0.0px layout shift! */}
+      {isOpen && (
+        <div className="pointer-events-auto hidden lg:block lg:absolute lg:bottom-3 lg:left-6 lg:z-[34] lg:w-[428px] xl:bottom-4 xl:left-14 xl:w-[508px]">
+          <HeroInspectionTray
+            edition={edition}
+            specialties={specialties}
+            inspectedItemId={unboxing.inspectedItemId}
+            onInspectItem={onInspectItem}
+            onClose={onCloseBox}
+            onOrderEdition={onOrderPersonal}
+            onPointerEnter={onPointerEnterBox}
+            onPointerLeave={onPointerLeaveBox}
+            onFocusChange={onFocusChangeBox}
+          />
+        </div>
+      )}
     </section>
   );
 };

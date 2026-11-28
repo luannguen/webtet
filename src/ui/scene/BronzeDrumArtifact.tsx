@@ -100,21 +100,21 @@ export const BronzeDrumArtifact: React.FC<BronzeDrumArtifactProps> = React.memo(
         />
 
         {/* Stationary Wide Low Antique Bronze Drum Pedestal (Concept 16 proportions — ZERO squashing of Đông Sơn relief!) */}
-        <div className="relative w-full drop-shadow-[0_18px_32px_rgba(14,2,3,0.72)]">
+        <div className="relative w-full drop-shadow-[0_16px_28px_rgba(14,2,3,0.72)]">
           {/* Lower soft mask trims tall bottom skirt seamlessly into auspicious clouds while preserving crisp top relief */}
           <div
             className="relative w-full overflow-hidden"
             style={{
               WebkitMaskImage:
-                'linear-gradient(180deg, black 0%, black 66%, rgba(0, 0, 0, 0.82) 78%, transparent 94%)',
+                'linear-gradient(180deg, black 0%, black 58%, rgba(0, 0, 0, 0.78) 72%, transparent 88%)',
               maskImage:
-                'linear-gradient(180deg, black 0%, black 66%, rgba(0, 0, 0, 0.82) 78%, transparent 94%)',
+                'linear-gradient(180deg, black 0%, black 58%, rgba(0, 0, 0, 0.78) 72%, transparent 88%)',
             }}
           >
             <img
               src={plinthUrl}
               alt=""
-              className="pointer-events-none block h-auto w-full select-none object-contain brightness-[1.14] contrast-[1.06] saturate-[1.15]"
+              className="pointer-events-none block h-auto w-full select-none object-contain brightness-[1.10] contrast-[1.07] saturate-[1.12]"
               draggable={false}
               decoding="async"
             />
@@ -122,17 +122,11 @@ export const BronzeDrumArtifact: React.FC<BronzeDrumArtifactProps> = React.memo(
 
           {/* Warm Dawn Sunlight Gold Rim Kiss along the sculpted top tympanum rim */}
           <div
-            className="pointer-events-none absolute left-[10%] right-[10%] top-[6%] h-[16%] rounded-full mix-blend-screen"
+            className="pointer-events-none absolute left-[8%] right-[8%] top-[3%] h-[18%] rounded-full mix-blend-screen"
             style={{
               background:
-                'radial-gradient(ellipse at center, rgba(255, 232, 162, 0.56) 0%, rgba(233, 184, 77, 0.18) 54%, transparent 80%)',
+                'radial-gradient(ellipse at center, rgba(255, 232, 162, 0.52) 0%, rgba(233, 184, 77, 0.18) 56%, transparent 82%)',
             }}
-          />
-
-          {/* Soft contact shadow cast directly onto top drum face under the seated Gift Box */}
-          <div
-            className="pointer-events-none absolute left-[16%] right-[16%] top-[10%] h-[22%] rounded-full blur-md"
-            style={{ background: 'radial-gradient(ellipse at center, rgba(24, 5, 4, 0.62) 0%, rgba(24, 5, 4, 0.18) 60%, transparent 82%)' }}
           />
 
           {/* Alpha-masked subtle localized metallic specular sweep across engraved bronze relief */}

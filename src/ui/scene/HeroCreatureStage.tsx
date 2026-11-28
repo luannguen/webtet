@@ -489,6 +489,8 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
       const ro = new ResizeObserver((entries) => {
         const entry = entries[0];
         if (!entry || !renderer || disposed) return;
+        // Guard against collapsed/hidden 0x0 host during breakpoint/static transitions (prevents stale 320x320 anchors!)
+        if (entry.contentRect.width < 120 || entry.contentRect.height < 120) return;
         stageW = Math.max(320, Math.round(entry.contentRect.width));
         stageH = Math.max(320, Math.round(entry.contentRect.height));
         appliedRenderScale = getQualityRenderScale(seasonalEngine.getConfig().quality, window.devicePixelRatio || 1) || 1;

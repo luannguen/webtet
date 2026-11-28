@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {
+  BLENDER_PRODUCT_FOV_DEG,
   evaluateUnboxingChoreography,
   getQualityRenderScale,
   seasonalEngine,
@@ -148,7 +149,7 @@ export const GiftBox3DCanvas: React.FC<GiftBox3DCanvasProps> = ({
     renderer.setSize(stageW, stageH);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 0.86;
+    renderer.toneMappingExposure = 0.68;
     host.appendChild(renderer.domElement);
 
     const onContextLost = (e: Event) => {
@@ -163,26 +164,27 @@ export const GiftBox3DCanvas: React.FC<GiftBox3DCanvasProps> = ({
     const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     scene.environment = envTex;
 
-    const camera = new THREE.PerspectiveCamera(32, stageW / stageH, 0.1, 40);
+    // Exact 35.6378 deg FOV matching Blender 56mm / 36mm sensor so strip <-> 3D switch has 0% scale pop!
+    const camera = new THREE.PerspectiveCamera(BLENDER_PRODUCT_FOV_DEG, stageW / stageH, 0.1, 40);
 
-    // Matched warm dawn luxury 3-point studio lighting (deep rich crimson lacquer & dark velvet matching Cycles!)
-    const hemi = new THREE.HemisphereLight(0xffe6bd, 0x240305, 0.34);
+    // Calibrated warm imperial dawn 3-point studio lighting (deep crimson lacquer & velvet matching Cycles renders!)
+    const hemi = new THREE.HemisphereLight(0xffdfaa, 0x120102, 0.12);
     scene.add(hemi);
 
-    const keyLight = new THREE.DirectionalLight(0xffefd2, 1.65);
+    const keyLight = new THREE.DirectionalLight(0xffeed0, 2.15);
     keyLight.position.set(3.2, 4.6, 3.1);
     scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight(0xffd092, 0.56);
+    const fillLight = new THREE.DirectionalLight(0xffc985, 0.22);
     fillLight.position.set(-3.5, 2.3, 2.9);
     scene.add(fillLight);
 
-    const rimLight = new THREE.DirectionalLight(0xe9b84d, 0.98);
+    const rimLight = new THREE.DirectionalLight(0xf2be54, 1.25);
     rimLight.position.set(0.2, 3.4, -3.8);
     scene.add(rimLight);
 
-    const innerTrayLight = new THREE.PointLight(0xffd888, 0, 4.4, 1.7);
-    innerTrayLight.position.set(0, 1.12, 0.25);
+    const innerTrayLight = new THREE.PointLight(0xffd678, 0, 4.2, 1.8);
+    innerTrayLight.position.set(0, 1.12, 0.15);
     scene.add(innerTrayLight);
 
     const rootGroup = new THREE.Group();
@@ -439,7 +441,7 @@ export const GiftBox3DCanvas: React.FC<GiftBox3DCanvasProps> = ({
             const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
             for (const mat of mats) {
               if (mat instanceof THREE.MeshStandardMaterial) {
-                mat.envMapIntensity = mat.metalness > 0.5 ? 1.12 : 0.18;
+                mat.envMapIntensity = mat.metalness > 0.5 ? 1.18 : 0.09;
               }
             }
           }

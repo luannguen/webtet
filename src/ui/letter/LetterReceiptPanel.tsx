@@ -1,6 +1,7 @@
 import React from 'react';
 import { LETTER_ASSETS } from '@asset/letterAssets';
 import { HeritageIcon } from '@asset/icons/icons';
+import { resolveProductPresentation } from '@/services/productPresentation';
 import type { GiftEditionDTO, OrderFormDTO, OrderPricingSummary } from '@/services/types';
 
 interface LetterReceiptPanelProps {
@@ -37,6 +38,7 @@ export const LetterReceiptPanel: React.FC<LetterReceiptPanelProps> = ({
   };
 
   const errorEntries = Object.entries(fieldErrors);
+  const presentation = resolveProductPresentation(activeEdition, 'letter-receipt');
 
   return (
     <aside className="lx-letter-receipt" aria-label="Phiếu tóm tắt đặt quà">
@@ -56,16 +58,27 @@ export const LetterReceiptPanel: React.FC<LetterReceiptPanelProps> = ({
           Phiếu đặt quà
         </p>
 
-        {/* Real catalog product image for ALL 4 editions — never hidden, never concept thumbnail */}
-        <div className="relative mx-auto mt-3 flex h-[168px] w-full max-w-[240px] items-center justify-center rounded-2xl bg-[#f3dcb3]/55 p-2">
+        {/* Canonical same-model catalog presentation matching Hero, Collection, Ch.04 & Ch.07 */}
+        <div className="relative mx-auto mt-3 flex h-[176px] w-full max-w-[252px] items-center justify-center overflow-hidden rounded-2xl border border-[#c69755]/35 bg-gradient-to-b from-[#f6e3bf]/65 to-[#ebd0a2]/55 p-1">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-[14%] left-1/2 h-[14%] w-[78%] -translate-x-1/2 rounded-full blur-[5px]"
+            style={{
+              background: 'radial-gradient(ellipse at center, rgba(64, 24, 12, 0.36) 0%, transparent 76%)',
+            }}
+          />
           <img
-            src={activeEdition.imageClosed}
-            alt={`Hộp quà ${activeEdition.name} (${activeEdition.itemCount} đặc sản)`}
+            src={presentation.primarySrc}
+            alt={presentation.altVi}
             data-catalog-edition-preview={activeEdition.id}
-            className="h-full w-full object-contain drop-shadow-[0_14px_22px_rgba(32,8,6,0.34)]"
+            data-product-representation={presentation.representation}
+            className="relative z-10 h-full w-full scale-[1.24] object-contain drop-shadow-[0_12px_18px_rgba(32,8,6,0.28)]"
             draggable={false}
           />
         </div>
+        <p className="mt-1 text-[10.5px] font-medium text-[#7e4e26]">
+          {presentation.disclosureLabelVi}
+        </p>
 
         <h3
           data-receipt-edition-title="true"

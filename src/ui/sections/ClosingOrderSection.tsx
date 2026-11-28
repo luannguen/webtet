@@ -1,6 +1,7 @@
 import React from 'react';
 import { ASSET_REGISTRY } from '@asset/assetRegistry';
 import { maskPhoneForDisplay } from '@/services/orderService';
+import { resolveProductPresentation } from '@/services/productPresentation';
 import { HeritageIcon } from '@asset/icons/icons';
 import type {
   EditionSlug,
@@ -36,6 +37,7 @@ export const ClosingOrderSection: React.FC<ClosingOrderSectionProps> = ({
   onOpenCorporateLetter,
 }) => {
   const activeEdition = editions.find((e) => e.id === activeEditionId) ?? editions[0];
+  const presentation = resolveProductPresentation(activeEdition, 'closing-preview');
 
   return (
     <section
@@ -72,21 +74,33 @@ export const ClosingOrderSection: React.FC<ClosingOrderSectionProps> = ({
         <div className="mt-12 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
           {/* Left: Selected Catalog Edition Visual */}
           <div className="mat-lacquer-surface flex flex-col items-center rounded-3xl p-6 text-center sm:p-8 lg:col-span-5">
-            <div className="relative aspect-[1.06/1] w-full max-w-[280px]">
+            <div className="relative aspect-square w-full max-w-[290px]">
               <div
-                className="pointer-events-none absolute inset-2 rounded-full"
+                className="pointer-events-none absolute inset-4 rounded-full"
                 style={{
                   background:
-                    'radial-gradient(circle, rgba(255,228,160,0.34) 0%, rgba(233,184,77,0.08) 54%, transparent 72%)',
+                    'radial-gradient(circle, rgba(255,228,160,0.3) 0%, rgba(233,184,77,0.08) 54%, transparent 72%)',
+                }}
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-[16%] left-1/2 h-[10%] w-[74%] -translate-x-1/2 rounded-full blur-md"
+                style={{
+                  background:
+                    'radial-gradient(ellipse at center, rgba(12, 2, 3, 0.72) 0%, transparent 76%)',
                 }}
               />
               <img
-                src={activeEdition.imageClosed}
-                alt={`Hộp quà ${activeEdition.name}`}
+                src={presentation.primarySrc}
+                alt={presentation.altVi}
+                data-product-representation={presentation.representation}
                 loading="lazy"
-                className="relative z-10 h-full w-full object-contain drop-shadow-[0_20px_34px_rgba(12,2,3,0.72)]"
+                className="relative z-10 h-full w-full scale-[1.14] object-contain drop-shadow-[0_18px_30px_rgba(12,2,3,0.72)]"
               />
             </div>
+            <p className="-mt-4 text-[11px] font-medium text-[#FFE4A0]/70">
+              {presentation.disclosureLabelVi}
+            </p>
 
             <h3
               className="mt-4 text-2xl font-semibold text-[#FFE4A0]"

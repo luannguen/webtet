@@ -1,6 +1,7 @@
-import React, { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import React, { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { seasonalEngine } from '@animation/index';
 import { HeritageIcon } from '@asset/icons/icons';
+import { resolveProductPresentation } from '@/services/productPresentation';
 import type { EditionSlug, GiftEditionDTO, RegionalSpecialtyDTO } from '@/services/types';
 import { ContinuousUnboxStripView } from '../scene/ContinuousUnboxStripView';
 import { productViewerCoordinator } from '../scene/productViewerCoordinator';
@@ -49,9 +50,19 @@ export const ScrollUnboxingSection: React.FC<ScrollUnboxingSectionProps> = ({
   const [manualOpen, setManualOpen] = useState<number | null>(null);
   // Default cleanly to smooth same-model 12-frame strip until user enters viewport on capable WebGL tier OR clicks 3D!
   const [wants3D, setWants3D] = useState(false);
+  const [is3DReady, setIs3DReady] = useState(false);
   const [hasUserChosenMode, setHasUserChosenMode] = useState(false);
   const [webglFailed, setWebglFailed] = useState(false);
   const [selectedItemId, setSelectedItemId] = useState<string>(specialties[0]?.id ?? '');
+
+  const presentation = useMemo(
+    () => resolveProductPresentation(edition, 'chapter-04-unboxing'),
+    [edition],
+  );
+
+  useEffect(() => {
+    setIs3DReady(false);
+  }, [edition.id, wants3D]);
 
   useEffect(() => {
     if (specialties.length > 0 && !specialties.some((s) => s.id === selectedItemId)) {
@@ -256,47 +267,64 @@ export const ScrollUnboxingSection: React.FC<ScrollUnboxingSectionProps> = ({
             </div>
 
             <div className="relative mt-4 aspect-square w-full max-w-[440px]">
-              {/* Subtle restrained warm tray glow */}
+              {/* Subtle restrained warm tray glow & grounded studio contact shadow */}
               <div
                 className="pointer-events-none absolute inset-6 rounded-full"
                 style={{
-                  opacity: 0.14 + effectiveProgress * 0.42,
+                  opacity: 0.16 + effectiveProgress * 0.4,
                   background:
-                    'radial-gradient(circle at 50% 52%, rgba(255, 224, 152, 0.38), rgba(233, 184, 77, 0.10) 52%, transparent 74%)',
+                    'radial-gradient(circle at 50% 52%, rgba(255, 224, 152, 0.36), rgba(233, 184, 77, 0.09) 52%, transparent 74%)',
+                }}
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-[12%] left-1/2 h-[11%] w-[74%] -translate-x-1/2 rounded-full blur-md"
+                style={{
+                  background:
+                    'radial-gradient(ellipse at center, rgba(12, 2, 3, 0.72) 0%, transparent 76%)',
                 }}
               />
 
-              {show3D ? (
-                <Suspense
-                  fallback={
-                    <ContinuousUnboxStripView
-                      closedSrc={edition.imageStudioClosed}
-                      openedSrc={edition.imageOpened}
-                      stripSrc={edition.unboxStrip}
-                      alt={`Mô hình minh họa thiết kế hộp quà ${edition.name}`}
-                      progress={effectiveProgress}
-                      shouldLoadStrip={isNearViewport}
-                    />
-                  }
-                >
-                  <GiftBox3DCanvas
-                    editionId={edition.id}
-                    openProgress={effectiveProgress}
-                    isMotionActive={isMotionActive}
-                    selectedSpecialtyId={activeItem?.id ?? null}
-                    onSelectSpecialty={(id) => setSelectedItemId(id)}
-                    onError={handleWebGLError}
-                  />
-                </Suspense>
-              ) : (
+              {/* Strip stays seamlessly visible until live 3D GLB renders first frame (zero blank flash!) */}
+              <div
+                className="absolute inset-0 h-full w-full transition-opacity duration-200"
+                style={{ opacity: show3D && is3DReady ? 0 : 1 }}
+              >
                 <ContinuousUnboxStripView
-                  closedSrc={edition.imageStudioClosed}
-                  openedSrc={edition.imageOpened}
-                  stripSrc={edition.unboxStrip}
-                  alt={`Mô hình minh họa thiết kế hộp quà ${edition.name} (${edition.itemCount} đặc sản)`}
+                  closedSrc={presentation.modelClosedSrc}
+                  openedSrc={presentation.modelOpenedSrc}
+                  stripSrc={presentation.modelStripSrc}
+                  alt={presentation.altVi}
                   progress={effectiveProgress}
                   shouldLoadStrip={isNearViewport}
                 />
+              </div>
+
+              {show3D && (
+                <div
+                  className="absolute inset-0 h-full w-full transition-opacity duration-200"
+                  style={{ opacity: is3DReady ? 1 : 0 }}
+                >
+                  <Suspense fallback={null}>
+                    <GiftBox3DCanvas
+                      editionId={edition.id}
+                      openProgress={effectiveProgress}
+                      isMotionActive={isMotionActive}
+                      selectedSpecialtyId={activeItem?.id ?? null}
+                      onSelectSpecialty={(id) => setSelectedItemId(id)}
+                      onReady={() => setIs3DReady(true)}
+                      onError={handleWebGLError}
+                    />
+                  </Suspense>
+                </div>
+              )}
+
+              {show3D && !is3DReady && (
+                <div className="pointer-events-none absolute inset-x-0 bottom-4 z-20 flex justify-center">
+                  <span className="rounded-full border border-[#E9B84D]/55 bg-[#250305]/92 px-3 py-1 text-[11px] font-medium text-[#FFE4A0] shadow-md">
+                    Đang tải mô hình 3D...
+                  </span>
+                </div>
               )}
             </div>
 

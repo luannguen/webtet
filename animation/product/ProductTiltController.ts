@@ -28,8 +28,8 @@ export class ProductTiltController {
       this.targetY = 0;
       return;
     }
-    this.targetY = Math.max(-6, Math.min(6, normX * 6));
-    this.targetX = Math.max(-4, Math.min(4, -normY * 4));
+    this.targetY = Math.max(-4.2, Math.min(4.2, normX * 4.2));
+    this.targetX = Math.max(-2.4, Math.min(2.4, -normY * 2.4));
     this.spotX = Math.max(0, Math.min(100, (normX * 0.5 + 0.5) * 100));
     this.spotY = Math.max(0, Math.min(100, (normY * 0.5 + 0.5) * 100));
   }
@@ -46,8 +46,8 @@ export class ProductTiltController {
       rotateYDeg: this.currentY,
       spotlightX: this.spotX,
       spotlightY: this.spotY,
-      spotlightOpacity: this.isHovered && !dampened ? 0.16 : 0,
-      scale: this.isHovered && !dampened ? 1.025 : 1,
+      spotlightOpacity: this.isHovered && !dampened ? 0.14 : 0,
+      scale: this.isHovered && !dampened ? 1.012 : 1,
     };
   }
 }
