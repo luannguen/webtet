@@ -126,11 +126,11 @@ export const InteractiveGiftShowcase: React.FC<InteractiveGiftShowcaseProps> = (
         }
       }}
     >
-      {/* Gift Box + Grounded Bronze Drum Pedestal Stage (pedestal stays locked under box even when tray opens!) */}
-      <div className={`relative w-full ${pedestal ? 'max-w-[272px] sm:max-w-[318px] lg:max-w-[334px]' : 'max-w-[430px]'}`}>
+      {/* Gift Box + Grounded Bronze Drum Pedestal Stage (Concept 16 balanced scale, locked pedestal) */}
+      <div className={`relative w-full ${pedestal ? 'max-w-[238px] sm:max-w-[254px] lg:max-w-[256px]' : 'max-w-[430px]'}`}>
         <div className="relative w-full">
           {pedestal && (
-            <div className="pointer-events-auto absolute left-1/2 top-[71%] z-[12] w-[128%] -translate-x-1/2">
+            <div className="pointer-events-auto absolute left-1/2 top-[70%] z-[12] w-[132%] -translate-x-1/2">
               {pedestal}
             </div>
           )}
@@ -262,10 +262,16 @@ export const InteractiveGiftShowcase: React.FC<InteractiveGiftShowcaseProps> = (
         )}
       </div>
 
-      {/* Opened Box Interior Product Reveal & Full Edition Inspection Tray (all 6/8/10/12 items!) */}
+      {/* Opened Box Interior Product Reveal & Full Edition Inspection Tray:
+          On Desktop with pedestal, anchored as a non-reflow overlay panel so Hero H1/CTA/Pedestal shift === 0px! */}
       {isOpen && (
         <div
-          className="mat-lacquer-surface relative z-30 mt-3 w-full max-w-[476px] rounded-2xl p-4 text-left"
+          data-unboxing-inspection-tray="true"
+          className={`mat-lacquer-surface z-40 mt-3 w-full max-w-[456px] rounded-2xl p-4 text-left shadow-[0_24px_48px_rgba(12,2,3,0.82)] ${
+            pedestal
+              ? 'relative lg:absolute lg:bottom-[58px] lg:left-1/2 lg:mt-0 lg:-translate-x-1/2'
+              : 'relative'
+          }`}
           role="region"
           aria-label={`Danh sách ${specialties.length} đặc sản bên trong ${edition.name}`}
         >

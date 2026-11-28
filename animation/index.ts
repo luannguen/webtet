@@ -46,6 +46,23 @@ export type { LacBirdPose } from './creatures/LacBirdFormation';
 export { BronzeDrumMotion, BRONZE_PLINTH_ANCHOR } from './environment/BronzeDrumMotion';
 export type { BronzeDrumPose, BronzePlinthAnchorContract } from './environment/BronzeDrumMotion';
 
+export {
+  HERO_WORLD_ANCHORS,
+  HERO_NORMALIZED_DEFAULTS,
+  GOAT_LEFT_CALIBRATION,
+  projectWorldPointDeterministic,
+  getCameraPoseForPreset,
+  resolveHeroSceneAnchors,
+} from './environment/HeroSceneAnchors';
+export type {
+  Vec3Tuple,
+  StagePoint,
+  ProtectedRect,
+  HeroAnchorKey,
+  HeroCameraPreset,
+  ResolvedHeroAnchors,
+} from './environment/HeroSceneAnchors';
+
 export { PetalParticleSystem } from './environment/PetalParticleSystem';
 export type { PetalParticle } from './environment/PetalParticleSystem';
 

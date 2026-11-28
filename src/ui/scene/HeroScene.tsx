@@ -4,9 +4,11 @@ import { HeritageIcon } from '@asset/icons/icons';
 import {
   evaluateBotanicalAndLanternPose,
   ParallaxController,
+  resolveHeroSceneAnchors,
   seasonalEngine,
   type MasterPhase,
   type QualityLevel,
+  type ResolvedHeroAnchors,
 } from '@animation/index';
 import type { GiftEditionDTO, RegionalSpecialtyDTO } from '@/services/types';
 import type { UnboxingSnapshot } from '@animation/index';
@@ -17,8 +19,9 @@ import { SwayingBlossomBranch } from './SwayingBlossomBranch';
 import { PalaceLanternRig } from './PalaceLanternRig';
 import { DragonMobileCanvas } from './DragonMobileCanvas';
 import { PhoenixMobileCanvas } from './PhoenixMobileCanvas';
+import { HeroLandscapeStatic } from './HeroLandscapeStatic';
 
-// Code-split Three.js WebGL creature stage so FCP paints immediately with Cycles posters
+// Code-split single shared Three.js WebGL stage (Pass 0 Landscape + Pass 1 Dragon + Pass 2 Phoenix)
 const HeroCreatureStage = lazy(() =>
   import('./HeroCreatureStage').then((m) => ({ default: m.HeroCreatureStage })),
 );
@@ -52,16 +55,15 @@ const PHASE_LABELS_VI: Record<MasterPhase, string> = {
 };
 
 /**
- * LX-V2.3.0 Cinematic Hero Composition (Chapters 01 / Gates 01–12):
- * Strict Z-layering with separated Parallax & Sway wrappers:
- *   z-1: Ambient lacquer wash + crepuscular spring sky rays + dynamic Lantern Light Spill halos
- *   z-2..4: 3 sculpted Blender Sơn Thủy mountain & Đình Làng parallax plates + atmospheric mist
- *   z-5: Sculpted Blender Đông Sơn Bronze Drum relief plates
- *   z-6: Single shared Three.js WebGL Rigged Dragon & Phoenix stage (or high-craft Cycles posters)
- *   z-7: Sculpted volumetric Auspicious Clouds (cloud occlusion)
- *   z-9: Photoreal Blender Swallow Atlas + Đông Sơn Lạc Birds + Pooled Petals, Dust & Sparkles
- *   z-12: Hierarchical multi-part swaying Peach/Apricot Blossoms + Articulated Palace Lanterns
- *   z-20: Rock-solid Commercial Content Safe Zone (0px shift) + Interactive Gift Showcase
+ * LX-V2-LANDSCAPE-01 (v2.5.6 Active Post-Letter Handoff) — Concept 16 Cinematic Vietnamese Valley Hero:
+ *   z-[1]: Same-scene derived static landscape poster (immediate FCP & reduced-motion/mobile/WebGL-loss fallback)
+ *   z-[2]: Single shared WebGL stage (Pass 0 Perspective 3D Landscape + Pass 1 Dragon + Pass 2 Phoenix; 0 extra context)
+ *   z-[3]: Feathered left crimson-lacquer readability vignette (~36–42% width) + sunrise rays + lantern light spill
+ *   z-[6]: Static Dragon/Phoenix fallback posters ONLY when GPU stage is inactive/static
+ *   z-[9]: Swallows, Lạc Birds, Pooled Petals & Restrained Sparkles
+ *   z-[12]: Outer corner framing Peach/Apricot Blossoms & Articulated Palace Lanterns
+ *   z-[20]: Rock-solid Concept 16 Gold Calligraphic H1, CTAs (OrderLetterDialog intact), 4-pillar bar & Gift on Bronze Plinth
+ *           with ZERO vertical text/CTA/plinth shift when opening/closing the gift box (<= 2 CSS px)!
  */
 export const HeroScene: React.FC<HeroSceneProps> = ({
   edition,
@@ -85,26 +87,17 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
   const parallaxRef = useRef<ParallaxController | null>(null);
   if (!parallaxRef.current) parallaxRef.current = new ParallaxController();
 
-  // Layer refs (strictly separated outer parallax wrappers vs inner sway/idle transforms!)
-  const bgGlowRef = useRef<HTMLDivElement>(null);
+  // Layer refs (no double parallax on WebGL stage — WebGL camera owns perspective depth!)
   const skyRaysRef = useRef<HTMLDivElement>(null);
   const leftSpillRef = useRef<HTMLDivElement>(null);
   const rightSpillRef = useRef<HTMLDivElement>(null);
-
-  const mtnFarRef = useRef<HTMLDivElement>(null);
-  const mtnMidRef = useRef<HTMLDivElement>(null);
-  const mtnForeRef = useRef<HTMLDivElement>(null);
-  const mistRef = useRef<HTMLDivElement>(null);
-
-  const drumWrapRef = useRef<HTMLDivElement>(null);
-  const creaturesWrapRef = useRef<HTMLDivElement>(null);
-  const giftWrapRef = useRef<HTMLDivElement>(null);
-  const cloudBackRef = useRef<HTMLImageElement>(null);
-  const cloudLeftRef = useRef<HTMLImageElement>(null);
-  const cloudRightRef = useRef<HTMLImageElement>(null);
   const reunionArcRef = useRef<HTMLDivElement>(null);
 
-  // Hierarchical multi-part blossom refs (outer parallax + main branch + twig + cluster)
+  const giftWrapRef = useRef<HTMLDivElement>(null);
+  const cloudLeftRef = useRef<HTMLImageElement>(null);
+  const cloudRightRef = useRef<HTMLImageElement>(null);
+
+  // Hierarchical multi-part blossom refs
   const peachTopPxRef = useRef<HTMLDivElement>(null);
   const peachTopMainRef = useRef<HTMLDivElement>(null);
   const peachTopTwigRef = useRef<HTMLDivElement>(null);
@@ -136,6 +129,9 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
   const [isDesktopStage, setIsDesktopStage] = useState<boolean>(() =>
     typeof window !== 'undefined' ? window.matchMedia('(min-width: 1024px)').matches : true,
   );
+  const [landscapeLayerVisible, setLandscapeLayerVisible] = useState<boolean>(
+    () => seasonalEngine.getConfig().layers.landscape,
+  );
   const [dragonLayerVisible, setDragonLayerVisible] = useState<boolean>(
     () => seasonalEngine.getConfig().layers.dragon,
   );
@@ -148,10 +144,18 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
   const [phoenixScale, setPhoenixScale] = useState<number>(
     () => seasonalEngine.getConfig().phoenix.scale,
   );
+
+  const [isLandscapeGpuActive, setIsLandscapeGpuActive] = useState<boolean>(false);
   const [isDragonGpuActive, setIsDragonGpuActive] = useState<boolean>(false);
   const [isPhoenixGpuActive, setIsPhoenixGpuActive] = useState<boolean>(false);
+  const [anchorDebugVisible, setAnchorDebugVisible] = useState<boolean>(false);
+  const [resolvedAnchors, setResolvedAnchors] = useState<ResolvedHeroAnchors | null>(null);
 
-  const isCreatureStaticFallback = quality === 'static' || !isMotionActive;
+  const [engineStatic, setEngineStatic] = useState<boolean>(
+    () => seasonalEngine.getConfig().quality === 'static' || !seasonalEngine.getConfig().enabled,
+  );
+
+  const isCreatureStaticFallback = quality === 'static' || !isMotionActive || engineStatic;
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -160,6 +164,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
       const desktop = mq.matches;
       setIsDesktopStage(desktop);
       if (!desktop) {
+        setIsLandscapeGpuActive(false);
         setIsDragonGpuActive(false);
         setIsPhoenixGpuActive(false);
       }
@@ -169,9 +174,11 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
-  // Subscribe to config directly so layer visibility & scale react immediately even when engine is paused/static
   useEffect(() => {
     return seasonalEngine.subscribeConfig((cfg) => {
+      const nextStatic = cfg.quality === 'static' || !cfg.enabled;
+      setEngineStatic((prev) => (prev === nextStatic ? prev : nextStatic));
+      setLandscapeLayerVisible((prev) => (prev === cfg.layers.landscape ? prev : cfg.layers.landscape));
       setDragonLayerVisible((prev) => (prev === cfg.layers.dragon ? prev : cfg.layers.dragon));
       setDragonScale((prev) => (Math.abs(prev - cfg.dragon.scale) < 0.001 ? prev : cfg.dragon.scale));
       setPhoenixLayerVisible((prev) => (prev === cfg.layers.phoenix ? prev : cfg.layers.phoenix));
@@ -181,17 +188,26 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
 
   useEffect(() => {
     if (isCreatureStaticFallback) {
+      setIsLandscapeGpuActive(false);
       setIsDragonGpuActive(false);
       setIsPhoenixGpuActive(false);
     }
   }, [isCreatureStaticFallback]);
 
+  const handleLandscapeGpuActiveChange = useCallback((active: boolean) => {
+    setIsLandscapeGpuActive(active);
+  }, []);
   const handleDragonGpuActiveChange = useCallback((active: boolean) => {
     setIsDragonGpuActive(active);
   }, []);
-
   const handlePhoenixGpuActiveChange = useCallback((active: boolean) => {
     setIsPhoenixGpuActive(active);
+  }, []);
+  const handleAnchorsResolved = useCallback((anchors: ResolvedHeroAnchors) => {
+    setResolvedAnchors(anchors);
+  }, []);
+  const handleToggleAnchorDebug = useCallback((enabled: boolean) => {
+    setAnchorDebugVisible(enabled);
   }, []);
 
   // Cache hero bounding rect via ResizeObserver + passive scroll (ZERO getBoundingClientRect per pointermove!)
@@ -203,6 +219,9 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
       heroRectRef.current = rect;
       const progress = Math.min(1, Math.max(0, -rect.top / Math.max(1, rect.height * 0.92)));
       seasonalEngine.setScrollProgress(progress);
+      if (!isLandscapeGpuActive) {
+        setResolvedAnchors(resolveHeroSceneAnchors(rect.width, rect.height));
+      }
     };
     measure();
     const ro = new ResizeObserver(measure);
@@ -212,9 +231,9 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
       ro.disconnect();
       window.removeEventListener('scroll', measure);
     };
-  }, []);
+  }, [isLandscapeGpuActive]);
 
-  // Unified single-clock frame subscriber driving all parallax, sway, dynamic light spill & atmospheric FX
+  // Unified single-clock frame subscriber driving foreground framing sway, clouds, sky rays & lantern spill
   useEffect(() => {
     const parallax = parallaxRef.current!;
     return seasonalEngine.subscribeFrame((ctx) => {
@@ -230,71 +249,30 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
       const env = evaluateBotanicalAndLanternPose(ctx, ctx.config.lighting.windMultiplier);
       const { layers, lighting } = ctx.config;
 
-      // 1. Background subtle opposing shift + crepuscular sky rays
-      if (bgGlowRef.current) {
-        const o = offsets.background;
-        bgGlowRef.current.style.transform = `translate3d(${o.mouseX}px, ${o.mouseY}px, 0)`;
-      }
       if (skyRaysRef.current) {
-        const op = lighting.enabled ? Math.min(0.18, env.skyRayOpacity * lighting.skyRaysIntensity) : 0;
+        const op = lighting.enabled ? Math.min(0.22, env.skyRayOpacity * lighting.skyRaysIntensity * 1.15) : 0;
         skyRaysRef.current.style.opacity = op.toFixed(3);
         skyRaysRef.current.style.transform = `rotate(${env.skyRayTiltDeg.toFixed(2)}deg)`;
       }
 
-      // 2. Three separated sculpted Sơn Thủy mountain parallax planes
-      if (mtnFarRef.current) {
-        const o = offsets.mountainsFar;
-        mtnFarRef.current.style.opacity = layers.landscape ? '0.94' : '0';
-        mtnFarRef.current.style.transform = `translate3d(${o.mouseX}px, ${(o.mouseY + o.scrollY).toFixed(2)}px, 0)`;
-      }
-      if (mtnMidRef.current) {
-        const o = offsets.mountainsMid;
-        mtnMidRef.current.style.opacity = layers.landscape ? '0.97' : '0';
-        mtnMidRef.current.style.transform = `translate3d(${o.mouseX}px, ${(o.mouseY + o.scrollY).toFixed(2)}px, 0)`;
-      }
-      if (mtnForeRef.current) {
-        const o = offsets.mountainsFore;
-        mtnForeRef.current.style.opacity = layers.landscape ? '1' : '0';
-        mtnForeRef.current.style.transform = `translate3d(${o.mouseX}px, ${(o.mouseY + o.scrollY).toFixed(2)}px, 0)`;
-      }
-      if (mistRef.current) {
-        mistRef.current.style.opacity = layers.landscape ? String(lighting.fogOpacity * 0.65) : '0';
-      }
-
-      // 3. Bronze Drum, Creatures & Gift Box parallax wrappers
-      if (drumWrapRef.current) {
-        const o = offsets.bronzeDrum;
-        drumWrapRef.current.style.transform = `translate3d(${o.mouseX}px, ${(o.mouseY + o.scrollY).toFixed(2)}px, 0)`;
-      }
-      if (creaturesWrapRef.current) {
-        const o = offsets.dragon;
-        creaturesWrapRef.current.style.transform = `translate3d(${o.mouseX}px, ${(o.mouseY + o.scrollY * 0.72).toFixed(2)}px, 0)`;
-      }
       if (giftWrapRef.current) {
         const o = offsets.giftBox;
-        giftWrapRef.current.style.transform = `translate3d(${o.mouseX}px, ${(o.mouseY + o.scrollY * 0.45).toFixed(2)}px, 0)`;
+        giftWrapRef.current.style.transform = `translate3d(${(o.mouseX * 0.65).toFixed(2)}px, ${(o.mouseY * 0.55 + o.scrollY * 0.25).toFixed(2)}px, 0)`;
       }
 
-      // 4. Sculpted volumetric clouds (drift + Hero scroll exit parting)
-      if (cloudBackRef.current) {
-        const o = offsets.distantClouds;
-        cloudBackRef.current.style.opacity = layers.clouds ? '0.88' : '0';
-        cloudBackRef.current.style.transform = `translate3d(${(o.mouseX + env.distantCloudDriftX).toFixed(2)}px, ${(o.mouseY + o.scrollY).toFixed(2)}px, 0)`;
-      }
       if (cloudLeftRef.current) {
         const o = offsets.foregroundClouds;
-        const exitSlide = ctx.heroExitProgress * -52;
-        cloudLeftRef.current.style.opacity = layers.clouds ? '0.95' : '0';
-        cloudLeftRef.current.style.transform = `translate3d(${(o.mouseX + exitSlide).toFixed(2)}px, ${(o.mouseY + env.productCloudBobY).toFixed(2)}px, 0)`;
+        const exitSlide = ctx.heroExitProgress * -44;
+        cloudLeftRef.current.style.opacity = layers.clouds ? '0.92' : '0';
+        cloudLeftRef.current.style.transform = `translate3d(${(o.mouseX * 0.7 + exitSlide).toFixed(2)}px, ${(o.mouseY * 0.5 + env.productCloudBobY).toFixed(2)}px, 0)`;
       }
       if (cloudRightRef.current) {
         const o = offsets.foregroundClouds;
-        const exitSlide = ctx.heroExitProgress * 52;
-        cloudRightRef.current.style.opacity = layers.clouds ? '0.95' : '0';
-        cloudRightRef.current.style.transform = `translate3d(${(o.mouseX + exitSlide).toFixed(2)}px, ${(o.mouseY - env.productCloudBobY * 0.85).toFixed(2)}px, 0) scaleX(-1)`;
+        const exitSlide = ctx.heroExitProgress * 44;
+        cloudRightRef.current.style.opacity = layers.clouds ? '0.92' : '0';
+        cloudRightRef.current.style.transform = `translate3d(${(o.mouseX * 0.7 + exitSlide).toFixed(2)}px, ${(o.mouseY * 0.5 - env.productCloudBobY * 0.85).toFixed(2)}px, 0) scaleX(-1)`;
       }
 
-      // 5. Hierarchical multi-part blossom branches (outer parallax NEVER overwritten by inner sway!)
       const bOff = offsets.foregroundBlossoms;
       const showBlos = layers.blossoms ? '1' : '0';
       if (peachTopPxRef.current) {
@@ -327,7 +305,6 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
       if (apricotBotMainRef.current) apricotBotMainRef.current.style.transform = `rotate(${env.apricotBottomMainDeg.toFixed(2)}deg)`;
       if (apricotBotTwigRef.current) apricotBotTwigRef.current.style.transform = `rotate(${env.apricotBottomTwigDeg.toFixed(2)}deg)`;
 
-      // 6. Articulated Palace Lanterns + REAL Coordinate-Tracked Background Light Spill!
       const lOff = offsets.lanterns;
       const showLan = layers.lanterns ? '1' : '0';
       const spillBase = layers.lanterns && lighting.enabled ? lighting.lanternSpillIntensity : 0;
@@ -340,11 +317,10 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
       if (leftLanternTasselRef.current) leftLanternTasselRef.current.style.transform = `rotate(${env.leftTasselDelayDeg.toFixed(2)}deg)`;
       if (leftLanternGlowRef.current) leftLanternGlowRef.current.style.opacity = (0.78 * env.leftLanternGlow * spillBase).toFixed(3);
 
-      // Left Lantern Light Spill moves physically in X with sin(swingDeg) * cordLength + parallax offset!
       if (leftSpillRef.current) {
         const swingPx = -Math.sin((env.leftLanternSwingDeg * Math.PI) / 180) * 115;
         leftSpillRef.current.style.transform = `translate3d(${(lOff.mouseX * 0.75 + swingPx).toFixed(2)}px, ${(lOff.mouseY * 0.75).toFixed(2)}px, 0)`;
-        leftSpillRef.current.style.opacity = Math.min(0.45, 0.28 * env.leftLanternGlow * spillBase).toFixed(3);
+        leftSpillRef.current.style.opacity = Math.min(0.42, 0.26 * env.leftLanternGlow * spillBase).toFixed(3);
       }
 
       if (rightLanternPxRef.current) {
@@ -358,13 +334,13 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
       if (rightSpillRef.current) {
         const swingPx = -Math.sin((env.rightLanternSwingDeg * Math.PI) / 180) * 115;
         rightSpillRef.current.style.transform = `translate3d(${(lOff.mouseX * 0.75 + swingPx).toFixed(2)}px, ${(lOff.mouseY * 0.75).toFixed(2)}px, 0)`;
-        rightSpillRef.current.style.opacity = Math.min(0.45, 0.28 * env.rightLanternGlow * spillBase).toFixed(3);
+        rightSpillRef.current.style.opacity = Math.min(0.36, 0.22 * env.rightLanternGlow * spillBase).toFixed(3);
       }
 
       if (reunionArcRef.current) {
         const glow = Math.min(
-          0.95,
-          (ctx.timeline.reunionIntensity * 0.65 + ctx.timeline.blessingIntensity * 0.85) * lighting.bloomIntensity,
+          0.9,
+          (ctx.timeline.reunionIntensity * 0.62 + ctx.timeline.blessingIntensity * 0.8) * lighting.bloomIntensity,
         );
         reunionArcRef.current.style.opacity = glow.toFixed(3);
       }
@@ -385,190 +361,150 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
     seasonalEngine.setPointer(0, 0, heroRectRef.current, false);
   }, []);
 
+  const landscapeMode = isDesktopStage && isLandscapeGpuActive && !isCreatureStaticFallback ? 'webgl-3d' : 'static-fallback';
+  const dragonMode = isDesktopStage && isDragonGpuActive && !isCreatureStaticFallback ? 'webgl-mesh' : 'static-poster';
+  const phoenixMode = isDesktopStage && isPhoenixGpuActive && !isCreatureStaticFallback ? 'webgl-mesh' : 'static-poster';
+
   return (
     <section
       id="top"
       ref={heroRef}
       onPointerMove={handleHeroPointerMove}
       onPointerLeave={handleHeroPointerLeave}
-      className="mat-lacquer-red relative min-h-[100svh] w-full overflow-x-clip pb-16 pt-22 lg:flex lg:min-h-[840px] lg:items-center lg:pb-24 lg:pt-24"
-      aria-label="Lộc Xuân 2027 - Long Phụng Sum Vầy"
+      data-hero-stage="concept-16"
+      data-landscape-mode={landscapeMode}
+      data-dragon-mode={dragonMode}
+      data-phoenix-mode={phoenixMode}
+      className="relative min-h-[100svh] w-full overflow-x-clip bg-[#2b0508] pb-14 pt-20 lg:h-[min(100svh,900px)] lg:min-h-[720px] lg:overflow-hidden lg:pb-0 lg:pt-[76px]"
+      aria-label="Lộc Xuân Đinh Mùi 2027 - Bộ Sưu Tập Quà Tết"
     >
-      {/* LAYER 1: Ambient Lacquer Lighting + Restrained Spring Sky Rays + Dynamic Lantern Light Spill */}
+      {/* LAYER 1 (z-1): Same-Scene Derived Static Vietnamese River Landscape (FCP + static/mobile/context-loss fallback) */}
+      <div className="pointer-events-none absolute inset-0 z-[1] hidden lg:block" aria-hidden="true">
+        <HeroLandscapeStatic visible={landscapeLayerVisible && !isLandscapeGpuActive} />
+      </div>
+
+      {/* Mobile Portrait Hero Background Gradient (clean atmospheric crimson above portrait valley stage) */}
       <div
-        ref={bgGlowRef}
-        className="pointer-events-none absolute -inset-4 z-[1] will-change-transform"
+        className="pointer-events-none absolute inset-0 z-[1] lg:hidden"
         style={{
           background:
-            'radial-gradient(ellipse 52% 58% at 72% 48%, rgba(255, 212, 118, 0.22) 0%, rgba(165, 21, 25, 0.22) 44%, transparent 74%)',
+            'linear-gradient(180deg, #3c070b 0%, #500b10 42%, #2f0609 100%)',
         }}
         aria-hidden="true"
       />
 
-      {/* Restrained Volumetric Sun Sky Rays through Courtyard Haze (full-bleed radially masked, zero edge seam!) */}
+      {/* LAYER 2 (z-2): SINGLE SHARED WEBGL STAGE (Pass 0 Perspective 3D Landscape + Pass 1 Dragon + Pass 2 Phoenix) */}
+      <div
+        className="pointer-events-none absolute inset-0 z-[2] hidden lg:block"
+        data-dragon-mode={dragonMode}
+        data-phoenix-mode={phoenixMode}
+        aria-hidden="true"
+      >
+        {isDesktopStage && (
+          <Suspense fallback={null}>
+            <HeroCreatureStage
+              isStaticFallback={isCreatureStaticFallback}
+              onLandscapeGpuActiveChange={handleLandscapeGpuActiveChange}
+              onDragonGpuActiveChange={handleDragonGpuActiveChange}
+              onPhoenixGpuActiveChange={handlePhoenixGpuActiveChange}
+              onAnchorsResolved={handleAnchorsResolved}
+              onToggleAnchorDebug={handleToggleAnchorDebug}
+            />
+          </Suspense>
+        )}
+      </div>
+
+      {/* LAYER 3 (z-3): Left Crimson-Lacquer Readability Gradient (~36–40% left corridor) + Dawn Sun Rays + Lantern Spill */}
+      <div
+        className="pointer-events-none absolute inset-0 z-[3] hidden lg:block"
+        style={{
+          background: [
+            'linear-gradient(96deg, rgba(46, 5, 8, 0.94) 0%, rgba(68, 8, 12, 0.86) 24%, rgba(74, 10, 14, 0.58) 38%, rgba(72, 12, 14, 0.16) 50%, transparent 62%)',
+            'linear-gradient(180deg, rgba(36, 4, 7, 0.72) 0%, transparent 15%, transparent 86%, rgba(28, 4, 6, 0.56) 100%)',
+          ].join(', '),
+        }}
+        aria-hidden="true"
+      />
+
+      {/* Restrained Volumetric Dawn Sun Rays radiating from Valley Horizon Sun */}
       <div
         ref={skyRaysRef}
-        className="pointer-events-none absolute -inset-x-12 -top-20 bottom-0 z-[1] opacity-[0.07] mix-blend-screen will-change-transform"
+        className="pointer-events-none absolute -inset-x-12 -top-12 bottom-0 z-[4] hidden opacity-[0.11] mix-blend-screen will-change-transform lg:block"
         style={{
-          transformOrigin: '68% 0%',
+          transformOrigin: '62% 28%',
           background:
-            'conic-gradient(from 154deg at 68% 0%, transparent 0deg, rgba(255, 228, 160, 0.55) 14deg, transparent 28deg, rgba(255, 210, 120, 0.42) 42deg, transparent 58deg, rgba(255, 228, 160, 0.48) 70deg, transparent 86deg)',
-          WebkitMaskImage: 'radial-gradient(ellipse 74% 72% at 68% 6%, black 16%, transparent 74%)',
-          maskImage: 'radial-gradient(ellipse 74% 72% at 68% 6%, black 16%, transparent 74%)',
+            'conic-gradient(from 148deg at 62% 28%, transparent 0deg, rgba(255, 232, 166, 0.52) 12deg, transparent 26deg, rgba(255, 214, 126, 0.42) 40deg, transparent 54deg, rgba(255, 232, 166, 0.44) 68deg, transparent 84deg)',
+          WebkitMaskImage: 'radial-gradient(ellipse 68% 66% at 62% 28%, black 12%, transparent 72%)',
+          maskImage: 'radial-gradient(ellipse 68% 66% at 62% 28%, black 12%, transparent 72%)',
         }}
         aria-hidden="true"
       />
 
-      {/* Dynamic Left Lantern Warm Light Spill casting onto Crimson Lacquer Wall & Peach Blossoms */}
+      {/* Dynamic Lantern Warm Light Spill */}
       <div
         ref={leftSpillRef}
-        className="pointer-events-none absolute -left-24 top-4 z-[2] hidden h-[440px] w-[440px] rounded-full mix-blend-screen will-change-transform xl:block"
+        className="pointer-events-none absolute -left-24 top-4 z-[4] hidden h-[400px] w-[400px] rounded-full mix-blend-screen will-change-transform xl:block"
         style={{
           background:
-            'radial-gradient(circle at 44% 46%, rgba(255, 198, 102, 0.55) 0%, rgba(255, 136, 52, 0.24) 38%, rgba(212, 54, 24, 0.06) 66%, transparent 78%)',
+            'radial-gradient(circle at 44% 46%, rgba(255, 198, 102, 0.48) 0%, rgba(255, 136, 52, 0.22) 38%, transparent 76%)',
         }}
         aria-hidden="true"
       />
-
-      {/* Dynamic Right Lantern Warm Light Spill casting onto Crimson Wall, Apricot Blossoms & Phoenix Edge */}
       <div
         ref={rightSpillRef}
-        className="pointer-events-none absolute -right-24 top-2 z-[2] hidden h-[440px] w-[440px] rounded-full mix-blend-screen will-change-transform xl:block"
+        className="pointer-events-none absolute -right-24 top-2 z-[4] hidden h-[380px] w-[380px] rounded-full mix-blend-screen will-change-transform xl:block"
         style={{
           background:
-            'radial-gradient(circle at 56% 46%, rgba(255, 198, 102, 0.55) 0%, rgba(255, 136, 52, 0.24) 38%, rgba(212, 54, 24, 0.06) 66%, transparent 78%)',
+            'radial-gradient(circle at 56% 46%, rgba(255, 198, 102, 0.44) 0%, rgba(255, 136, 52, 0.18) 38%, transparent 76%)',
         }}
         aria-hidden="true"
       />
 
-      {/* LAYER 2–4: 3 Separated Sculpted Blender Sơn Thủy Mountains & Glowing Đình Làng Parallax Layers */}
+      {/* Reunion Convergence Arc above Valley Horizon */}
       <div
-        ref={mtnFarRef}
-        className="pointer-events-none absolute -inset-x-6 bottom-0 z-[2] h-[38%] min-h-[230px] will-change-transform"
-        aria-hidden="true"
-      >
-        <img
-          src={ASSET_REGISTRY.environment.mountainFar}
-          alt=""
-          className="h-full w-full object-cover object-bottom"
-          draggable={false}
-        />
-      </div>
-      <div
-        ref={mistRef}
-        className="pointer-events-none absolute inset-x-0 bottom-[10%] z-[2] h-[24%]"
+        ref={reunionArcRef}
+        className="pointer-events-none absolute left-[52%] top-[16%] z-[4] hidden h-[28%] w-[34%] rounded-full opacity-0 transition-opacity duration-700 lg:block"
         style={{
           background:
-            'linear-gradient(to top, rgba(64, 10, 12, 0.42) 0%, rgba(233, 184, 77, 0.09) 48%, transparent 100%)',
+            'radial-gradient(ellipse at center, rgba(255, 232, 168, 0.34) 0%, rgba(233, 184, 77, 0.09) 52%, transparent 74%)',
         }}
         aria-hidden="true"
       />
-      <div
-        ref={mtnMidRef}
-        className="pointer-events-none absolute -inset-x-6 bottom-0 z-[3] h-[36%] min-h-[220px] will-change-transform"
-        aria-hidden="true"
-      >
-        <img
-          src={ASSET_REGISTRY.environment.mountainMidPavilion}
-          alt=""
-          className="h-full w-full object-cover object-bottom"
-          draggable={false}
-        />
-      </div>
-      <div
-        ref={mtnForeRef}
-        className="pointer-events-none absolute -inset-x-6 bottom-0 z-[4] h-[32%] min-h-[190px] will-change-transform"
-        aria-hidden="true"
-      >
-        <img
-          src={ASSET_REGISTRY.environment.mountainFore}
-          alt=""
-          className="h-full w-full object-cover object-bottom"
-          draggable={false}
-        />
-      </div>
 
-      {/* LAYER 7: Sculpted Volumetric Auspicious Cloud at Dragon's Coil (Cloud Occlusion Layer) */}
-      <img
-        ref={cloudBackRef}
-        src={ASSET_REGISTRY.environment.auspiciousCloud}
-        alt=""
-        className="pointer-events-none absolute left-[41%] top-[30%] z-[7] hidden w-[210px] opacity-90 drop-shadow-[0_12px_24px_rgba(20,2,4,0.52)] lg:block will-change-transform"
-        draggable={false}
-        aria-hidden="true"
-      />
-
-      {/* LAYER 5–6 (DESKTOP CINEMATIC STAGE): Reunion Glow + Single-Context 2.5D Dragon & Phoenix */}
-      <div className="pointer-events-none absolute inset-0 z-[5] hidden lg:block" aria-hidden="true">
-        {/* Soft Dawn Imperial Halo behind Gift Box & Creatures (drum plinth now grounded beneath Gift Box per Concept 16!) */}
-        <div
-          ref={drumWrapRef}
-          className="pointer-events-none absolute left-[51%] top-[14%] aspect-square w-[38vw] max-w-[540px] rounded-full will-change-transform"
-          style={{
-            background:
-              'radial-gradient(circle at center, rgba(255, 224, 148, 0.22) 0%, rgba(233, 184, 77, 0.10) 42%, transparent 72%)',
-          }}
-        />
-
-        {/* Reunion & Blessing Convergence Arc above Gift Box */}
-        <div
-          ref={reunionArcRef}
-          className="pointer-events-none absolute left-[56%] top-[18%] h-[28%] w-[32%] rounded-full opacity-0 transition-opacity duration-700"
-          style={{
-            background:
-              'radial-gradient(ellipse at center, rgba(255, 228, 160, 0.36) 0%, rgba(233, 184, 77, 0.10) 52%, transparent 74%)',
-          }}
-        />
-
-        {/* Shared single-context WebGL stage (Pass 1: Dragon 2.5D organic mesh, Pass 2: Phoenix 2.5D articulated wings) */}
-        <div
-          ref={creaturesWrapRef}
-          className="absolute inset-0 z-[6] will-change-transform"
-          data-dragon-mode={isDesktopStage && isDragonGpuActive && !isCreatureStaticFallback ? 'webgl-mesh' : 'static-poster'}
-          data-phoenix-mode={isDesktopStage && isPhoenixGpuActive && !isCreatureStaticFallback ? 'webgl-mesh' : 'static-poster'}
-        >
-          {isDesktopStage && dragonLayerVisible && (!isDragonGpuActive || isCreatureStaticFallback) && (
-            <img
-              src={ASSET_REGISTRY.dragon.poster}
-              alt=""
-              aria-hidden="true"
-              data-artwork="dragon-03-fallback"
-              className="pointer-events-none absolute left-[36%] top-[8%] w-[34vw] max-w-[560px] select-none object-contain"
-              style={Math.abs(dragonScale - 1) > 0.005 ? { transform: `scale(${dragonScale})` } : undefined}
-              draggable={false}
-              decoding="async"
-            />
-          )}
-          {isDesktopStage && phoenixLayerVisible && (!isPhoenixGpuActive || isCreatureStaticFallback) && (
-            <img
-              src={ASSET_REGISTRY.phoenix.poster}
-              alt=""
-              aria-hidden="true"
-              data-artwork="phoenix-02-fallback"
-              className="pointer-events-none absolute right-[1.8%] top-[12.5%] w-[28.5vw] max-w-[425px] select-none object-contain"
-              style={Math.abs(phoenixScale - 1) > 0.005 ? { transform: `scale(${phoenixScale})` } : undefined}
-              draggable={false}
-              decoding="async"
-            />
-          )}
-          {isDesktopStage && (
-            <Suspense fallback={null}>
-              <HeroCreatureStage
-                isStaticFallback={isCreatureStaticFallback}
-                onDragonGpuActiveChange={handleDragonGpuActiveChange}
-                onPhoenixGpuActiveChange={handlePhoenixGpuActiveChange}
-              />
-            </Suspense>
-          )}
-        </div>
+      {/* LAYER 6 (z-6): Static Fallback Posters for Dragon & Phoenix ONLY when WebGL mesh pass is inactive/static */}
+      <div className="pointer-events-none absolute inset-0 z-[6] hidden lg:block" aria-hidden="true">
+        {isDesktopStage && dragonLayerVisible && (!isDragonGpuActive || isCreatureStaticFallback) && (
+          <img
+            src={ASSET_REGISTRY.dragon.poster}
+            alt=""
+            aria-hidden="true"
+            data-artwork="dragon-03-fallback"
+            className="pointer-events-none absolute left-[36%] top-[8%] w-[34vw] max-w-[560px] select-none object-contain"
+            style={Math.abs(dragonScale - 1) > 0.005 ? { transform: `scale(${dragonScale})` } : undefined}
+            draggable={false}
+            decoding="async"
+          />
+        )}
+        {isDesktopStage && phoenixLayerVisible && (!isPhoenixGpuActive || isCreatureStaticFallback) && (
+          <img
+            src={ASSET_REGISTRY.phoenix.poster}
+            alt=""
+            aria-hidden="true"
+            data-artwork="phoenix-02-fallback"
+            className="pointer-events-none absolute right-[1.8%] top-[12.5%] w-[28.5vw] max-w-[425px] select-none object-contain"
+            style={Math.abs(phoenixScale - 1) > 0.005 ? { transform: `scale(${phoenixScale})` } : undefined}
+            draggable={false}
+            decoding="async"
+          />
+        )}
       </div>
 
-      {/* LAYER 9–11: Photoreal Blender Swallow Atlas + Đông Sơn Lạc Birds + Pooled Petals, Dust & Sparkles */}
+      {/* LAYER 9 (z-9): Swallows, Đông Sơn Lạc Birds, Pooled Petals & Restrained Dawn Sparkles */}
       <div className="pointer-events-none absolute inset-0 z-[9]">
         <BirdsAndPetalsLayer />
       </div>
 
-      {/* LAYER 12: Hierarchical Multi-Part Swaying Blossoms & Articulated Palace Lanterns */}
+      {/* LAYER 12 (z-12): Outer Corner Framing Peach/Apricot Blossoms & Articulated Palace Lanterns */}
       <div className="pointer-events-none absolute inset-0 z-[12] overflow-hidden" aria-hidden="true">
         <SwayingBlossomBranch
           src={ASSET_REGISTRY.blossoms.peachTopLeft}
@@ -577,7 +513,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
           mainBranchRef={peachTopMainRef}
           twigLayerRef={peachTopTwigRef}
           clusterLayerRef={peachTopClusterRef}
-          className="absolute -left-8 top-12 hidden w-[145px] sm:block lg:-left-8 lg:-top-6 lg:w-[215px]"
+          className="absolute -left-8 top-12 hidden w-[140px] sm:block lg:-left-8 lg:-top-5 lg:w-[205px]"
         />
         <SwayingBlossomBranch
           src={ASSET_REGISTRY.blossoms.peachBottomLeft}
@@ -585,7 +521,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
           parallaxRef={peachBotPxRef}
           mainBranchRef={peachBotMainRef}
           twigLayerRef={peachBotTwigRef}
-          className="absolute -bottom-10 -left-10 hidden w-[170px] lg:block xl:w-[205px]"
+          className="absolute -bottom-10 -left-10 hidden w-[165px] lg:block xl:w-[198px]"
         />
         <SwayingBlossomBranch
           src={ASSET_REGISTRY.blossoms.apricotTopRight}
@@ -594,7 +530,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
           mainBranchRef={apricotTopMainRef}
           twigLayerRef={apricotTopTwigRef}
           clusterLayerRef={apricotTopClusterRef}
-          className="absolute -right-8 top-12 hidden w-[145px] sm:block lg:-right-8 lg:-top-6 lg:w-[215px]"
+          className="absolute -right-8 top-12 hidden w-[135px] sm:block lg:-right-8 lg:-top-5 lg:w-[195px]"
         />
         <SwayingBlossomBranch
           src={ASSET_REGISTRY.blossoms.apricotBottomRight}
@@ -602,10 +538,9 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
           parallaxRef={apricotBotPxRef}
           mainBranchRef={apricotBotMainRef}
           twigLayerRef={apricotBotTwigRef}
-          className="absolute -bottom-12 -right-10 hidden w-[165px] lg:block xl:w-[200px]"
+          className="absolute -bottom-12 -right-10 hidden w-[155px] lg:block xl:w-[184px]"
         />
 
-        {/* Sculpted Blender Articulated Left & Right Palace Lanterns */}
         <PalaceLanternRig
           side="left"
           parallaxRef={leftLanternPxRef}
@@ -613,7 +548,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
           tasselRef={leftLanternTasselRef}
           glowRef={leftLanternGlowRef}
           showPlaque
-          className="absolute left-1 top-18 hidden w-[74px] xl:left-4 xl:block xl:w-[86px]"
+          className="absolute left-1 top-18 hidden w-[72px] xl:left-4 xl:block xl:w-[82px]"
         />
         <PalaceLanternRig
           side="right"
@@ -621,83 +556,128 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
           swingRef={rightLanternSwingRef}
           tasselRef={rightLanternTasselRef}
           glowRef={rightLanternGlowRef}
-          className="absolute right-2 top-16 hidden w-[74px] xl:right-5 xl:block xl:w-[86px]"
+          className="absolute right-2 top-16 hidden w-[70px] xl:right-5 xl:block xl:w-[80px]"
         />
       </div>
 
-      {/* LAYER 20: ROCK-SOLID COMMERCIAL CONTENT SAFE ZONE & PRODUCT SAFE ZONE */}
-      <div className="relative z-20 mx-auto grid w-full max-w-[1360px] grid-cols-1 items-center gap-8 px-5 sm:px-8 lg:grid-cols-12 lg:gap-6 lg:px-14">
-        {/* Left Commercial Content Safe Zone (0px pointer shift, strictly protected from decor!) */}
-        <div className="relative z-20 flex flex-col items-start lg:col-span-5 xl:pl-14">
-          <div className="mb-2.5 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#FFE4A0] sm:text-xs">
-            <span>Bộ Sưu Tập Quà Tết · Xuân Đinh Mùi 2027</span>
-          </div>
-          <HeritageIcon.LotusDivider size={18} className="mb-4 text-[#E9B84D]" />
+      {/* LAYER 18 (z-18): Canonical Scene Anchor Debug Overlay (only active when requested via __LX_HERO_DEBUG__) */}
+      {anchorDebugVisible && resolvedAnchors && (
+        <svg
+          data-anchor-debug-overlay="true"
+          className="pointer-events-none absolute inset-0 z-[35] h-full w-full"
+          viewBox={`0 0 ${resolvedAnchors.stageWidth} ${resolvedAnchors.stageHeight}`}
+          aria-hidden="true"
+        >
+          {Object.entries(resolvedAnchors.points).map(([key, pt]) => (
+            <g key={key} transform={`translate(${pt.cssX}, ${pt.cssY})`}>
+              <circle r="7" fill="rgba(255, 224, 102, 0.28)" stroke="#ffe066" strokeWidth="2" />
+              <line x1="-11" y1="0" x2="11" y2="0" stroke="#ffe066" strokeWidth="1.5" />
+              <line x1="0" y1="-11" x2="0" y2="11" stroke="#ffe066" strokeWidth="1.5" />
+              <rect x="10" y="-12" width="166" height="20" rx="4" fill="rgba(24, 4, 6, 0.88)" stroke="#e9b84d" strokeWidth="1" />
+              <text x="15" y="2" fill="#ffe8b0" fontSize="11" fontFamily="monospace">
+                {key} ({pt.normX.toFixed(2)},{pt.normY.toFixed(2)})
+              </text>
+            </g>
+          ))}
+        </svg>
+      )}
 
-          <h1
-            className="text-[clamp(2.35rem,4.55vw,4.15rem)] font-semibold leading-[1.08] tracking-[-0.015em] text-[#FFF1D6] drop-shadow-[0_6px_26px_rgba(24,3,5,0.65)]"
-            style={{ fontFamily: 'var(--lx-font-display)' }}
-          >
-            <span className="block whitespace-nowrap">Gói trọn</span>
-            <span className="block whitespace-nowrap pl-6 text-[#FFE4A0] sm:pl-12">trao tay</span>
-            <span className="block whitespace-nowrap">người thương</span>
-          </h1>
-
-          <p className="mt-5 max-w-[44ch] text-sm leading-[1.68] text-[#FFF1D6]/88 sm:text-base">
-            Hộp quà Tết đan mây sơn son, quai đồng, nơ lụa họa tiết và mặt dây nón lá. Mỗi hộp là một lời chúc an khang gửi gia đình, đối tác và những người bạn quý trong ngày đầu năm mới.
+      {/* LAYER 20 (z-20): ROCK-SOLID CONCEPT 16 CONTENT SAFE ZONE & CENTER-RIGHT GIFT PEDESTAL
+          Uses lg:items-start with fixed vertical anchor so opening/closing the gift box produces 0.0px text/CTA shift! */}
+      <div className="relative z-20 mx-auto grid h-full w-full max-w-[1380px] grid-cols-1 items-start gap-7 px-5 sm:px-8 lg:grid-cols-12 lg:gap-4 lg:px-14">
+        {/* Left Commercial Content Safe Zone (Concept 16 hierarchy, 0px pointer shift, 0px open/close shift) */}
+        <div className="relative z-20 flex flex-col items-start pt-3 lg:col-span-5 lg:pt-[clamp(26px,4.5vh,62px)] xl:pl-14">
+          <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#FFE4A0]/95 sm:text-xs">
+            Bộ Sưu Tập Quà Tết · Xuân Đinh Mùi 2027
           </p>
 
-          <div className="mt-6 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center lg:mt-7">
+          {/* Concept 16 Gold Calligraphic Hero Headline (Real semantic <h1>, deduplicated LX Hero Brush) */}
+          <h1
+            data-hero-headline="true"
+            className="lx-hero-calligraphy py-1 text-[clamp(3.6rem,6.3vw,5.75rem)] leading-[0.88] tracking-[0.01em]"
+          >
+            <span className="block whitespace-nowrap">Lộc Xuân</span>
+            <span className="block whitespace-nowrap pl-6 sm:pl-10">Đinh Mùi</span>
+          </h1>
+
+          {/* Supporting Tagline */}
+          <p className="mt-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#FFE8B5] drop-shadow-[0_2px_10px_rgba(20,2,4,0.85)] sm:text-[13.5px]">
+            Gói trọn trao tay người thương
+          </p>
+          <div className="mat-gold-hairline my-3 w-full max-w-[340px] opacity-80" aria-hidden="true" />
+
+          <p className="max-w-[41ch] text-[13.5px] leading-[1.64] text-[#FFF1D6]/92 drop-shadow-[0_2px_12px_rgba(20,2,4,0.75)] sm:text-[14.5px]">
+            Hộp quà Tết đan mây sơn son, quai đồng và mặt dây nón lá — tinh tuyển đặc sản ba miền, gửi trọn lời chúc an khang thịnh vượng trong năm mới Đinh Mùi 2027.
+          </p>
+
+          {/* Primary Concept 16 CTA Row + Quick Corporate Trigger (all open canonical lazy OrderLetterDialog!) */}
+          <div
+            data-hero-cta-group="true"
+            className="mt-5 flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:items-center"
+          >
             <a
               href="#bo-suu-tap"
-              className="lx-cta-primary mat-imperial-gold inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl px-7 py-3 text-xs font-bold uppercase tracking-[0.12em] text-[#350507] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFE4A0]"
+              className="lx-cta-primary mat-imperial-gold inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full px-6 py-2.5 text-xs font-bold uppercase tracking-[0.12em] text-[#350507] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFE4A0]"
             >
-              <span>Xem Bộ Sưu Tập</span>
-              <HeritageIcon.ArrowHeritage size={16} />
+              <span>Khám Phá Bộ Sưu Tập</span>
+              <HeritageIcon.ArrowHeritage size={15} />
             </a>
 
             <button
               type="button"
-              onClick={onOrderCorporate}
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-[#E9B84D]/55 bg-[#46070B]/75 px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#FFF1D6] transition hover:border-[#FFE4A0] hover:bg-[#6B0C11] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFE4A0]"
+              onClick={onOrderPersonal}
+              data-hero-order-cta="true"
+              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-[#E9B84D]/70 bg-[#3F060A]/88 px-6 py-2.5 text-xs font-bold uppercase tracking-[0.12em] text-[#FFE8B5] shadow-[0_8px_22px_rgba(18,2,4,0.65)] transition hover:border-[#FFE4A0] hover:bg-[#6B0C11] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFE4A0]"
             >
-              <HeritageIcon.CorporateBriefcase size={16} className="text-[#E9B84D]" />
-              <span>Quà Doanh Nghiệp</span>
+              <HeritageIcon.ShoppingBag size={15} className="text-[#E9B84D]" />
+              <span>Đặt Quà Ngay</span>
             </button>
           </div>
 
-          <dl className="mt-8 grid w-full max-w-[460px] grid-cols-3 gap-4 border-t border-[#E9B84D]/25 pt-5 lg:mt-9">
-            <div>
-              <dt className="flex items-center gap-1.5 text-xs text-[#FFF1D6]/75">
-                <HeritageIcon.GiftBox size={14} className="shrink-0 text-[#E9B84D]" />
-                <span>sắc hộp quà</span>
+          <button
+            type="button"
+            onClick={onOrderCorporate}
+            data-hero-corporate-cta="true"
+            className="mt-2.5 inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[#E9B84D]/35 bg-[#290406]/72 px-3.5 py-1 text-[11.5px] font-medium text-[#FFE4A0]/92 transition hover:border-[#FFE4A0] hover:bg-[#4F090E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFE4A0]"
+          >
+            <HeritageIcon.CorporateBriefcase size={13} className="text-[#E9B84D]" />
+            <span>Quà Doanh Nghiệp · Ưu đãi đến 18%</span>
+          </button>
+
+          {/* Concept 16 Compact 4-Pillar Heritage Bar (100% factual catalog metrics, zero invented promises) */}
+          <dl className="mt-5 grid w-full max-w-[440px] grid-cols-2 gap-x-3 gap-y-2.5 rounded-2xl border border-[#E9B84D]/28 bg-[#240305]/68 px-3.5 py-3 backdrop-blur-[3px] sm:grid-cols-4">
+            <div className="flex flex-col items-start">
+              <dt className="flex items-center gap-1 text-[11px] font-semibold text-[#FFE4A0]">
+                <HeritageIcon.GiftBox size={13} className="shrink-0 text-[#E9B84D]" />
+                <span>4 sắc hộp</span>
               </dt>
-              <dd className="mt-1 text-2xl font-semibold text-[#FFF1D6] sm:text-3xl" style={{ fontFamily: 'var(--lx-font-display)' }}>
-                4
-              </dd>
+              <dd className="mt-0.5 text-[10.5px] leading-tight text-[#FFF1D6]/78">Đan mây sơn son</dd>
             </div>
-            <div className="border-l border-[#E9B84D]/22 pl-4">
-              <dt className="flex items-center gap-1.5 text-xs text-[#FFF1D6]/75">
-                <HeritageIcon.SpecialtyLeaf size={14} className="shrink-0 text-[#E9B84D]" />
-                <span>đặc sản ba miền</span>
+            <div className="flex flex-col items-start sm:border-l sm:border-[#E9B84D]/22 sm:pl-3">
+              <dt className="flex items-center gap-1 text-[11px] font-semibold text-[#FFE4A0]">
+                <HeritageIcon.SpecialtyLeaf size={13} className="shrink-0 text-[#E9B84D]" />
+                <span>12 đặc sản</span>
               </dt>
-              <dd className="mt-1 text-2xl font-semibold text-[#FFF1D6] sm:text-3xl" style={{ fontFamily: 'var(--lx-font-display)' }}>
-                12
-              </dd>
+              <dd className="mt-0.5 text-[10.5px] leading-tight text-[#FFF1D6]/78">Tinh tuyển ba miền</dd>
             </div>
-            <div className="border-l border-[#E9B84D]/22 pl-4">
-              <dt className="flex items-center gap-1.5 text-xs text-[#FFF1D6]/75">
-                <HeritageIcon.CalendarDelivery size={14} className="shrink-0 text-[#E9B84D]" />
-                <span>tháng Chạp · giao cuối</span>
+            <div className="flex flex-col items-start sm:border-l sm:border-[#E9B84D]/22 sm:pl-3">
+              <dt className="flex items-center gap-1 text-[11px] font-semibold text-[#FFE4A0]">
+                <HeritageIcon.UnboxSparkle size={13} className="shrink-0 text-[#E9B84D]" />
+                <span>Ý nghĩa Tết</span>
               </dt>
-              <dd className="mt-1 text-2xl font-semibold text-[#FFF1D6] sm:text-3xl" style={{ fontFamily: 'var(--lx-font-display)' }}>
-                23
-              </dd>
+              <dd className="mt-0.5 text-[10.5px] leading-tight text-[#FFF1D6]/78">Long Phụng · Đinh Mùi</dd>
+            </div>
+            <div className="flex flex-col items-start sm:border-l sm:border-[#E9B84D]/22 sm:pl-3">
+              <dt className="flex items-center gap-1 text-[11px] font-semibold text-[#FFE4A0]">
+                <HeritageIcon.CalendarDelivery size={13} className="shrink-0 text-[#E9B84D]" />
+                <span>3 đợt giao</span>
+              </dt>
+              <dd className="mt-0.5 text-[10.5px] leading-tight text-[#FFF1D6]/78">Trước 23 tháng Chạp</dd>
             </div>
           </dl>
 
           {/* Subtle Master Choreography Status & Quality Control Bar (Desktop) */}
-          <div className="mt-6 hidden items-center gap-3 rounded-full border border-[#E9B84D]/22 bg-[#250305]/78 px-3.5 py-1.5 text-[11px] text-[#FFF1D6]/78 lg:inline-flex">
+          <div className="mt-3.5 hidden items-center gap-3 rounded-full border border-[#E9B84D]/24 bg-[#220305]/80 px-3.5 py-1.5 text-[11px] text-[#FFF1D6]/82 lg:inline-flex">
             <span className="inline-block h-2 w-2 rounded-full bg-[#E9B84D]" />
             <span>
               Nhịp xuân: <strong className="font-medium text-[#FFE4A0]">{PHASE_LABELS_VI[activePhase]}</strong>
@@ -720,37 +700,44 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
           </div>
         </div>
 
-        {/* Right Product Safe Zone (Desktop focal stage; Mobile dedicated artwork crest below copy!) */}
-        <div className="relative z-20 flex flex-col items-center lg:col-span-7 lg:pt-8">
-          {/* Mobile / Tablet Dedicated Heritage Crest (Dragon & Phoenix flanking Dawn Glow above Gift Box & Bronze Plinth) */}
-          <div className="relative -mb-4 flex h-[138px] w-full max-w-[360px] items-center justify-center lg:hidden">
-            <div
-              className="pointer-events-none h-[128px] w-[220px] rounded-full opacity-75"
-              style={{
-                background:
-                  'radial-gradient(ellipse at center, rgba(255, 224, 148, 0.28) 0%, rgba(233, 184, 77, 0.10) 52%, transparent 75%)',
-              }}
-            />
-            {!isDesktopStage && (
-              <DragonMobileCanvas
-                isStaticFallback={isCreatureStaticFallback}
-                layerVisible={dragonLayerVisible}
-                scale={dragonScale}
-                className="absolute -left-2 top-1 z-10 w-[52%]"
+        {/* Right Scenic Focal Stage: Center-Right Gift Box seated on Antique Bronze Drum Plinth (Concept 16 proportions) */}
+        <div className="relative z-20 flex flex-col items-center lg:col-span-7 lg:items-start lg:pl-[5%] lg:pt-[clamp(192px,28vh,252px)]">
+          {/* Mobile / Tablet Dedicated Portrait Valley Art Window (lightweight same-scene derived art, no cramped squeeze!) */}
+          <div className="relative mb-2 w-full overflow-hidden rounded-3xl border border-[#E9B84D]/28 bg-[#220406] shadow-[0_18px_40px_rgba(12,2,3,0.6)] lg:hidden">
+            <div className="relative h-[220px] w-full overflow-hidden">
+              <HeroLandscapeStatic visible={landscapeLayerVisible} />
+              <div
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  background:
+                    'linear-gradient(180deg, rgba(46, 6, 9, 0.25) 0%, transparent 35%, rgba(34, 4, 6, 0.72) 100%)',
+                }}
               />
-            )}
-            {!isDesktopStage && (
-              <PhoenixMobileCanvas
-                isStaticFallback={isCreatureStaticFallback}
-                layerVisible={phoenixLayerVisible}
-                scale={phoenixScale}
-                className="absolute -right-2 top-2 z-10 w-[46%]"
-              />
-            )}
+              {!isDesktopStage && (
+                <DragonMobileCanvas
+                  isStaticFallback={isCreatureStaticFallback}
+                  layerVisible={dragonLayerVisible}
+                  scale={dragonScale}
+                  className="absolute left-1 top-2 z-10 w-[52%]"
+                />
+              )}
+              {!isDesktopStage && (
+                <PhoenixMobileCanvas
+                  isStaticFallback={isCreatureStaticFallback}
+                  layerVisible={phoenixLayerVisible}
+                  scale={phoenixScale}
+                  className="absolute right-1 top-3 z-10 w-[45%]"
+                />
+              )}
+            </div>
           </div>
 
-          {/* Gift Box seated on Antique Đông Sơn Bronze Drum Plinth (Concept 16) + Grounded Volumetric Clouds */}
-          <div ref={giftWrapRef} className="relative w-full max-w-[476px] will-change-transform lg:mt-4">
+          {/* Gift Box seated on Antique Đông Sơn Bronze Drum Plinth (Concept 16 center-right balance) */}
+          <div
+            ref={giftWrapRef}
+            data-hero-gift-pedestal="true"
+            className="relative -mt-14 w-full max-w-[390px] will-change-transform lg:mt-0 lg:max-w-[400px]"
+          >
             <InteractiveGiftShowcase
               edition={edition}
               specialties={specialties}
@@ -766,7 +753,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
                     src={ASSET_REGISTRY.environment.auspiciousCloud}
                     alt=""
                     aria-hidden="true"
-                    className="pointer-events-none absolute -bottom-3 -left-14 z-[14] w-[44%] max-w-[195px] opacity-90 drop-shadow-[0_14px_24px_rgba(20,2,4,0.48)] will-change-transform"
+                    className="pointer-events-none absolute -bottom-3 -left-12 z-[14] w-[42%] max-w-[172px] opacity-90 drop-shadow-[0_12px_22px_rgba(20,2,4,0.48)] will-change-transform"
                     draggable={false}
                   />
                   <img
@@ -774,7 +761,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
                     src={ASSET_REGISTRY.environment.auspiciousCloud}
                     alt=""
                     aria-hidden="true"
-                    className="pointer-events-none absolute -bottom-3 -right-14 z-[14] w-[42%] max-w-[185px] opacity-90 drop-shadow-[0_14px_24px_rgba(20,2,4,0.48)] will-change-transform"
+                    className="pointer-events-none absolute -bottom-3 -right-12 z-[14] w-[40%] max-w-[164px] opacity-90 drop-shadow-[0_12px_22px_rgba(20,2,4,0.48)] will-change-transform"
                     draggable={false}
                   />
                 </div>

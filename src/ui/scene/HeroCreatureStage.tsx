@@ -1,30 +1,70 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
-import { seasonalEngine, type EngineFrameContext } from '@animation/index';
+import {
+  resolveHeroSceneAnchors,
+  seasonalEngine,
+  type EngineFrameContext,
+  type HeroCameraPreset,
+  type ResolvedHeroAnchors,
+} from '@animation/index';
+import { HeroLandscapePass } from './HeroLandscapePass';
 import { DragonWebGLOverlay } from './DragonWebGLOverlay';
 import { PhoenixWebGLOverlay } from './PhoenixWebGLOverlay';
+
+export interface HeroRenderTelemetry {
+  drawCalls: number;
+  triangles: number;
+  geometries: number;
+  textures: number;
+  cameraPreset: HeroCameraPreset;
+  wireframe: boolean;
+  landscapeReady: boolean;
+  dragonReady: boolean;
+  phoenixReady: boolean;
+}
 
 interface HeroCreatureStageProps {
   className?: string;
   isStaticFallback: boolean;
+  onLandscapeGpuActiveChange?: (active: boolean) => void;
   onDragonGpuActiveChange?: (active: boolean) => void;
   onPhoenixGpuActiveChange?: (active: boolean) => void;
+  onAnchorsResolved?: (anchors: ResolvedHeroAnchors) => void;
+  onToggleAnchorDebug?: (enabled: boolean) => void;
 }
 
 /**
- * Single shared WebGL stage for Hero 2.5D creatures (LX-V2-PHOENIX-02 / 2.5.5):
+ * Single shared WebGL stage for Hero Hybrid 3D Landscape & 2.5D Creatures (LX-V2-LANDSCAPE-01 / 2.5.6):
+ * - Pass 0: Selective Perspective 3D Vietnamese River Landscape (`HeroLandscapePass`) with real 3D heightfield,
+ *           3D river channel, 3D stone arch bridge, 3D Đình Làng pavilion & clean RGBA source plates.
+ * - clearDepth()
  * - Pass 1: Unlit sRGB orthographic 2.5D organic mesh for approved DRAGON-02/03 artwork.
  * - clearDepth()
  * - Pass 2: Unlit sRGB orthographic 2.5D articulated wing/tail mesh for supplied PHOENIX-01/02 artwork.
- * - ZERO second WebGL context, ZERO obsolete dragon/phoenix GLB loading, clean static/reduced-motion teardown.
+ * - ZERO second WebGL context, ZERO extra rAF loop, ZERO obsolete dragon/phoenix GLB loading.
  */
 export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
-  ({ className = '', isStaticFallback, onDragonGpuActiveChange, onPhoenixGpuActiveChange }) => {
+  ({
+    className = '',
+    isStaticFallback,
+    onLandscapeGpuActiveChange,
+    onDragonGpuActiveChange,
+    onPhoenixGpuActiveChange,
+    onAnchorsResolved,
+    onToggleAnchorDebug,
+  }) => {
     const hostRef = useRef<HTMLDivElement>(null);
+    const onLandscapeGpuActiveRef = useRef(onLandscapeGpuActiveChange);
     const onDragonGpuActiveRef = useRef(onDragonGpuActiveChange);
     const onPhoenixGpuActiveRef = useRef(onPhoenixGpuActiveChange);
+    const onAnchorsResolvedRef = useRef(onAnchorsResolved);
+    const onToggleAnchorDebugRef = useRef(onToggleAnchorDebug);
+
+    onLandscapeGpuActiveRef.current = onLandscapeGpuActiveChange;
     onDragonGpuActiveRef.current = onDragonGpuActiveChange;
     onPhoenixGpuActiveRef.current = onPhoenixGpuActiveChange;
+    onAnchorsResolvedRef.current = onAnchorsResolved;
+    onToggleAnchorDebugRef.current = onToggleAnchorDebug;
 
     const [canvasVisible, setCanvasVisible] = useState(false);
     const [glError, setGlError] = useState(false);
@@ -32,6 +72,7 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
     useEffect(() => {
       if (isStaticFallback) {
         setCanvasVisible(false);
+        onLandscapeGpuActiveRef.current?.(false);
         onDragonGpuActiveRef.current?.(false);
         onPhoenixGpuActiveRef.current?.(false);
         return;
@@ -51,6 +92,7 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
         });
       } catch {
         setGlError(true);
+        onLandscapeGpuActiveRef.current?.(false);
         onDragonGpuActiveRef.current?.(false);
         onPhoenixGpuActiveRef.current?.(false);
         return;
@@ -67,12 +109,18 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
 
       let disposed = false;
       let isInView = true;
+      let stageW = initW;
+      let stageH = initH;
       let lastFrameCtx: EngineFrameContext | null = null;
+      let isWireframe = false;
+      let lastCompositeCalls = 0;
+      let lastCompositeTriangles = 0;
 
       const onContextLost = (e: Event) => {
         e.preventDefault();
         setGlError(true);
         setCanvasVisible(false);
+        onLandscapeGpuActiveRef.current?.(false);
         onDragonGpuActiveRef.current?.(false);
         onPhoenixGpuActiveRef.current?.(false);
       };
@@ -80,14 +128,28 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
 
       const renderComposite = () => {
         if (disposed || !renderer) return;
+        let calls = 0;
+        let tris = 0;
         renderer.clear(true, true, true);
+        if (landscapePass.isVisible()) {
+          renderer.render(landscapePass.scene, landscapePass.camera);
+          calls += renderer.info.render.calls;
+          tris += renderer.info.render.triangles;
+        }
         if (dragonOverlay.isVisible()) {
+          renderer.clearDepth();
           renderer.render(dragonOverlay.scene, dragonOverlay.camera);
+          calls += renderer.info.render.calls;
+          tris += renderer.info.render.triangles;
         }
         if (phoenixOverlay.isVisible()) {
           renderer.clearDepth();
           renderer.render(phoenixOverlay.scene, phoenixOverlay.camera);
+          calls += renderer.info.render.calls;
+          tris += renderer.info.render.triangles;
         }
+        lastCompositeCalls = calls;
+        lastCompositeTriangles = tris;
       };
 
       const buildFallbackCtx = (): EngineFrameContext => ({
@@ -119,6 +181,25 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
         heroExitProgress: 0,
         config: seasonalEngine.getConfig(),
         isReducedMotion: seasonalEngine.accessibility.isReducedMotion() || !seasonalEngine.getConfig().enabled,
+      });
+
+      const emitResolvedAnchors = (): ResolvedHeroAnchors => {
+        const anchors = resolveHeroSceneAnchors(stageW, stageH, {
+          cameraPreset: landscapePass.getCameraPreset(),
+          projectWorld: (pt) => landscapePass.projectWorld(pt),
+        });
+        onAnchorsResolvedRef.current?.(anchors);
+        return anchors;
+      };
+
+      const landscapePass = new HeroLandscapePass(renderer, initW, initH, () => {
+        if (disposed) return;
+        const ctx = lastFrameCtx ?? buildFallbackCtx();
+        landscapePass.update(ctx);
+        renderComposite();
+        emitResolvedAnchors();
+        setCanvasVisible(true);
+        onLandscapeGpuActiveRef.current?.(true);
       });
 
       const dragonOverlay = new DragonWebGLOverlay(
@@ -157,19 +238,53 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
         },
       );
 
+      // Deterministic QA / Visual Proof handle for multi-camera perspective, wireframe & anchor inspection
+      (window as unknown as Record<string, unknown>).__LX_HERO_DEBUG__ = {
+        setCameraPreset: (preset: HeroCameraPreset) => {
+          landscapePass.setCameraPreset(preset);
+          renderComposite();
+          return emitResolvedAnchors();
+        },
+        setWireframe: (enabled: boolean) => {
+          isWireframe = Boolean(enabled);
+          landscapePass.setWireframe(isWireframe);
+          renderComposite();
+          return isWireframe;
+        },
+        setAnchorDebug: (enabled: boolean) => {
+          onToggleAnchorDebugRef.current?.(Boolean(enabled));
+          return emitResolvedAnchors();
+        },
+        getAnchors: () => emitResolvedAnchors(),
+        getRenderStats: (): HeroRenderTelemetry => ({
+          drawCalls: lastCompositeCalls,
+          triangles: lastCompositeTriangles,
+          geometries: renderer?.info.memory.geometries ?? 0,
+          textures: renderer?.info.memory.textures ?? 0,
+          cameraPreset: landscapePass.getCameraPreset(),
+          wireframe: isWireframe,
+          landscapeReady: landscapePass.isReady(),
+          dragonReady: dragonOverlay.isReady(),
+          phoenixReady: phoenixOverlay.isReady(),
+        }),
+      };
+
       const ro = new ResizeObserver((entries) => {
         const entry = entries[0];
         if (!entry || !renderer || disposed) return;
-        const w = Math.max(320, Math.round(entry.contentRect.width));
-        const h = Math.max(320, Math.round(entry.contentRect.height));
-        renderer.setSize(w, h);
-        dragonOverlay.setSize(w, h);
-        phoenixOverlay.setSize(w, h);
+        stageW = Math.max(320, Math.round(entry.contentRect.width));
+        stageH = Math.max(320, Math.round(entry.contentRect.height));
+        renderer.setSize(stageW, stageH);
+        landscapePass.setSize(stageW, stageH);
+        dragonOverlay.setSize(stageW, stageH);
+        phoenixOverlay.setSize(stageW, stageH);
         if (lastFrameCtx) {
+          landscapePass.update(lastFrameCtx);
           dragonOverlay.update(lastFrameCtx);
           phoenixOverlay.update(lastFrameCtx);
           renderComposite();
         }
+        emitResolvedAnchors();
       });
       ro.observe(host);
 
@@ -183,11 +298,13 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
 
       const unsubCfg = seasonalEngine.subscribeConfig((cfg) => {
         if (disposed || !renderer) return;
+        landscapePass.setVisibleFromConfig(cfg.layers.landscape);
         dragonOverlay.setVisibleFromConfig(cfg.layers.dragon);
         phoenixOverlay.setVisibleFromConfig(cfg.layers.phoenix);
         if (lastFrameCtx) {
           const updatedCtx: EngineFrameContext = { ...lastFrameCtx, config: cfg };
           lastFrameCtx = updatedCtx;
+          landscapePass.update(updatedCtx);
           dragonOverlay.update(updatedCtx);
           phoenixOverlay.update(updatedCtx);
           renderComposite();
@@ -197,6 +314,7 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
       const unsub = seasonalEngine.subscribeFrame((ctx) => {
         if (disposed || !renderer || !isInView || document.hidden) return;
         lastFrameCtx = ctx;
+        landscapePass.update(ctx);
         dragonOverlay.update(ctx);
         phoenixOverlay.update(ctx);
         renderComposite();
@@ -204,6 +322,8 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
 
       return () => {
         disposed = true;
+        delete (window as unknown as Record<string, unknown>).__LX_HERO_DEBUG__;
+        onLandscapeGpuActiveRef.current?.(false);
         onDragonGpuActiveRef.current?.(false);
         onPhoenixGpuActiveRef.current?.(false);
         unsub();
@@ -211,6 +331,7 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
         ro.disconnect();
         io.disconnect();
         renderer?.domElement.removeEventListener('webglcontextlost', onContextLost);
+        landscapePass.dispose();
         dragonOverlay.dispose();
         phoenixOverlay.dispose();
         renderer?.dispose();

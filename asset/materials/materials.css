@@ -21,6 +21,7 @@
 
   /* Typography */
   --lx-font-display: 'Noto Serif Display', Georgia, 'Times New Roman', serif;
+  --lx-font-brush: 'LX Hero Brush', 'Noto Serif Display', serif;
   --lx-font-body: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
 
   /* Exponential Ease-Out Curves (No Bounce/Elastic) */
@@ -123,4 +124,22 @@
     rgba(233, 184, 77, 0.55) 75%,
     transparent 100%
   );
+}
+
+/* Concept 16 Gold Calligraphic Hero Title (semantic live text with metallic dawn sheen) */
+.lx-hero-calligraphy {
+  font-family: var(--lx-font-brush);
+  font-weight: 400;
+  font-synthesis: none;
+  background: linear-gradient(
+    180deg,
+    #fff7d6 0%,
+    #ffe18b 34%,
+    #f0b94b 72%,
+    #c88424 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 0 rgba(78, 22, 8, 0.72)) drop-shadow(0 8px 24px rgba(255, 198, 92, 0.34));
 }
