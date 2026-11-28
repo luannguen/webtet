@@ -1,0 +1,461 @@
+{
+  "consoleErrors": [],
+  "pageExceptions": [],
+  "failedRequests": [],
+  "initialUrls": [
+    "http://127.0.0.1:4195/",
+    "https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Serif+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap",
+    "http://127.0.0.1:4195/assets/index-Dn2CFN92.js",
+    "http://127.0.0.1:4195/assets/react-DHz4kLit.js",
+    "http://127.0.0.1:4195/assets/index-rLZQ-WzJ.css",
+    "http://127.0.0.1:4195/assets/HeroCreatureStage-BKYtkbup.js",
+    "http://127.0.0.1:4195/assets/three-DNAO1Iq8.js",
+    "http://127.0.0.1:4195/assets/GiftBox3DCanvas-DgEwRuPw.js",
+    "http://127.0.0.1:4195/assets/layer-far-CIaa8P5X.webp",
+    "http://127.0.0.1:4195/assets/layer-mid-pavilion-_9Y4kZk8.webp",
+    "http://127.0.0.1:4195/assets/layer-fore-Ce_LaZ9-.webp",
+    "http://127.0.0.1:4195/assets/cloud-volumetric-Dt22aNAv.webp",
+    "http://127.0.0.1:4195/assets/dragon-artwork-v243-hero-BOO4RDBB.webp",
+    "http://127.0.0.1:4195/assets/phoenix-artwork-v255-hero-DAw-diYx.webp",
+    "http://127.0.0.1:4195/assets/branch-top-left-BVaHmAjo.webp",
+    "http://127.0.0.1:4195/assets/branch-bottom-left-Bn-AgMl5.webp",
+    "http://127.0.0.1:4195/assets/branch-top-right-BtQGyTPb.webp",
+    "http://127.0.0.1:4195/assets/branch-bottom-right-BfGNSRnj.webp",
+    "http://127.0.0.1:4195/assets/palace-lantern-body-BqWJd0v5.webp",
+    "data:image/webp;base64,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",
+    "http://127.0.0.1:4195/assets/drum-plinth-v255-p3W6-WL9.webp",
+    "http://127.0.0.1:4195/assets/closed-box-C1aPRR5N.webp",
+    "http://127.0.0.1:4195/assets/opened-son-son-Cz9U0Xu9.webp",
+    "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20120%2048'%20fill='none'%3e%3c!--%20Stylized%20Dong%20Son%20Lac%20Bird%20(Chim%20Lac)%20--%3e%3cpath%20d='M116%2020c-8-1-16-2-23-1-4-3-9-4-15-3-4-7-12-13-22-14%205%205%207%2010%206%2015-8%201-17%201-27-2-8-3-16-7-24-11%204%207%2010%2013%2018%2017-7%202-15%205-25%209%2011-1%2021-1%2031-3%209-1%2018-1%2027%201-3%206-10%2011-20%2015%2012-1%2023-5%2031-12%206-1%2012-2%2017-3%207-1%2016-3%2026-8Z'%20fill='currentColor'%20/%3e%3ccircle%20cx='88'%20cy='19.5'%20r='1.4'%20fill='%23350507'%20/%3e%3c/svg%3e",
+    "https://fonts.gstatic.com/s/bevietnampro/v12/QdVPSTAyLFyeg_IDWvOJmVES_Hw3BXo.woff2",
+    "https://fonts.gstatic.com/s/bevietnampro/v12/QdVMSTAyLFyeg_IDWvOJmVES_HTEJm81Rb0.woff2",
+    "http://127.0.0.1:4195/assets/drum-plinth-v255-p3W6-WL9.webp",
+    "https://fonts.gstatic.com/s/notoserifdisplay/v29/buEeppa9f8_vkXaZLAgP0G5Wi6QmA1QaeYah2sovLCDq_ZgL4NHKhA.woff2",
+    "https://fonts.gstatic.com/s/bevietnampro/v12/QdVMSTAyLFyeg_IDWvOJmVES_HSMIG87Rb0bcw.woff2",
+    "https://fonts.gstatic.com/s/notoserifdisplay/v29/buEPppa9f8_vkXaZLAgP0G5Wi6QmA1QwcLRCOrN8uo7t6FBJOJTQit-N33sQOk-VoQJJUjYVgg.woff2",
+    "https://fonts.gstatic.com/s/bevietnampro/v12/QdVMSTAyLFyeg_IDWvOJmVES_HToIW81Rb0.woff2",
+    "https://fonts.gstatic.com/s/bevietnampro/v12/QdVMSTAyLFyeg_IDWvOJmVES_HSMIG81Rb0.woff2",
+    "https://fonts.gstatic.com/s/bevietnampro/v12/QdVMSTAyLFyeg_IDWvOJmVES_HToIW87Rb0bcw.woff2",
+    "https://fonts.gstatic.com/s/bevietnampro/v12/QdVMSTAyLFyeg_IDWvOJmVES_HToIW86Rb0bcw.woff2",
+    "https://fonts.gstatic.com/s/notoserifdisplay/v29/buEeppa9f8_vkXaZLAgP0G5Wi6QmA1QaeYah2sovLCDq_ZgL4N7KhO94.woff2",
+    "https://fonts.gstatic.com/s/notoserifdisplay/v29/buEeppa9f8_vkXaZLAgP0G5Wi6QmA1QaeYah2sovLCDq_ZgL4N_KhO94.woff2",
+    "https://fonts.gstatic.com/s/bevietnampro/v12/QdVPSTAyLFyeg_IDWvOJmVES_Hw5BXoKZA.woff2",
+    "https://fonts.gstatic.com/s/bevietnampro/v12/QdVPSTAyLFyeg_IDWvOJmVES_Hw4BXoKZA.woff2",
+    "https://fonts.gstatic.com/s/bevietnampro/v12/QdVMSTAyLFyeg_IDWvOJmVES_HSMIG86Rb0bcw.woff2",
+    "https://fonts.gstatic.com/s/bevietnampro/v12/QdVMSTAyLFyeg_IDWvOJmVES_HTEJm86Rb0bcw.woff2",
+    "https://fonts.gstatic.com/s/bevietnampro/v12/QdVMSTAyLFyeg_IDWvOJmVES_HTEJm87Rb0bcw.woff2",
+    "https://fonts.gstatic.com/s/notoserifdisplay/v29/buEPppa9f8_vkXaZLAgP0G5Wi6QmA1QwcLRCOrN8uo7t6FBJOJTQit-N33sQOk-VoQJJUjgVgtzC.woff2",
+    "http://127.0.0.1:4195/assets/albedo-DN9k1P8L.webp",
+    "http://127.0.0.1:4195/assets/albedo-eL_24Bz-.webp",
+    "http://127.0.0.1:4195/assets/albedo-BLLoq8qk.webp",
+    "http://127.0.0.1:4195/assets/albedo-CvWbaWZl.webp",
+    "http://127.0.0.1:4195/assets/albedo-DWtiYp-G.webp",
+    "http://127.0.0.1:4195/assets/albedo-BfzPm3NZ.webp",
+    "http://127.0.0.1:4195/assets/swallow-atlas-v255-BR1jhz09.webp",
+    "http://127.0.0.1:4195/favicon.ico",
+    "http://127.0.0.1:4195/assets/dragon-artwork-v243-hero-BOO4RDBB.webp",
+    "http://127.0.0.1:4195/assets/phoenix-artwork-v255-hero-DAw-diYx.webp",
+    "http://127.0.0.1:4195/assets/gift-box-son-son-Ciuk-QKD.glb",
+    "blob:http://127.0.0.1:4195/263f534e-ea7d-45c6-be70-92227be364a6",
+    "blob:http://127.0.0.1:4195/f88accab-07d4-462f-92f2-a589bd7a11a0",
+    "blob:http://127.0.0.1:4195/1228d658-0be8-4e51-9b9f-a20c4c0b6853",
+    "blob:http://127.0.0.1:4195/2309656d-f30a-48f2-bdbd-9968ca333de5",
+    "blob:http://127.0.0.1:4195/dfa99614-801c-4c48-bdaf-101db212e62e",
+    "http://127.0.0.1:4195/assets/dragon-artwork-v243-hero-BOO4RDBB.webp",
+    "http://127.0.0.1:4195/assets/phoenix-artwork-v255-hero-DAw-diYx.webp"
+  ],
+  "afterOpenUrls": [
+    "http://127.0.0.1:4195/assets/OrderLetterDialog-XLMi2Y0p.js",
+    "http://127.0.0.1:4195/assets/OrderLetterDialog-B0FcGyRL.css",
+    "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20800%20480'%3e%3cdefs%3e%3clinearGradient%20id='lxEnvBackRed'%20x1='0'%20y1='0'%20x2='0.8'%20y2='1'%3e%3cstop%20stop-color='%23ba302b'/%3e%3cstop%20offset='.5'%20stop-color='%238d1519'/%3e%3cstop%20offset='1'%20stop-color='%23510b11'/%3e%3c/linearGradient%3e%3clinearGradient%20id='lxEnvBackGold'%3e%3cstop%20stop-color='%238b4e16'/%3e%3cstop%20offset='.45'%20stop-color='%23f5d68b'/%3e%3cstop%20offset='1'%20stop-color='%23ad7127'/%3e%3c/linearGradient%3e%3cpattern%20id='lxEnvBackMotif'%20width='48'%20height='48'%20patternUnits='userSpaceOnUse'%3e%3cpath%20d='M24%203Q43%2012%2024%2024Q5%2036%2024%2045M3%2024Q12%205%2024%2024Q36%2043%2045%2024'%20fill='none'%20stroke='%23efc16a'%20stroke-opacity='.12'%20stroke-width='1.2'/%3e%3c/pattern%3e%3c/defs%3e%3crect%20x='9'%20y='9'%20width='782'%20height='462'%20rx='16'%20fill='url(%23lxEnvBackRed)'%20stroke='url(%23lxEnvBackGold)'%20stroke-width='3'/%3e%3crect%20x='14'%20y='14'%20width='772'%20height='452'%20rx='13'%20fill='url(%23lxEnvBackMotif)'/%3e%3crect%20x='25'%20y='25'%20width='750'%20height='430'%20rx='9'%20fill='none'%20stroke='%23c28a3b'%20stroke-opacity='.8'/%3e%3c/svg%3e",
+    "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20800%20300'%3e%3cdefs%3e%3clinearGradient%20id='lxEnvFlapRed'%20x1='0'%20y1='0'%20x2='0.8'%20y2='1'%3e%3cstop%20stop-color='%23ba302b'/%3e%3cstop%20offset='.5'%20stop-color='%238d1519'/%3e%3cstop%20offset='1'%20stop-color='%23510b11'/%3e%3c/linearGradient%3e%3clinearGradient%20id='lxEnvFlapGold'%3e%3cstop%20stop-color='%238b4e16'/%3e%3cstop%20offset='.45'%20stop-color='%23f5d68b'/%3e%3cstop%20offset='1'%20stop-color='%23ad7127'/%3e%3c/linearGradient%3e%3cpattern%20id='lxEnvFlapMotif'%20width='48'%20height='48'%20patternUnits='userSpaceOnUse'%3e%3cpath%20d='M24%203Q43%2012%2024%2024Q5%2036%2024%2045M3%2024Q12%205%2024%2024Q36%2043%2045%2024'%20fill='none'%20stroke='%23efc16a'%20stroke-opacity='.12'%20stroke-width='1.2'/%3e%3c/pattern%3e%3c/defs%3e%3cpath%20d='M9%209H791L432%20278Q400%20302%20368%20278Z'%20fill='url(%23lxEnvFlapRed)'%20stroke='url(%23lxEnvFlapGold)'%20stroke-width='3'/%3e%3cpath%20d='M18%2016H782L427%20269Q400%20289%20373%20269Z'%20fill='url(%23lxEnvFlapMotif)'/%3e%3cpath%20d='M30%2019L380%20274Q400%20286%20420%20274L770%2019'%20fill='none'%20stroke='%23dba54f'%20stroke-width='1.4'/%3e%3c/svg%3e",
+    "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20800%20480'%3e%3cdefs%3e%3clinearGradient%20id='lxEnvPocketRed'%20x1='0'%20y1='0'%20x2='0.8'%20y2='1'%3e%3cstop%20stop-color='%23ba302b'/%3e%3cstop%20offset='.5'%20stop-color='%238d1519'/%3e%3cstop%20offset='1'%20stop-color='%23510b11'/%3e%3c/linearGradient%3e%3clinearGradient%20id='lxEnvPocketGold'%3e%3cstop%20stop-color='%238b4e16'/%3e%3cstop%20offset='.45'%20stop-color='%23f5d68b'/%3e%3cstop%20offset='1'%20stop-color='%23ad7127'/%3e%3c/linearGradient%3e%3cpattern%20id='lxEnvPocketMotif'%20width='48'%20height='48'%20patternUnits='userSpaceOnUse'%3e%3cpath%20d='M24%203Q43%2012%2024%2024Q5%2036%2024%2045M3%2024Q12%205%2024%2024Q36%2043%2045%2024'%20fill='none'%20stroke='%23efc16a'%20stroke-opacity='.12'%20stroke-width='1.2'/%3e%3c/pattern%3e%3c/defs%3e%3cpath%20d='M9%2012L400%20270%20791%2012V455Q791%20471%20775%20471H25Q9%20471%209%20455Z'%20fill='url(%23lxEnvPocketRed)'%20stroke='url(%23lxEnvPocketGold)'%20stroke-width='2.4'/%3e%3cpath%20d='M9%2012L400%20270%20791%2012V455Q791%20471%20775%20471H25Q9%20471%209%20455Z'%20fill='url(%23lxEnvPocketMotif)'/%3e%3cpath%20d='M19%20460L321%20219M781%20460L479%20219'%20stroke='%23dfac5d'%20stroke-width='2'%20opacity='.8'%20fill='none'/%3e%3c/svg%3e",
+    "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20160%20160'%3e%3cdefs%3e%3cradialGradient%20id='lxSealWax'%20cx='32%25'%20cy='26%25'%20r='78%25'%3e%3cstop%20stop-color='%23db5143'/%3e%3cstop%20offset='.55'%20stop-color='%23a62423'/%3e%3cstop%20offset='1'%20stop-color='%235a1017'/%3e%3c/radialGradient%3e%3clinearGradient%20id='lxSealMetal'%3e%3cstop%20stop-color='%23a46724'/%3e%3cstop%20offset='.5'%20stop-color='%23ffe0a1'/%3e%3cstop%20offset='1'%20stop-color='%23aa722f'/%3e%3c/linearGradient%3e%3c/defs%3e%3cpath%20d='M80%207Q93%202%20106%2013Q125%209%20135%2025Q151%2035%20146%2051Q161%2067%20151%2082Q158%20103%20142%20116Q139%20137%20120%20142Q105%20157%2087%20150Q69%20161%2055%20148Q35%20151%2026%20133Q8%20127%2011%20108Q-1%2091%209%2075Q0%2055%2015%2042Q15%2023%2036%2020Q52%204%2067%2012Z'%20fill='url(%23lxSealWax)'%20stroke='%236e1116'%20stroke-width='2'/%3e%3ccircle%20cx='80'%20cy='80'%20r='61'%20fill='none'%20stroke='%23f0b367'%20stroke-opacity='.65'%20stroke-width='2'/%3e%3ccircle%20cx='80'%20cy='80'%20r='54'%20fill='none'%20stroke='%236f1017'%20stroke-width='2'/%3e%3cg%20fill='none'%20stroke='url(%23lxSealMetal)'%20stroke-width='4'%20stroke-linecap='round'%20stroke-linejoin='round'%3e%3cpath%20d='M103%20116Q95%20101%20101%2087Q105%2080%20111%2077L115%2069%2098%2066Q94%2055%2084%2052Q74%2050%2065%2060L49%2068%2044%2076%2060%2082Q70%2087%2078%2088L81%20100%2088%20106%2088%20116'/%3e%3cpath%20d='M82%2054C103%2048%20104%2026%2082%2025C63%2023%2056%2043%2068%2051C79%2058%2090%2049%2086%2039'/%3e%3cpath%20d='M98%2066L111%2057Q120%2063%20111%2073M60%2069L59%2070M78%2088L75%2098'/%3e%3c/g%3e%3cpath%20d='M49%20123Q80%20134%20111%20123'%20fill='none'%20stroke='%23dba75d'%20stroke-width='2'/%3e%3c/svg%3e",
+    "http://127.0.0.1:4195/assets/peach-branch-mmbTQoxI.webp",
+    "http://127.0.0.1:4195/assets/apricot-branch-SbQoSz8K.webp",
+    "http://127.0.0.1:4195/assets/title-calligraphy-ChR8QDLf.webp",
+    "http://127.0.0.1:4195/assets/gold-cloud-ornament-CWhAR0ib.webp",
+    "http://127.0.0.1:4195/assets/fountain-pen-nib-DxD2x2dP.webp",
+    "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20320%2014'%3e%3cg%20fill='none'%20stroke='%23a05f25'%3e%3cpath%20d='M0%207h143m34%200h143'%20opacity='.45'/%3e%3cpath%20d='m160%201%206%206-6%206-6-6z'/%3e%3cpath%20d='m148%204%203%203-3%203-3-3zm24%200%203%203-3%203-3-3z'/%3e%3ccircle%20cx='160'%20cy='7'%20r='1.5'%20fill='%23a05f25'/%3e%3c/g%3e%3c/svg%3e",
+    "http://127.0.0.1:4195/assets/paper-fiber-tile-DhvrhhpH.webp",
+    "http://127.0.0.1:4195/assets/PlaywriteVN-Variable-zcNLmC16.ttf",
+    "http://127.0.0.1:4195/assets/edition-ngoc-bich-DcWmojc_.webp",
+    "http://127.0.0.1:4195/assets/edition-hoang-kim-bsy2Vifl.webp",
+    "http://127.0.0.1:4195/assets/edition-tram-huong-CezCvr0G.webp",
+    "http://127.0.0.1:4195/assets/dragon-artwork-v243-mobile-ICcIBfqM.webp",
+    "http://127.0.0.1:4195/assets/phoenix-artwork-v255-mobile-B1crjU0l.webp",
+    "http://127.0.0.1:4195/assets/dragon-artwork-v243-hero-BOO4RDBB.webp",
+    "http://127.0.0.1:4195/assets/phoenix-artwork-v255-hero-DAw-diYx.webp",
+    "http://127.0.0.1:4195/assets/dragon-artwork-v243-hero-BOO4RDBB.webp",
+    "http://127.0.0.1:4195/assets/phoenix-artwork-v255-hero-DAw-diYx.webp",
+    "http://127.0.0.1:4195/assets/dragon-artwork-v243-hero-BOO4RDBB.webp",
+    "http://127.0.0.1:4195/assets/phoenix-artwork-v255-hero-DAw-diYx.webp"
+  ],
+  "lazyLoadAudit": {
+    "beforeOpenRequestsCount": 60,
+    "leakedLetterAssetsInHero": [],
+    "afterOpenLetterUrls": [
+      "http://127.0.0.1:4195/assets/OrderLetterDialog-XLMi2Y0p.js",
+      "http://127.0.0.1:4195/assets/OrderLetterDialog-B0FcGyRL.css",
+      "http://127.0.0.1:4195/assets/title-calligraphy-ChR8QDLf.webp",
+      "http://127.0.0.1:4195/assets/fountain-pen-nib-DxD2x2dP.webp",
+      "http://127.0.0.1:4195/assets/paper-fiber-tile-DhvrhhpH.webp",
+      "http://127.0.0.1:4195/assets/PlaywriteVN-Variable-zcNLmC16.ttf"
+    ]
+  },
+  "heroNonRegression": {
+    "dragonMode": "webgl-mesh",
+    "phoenixMode": "webgl-mesh",
+    "creatureWebglCanvases": 1,
+    "plinthLoaded": true,
+    "obsoleteCreatureGlbs": []
+  },
+  "oldFormRemoved": {
+    "sectionExists": true,
+    "formsInsideDatQua": 0,
+    "inputsInsideDatQua": 0,
+    "personalCtaExists": true,
+    "corporateCtaExists": true,
+    "dialogPresentBeforeClick": false
+  },
+  "ctaRoutes": [
+    {
+      "cta": "hero-corporate",
+      "open": true,
+      "scrollYDelta": 0,
+      "orderType": "corporate",
+      "qty": 20,
+      "companyVisible": true,
+      "closedByEscape": true,
+      "focusRestored": true
+    },
+    {
+      "cta": "collection-gallery",
+      "open": true,
+      "scrollBefore": 1769,
+      "scrollAfter": 1769,
+      "scrollYDelta": 0,
+      "scrollDeltaAfterClose": 0
+    },
+    {
+      "cta": "chapter-04-unboxing",
+      "open": true,
+      "scrollYDelta": 0
+    },
+    {
+      "cta": "closing-invitation-personal",
+      "open": true,
+      "scrollYDelta": 0
+    },
+    {
+      "cta": "navbar-order-cta",
+      "open": true,
+      "scrollYDelta": 0
+    }
+  ],
+  "fontsAndTypography": {
+    "semanticHeadingTag": "H2",
+    "semanticHeadingText": "Thư gửi Lộc Xuân",
+    "titleImgLoaded": true,
+    "loadedFontFamilies": [
+      "Be Vietnam Pro",
+      "Noto Serif Display",
+      "LX Letter Hand"
+    ],
+    "handFontLoaded": true,
+    "customerNameFont": "\"LX Letter Hand\", \"Be Vietnam Pro\", system-ui, sans-serif",
+    "giftMessageFont": "\"LX Letter Hand\", \"Be Vietnam Pro\", system-ui, sans-serif",
+    "editionTitleFont": "\"Noto Serif Display\", \"Be Vietnam Pro\", serif",
+    "editionTitleHasGeorgia": false,
+    "phoneFont": "\"Be Vietnam Pro\", system-ui, -apple-system, sans-serif"
+  },
+  "editionsAndDiscounts": {
+    "editions": [
+      {
+        "slug": "son-son",
+        "previewAttr": "son-son",
+        "src": "/assets/closed-box-C1aPRR5N.webp",
+        "loaded": true,
+        "visible": "visible",
+        "isConceptThumbnail": false,
+        "title": "Sơn Son Hồng Phúc",
+        "unit": "1.850.000đ",
+        "total": "35.150.000đ"
+      },
+      {
+        "slug": "ngoc-bich",
+        "previewAttr": "ngoc-bich",
+        "src": "/assets/edition-ngoc-bich-DcWmojc_.webp",
+        "loaded": true,
+        "visible": "visible",
+        "isConceptThumbnail": false,
+        "title": "Ngọc Bích An Khang",
+        "unit": "2.250.000đ",
+        "total": "42.750.000đ"
+      },
+      {
+        "slug": "hoang-kim",
+        "previewAttr": "hoang-kim",
+        "src": "/assets/edition-hoang-kim-bsy2Vifl.webp",
+        "loaded": true,
+        "visible": "visible",
+        "isConceptThumbnail": false,
+        "title": "Hoàng Kim Thịnh Vượng",
+        "unit": "2.850.000đ",
+        "total": "54.150.000đ"
+      },
+      {
+        "slug": "tram-huong",
+        "previewAttr": "tram-huong",
+        "src": "/assets/edition-tram-huong-CezCvr0G.webp",
+        "loaded": true,
+        "visible": "visible",
+        "isConceptThumbnail": false,
+        "title": "Trầm Hương Phú Quý",
+        "unit": "3.650.000đ",
+        "total": "69.350.000đ"
+      }
+    ],
+    "discounts": [
+      {
+        "type": "personal",
+        "qty": 2,
+        "discount": "0%",
+        "total": "3.700.000đ"
+      },
+      {
+        "type": "personal",
+        "qty": 5,
+        "discount": "-5%",
+        "total": "8.787.500đ"
+      },
+      {
+        "type": "corporate",
+        "qty": 10,
+        "discount": "-6%",
+        "total": "17.390.000đ"
+      },
+      {
+        "type": "corporate",
+        "qty": 20,
+        "discount": "-10%",
+        "total": "33.300.000đ"
+      },
+      {
+        "type": "corporate",
+        "qty": 50,
+        "discount": "-14%",
+        "total": "79.550.000đ"
+      },
+      {
+        "type": "corporate",
+        "qty": 100,
+        "discount": "-18%",
+        "total": "151.700.000đ"
+      }
+    ]
+  },
+  "caretAndTyping": {
+    "samples": [
+      {
+        "label": "customerName-nfc",
+        "field": "customerName",
+        "valueLen": 20,
+        "newlineCount": 0,
+        "selEnd": 20,
+        "scrollTop": 0,
+        "penVisible": true,
+        "refX": 687.58,
+        "refY": 343.36,
+        "actualNibX": 687.58,
+        "actualNibY": 343.36,
+        "errorPx": 0
+      },
+      {
+        "label": "wish-line1-end",
+        "field": "giftMessage",
+        "valueLen": 28,
+        "newlineCount": 0,
+        "selEnd": 28,
+        "scrollTop": 0,
+        "penVisible": true,
+        "refX": 638.59,
+        "refY": 694.69,
+        "actualNibX": 638.6,
+        "actualNibY": 694.69,
+        "errorPx": 0.01
+      },
+      {
+        "label": "wish-after-explicit-enter-1",
+        "field": "giftMessage",
+        "valueLen": 29,
+        "newlineCount": 1,
+        "selEnd": 29,
+        "scrollTop": 0,
+        "penVisible": true,
+        "refX": 269,
+        "refY": 731.17,
+        "actualNibX": 269,
+        "actualNibY": 731.17,
+        "errorPx": 0
+      },
+      {
+        "label": "wish-line2-end",
+        "field": "giftMessage",
+        "valueLen": 64,
+        "newlineCount": 1,
+        "selEnd": 64,
+        "scrollTop": 0,
+        "penVisible": true,
+        "refX": 648.3,
+        "refY": 731.17,
+        "actualNibX": 648.3,
+        "actualNibY": 731.17,
+        "errorPx": 0
+      },
+      {
+        "label": "wish-line3-end",
+        "field": "giftMessage",
+        "valueLen": 107,
+        "newlineCount": 2,
+        "selEnd": 107,
+        "scrollTop": 3,
+        "penVisible": true,
+        "refX": 695.59,
+        "refY": 764.66,
+        "actualNibX": 695.6,
+        "actualNibY": 764.65,
+        "errorPx": 0.01
+      },
+      {
+        "label": "wish-home-key",
+        "field": "giftMessage",
+        "valueLen": 107,
+        "newlineCount": 2,
+        "selEnd": 65,
+        "scrollTop": 3,
+        "penVisible": true,
+        "refX": 269,
+        "refY": 764.66,
+        "actualNibX": 269,
+        "actualNibY": 764.65,
+        "errorPx": 0.01
+      },
+      {
+        "label": "wish-end-key",
+        "field": "giftMessage",
+        "valueLen": 107,
+        "newlineCount": 2,
+        "selEnd": 107,
+        "scrollTop": 3,
+        "penVisible": true,
+        "refX": 695.59,
+        "refY": 764.66,
+        "actualNibX": 695.6,
+        "actualNibY": 764.65,
+        "errorPx": 0.01
+      },
+      {
+        "label": "wish-after-backspace",
+        "field": "giftMessage",
+        "valueLen": 103,
+        "newlineCount": 2,
+        "selEnd": 103,
+        "scrollTop": 3,
+        "penVisible": true,
+        "refX": 652.97,
+        "refY": 764.66,
+        "actualNibX": 652.97,
+        "actualNibY": 764.65,
+        "errorPx": 0
+      },
+      {
+        "label": "wish-scrolled-line5",
+        "field": "giftMessage",
+        "valueLen": 160,
+        "newlineCount": 4,
+        "selEnd": 160,
+        "scrollTop": 76,
+        "penVisible": true,
+        "refX": 606.78,
+        "refY": 764.63,
+        "actualNibX": 606.78,
+        "actualNibY": 764.62,
+        "errorPx": 0.01
+      }
+    ],
+    "maxNibErrorPx": 0.01,
+    "nfdPreservedUnmodified": true
+  },
+  "imeSynthetic": {
+    "before": true,
+    "during": false,
+    "after": true,
+    "valueUnmodified": true,
+    "method": "Synthetic CompositionEvent (physical OS Unikey/Telex NOT_VERIFIED in headless Chrome)"
+  },
+  "draftValidationStorageAndSeal": {
+    "draftPreservedOnReopen": {
+      "name": "Nguyễn Thị Ánh Dương",
+      "hasExplicitNewlines": true
+    },
+    "validationCheck": {
+      "summaryVisible": true,
+      "focusedName": "phone",
+      "sealedTriggered": false
+    },
+    "storageFailureCheck": {
+      "storageAlertVisible": true,
+      "storageAlertText": "Không thể lưu tóm tắt trên thiết bịKhông thể lưu tóm tắt thư trên trình duyệt này (bộ nhớ cục bộ bị tắt, chế độ ẩn danh hoặc đã đầy). Dữ liệu bạn nhập vẫn được giữ nguyên — hãy thử lại sau khi bật bộ nhớ trình duyệt.",
+      "sealedTriggered": false,
+      "draftStillIntact": true
+    },
+    "successfulSubmitAndCeremony": {
+      "observedPhases": [
+        "folding",
+        "receipt",
+        "receipt"
+      ],
+      "savedOrderCountAfterDoubleClick": 1,
+      "persistedKeys": [
+        "orderCode",
+        "createdAtIso",
+        "editionName",
+        "quantity",
+        "unitPriceVnd",
+        "discountPercent",
+        "totalPriceVnd",
+        "formattedTotal",
+        "customerName",
+        "phone",
+        "orderType"
+      ],
+      "noUnrequestedPiiPersisted": true,
+      "singleGoatSealCount": 1,
+      "closedReferenceRasterCount": 0,
+      "receiptShowsMaskedPhone": true,
+      "receiptHonestDemoCopy": true
+    }
+  },
+  "viewports": {
+    "desktop1280": {
+      "overflowX": false,
+      "dialogOpen": true
+    },
+    "mobile390": {
+      "overflowX": false,
+      "shellOverflowX": false,
+      "singleColumnStacked": true,
+      "penDisplay": "none",
+      "inputFontSizePx": 16
+    },
+    "mobile430": {
+      "overflowX": false,
+      "dialogOpen": true
+    }
+  },
+  "reducedMotion": {
+    "penDisplay": "none",
+    "dialogMotionAttr": "off"
+  }
+}
