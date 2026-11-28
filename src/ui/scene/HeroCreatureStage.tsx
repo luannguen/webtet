@@ -249,7 +249,7 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
 
       const resolveCurrentAnchors = (forceRefresh = false): ResolvedHeroAnchors => {
         const camPos = landscapePass.camera.position;
-        const sig = `${stageW}:${stageH}:${landscapePass.getCameraPreset()}:${camPos.x.toFixed(3)}:${camPos.y.toFixed(3)}`;
+        const sig = `${stageW}:${stageH}:${landscapePass.getCameraPreset()}:${camPos.x.toFixed(3)}:${camPos.y.toFixed(3)}:${camPos.z.toFixed(3)}`;
         if (!forceRefresh && cachedAnchors && sig === lastAnchorSig) {
           return cachedAnchors;
         }

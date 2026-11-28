@@ -252,11 +252,14 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
   useEffect(() => {
     const parallax = parallaxRef.current!;
     return seasonalEngine.subscribeFrame((ctx) => {
+      const allowMousePx =
+        ctx.config.parallax.mouseEnabled && !ctx.isReducedMotion && ctx.config.enabled && ctx.viewport.hasFinePointer;
+      const allowScrollPx = ctx.config.parallax.scrollEnabled && !ctx.isReducedMotion && ctx.config.enabled;
       const offsets = parallax.update(
         ctx.pointer,
         ctx.heroExitProgress,
-        ctx.config.parallax.mouseEnabled,
-        ctx.config.parallax.scrollEnabled,
+        allowMousePx,
+        allowScrollPx,
         ctx.config.parallax.intensity,
         ctx.dtSec || 0.016,
         ctx.config.parallax.dampingK,
@@ -270,22 +273,30 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
         skyRaysRef.current.style.transform = `rotate(${env.skyRayTiltDeg.toFixed(2)}deg)`;
       }
 
+      // Single unified transform owner for Gift Box + Bronze Plinth (zero relative slip between box & drum!)
+      const gOff = offsets.giftBox;
+      const giftTx = gOff.mouseX;
+      const giftTy = gOff.mouseY * 0.65 + gOff.scrollY * 0.35;
       if (giftWrapRef.current) {
-        const o = offsets.giftBox;
-        giftWrapRef.current.style.transform = `translate3d(${(o.mouseX * 0.65).toFixed(2)}px, ${(o.mouseY * 0.55 + o.scrollY * 0.25).toFixed(2)}px, 0)`;
+        giftWrapRef.current.style.transform = `translate3d(${giftTx.toFixed(2)}px, ${giftTy.toFixed(2)}px, 0)`;
       }
 
+      // Foreground clouds sit inside giftWrapRef -> apply strictly differential offset (no double parallax!)
       if (cloudLeftRef.current) {
         const o = offsets.foregroundClouds;
-        const exitSlide = ctx.heroExitProgress * -44;
+        const relX = o.mouseX - giftTx;
+        const relY = o.mouseY * 0.65 - gOff.mouseY * 0.65;
+        const exitSlide = allowScrollPx ? ctx.heroExitProgress * -36 : 0;
         cloudLeftRef.current.style.opacity = layers.clouds ? '0.92' : '0';
-        cloudLeftRef.current.style.transform = `translate3d(${(o.mouseX * 0.7 + exitSlide).toFixed(2)}px, ${(o.mouseY * 0.5 + env.productCloudBobY).toFixed(2)}px, 0)`;
+        cloudLeftRef.current.style.transform = `translate3d(${(relX + exitSlide).toFixed(2)}px, ${(relY + env.productCloudBobY).toFixed(2)}px, 0)`;
       }
       if (cloudRightRef.current) {
         const o = offsets.foregroundClouds;
-        const exitSlide = ctx.heroExitProgress * 44;
+        const relX = o.mouseX - giftTx;
+        const relY = o.mouseY * 0.65 - gOff.mouseY * 0.65;
+        const exitSlide = allowScrollPx ? ctx.heroExitProgress * 36 : 0;
         cloudRightRef.current.style.opacity = layers.clouds ? '0.92' : '0';
-        cloudRightRef.current.style.transform = `translate3d(${(o.mouseX * 0.7 + exitSlide).toFixed(2)}px, ${(o.mouseY * 0.5 - env.productCloudBobY * 0.85).toFixed(2)}px, 0) scaleX(-1)`;
+        cloudRightRef.current.style.transform = `translate3d(${(relX + exitSlide).toFixed(2)}px, ${(relY - env.productCloudBobY * 0.85).toFixed(2)}px, 0) scaleX(-1)`;
       }
 
       const bOff = offsets.foregroundBlossoms;
@@ -389,6 +400,16 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
 
   const handleHeroPointerLeave = useCallback(() => {
     seasonalEngine.setPointer(0, 0, heroRectRef.current, false);
+  }, []);
+
+  useEffect(() => {
+    const onDocLeave = () => seasonalEngine.setPointer(0, 0, heroRectRef.current, false);
+    document.addEventListener('mouseleave', onDocLeave);
+    window.addEventListener('blur', onDocLeave);
+    return () => {
+      document.removeEventListener('mouseleave', onDocLeave);
+      window.removeEventListener('blur', onDocLeave);
+    };
   }, []);
 
   const landscapeMode = isDesktopStage && isLandscapeGpuActive && !isCreatureStaticFallback ? 'webgl-3d' : 'static-fallback';

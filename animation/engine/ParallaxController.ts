@@ -8,28 +8,32 @@ export interface LayerDepthSpec {
 }
 
 /**
- * Cinematic opposing & multi-plane Hero Parallax Depth Specs (LX-V2-05 / MOTION.md §05).
- * Negative maxMousePx on far background & distant mountains creates genuine 3D camera pivot depth
- * while foreground blossoms, lanterns, clouds & particles glide prominently across nearer planes.
- * Hero commercial copy & CTA remain at 0px for rock-solid readability.
+ * Physically coherent multi-depth Hero Parallax Depth Specs (LX-V2-PARALLAX-01 / 2.5.9).
+ *
+ * Sign convention aligned 1:1 with `HeroLandscapePass` 3D PerspectiveCamera:
+ * - Moving pointer RIGHT (`+X`) trucks the 3D camera gently RIGHT (`+0.58`), so near/mid foreground planes
+ *   shift naturally LEFT (`negative maxMousePx`: mid `-7..-10px`, near `-15..-22px`) while far horizon
+ *   barely counters (`+2..+3px`).
+ * - Bounded strictly to contract limits (`far ~2-4px`, `mid ~6-12px`, `near ~14-28px`).
+ * - Hero commercial H1/CTA/4-pillar remain rock-solid at `0px` for legibility.
  */
 export const HERO_PARALLAX_LAYERS: Record<string, LayerDepthSpec> = {
-  background: { id: 'background', maxMousePx: -4, scrollFactor: 0.14, maxScrollPx: 42 },
-  mountainsFar: { id: 'mountainsFar', maxMousePx: -6, scrollFactor: 0.22, maxScrollPx: 66 },
-  mountainsMid: { id: 'mountainsMid', maxMousePx: 5, scrollFactor: 0.32, maxScrollPx: 92 },
-  mountainsFore: { id: 'mountainsFore', maxMousePx: 11, scrollFactor: 0.44, maxScrollPx: 120 },
-  haze: { id: 'haze', maxMousePx: 6, scrollFactor: 0.28, maxScrollPx: 78 },
-  distantClouds: { id: 'distantClouds', maxMousePx: 8, scrollFactor: 0.36, maxScrollPx: 102 },
-  lacBirds: { id: 'lacBirds', maxMousePx: 9, scrollFactor: 0.40, maxScrollPx: 112 },
-  bronzeDrum: { id: 'bronzeDrum', maxMousePx: 12, scrollFactor: 0.46, maxScrollPx: 124 },
-  dragon: { id: 'dragon', maxMousePx: 17, scrollFactor: 0.56, maxScrollPx: 152 },
-  phoenix: { id: 'phoenix', maxMousePx: 17, scrollFactor: 0.56, maxScrollPx: 152 },
-  giftBox: { id: 'giftBox', maxMousePx: 7, scrollFactor: 0.34, maxScrollPx: 72 },
-  swallows: { id: 'swallows', maxMousePx: 20, scrollFactor: 0.72, maxScrollPx: 172 },
-  lanterns: { id: 'lanterns', maxMousePx: 18, scrollFactor: 0.80, maxScrollPx: 160 },
-  foregroundClouds: { id: 'foregroundClouds', maxMousePx: 23, scrollFactor: 0.86, maxScrollPx: 186 },
-  foregroundBlossoms: { id: 'foregroundBlossoms', maxMousePx: 26, scrollFactor: 1.08, maxScrollPx: 210 },
-  foregroundPetals: { id: 'foregroundPetals', maxMousePx: 30, scrollFactor: 1.15, maxScrollPx: 225 },
+  background: { id: 'background', maxMousePx: 2, scrollFactor: 0.14, maxScrollPx: 36 },
+  mountainsFar: { id: 'mountainsFar', maxMousePx: 3, scrollFactor: 0.2, maxScrollPx: 54 },
+  mountainsMid: { id: 'mountainsMid', maxMousePx: -5, scrollFactor: 0.3, maxScrollPx: 78 },
+  mountainsFore: { id: 'mountainsFore', maxMousePx: -9, scrollFactor: 0.42, maxScrollPx: 102 },
+  haze: { id: 'haze', maxMousePx: -4, scrollFactor: 0.26, maxScrollPx: 68 },
+  distantClouds: { id: 'distantClouds', maxMousePx: -6, scrollFactor: 0.34, maxScrollPx: 88 },
+  lacBirds: { id: 'lacBirds', maxMousePx: -7, scrollFactor: 0.38, maxScrollPx: 96 },
+  bronzeDrum: { id: 'bronzeDrum', maxMousePx: -8, scrollFactor: 0.36, maxScrollPx: 76 },
+  dragon: { id: 'dragon', maxMousePx: -11, scrollFactor: 0.46, maxScrollPx: 120 },
+  phoenix: { id: 'phoenix', maxMousePx: -11, scrollFactor: 0.46, maxScrollPx: 120 },
+  giftBox: { id: 'giftBox', maxMousePx: -8, scrollFactor: 0.36, maxScrollPx: 76 },
+  swallows: { id: 'swallows', maxMousePx: -14, scrollFactor: 0.62, maxScrollPx: 140 },
+  lanterns: { id: 'lanterns', maxMousePx: -15, scrollFactor: 0.68, maxScrollPx: 136 },
+  foregroundClouds: { id: 'foregroundClouds', maxMousePx: -18, scrollFactor: 0.76, maxScrollPx: 152 },
+  foregroundBlossoms: { id: 'foregroundBlossoms', maxMousePx: -22, scrollFactor: 0.88, maxScrollPx: 168 },
+  foregroundPetals: { id: 'foregroundPetals', maxMousePx: -24, scrollFactor: 0.96, maxScrollPx: 180 },
 };
 
 export interface ParallaxOffset {

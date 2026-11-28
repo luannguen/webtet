@@ -1,0 +1,423 @@
+{
+  "status": "PARALLAX_CINEMATIC_01_PASS",
+  "errors": [],
+  "naturalPlayback31s": {
+    "sampleCount": 14,
+    "finalSample": {
+      "wallSec": 30,
+      "state": "AMBIENT",
+      "playCount": 0,
+      "skipReason": "late-readiness-cutoff",
+      "cycleTime": 2.08,
+      "phase": "awakening"
+    },
+    "naturalNoReplay": true,
+    "samples": [
+      {
+        "wallSec": 0,
+        "state": "AMBIENT",
+        "playCount": 0,
+        "skipReason": "late-readiness-cutoff",
+        "cycleTime": 0.2,
+        "phase": "awakening"
+      },
+      {
+        "wallSec": 2.63,
+        "state": "AMBIENT",
+        "playCount": 0,
+        "skipReason": "late-readiness-cutoff",
+        "cycleTime": 0.3,
+        "phase": "awakening"
+      },
+      {
+        "wallSec": 6.51,
+        "state": "AMBIENT",
+        "playCount": 0,
+        "skipReason": "late-readiness-cutoff",
+        "cycleTime": 0.35,
+        "phase": "awakening"
+      },
+      {
+        "wallSec": 8.58,
+        "state": "AMBIENT",
+        "playCount": 0,
+        "skipReason": "late-readiness-cutoff",
+        "cycleTime": 0.35,
+        "phase": "awakening"
+      },
+      {
+        "wallSec": 10.78,
+        "state": "AMBIENT",
+        "playCount": 0,
+        "skipReason": "late-readiness-cutoff",
+        "cycleTime": 0.52,
+        "phase": "awakening"
+      },
+      {
+        "wallSec": 12.79,
+        "state": "AMBIENT",
+        "playCount": 0,
+        "skipReason": "late-readiness-cutoff",
+        "cycleTime": 0.68,
+        "phase": "awakening"
+      },
+      {
+        "wallSec": 14.89,
+        "state": "AMBIENT",
+        "playCount": 0,
+        "skipReason": "late-readiness-cutoff",
+        "cycleTime": 0.85,
+        "phase": "awakening"
+      },
+      {
+        "wallSec": 17.26,
+        "state": "AMBIENT",
+        "playCount": 0,
+        "skipReason": "late-readiness-cutoff",
+        "cycleTime": 1.02,
+        "phase": "awakening"
+      },
+      {
+        "wallSec": 19.27,
+        "state": "AMBIENT",
+        "playCount": 0,
+        "skipReason": "late-readiness-cutoff",
+        "cycleTime": 1.18,
+        "phase": "awakening"
+      },
+      {
+        "wallSec": 21.29,
+        "state": "AMBIENT",
+        "playCount": 0,
+        "skipReason": "late-readiness-cutoff",
+        "cycleTime": 1.35,
+        "phase": "awakening"
+      },
+      {
+        "wallSec": 23.55,
+        "state": "AMBIENT",
+        "playCount": 0,
+        "skipReason": "late-readiness-cutoff",
+        "cycleTime": 1.55,
+        "phase": "awakening"
+      },
+      {
+        "wallSec": 25.71,
+        "state": "AMBIENT",
+        "playCount": 0,
+        "skipReason": "late-readiness-cutoff",
+        "cycleTime": 1.72,
+        "phase": "awakening"
+      },
+      {
+        "wallSec": 27.78,
+        "state": "AMBIENT",
+        "playCount": 0,
+        "skipReason": "late-readiness-cutoff",
+        "cycleTime": 1.92,
+        "phase": "awakening"
+      },
+      {
+        "wallSec": 30,
+        "state": "AMBIENT",
+        "playCount": 0,
+        "skipReason": "late-readiness-cutoff",
+        "cycleTime": 2.08,
+        "phase": "awakening"
+      }
+    ]
+  },
+  "parallaxProof": {
+    "signCoherent": true,
+    "monotonicDepth": true,
+    "webglGoatDx": -7.2,
+    "webglRoofDx": -4.1,
+    "hoofSlipMaxPx": 0,
+    "h1Stable": true,
+    "dampedReturned": true,
+    "centerProbe": {
+      "gift": {
+        "x": -0.05,
+        "y": 1.49
+      },
+      "lanternL": {
+        "x": -0.09,
+        "y": 4.31
+      },
+      "blossomTL": {
+        "x": -0.13,
+        "y": 6.33
+      },
+      "h1Left": 142.5,
+      "sunHorizon": {
+        "x": 791.4,
+        "y": 320.6
+      },
+      "pavilionRoof": {
+        "x": 1170.3,
+        "y": 414.4
+      },
+      "goatGround": {
+        "x": 1201.5,
+        "y": 767.9
+      },
+      "goatActual": {
+        "x": 1201.5,
+        "y": 767.9
+      }
+    },
+    "corners": {
+      "top-left": {
+        "gift": {
+          "x": 4.63,
+          "y": 2.18
+        },
+        "lanternL": {
+          "x": 8.67,
+          "y": 6.27
+        },
+        "blossomTL": {
+          "x": 12.72,
+          "y": 9.2
+        },
+        "h1Left": 142.5,
+        "sunHorizon": {
+          "x": 789.7,
+          "y": 320.1
+        },
+        "pavilionRoof": {
+          "x": 1173.9,
+          "y": 415
+        },
+        "goatGround": {
+          "x": 1207.9,
+          "y": 768.3
+        },
+        "goatActual": {
+          "x": 1207.9,
+          "y": 768.3
+        }
+      },
+      "top-right": {
+        "gift": {
+          "x": -3.84,
+          "y": 2.2
+        },
+        "lanternL": {
+          "x": -7.21,
+          "y": 6.36
+        },
+        "blossomTL": {
+          "x": -10.57,
+          "y": 9.33
+        },
+        "h1Left": 142.5,
+        "sunHorizon": {
+          "x": 792.5,
+          "y": 320
+        },
+        "pavilionRoof": {
+          "x": 1167.8,
+          "y": 415.1
+        },
+        "goatGround": {
+          "x": 1196.8,
+          "y": 769.5
+        },
+        "goatActual": {
+          "x": 1196.8,
+          "y": 769.5
+        }
+      },
+      "bottom-right": {
+        "gift": {
+          "x": -5.3,
+          "y": -1.31
+        },
+        "lanternL": {
+          "x": -9.93,
+          "y": -3.76
+        },
+        "blossomTL": {
+          "x": -14.57,
+          "y": -5.52
+        },
+        "h1Left": 142.5,
+        "sunHorizon": {
+          "x": 793.2,
+          "y": 321.8
+        },
+        "pavilionRoof": {
+          "x": 1166.2,
+          "y": 412.6
+        },
+        "goatGround": {
+          "x": 1194.3,
+          "y": 765.5
+        },
+        "goatActual": {
+          "x": 1194.3,
+          "y": 765.5
+        }
+      },
+      "bottom-left": {
+        "gift": {
+          "x": 3.71,
+          "y": -2.2
+        },
+        "lanternL": {
+          "x": 6.96,
+          "y": -6.36
+        },
+        "blossomTL": {
+          "x": 10.21,
+          "y": -9.33
+        },
+        "h1Left": 142.5,
+        "sunHorizon": {
+          "x": 790.2,
+          "y": 322.6
+        },
+        "pavilionRoof": {
+          "x": 1172.8,
+          "y": 411.6
+        },
+        "goatGround": {
+          "x": 1206.6,
+          "y": 762.6
+        },
+        "goatActual": {
+          "x": 1206.6,
+          "y": 762.6
+        }
+      }
+    },
+    "returnedProbe": {
+      "gift": {
+        "x": 0.31,
+        "y": -0.18
+      },
+      "lanternL": {
+        "x": 0.58,
+        "y": -0.53
+      },
+      "blossomTL": {
+        "x": 0.84,
+        "y": -0.77
+      },
+      "h1Left": 142.5,
+      "sunHorizon": {
+        "x": 791.2,
+        "y": 321.5
+      },
+      "pavilionRoof": {
+        "x": 1170.7,
+        "y": 413.1
+      },
+      "goatGround": {
+        "x": 1202.5,
+        "y": 765.6
+      },
+      "goatActual": {
+        "x": 1202.5,
+        "y": 765.6
+      }
+    }
+  },
+  "scrollNarrative": {
+    "scrollReversible": true,
+    "manualLockedBeforeScroll": 100,
+    "manualLockedAfterScroll": 100,
+    "manualOwnershipPreserved": true,
+    "scrollPositions": [
+      {
+        "requestedY": 0,
+        "scrollY": 0,
+        "unboxTop": 3038,
+        "sliderVal": 0,
+        "pctLabel": 0
+      },
+      {
+        "requestedY": 750,
+        "scrollY": 750,
+        "unboxTop": 2288,
+        "sliderVal": 0,
+        "pctLabel": 0
+      },
+      {
+        "requestedY": 2100,
+        "scrollY": 2100,
+        "unboxTop": 938,
+        "sliderVal": 0,
+        "pctLabel": 0
+      },
+      {
+        "requestedY": 3200,
+        "scrollY": 3200,
+        "unboxTop": -162,
+        "sliderVal": 62,
+        "pctLabel": 62
+      },
+      {
+        "requestedY": 4600,
+        "scrollY": 4600,
+        "unboxTop": -1562,
+        "sliderVal": 100,
+        "pctLabel": 100
+      },
+      {
+        "requestedY": 2100,
+        "scrollY": 2100,
+        "unboxTop": 938,
+        "sliderVal": 0,
+        "pctLabel": 0
+      },
+      {
+        "requestedY": 0,
+        "scrollY": 0,
+        "unboxTop": 3038,
+        "sliderVal": 0,
+        "pctLabel": 0
+      }
+    ]
+  },
+  "reducedMotion": {
+    "reducedStaticZero": true,
+    "reducedProbe": {
+      "gift": {
+        "x": 0,
+        "y": 0
+      },
+      "lanternL": {
+        "x": 0,
+        "y": 0
+      },
+      "blossomTL": {
+        "x": 0,
+        "y": 0
+      },
+      "h1Left": 142.5,
+      "sunHorizon": {
+        "x": 791.5,
+        "y": 318
+      },
+      "pavilionRoof": {
+        "x": 1172.2,
+        "y": 411.6
+      },
+      "goatGround": {
+        "x": 1203.9,
+        "y": 766.5
+      },
+      "goatActual": {
+        "x": 1203.9,
+        "y": 766.5
+      }
+    }
+  },
+  "mobile390": {
+    "scrollDownReached": true,
+    "returnedToTop": true,
+    "overflowX": 0
+  }
+}

@@ -187,9 +187,11 @@ export function getCameraPoseForPreset(
   preset: HeroCameraPreset,
   pointerNormX = 0,
   pointerNormY = 0,
+  scrollExitProgress = 0,
 ): { pos: Vec3Tuple; target: Vec3Tuple } {
   const base = HERO_WORLD_ANCHORS.camera.basePos;
   const tgt = HERO_WORLD_ANCHORS.camera.baseTarget;
+  const scrollT = Math.min(1, Math.max(0, scrollExitProgress));
   switch (preset) {
     case 'camera-left':
       // Pure lateral 3D camera truck proves strict monotonic perspective parallax (|nearDx| > |midDx| > |farDx|)
@@ -213,13 +215,13 @@ export function getCameraPoseForPreset(
     default:
       return {
         pos: {
-          x: base.x + pointerNormX * 0.62,
-          y: base.y - pointerNormY * 0.28,
-          z: base.z,
+          x: base.x + pointerNormX * 0.58,
+          y: base.y - pointerNormY * 0.26 + scrollT * 0.52,
+          z: base.z - scrollT * 1.1,
         },
         target: {
-          x: tgt.x + pointerNormX * 0.18,
-          y: tgt.y - pointerNormY * 0.1,
+          x: tgt.x + pointerNormX * 0.22,
+          y: tgt.y - pointerNormY * 0.08 - scrollT * 0.28,
           z: tgt.z,
         },
       };

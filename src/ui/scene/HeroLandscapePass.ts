@@ -203,6 +203,7 @@ export class HeroLandscapePass {
   private cameraPreset: HeroCameraPreset = 'default';
   private smoothedPtrX = 0;
   private smoothedPtrY = 0;
+  private smoothedScrollExit = 0;
   private loadedTextures = 0;
   private failedTextures = 0;
   private totalTrackedTextures = 0;
@@ -958,7 +959,12 @@ export class HeroLandscapePass {
   }
 
   private applyCameraPose(): void {
-    const pose = getCameraPoseForPreset(this.cameraPreset, this.smoothedPtrX, this.smoothedPtrY);
+    const pose = getCameraPoseForPreset(
+      this.cameraPreset,
+      this.smoothedPtrX,
+      this.smoothedPtrY,
+      this.smoothedScrollExit,
+    );
     this.camera.position.set(pose.pos.x, pose.pos.y, pose.pos.z);
     this.camera.lookAt(pose.target.x, pose.target.y, pose.target.z);
     this.camera.updateMatrixWorld(true);
@@ -974,13 +980,23 @@ export class HeroLandscapePass {
       this.cameraPreset === 'default' &&
       !ctx.isReducedMotion &&
       ctx.config.parallax.mouseEnabled &&
+      ctx.viewport.hasFinePointer &&
       ctx.pointer.isInsideHero;
 
     const targetX = allowParallax ? ctx.pointer.normalizedX * ctx.config.parallax.intensity : 0;
     const targetY = allowParallax ? ctx.pointer.normalizedY * ctx.config.parallax.intensity : 0;
-    const alpha = 1 - Math.exp(-dt * 5.2);
+    const allowScrollCam =
+      this.cameraPreset === 'default' &&
+      !ctx.isReducedMotion &&
+      ctx.config.parallax.scrollEnabled;
+    const targetScroll = allowScrollCam ? ctx.heroExitProgress * ctx.config.parallax.intensity : 0;
+    const alpha = ctx.dtSec <= 0 ? 1 : 1 - Math.exp(-dt * Math.max(2.5, ctx.config.parallax.dampingK * 0.78));
     this.smoothedPtrX += (targetX - this.smoothedPtrX) * alpha;
     this.smoothedPtrY += (targetY - this.smoothedPtrY) * alpha;
+    this.smoothedScrollExit += (targetScroll - this.smoothedScrollExit) * alpha;
+    if (Math.abs(this.smoothedPtrX) < 0.0005 && targetX === 0) this.smoothedPtrX = 0;
+    if (Math.abs(this.smoothedPtrY) < 0.0005 && targetY === 0) this.smoothedPtrY = 0;
+    if (Math.abs(this.smoothedScrollExit) < 0.0005 && targetScroll === 0) this.smoothedScrollExit = 0;
 
     this.applyCameraPose();
 
