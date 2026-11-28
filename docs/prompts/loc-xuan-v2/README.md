@@ -114,3 +114,13 @@ Owner confirms DRAGON-02 deployed and working, delegates technical/art decisions
 - RUN LX-V2-PHOENIX-01 VERSION 2.5.0 — ONLY phoenix art candidate; issued after dragon review or explicitly instructed as independent task.
 - STATUS LX-V2 VERSION 2.5.0 — read-only.
 No all-at-once execution. Each task on isolated review branch, commit and push evidence and code scoped to task, stop. ChatGPT reviews then integrates/merges/deploys approved candidates as delegated; Antigravity does not merge main or deploy directly. No self-approval. User can inspect live after each accepted change. No new paid services, no reinstall, no MIT re-audit. Preserve unrelated local work and raw.zip deletion. Future IDs in roadmap are planned, not yet released executable prompts.
+
+
+## 2.5.1 — Approved cinematic landscape and interactive commerce extension
+Owner approved new Hero concept in chat 2026-11-28: sunrise over Vietnamese river valley, layered detailed mountains, village and warm-lit pavilion/bridge, blossoms and lanterns, gift on bronze pedestal; requests Đinh Mùi 2027 goat mascot, sophisticated unboxing and handwritten letter order experience. This extension does NOT replace or interrupt the currently running DRAGON-03 VERSION 2.5.0 or change PHOENIX-01 VERSION 2.5.0. Keep per-task review branches and existing approved art. No ALL.
+- [CINEMATIC-CONCEPT-251.md](CINEMATIC-CONCEPT-251.md): approved concept description and global art constraints; source image supplied separately by owner if needed.
+- RUN LX-V2-LANDSCAPE-01 VERSION 2.5.1 — [LANDSCAPE-01.md](LANDSCAPE-01.md), hybrid real 3D environment proof.
+- RUN LX-V2-ZODIAC-01 VERSION 2.5.1 — [ZODIAC-01.md](ZODIAC-01.md), goat artwork and placement.
+- RUN LX-V2-UNBOX-01 VERSION 2.5.1 — [UNBOX-01.md](UNBOX-01.md), cinematic continuous opening, preserve real 3D interaction.
+- RUN LX-V2-LETTER-01 VERSION 2.5.1 — [LETTER-01.md](LETTER-01.md), functional handwritten order dialog instead of scrolling to form.
+These are ready scoped prompts, NOT authorization to launch all simultaneously. ChatGPT reviews ongoing DRAGON-03 and selects next command. Each uses WORKFLOW-250.md for scoped review, cost, Git and QA. No merge/deploy by Antigravity. Existing 2.5.0 task version remains pinned. New concept image not included in this docs-only commit; use owner-supplied WebP and existing 08-landscape.webp, never flatten the UI screenshot into production.

@@ -96,3 +96,16 @@ Verified Vercel production READY for f505e411a2a30e637db6719c1ddae144124118cf, d
 | PHOENIX-01 | PROMPT_READY; execute separately after review or explicit command |
 | remaining tasks | PLANNED; ASSET-FX-ROADMAP.md |
 Next: RUN LX-V2-DRAGON-03 VERSION 2.5.0. Review branch review/lx-v2-dragon-03. No automatic merge/deploy by Antigravity. ChatGPT reviews evidence and decides integration/release. Preserve dirty local workspace. No full roadmap restart.
+
+
+## Extension 2.5.1 — owner concept approval / new tasks
+Owner approves cinematic Hero concept generated in chat (2026-11-28), requests goat for Đinh Mùi 2027, smoother unboxing and handwritten order with animated pen following typing. Approval is for concept direction, not production rendering or technical tests. DRAGON-03 reportedly running on owner's machine; no execution status inferred from local activity. Keep existing next task unchanged. New concept image supplied separately; not in this commit. Current main before extension 03bf85ec6bb9e75ed1d6a508ffc1aaa49c4e6755. Source review: useOrderFlow.startOrderFor calls scrollIntoView('#dat-qua'); ClosingOrderSection holds current form; orderService validates and saves confirmation to localStorage, not a verified backend order submission. GiftUnboxingStateMachine currently jumps openProgress 0->.65->1 with timers, closes immediately to 0; default art view crossfades full closed/open images. These are candidate causes of coarse opening, to verify and fix in UNBOX-01.
+| Task | State |
+|---|---|
+| DRAGON-03 / 2.5.0 | Existing task unchanged; owner reports running, review pending |
+| PHOENIX-01 / 2.5.0 | PROMPT_READY, unchanged |
+| LANDSCAPE-01 / 2.5.1 | PROMPT_READY, awaiting invocation |
+| ZODIAC-01 / 2.5.1 | PROMPT_READY, awaiting invocation |
+| UNBOX-01 / 2.5.1 | PROMPT_READY, awaiting invocation |
+| LETTER-01 / 2.5.1 | PROMPT_READY, awaiting invocation |
+No production code, image upload, build or deploy by author in this extension. Do not restart DRAGON-03 or reset its evidence.
