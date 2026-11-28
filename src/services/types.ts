@@ -1,6 +1,7 @@
 export const ErrorCodes = {
   VALIDATION_ERROR: 'VALIDATION_ERROR',
   NOT_FOUND: 'NOT_FOUND',
+  STORAGE_ERROR: 'STORAGE_ERROR',
   SERVER_ERROR: 'SERVER_ERROR',
 } as const;
 
@@ -85,6 +86,17 @@ export interface OrderConfirmationDTO {
   customerName: string;
   phone: string;
   orderType: 'personal' | 'corporate';
+}
+
+export interface OrderPricingSummary {
+  editionName: string;
+  unitPriceVnd: number;
+  unitPriceFormatted: string;
+  discountPercent: number;
+  subtotalVnd: number;
+  subtotalFormatted: string;
+  finalTotalVnd: number;
+  finalTotalFormatted: string;
 }
 
 export interface ToastNotice {

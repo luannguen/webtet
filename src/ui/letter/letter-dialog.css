@@ -1,0 +1,727 @@
+@import '@asset/fonts/letter/letter-fonts.css';
+
+/* ==========================================================================
+   LX-V2-LETTER-IMPLEMENT-01 (v2.5.8) — Scoped Order Letter Dialog Styles
+   Strictly lazy-loaded ONLY inside OrderLetterDialog chunk.
+   Zero global font overrides; fixes prototype Georgia accent defect.
+   ========================================================================== */
+
+.lx-letter-dialog {
+  --lx-letter-display: 'Noto Serif Display', 'Be Vietnam Pro', serif;
+  width: min(1140px, calc(100vw - 32px));
+  max-width: 100%;
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #3c2418;
+  overflow: visible;
+  font-family: var(--lx-font-body, 'Be Vietnam Pro', system-ui, sans-serif);
+}
+
+.lx-letter-dialog::backdrop {
+  background: radial-gradient(ellipse at 54% 42%, rgba(78, 12, 16, 0.72), rgba(22, 3, 5, 0.86));
+  backdrop-filter: blur(4px);
+}
+
+.lx-letter-shell {
+  position: relative;
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 20px 16px 24px 68px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(233, 184, 77, 0.55) transparent;
+}
+
+.lx-letter-close {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  border: 1px solid rgba(168, 106, 39, 0.45);
+  background: rgba(248, 231, 200, 0.94);
+  color: #78161a;
+  box-shadow: 0 6px 16px rgba(24, 4, 5, 0.22);
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.lx-letter-close:hover {
+  background: #fff4df;
+  border-color: #8b1c1f;
+  transform: scale(1.04);
+}
+
+.lx-letter-close:focus-visible {
+  outline: 2px solid #8b1c1f;
+  outline-offset: 2px;
+}
+
+/* Desktop Spread: ~64% Paper + ~36% Receipt */
+.lx-letter-spread {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: minmax(0, 1.68fr) minmax(300px, 1fr);
+  align-items: stretch;
+  filter: drop-shadow(0 24px 48px rgba(14, 2, 3, 0.62));
+}
+
+.lx-letter-spread.lx-anim-open {
+  animation: lxPaperReveal 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes lxPaperReveal {
+  from {
+    opacity: 0.25;
+    transform: translate3d(0, 18px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Cream Giấy Dó Paper Surface (subtle fiber tile via ::before so mirror seam never dominates) */
+.lx-letter-paper,
+.lx-letter-receipt {
+  position: relative;
+  background-color: #f8e7c8;
+  isolation: isolate;
+}
+
+.lx-letter-paper::before,
+.lx-letter-receipt::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--lx-paper-tile);
+  background-size: 520px 244px;
+  background-repeat: repeat;
+  opacity: 0.36;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.lx-letter-paper {
+  z-index: 6;
+  padding: 26px 44px 30px;
+  border: 1px solid rgba(184, 134, 72, 0.72);
+  border-radius: 6px 2px 2px 6px;
+  background-image:
+    radial-gradient(ellipse 92% 85% at 50% 44%, rgba(255, 250, 238, 0.52) 0%, rgba(235, 206, 158, 0.28) 100%);
+  box-shadow: inset 0 0 0 6px rgba(248, 231, 200, 0.65), inset 0 0 0 7px rgba(176, 118, 52, 0.35);
+}
+
+.lx-letter-receipt {
+  z-index: 5;
+  padding: 28px 26px 24px;
+  border: 1px solid rgba(184, 134, 72, 0.72);
+  border-left: 1px solid rgba(184, 134, 72, 0.48);
+  border-radius: 0 14px 14px 0;
+  background-image: linear-gradient(180deg, rgba(255, 248, 230, 0.74) 0%, rgba(244, 223, 186, 0.56) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Corner SVG ornaments & floral accents kept cleanly on warm light paper */
+.lx-paper-corner {
+  position: absolute;
+  width: 66px;
+  height: 66px;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  opacity: 0.52;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.lx-paper-corner-tl {
+  top: 10px;
+  left: 10px;
+}
+
+.lx-paper-corner-br {
+  right: 10px;
+  bottom: 10px;
+  transform: rotate(180deg);
+}
+
+.lx-paper-blossom-top {
+  position: absolute;
+  top: -6px;
+  left: -10px;
+  width: 176px;
+  height: auto;
+  transform: rotate(-10deg);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.lx-paper-blossom-bottom {
+  position: absolute;
+  right: 2px;
+  bottom: -10px;
+  width: 128px;
+  height: auto;
+  transform: rotate(-8deg);
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Header: Decorative Calligraphy Title + Accessible Semantic h2 & Brush Fallback */
+.lx-letter-header {
+  position: relative;
+  z-index: 4;
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.lx-letter-title-wrap {
+  margin: 0 auto;
+  max-width: 410px;
+  min-height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lx-letter-title-art {
+  display: block;
+  width: 100%;
+  max-width: 410px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.lx-letter-subtitle {
+  margin: 2px 0 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--lx-letter-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: #702312;
+}
+
+.lx-letter-cloud-accent {
+  width: 34px;
+  height: auto;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.lx-letter-cloud-accent-flip {
+  transform: scaleX(-1);
+}
+
+/* Native Semantic Form Lines Blended into Paper */
+.lx-letter-fields {
+  position: relative;
+  z-index: 4;
+  display: grid;
+  gap: 10px;
+}
+
+.lx-letter-type-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  margin: 0 0 2px;
+  padding: 0;
+}
+
+.lx-letter-type-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  border: 1px solid rgba(168, 106, 39, 0.42);
+  background: rgba(255, 249, 236, 0.6);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #5b2012;
+  cursor: pointer;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.lx-letter-type-pill[data-active='true'] {
+  border-color: #8b1c1f;
+  background: rgba(139, 28, 31, 0.11);
+  color: #781216;
+}
+
+.lx-letter-type-pill input {
+  width: 16px;
+  height: 16px;
+  accent-color: #8b1c1f;
+}
+
+.lx-field-row {
+  display: grid;
+  grid-template-columns: 142px minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 12px;
+  row-gap: 4px;
+}
+
+.lx-field-row--textarea {
+  align-items: start;
+}
+
+.lx-field-row--textarea .lx-field-label {
+  padding-top: 6px;
+}
+
+.lx-field-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #542814;
+  line-height: 1.4;
+}
+
+.lx-field-control-wrap {
+  min-width: 0;
+}
+
+.lx-paper-input,
+.lx-paper-select,
+.lx-paper-textarea {
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+  color: #2f1b10;
+  font-family: var(--lx-font-body, 'Be Vietnam Pro', system-ui, sans-serif);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  border: 0;
+  border-bottom: 1px solid rgba(164, 114, 62, 0.72);
+  border-radius: 0;
+  padding: 5px 6px;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.lx-paper-input::placeholder,
+.lx-paper-textarea::placeholder {
+  color: rgba(112, 74, 44, 0.55);
+}
+
+.lx-paper-input:focus,
+.lx-paper-select:focus,
+.lx-paper-textarea:focus {
+  outline: none;
+  border-bottom-color: #8b1c1f;
+  background: rgba(255, 250, 240, 0.55);
+}
+
+.lx-paper-input[aria-invalid='true'],
+.lx-paper-textarea[aria-invalid='true'] {
+  border-bottom-color: #b41d23;
+  background: rgba(180, 29, 35, 0.06);
+}
+
+.lx-paper-select {
+  min-height: 44px;
+  border: 1px solid rgba(176, 122, 66, 0.65);
+  border-radius: 10px;
+  background: rgba(255, 249, 236, 0.78);
+  padding: 6px 12px;
+}
+
+/* Handwritten local Playwrite Việt Nam strictly on customerName & giftMessage */
+.lx-order-letter .lx-paper-input.lx-letter-hand,
+.lx-order-letter .lx-paper-textarea.lx-letter-hand {
+  font-family: var(--lx-letter-hand-font);
+  font-weight: 300;
+  font-size: 1.2rem;
+  line-height: 1.9;
+  color: #203d66;
+  font-synthesis: none;
+}
+
+.lx-wish-block {
+  margin-top: 4px;
+  display: grid;
+  gap: 4px;
+}
+
+.lx-paper-textarea.lx-wish-ruled {
+  border-bottom: 0;
+  min-height: 112px;
+  padding: 0 6px;
+  resize: vertical;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(1.9em - 1px),
+    rgba(168, 118, 66, 0.58) 1.9em
+  );
+  background-attachment: local;
+}
+
+.lx-field-error {
+  margin: 3px 0 0;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #a3181e;
+}
+
+.lx-wish-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: #744d2e;
+  padding-right: 118px;
+}
+
+/* Calibrated Fountain Pen Overlay (nib tip 11.5, 75.8 of 553x93 => 2.08% 81.51%) */
+.lx-caret-pen {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 18;
+  width: 172px;
+  height: auto;
+  aspect-ratio: 553 / 93;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+  transform-origin: 2.0796% 81.5054%;
+  transform: rotate(-38deg);
+  transition: left 95ms cubic-bezier(0.22, 1, 0.36, 1), top 95ms cubic-bezier(0.22, 1, 0.36, 1), opacity 150ms ease;
+  filter: drop-shadow(3px 7px 6px rgba(45, 18, 12, 0.34));
+  will-change: left, top, opacity;
+}
+
+.lx-caret-pen[data-visible='true'] {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   3D Perspective Envelope Layers (Real Back + Pocket + Flap Hinge y=9 + Seal)
+   ========================================================================== */
+
+.lx-env-backdrop {
+  position: absolute;
+  left: 0;
+  top: 86px;
+  width: 49%;
+  aspect-ratio: 800 / 480;
+  z-index: 2;
+  transform: rotate(-7deg);
+  perspective: 1100px;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  filter: drop-shadow(0 18px 26px rgba(18, 2, 4, 0.56));
+}
+
+.lx-env-layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.lx-env-back {
+  z-index: 1;
+}
+
+.lx-env-pocket {
+  z-index: 3;
+}
+
+.lx-env-flap {
+  z-index: 4;
+  transform-origin: 50% 3%;
+  backface-visibility: visible;
+  transform: rotateX(-162deg);
+}
+
+.lx-env-backdrop.lx-anim-open .lx-env-flap {
+  animation: lxFlapOpen 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes lxFlapOpen {
+  from {
+    transform: rotateX(0deg);
+  }
+  to {
+    transform: rotateX(-162deg);
+  }
+}
+
+.lx-env-backdrop-seal {
+  position: absolute;
+  width: 15%;
+  left: 10%;
+  top: 56%;
+  z-index: 5;
+  filter: drop-shadow(0 4px 8px rgba(24, 3, 4, 0.45));
+}
+
+/* Continuous Post-Save Fold -> Insert -> Close Flap -> Single Goat Wax Seal Stage */
+.lx-ceremony-card {
+  position: relative;
+  z-index: 10;
+  margin: 0 auto;
+  max-width: 720px;
+  padding: 28px 28px 30px;
+  border-radius: 16px;
+  border: 1px solid rgba(184, 134, 72, 0.72);
+  background-color: #f8e7c8;
+  background-image: radial-gradient(ellipse at 50% 28%, rgba(255, 250, 238, 0.65), rgba(235, 206, 158, 0.35));
+  box-shadow: 0 24px 52px rgba(12, 2, 3, 0.68);
+  text-align: center;
+  isolation: isolate;
+}
+
+.lx-ceremony-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--lx-paper-tile);
+  background-size: 520px 244px;
+  opacity: 0.34;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.lx-ceremony-env {
+  position: relative;
+  margin: 14px auto 18px;
+  width: min(390px, 92%);
+  aspect-ratio: 800 / 480;
+  perspective: 1150px;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 16px 26px rgba(28, 4, 6, 0.42));
+}
+
+.lx-ceremony-sheet {
+  position: absolute;
+  left: 9%;
+  top: 8%;
+  width: 82%;
+  height: 76%;
+  z-index: 2;
+  border-radius: 6px;
+  border: 1px solid rgba(176, 122, 66, 0.72);
+  background: linear-gradient(180deg, #fff6e4 0%, #f4ddb6 100%);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 18px rgba(32, 12, 6, 0.22);
+  transform-origin: center bottom;
+  transition: transform 440ms cubic-bezier(0.32, 0, 0.2, 1), opacity 380ms ease;
+}
+
+.lx-ceremony-env[data-phase='folding'] .lx-ceremony-sheet {
+  transform: translate3d(0, -48%, 0) scaleY(1);
+  animation: lxFoldAndSlideIn 580ms cubic-bezier(0.32, 0.04, 0.2, 1) forwards;
+}
+
+.lx-ceremony-env[data-phase='sealing'] .lx-ceremony-sheet,
+.lx-ceremony-env[data-phase='receipt'] .lx-ceremony-sheet {
+  transform: translate3d(0, 18%, 0) scaleY(0.54);
+  opacity: 0.96;
+}
+
+@keyframes lxFoldAndSlideIn {
+  0% {
+    transform: translate3d(0, -50%, 0) rotateX(0deg) scaleY(1);
+    opacity: 1;
+  }
+  45% {
+    transform: translate3d(0, -22%, 0) rotateX(26deg) scaleY(0.74);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 18%, 0) rotateX(0deg) scaleY(0.54);
+    opacity: 0.96;
+  }
+}
+
+.lx-ceremony-env .lx-env-flap {
+  transition: transform 480ms cubic-bezier(0.24, 0.9, 0.32, 1);
+}
+
+.lx-ceremony-env[data-phase='folding'] .lx-env-flap {
+  z-index: 1;
+  transform: rotateX(-166deg);
+}
+
+.lx-ceremony-env[data-phase='sealing'] .lx-env-flap,
+.lx-ceremony-env[data-phase='receipt'] .lx-env-flap {
+  z-index: 4;
+  transform: rotateX(0deg);
+}
+
+.lx-ceremony-seal {
+  position: absolute;
+  left: 50%;
+  top: 57%;
+  width: 23%;
+  height: auto;
+  z-index: 5;
+  transform: translate(-50%, -50%) scale(1.42);
+  opacity: 0;
+  filter: drop-shadow(0 6px 12px rgba(24, 3, 4, 0.5));
+  transition: transform 320ms cubic-bezier(0.18, 1.18, 0.36, 1) 280ms, opacity 240ms ease 260ms;
+}
+
+.lx-ceremony-env[data-phase='sealing'] .lx-ceremony-seal,
+.lx-ceremony-env[data-phase='receipt'] .lx-ceremony-seal {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+}
+
+.lx-receipt-summary-box {
+  margin-top: 14px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 320ms ease, transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lx-receipt-summary-box[data-visible='true'] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Mobile Single-Column Sheet (<= 768px) */
+@media (max-width: 768px) {
+  .lx-letter-dialog {
+    width: 100vw;
+    max-width: 100vw;
+    max-height: 100dvh;
+    margin: 0;
+  }
+
+  .lx-letter-shell {
+    max-height: 100dvh;
+    padding: 10px 10px 24px;
+  }
+
+  .lx-letter-close {
+    right: 16px;
+    top: 16px;
+  }
+
+  .lx-env-backdrop,
+  .lx-caret-pen {
+    display: none !important;
+  }
+
+  .lx-letter-spread {
+    grid-template-columns: 1fr;
+  }
+
+  .lx-letter-paper {
+    padding: 24px 18px 22px;
+    border-radius: 12px 12px 0 0;
+  }
+
+  .lx-letter-receipt {
+    padding: 22px 18px 24px;
+    border-left: 1px solid rgba(184, 134, 72, 0.72);
+    border-top: 0;
+    border-radius: 0 0 12px 12px;
+  }
+
+  .lx-paper-blossom-top {
+    width: 112px;
+    top: -4px;
+    left: -4px;
+  }
+
+  .lx-paper-blossom-bottom {
+    width: 96px;
+  }
+
+  .lx-paper-corner {
+    width: 46px;
+    height: 46px;
+  }
+
+  .lx-field-row {
+    grid-template-columns: 1fr;
+    row-gap: 2px;
+  }
+
+  /* Strict >=16px inputs on mobile prevent Safari/iOS zoom */
+  .lx-paper-input,
+  .lx-paper-select,
+  .lx-paper-textarea {
+    font-size: 16px;
+  }
+
+  .lx-paper-select {
+    padding: 6px 8px;
+  }
+
+  .lx-order-letter .lx-paper-input.lx-letter-hand,
+  .lx-order-letter .lx-paper-textarea.lx-letter-hand {
+    font-size: 18px;
+  }
+
+  .lx-wish-meta {
+    padding-right: 88px;
+  }
+
+  .lx-ceremony-card {
+    padding: 20px 16px 24px;
+  }
+}
+
+/* Reduced Motion / Effects Off: Immediate Static Accessible State */
+@media (prefers-reduced-motion: reduce) {
+  .lx-letter-spread,
+  .lx-env-flap,
+  .lx-ceremony-sheet,
+  .lx-ceremony-seal,
+  .lx-receipt-summary-box,
+  .lx-caret-pen {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .lx-caret-pen {
+    display: none !important;
+  }
+}
+
+.lx-letter-dialog[data-motion='off'] .lx-letter-spread,
+.lx-letter-dialog[data-motion='off'] .lx-env-flap,
+.lx-letter-dialog[data-motion='off'] .lx-ceremony-sheet,
+.lx-letter-dialog[data-motion='off'] .lx-ceremony-seal,
+.lx-letter-dialog[data-motion='off'] .lx-receipt-summary-box,
+.lx-letter-dialog[data-motion='off'] .lx-caret-pen {
+  animation: none !important;
+  transition: none !important;
+}
+
+.lx-letter-dialog[data-motion='off'] .lx-caret-pen {
+  display: none !important;
+}

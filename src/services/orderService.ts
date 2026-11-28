@@ -4,12 +4,14 @@ import {
   ErrorCodes,
   failure,
   success,
+  type EditionSlug,
   type OrderConfirmationDTO,
   type OrderFormDTO,
+  type OrderPricingSummary,
   type Result,
 } from './types';
 
-const ORDERS_STORAGE_KEY = 'loc-xuan-2027-orders';
+export const ORDERS_STORAGE_KEY = 'loc-xuan-2027-orders';
 const VN_PHONE_REGEX = /^(0|\+84)[3|5|7|8|9][0-9]{8}$/;
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -20,6 +22,60 @@ export function computeCorporateDiscount(orderType: 'personal' | 'corporate', qu
   if (quantity >= 20) return 10;
   if (quantity >= 10) return 6;
   return 0;
+}
+
+/**
+ * Single authoritative pricing calculation shared by live UI preview and order submission
+ * so displayed totals and saved confirmation summaries always match exactly.
+ */
+export function computeOrderPricing(
+  editionId: EditionSlug,
+  orderType: 'personal' | 'corporate',
+  quantity: number,
+): OrderPricingSummary {
+  const edRes = catalogService.getEditionById(editionId);
+  const unitPriceVnd = edRes.ok ? edRes.data.priceVnd : 1850000;
+  const safeQty = Number.isFinite(quantity) && quantity > 0 ? Math.floor(quantity) : 1;
+  const discountPercent = computeCorporateDiscount(orderType, safeQty);
+  const subtotalVnd = unitPriceVnd * safeQty;
+  const finalTotalVnd = Math.round(subtotalVnd * (1 - discountPercent / 100));
+
+  return {
+    editionName: edRes.ok ? edRes.data.name : 'Sơn Son Hồng Phúc',
+    unitPriceVnd,
+    unitPriceFormatted: formatVnd(unitPriceVnd),
+    discountPercent,
+    subtotalVnd,
+    subtotalFormatted: formatVnd(subtotalVnd),
+    finalTotalVnd,
+    finalTotalFormatted: formatVnd(finalTotalVnd),
+  };
+}
+
+export function maskPhoneForDisplay(rawPhone: string): string {
+  const clean = rawPhone.replace(/[\s.-]/g, '');
+  if (clean.length < 7) return clean;
+  return `${clean.slice(0, 4)} *** ${clean.slice(-3)}`;
+}
+
+function parseStoredOrderSummaries(raw: string | null): OrderConfirmationDTO[] {
+  if (!raw) return [];
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter(
+      (item): item is OrderConfirmationDTO =>
+        Boolean(
+          item &&
+            typeof item === 'object' &&
+            typeof (item as OrderConfirmationDTO).orderCode === 'string' &&
+            typeof (item as OrderConfirmationDTO).editionName === 'string' &&
+            typeof (item as OrderConfirmationDTO).quantity === 'number',
+        ),
+    );
+  } catch {
+    return [];
+  }
 }
 
 export const orderService = {
@@ -66,7 +122,11 @@ export const orderService = {
   submitOrder(payload: OrderFormDTO): Result<OrderConfirmationDTO> {
     const fieldErrors = this.validate(payload);
     if (Object.keys(fieldErrors).length > 0) {
-      return failure('Vui lòng kiểm tra lại các thông tin đặt quà.', ErrorCodes.VALIDATION_ERROR, fieldErrors);
+      return failure(
+        'Vui lòng kiểm tra lại các thông tin còn thiếu hoặc chưa đúng định dạng.',
+        ErrorCodes.VALIDATION_ERROR,
+        fieldErrors,
+      );
     }
 
     const editionRes = catalogService.getEditionById(payload.editionId);
@@ -74,35 +134,44 @@ export const orderService = {
       return failure(editionRes.error, editionRes.code);
     }
 
-    const edition = editionRes.data;
-    const discountPercent = computeCorporateDiscount(payload.orderType, payload.quantity);
-    const gross = edition.priceVnd * payload.quantity;
-    const totalPriceVnd = Math.round(gross * (1 - discountPercent / 100));
-
+    const pricing = computeOrderPricing(payload.editionId, payload.orderType, payload.quantity);
     const randomSuffix = String(Math.floor(1000 + Math.random() * 9000));
     const orderCode = `LX27-${payload.orderType === 'corporate' ? 'DN' : 'CN'}-${randomSuffix}`;
 
+    // Persist confirmation summary only (never expand PII with full address/email/company/giftMessage)
     const confirmation: OrderConfirmationDTO = {
       orderCode,
       createdAtIso: new Date().toISOString(),
-      editionName: edition.name,
+      editionName: pricing.editionName,
       quantity: payload.quantity,
-      unitPriceVnd: edition.priceVnd,
-      discountPercent,
-      totalPriceVnd,
-      formattedTotal: formatVnd(totalPriceVnd),
+      unitPriceVnd: pricing.unitPriceVnd,
+      discountPercent: pricing.discountPercent,
+      totalPriceVnd: pricing.finalTotalVnd,
+      formattedTotal: pricing.finalTotalFormatted,
       customerName: payload.customerName.trim(),
       phone: payload.phone.replace(/[\s.-]/g, ''),
       orderType: payload.orderType,
     };
 
     try {
-      const existingRaw = window.localStorage.getItem(ORDERS_STORAGE_KEY);
-      const existing: OrderConfirmationDTO[] = existingRaw ? JSON.parse(existingRaw) : [];
-      existing.unshift(confirmation);
-      window.localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(existing.slice(0, 12)));
+      const storage = window.localStorage;
+      const existing = parseStoredOrderSummaries(storage.getItem(ORDERS_STORAGE_KEY));
+      const next = [confirmation, ...existing].slice(0, 12);
+      const serialized = JSON.stringify(next);
+      storage.setItem(ORDERS_STORAGE_KEY, serialized);
+      // Verify actual persistence (guards mocked/disabled storage that silently drops writes)
+      const readBack = storage.getItem(ORDERS_STORAGE_KEY);
+      if (!readBack || !readBack.includes(orderCode)) {
+        return failure(
+          'Trình duyệt không cho phép lưu tóm tắt thư vào bộ nhớ cục bộ. Nội dung bạn vừa viết vẫn được giữ nguyên để thử lại.',
+          ErrorCodes.STORAGE_ERROR,
+        );
+      }
     } catch {
-      // Non-fatal if storage unavailable
+      return failure(
+        'Không thể lưu tóm tắt thư trên trình duyệt này (bộ nhớ cục bộ bị tắt, chế độ ẩn danh hoặc đã đầy). Dữ liệu bạn nhập vẫn được giữ nguyên — hãy thử lại sau khi bật bộ nhớ trình duyệt.',
+        ErrorCodes.STORAGE_ERROR,
+      );
     }
 
     return success(confirmation);
@@ -110,8 +179,7 @@ export const orderService = {
 
   listRecentOrders(): Result<OrderConfirmationDTO[]> {
     try {
-      const raw = window.localStorage.getItem(ORDERS_STORAGE_KEY);
-      const parsed: OrderConfirmationDTO[] = raw ? JSON.parse(raw) : [];
+      const parsed = parseStoredOrderSummaries(window.localStorage.getItem(ORDERS_STORAGE_KEY));
       return success(parsed);
     } catch {
       return success([]);

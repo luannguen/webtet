@@ -126,7 +126,11 @@ export const HeritageNavbar: React.FC<HeritageNavbarProps> = ({
 
           <button
             type="button"
-            onClick={onOrderClick}
+            onClick={() => {
+              setMobileOpen(false);
+              onOrderClick();
+            }}
+            data-nav-order-cta="true"
             className="lx-cta-primary mat-imperial-gold inline-flex min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.08em] text-[#350507] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFE4A0] sm:gap-2 sm:px-5 sm:text-xs sm:tracking-[0.1em]"
           >
             <HeritageIcon.ShoppingBag size={15} className="shrink-0" />

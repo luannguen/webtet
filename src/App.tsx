@@ -1,4 +1,5 @@
-import React, { lazy, Suspense } from 'react';
+import React, { lazy, Suspense, useMemo } from 'react';
+import { computeOrderPricing } from '@/services/orderService';
 import { useSeasonalEngine } from '@/hooks/useSeasonalEngine';
 import { useGiftCatalog } from '@/hooks/useGiftCatalog';
 import { useUnboxingExperience } from '@/hooks/useUnboxingExperience';
@@ -14,6 +15,11 @@ import { RegionalSpecialtiesSection } from '@/ui/sections/RegionalSpecialtiesSec
 import { TraditionsSection } from '@/ui/sections/TraditionsSection';
 import { ClosingOrderSection } from '@/ui/sections/ClosingOrderSection';
 
+// Strictly Lazy-Loaded Interactive Order Letter Dialog (0 letter fonts/assets loaded in Hero!)
+const OrderLetterDialog = lazy(() =>
+  import('@/ui/letter/OrderLetterDialog').then((m) => ({ default: m.OrderLetterDialog })),
+);
+
 // Strictly Dev-Only Visual Scene Editor (tree-shaken out of production vite build!)
 const VisualSceneEditor = import.meta.env.DEV
   ? lazy(() => import('@/ui/dev/VisualSceneEditor').then((m) => ({ default: m.VisualSceneEditor })))
@@ -27,6 +33,10 @@ export const App: React.FC = () => {
     config.unboxing.hoverDwellMs,
   );
   const orderFlow = useOrderFlow();
+  const closingPricing = useMemo(
+    () => computeOrderPricing(catalog.activeEdition.id, orderFlow.form.orderType, orderFlow.form.quantity),
+    [catalog.activeEdition.id, orderFlow.form.orderType, orderFlow.form.quantity],
+  );
 
   useScrollReveal(isMotionActive);
 
@@ -101,20 +111,42 @@ export const App: React.FC = () => {
         {/* Chapter 06: Tết Việt · Phong Tục Và Đoàn Viên */}
         <TraditionsSection />
 
-        {/* Chapter 07: Trao Lộc · Đặt Quà & Quà Doanh Nghiệp */}
+        {/* Chapter 07: Trao Lộc · Mời Mở Thư Đặt Quà (#dat-qua, không còn form cũ) */}
         <ClosingOrderSection
           editions={catalog.editions}
-          form={orderFlow.form}
-          fieldErrors={orderFlow.fieldErrors}
-          isSubmitting={orderFlow.isSubmitting}
-          confirmation={orderFlow.confirmation}
+          activeEditionId={catalog.activeEdition.id}
+          quantity={orderFlow.form.quantity}
           recentOrders={orderFlow.recentOrders}
-          pricingSummary={orderFlow.pricingSummary}
-          onUpdateField={orderFlow.updateField}
-          onSubmit={orderFlow.submit}
-          onResetConfirmation={orderFlow.resetConfirmation}
+          pricingSummary={closingPricing}
+          onSelectEdition={(id) => {
+            catalog.selectEdition(id);
+            orderFlow.updateField('editionId', id);
+          }}
+          onOpenPersonalLetter={(id) => orderFlow.startOrderFor(id, 'personal')}
+          onOpenCorporateLetter={(id) => orderFlow.startOrderFor(id, 'corporate')}
         />
       </main>
+
+      {/* Single Lazy-Loaded Order Letter Dialog mounted only when opened (0 Hero font/asset preload!) */}
+      {orderFlow.isDialogOpen && (
+        <Suspense fallback={null}>
+          <OrderLetterDialog
+            isOpen={orderFlow.isDialogOpen}
+            isMotionActive={isMotionActive}
+            editions={catalog.editions}
+            form={orderFlow.form}
+            fieldErrors={orderFlow.fieldErrors}
+            storageError={orderFlow.storageError}
+            isSubmitting={orderFlow.isSubmitting}
+            confirmation={orderFlow.confirmation}
+            pricingSummary={orderFlow.pricingSummary}
+            onUpdateField={orderFlow.updateField}
+            onSubmit={orderFlow.submit}
+            onResetConfirmation={orderFlow.resetConfirmation}
+            onClose={orderFlow.closeDialog}
+          />
+        </Suspense>
+      )}
 
       <ToastHost toasts={orderFlow.toasts} onDismiss={orderFlow.dismissToast} />
 

@@ -1,8 +1,14 @@
-import { useCallback, useMemo, useState } from 'react';
-import { computeCorporateDiscount, orderService } from '@/services/orderService';
-import { catalogService } from '@/services/catalogService';
-import { formatVnd } from '@/services/catalogData';
-import type { EditionSlug, OrderConfirmationDTO, OrderFormDTO, ToastNotice } from '@/services/types';
+import { useCallback, useMemo, useRef, useState } from 'react';
+import { computeOrderPricing, orderService } from '@/services/orderService';
+import {
+  ErrorCodes,
+  failure,
+  type EditionSlug,
+  type OrderConfirmationDTO,
+  type OrderFormDTO,
+  type Result,
+  type ToastNotice,
+} from '@/services/types';
 
 const INITIAL_FORM: OrderFormDTO = {
   orderType: 'personal',
@@ -18,8 +24,10 @@ const INITIAL_FORM: OrderFormDTO = {
 };
 
 export function useOrderFlow() {
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [form, setForm] = useState<OrderFormDTO>(INITIAL_FORM);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const [storageError, setStorageError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [confirmation, setConfirmation] = useState<OrderConfirmationDTO | null>(null);
   const [recentOrders, setRecentOrders] = useState<OrderConfirmationDTO[]>(() => {
@@ -27,6 +35,10 @@ export function useOrderFlow() {
     return res.ok ? res.data : [];
   });
   const [toasts, setToasts] = useState<ToastNotice[]>([]);
+
+  // Synchronous in-flight guard (React state alone cannot stop same-tick double clicks)
+  const submittingRef = useRef(false);
+  const openerElRef = useRef<HTMLElement | null>(null);
 
   const pushToast = useCallback((message: string, tone: ToastNotice['tone'] = 'info') => {
     const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
@@ -41,82 +53,146 @@ export function useOrderFlow() {
   }, []);
 
   const updateField = useCallback(<K extends keyof OrderFormDTO>(key: K, value: OrderFormDTO[K]) => {
-    setForm((prev) => ({ ...prev, [key]: value }));
+    setStorageError(null);
+    setForm((prev) => {
+      if (key === 'orderType') {
+        const nextType = value as 'personal' | 'corporate';
+        const nextQty =
+          nextType === 'corporate'
+            ? prev.quantity < 5
+              ? 20
+              : Math.min(2000, prev.quantity)
+            : prev.quantity > 50
+              ? 2
+              : Math.max(1, prev.quantity);
+        return { ...prev, orderType: nextType, quantity: nextQty };
+      }
+      return { ...prev, [key]: value };
+    });
     setFieldErrors((prev) => {
-      if (!prev[key]) return prev;
+      if (!prev[key] && !(key === 'orderType' && (prev.companyName || prev.quantity))) return prev;
       const next = { ...prev };
       delete next[key];
+      if (key === 'orderType') {
+        delete next.companyName;
+        delete next.quantity;
+      }
       return next;
     });
   }, []);
 
+  /**
+   * Opens the single OrderLetterDialog at the user's current scroll position (NO scrollIntoView to #dat-qua!).
+   * Preserves in-memory draft fields while applying the explicitly selected edition and orderType.
+   */
   const startOrderFor = useCallback(
     (editionId: EditionSlug, orderType: 'personal' | 'corporate' = 'personal') => {
+      if (typeof document !== 'undefined' && document.activeElement instanceof HTMLElement) {
+        openerElRef.current = document.activeElement;
+      }
       setConfirmation(null);
+      setStorageError(null);
+      setFieldErrors({});
       setForm((prev) => ({
         ...prev,
         editionId,
         orderType,
-        quantity: orderType === 'corporate' ? Math.max(20, prev.quantity) : Math.min(10, Math.max(1, prev.quantity)),
+        quantity:
+          orderType === 'corporate'
+            ? prev.quantity < 5
+              ? 20
+              : Math.min(2000, prev.quantity)
+            : prev.quantity > 50
+              ? 2
+              : Math.max(1, prev.quantity),
       }));
-      const target = document.getElementById('dat-qua');
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-      pushToast(
-        orderType === 'corporate'
-          ? 'Đã chuyển sang biểu mẫu ưu đãi Quà Doanh Nghiệp.'
-          : 'Đã chọn hộp quà vào phiếu đặt Lộc Xuân 2027.',
-        'info',
-      );
+      setIsDialogOpen(true);
     },
-    [pushToast],
+    [],
   );
 
-  const pricingSummary = useMemo(() => {
-    const edRes = catalogService.getEditionById(form.editionId);
-    const unitPrice = edRes.ok ? edRes.data.priceVnd : 1850000;
-    const discountPercent = computeCorporateDiscount(form.orderType, form.quantity);
-    const subtotal = unitPrice * Math.max(1, form.quantity);
-    const finalTotal = Math.round(subtotal * (1 - discountPercent / 100));
-    return {
-      editionName: edRes.ok ? edRes.data.name : 'Sơn Son Hồng Phúc',
-      unitPriceFormatted: formatVnd(unitPrice),
-      discountPercent,
-      subtotalFormatted: formatVnd(subtotal),
-      finalTotalFormatted: formatVnd(finalTotal),
-    };
-  }, [form.editionId, form.orderType, form.quantity]);
+  const closeDialog = useCallback(() => {
+    setIsDialogOpen(false);
+    // Restore focus cleanly to the triggering CTA without scrolling the page
+    const opener = openerElRef.current;
+    if (opener && opener.isConnected) {
+      window.requestAnimationFrame(() => {
+        try {
+          opener.focus({ preventScroll: true });
+        } catch {
+          opener.focus();
+        }
+      });
+    }
+  }, []);
+
+  const pricingSummary = useMemo(
+    () => computeOrderPricing(form.editionId, form.orderType, form.quantity),
+    [form.editionId, form.orderType, form.quantity],
+  );
 
   const submit = useCallback(
-    (e?: React.FormEvent) => {
+    (e?: React.FormEvent): Result<OrderConfirmationDTO> => {
       e?.preventDefault();
-      setIsSubmitting(true);
-      const res = orderService.submitOrder(form);
-      setIsSubmitting(false);
-
-      if (!res.ok) {
-        setFieldErrors(res.fieldErrors ?? {});
-        pushToast(res.error, 'error');
-        return;
+      if (submittingRef.current) {
+        return failure('Đang xử lý lưu thư, vui lòng đợi trong giây lát.', ErrorCodes.VALIDATION_ERROR);
       }
 
-      setFieldErrors({});
-      setConfirmation(res.data);
-      const listRes = orderService.listRecentOrders();
-      if (listRes.ok) setRecentOrders(listRes.data);
-      pushToast(`Đặt quà thành công · Mã đơn ${res.data.orderCode}`, 'success');
+      submittingRef.current = true;
+      setIsSubmitting(true);
+      setStorageError(null);
+
+      let succeeded = false;
+      try {
+        const res = orderService.submitOrder(form);
+        if (!res.ok) {
+          if (res.code === ErrorCodes.STORAGE_ERROR) {
+            setFieldErrors({});
+            setStorageError(res.error);
+          } else {
+            setFieldErrors(res.fieldErrors ?? {});
+          }
+          pushToast(res.error, 'error');
+          return res;
+        }
+
+        succeeded = true;
+        setFieldErrors({});
+        setStorageError(null);
+        setConfirmation(res.data);
+        const listRes = orderService.listRecentOrders();
+        if (listRes.ok) setRecentOrders(listRes.data);
+        pushToast(
+          `Đã lưu tóm tắt trên thiết bị (bản demo) · Mã ${res.data.orderCode} · Chưa gửi đến Lộc Xuân.`,
+          'success',
+        );
+        return res;
+      } finally {
+        setIsSubmitting(false);
+        // Hold short synchronous cooldown ONLY after a verified save so same-tick double-clicks never write twice;
+        // release immediately on validation or storage errors so the user can fix & retry without lockout.
+        if (succeeded) {
+          window.setTimeout(() => {
+            submittingRef.current = false;
+          }, 400);
+        } else {
+          submittingRef.current = false;
+        }
+      }
     },
     [form, pushToast],
   );
 
   const resetConfirmation = useCallback(() => {
     setConfirmation(null);
+    setStorageError(null);
   }, []);
 
   return {
+    isDialogOpen,
     form,
     fieldErrors,
+    storageError,
     isSubmitting,
     confirmation,
     recentOrders,
@@ -124,6 +200,7 @@ export function useOrderFlow() {
     toasts,
     updateField,
     startOrderFor,
+    closeDialog,
     submit,
     resetConfirmation,
     pushToast,
