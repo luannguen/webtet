@@ -124,3 +124,6 @@ DRAGON-03 production deployment dpl_5WKXWPwJsrxa7H9GyvtYoqr4shjY READY at previo
 
 ## Latest owner concept replacement
 `Lộc Xuân Đinh Mùi 2027.png` is the owner-reported local replacement for the old no-goat Hero concept. Next Antigravity handoff must include mandatory sync to main as 16-zodiac-hero-concept.png under the latest instruction in [CONCEPT-SYNC-01.md](CONCEPT-SYNC-01.md). Use 16 as primary Hero reference; 14 is historical only and not required if absent; 15 letter remains independent. Local bytes not yet verified or committed by prompt author. No runtime change.
+
+## Next handoff — CONCEPT-SYNC result received
+Verified review commit cd79620054bd8d8b059d2b8f3acf078feb07e6d8 and four docs-only changes on GitHub. Main at c9ccf6fb236bfdfbc9930d640e24267cf20b4ecc does not yet include these images. Antigravity reports MANIFEST_ALL_15_VERIFIED_OK; new local goat PNG 16 not verified yet. HANDOFF-01 READY: reconcile review changes into main, import required 16, then PHOENIX-01/02 sequentially after safe gates. No source change, image sync or deployment performed by prompt author in this update.
