@@ -1,0 +1,73 @@
+{
+  "status": "STAGE_F_PROD_PASS",
+  "errors": [],
+  "failedRequests": [],
+  "prodGuards": {
+    "hasHeroDebug": false,
+    "hasEngineDebug": false,
+    "closingOldFormCount": 0,
+    "closingOldInputCount": 0,
+    "heroVisible": true
+  },
+  "ctaRoutes": [
+    {
+      "label": "navbar-desktop",
+      "clicked": true,
+      "opened": true,
+      "closed": true,
+      "scrollDelta": 0
+    },
+    {
+      "label": "hero-personal",
+      "clicked": true,
+      "opened": true,
+      "closed": true,
+      "scrollDelta": 0
+    },
+    {
+      "label": "hero-corporate",
+      "clicked": true,
+      "opened": true,
+      "closed": true,
+      "scrollDelta": 0
+    },
+    {
+      "label": "collection-gallery",
+      "clicked": true,
+      "opened": true,
+      "closed": true,
+      "scrollDelta": 0
+    },
+    {
+      "label": "chapter04-unboxing",
+      "clicked": true,
+      "opened": true,
+      "closed": true,
+      "scrollDelta": 0
+    },
+    {
+      "label": "chapter07-closing",
+      "clicked": true,
+      "opened": true,
+      "closed": true,
+      "scrollDelta": 0
+    },
+    {
+      "label": "navbar-mobile-390",
+      "clicked": true,
+      "opened": true,
+      "closed": true,
+      "scrollDelta": 0
+    }
+  ],
+  "letterRegression": {
+    "opened": true,
+    "hasHeadingH2": true,
+    "hasCatalogImg": true,
+    "quotaErrorShown": true,
+    "noFalseSealOnQuota": true,
+    "truthfulDemoCopy": true,
+    "receiptShown": true
+  },
+  "mobileOverflowX": 0
+}

@@ -1,0 +1,86 @@
+{
+  "status": "STAGE_F_QA_PASS",
+  "errors": [],
+  "failedRequests": [],
+  "hygiene": {
+    "leakedLetterAssets": [],
+    "obsoleteCreatureGlbs": [],
+    "totalTransferBytes": 5016687,
+    "initialSoftwareDefault": true,
+    "initialQuality": "static"
+  },
+  "webglCanvasCount": 1,
+  "tiers": {
+    "high": {
+      "tier": "high",
+      "actualQuality": "high",
+      "landscapeMode": "webgl-3d",
+      "drawingBuffer": "1425x900",
+      "bufPixels": 1282500,
+      "drawCalls": 27,
+      "triangles": 6554,
+      "textures": 21,
+      "durationMs": 20325,
+      "sampleCount": 32,
+      "meanMs": 635.15,
+      "p50Ms": 533,
+      "p95Ms": 633,
+      "maxMs": 4914.2
+    },
+    "balanced": {
+      "tier": "balanced",
+      "actualQuality": "balanced",
+      "landscapeMode": "webgl-3d",
+      "drawingBuffer": "1168x738",
+      "bufPixels": 861984,
+      "drawCalls": 25,
+      "triangles": 6550,
+      "textures": 21,
+      "durationMs": 20463,
+      "sampleCount": 45,
+      "meanMs": 454.73,
+      "p50Ms": 449.8,
+      "p95Ms": 483.2,
+      "maxMs": 516.5
+    },
+    "low": {
+      "tier": "low",
+      "actualQuality": "low",
+      "landscapeMode": "webgl-3d",
+      "drawingBuffer": "926x585",
+      "bufPixels": 541710,
+      "drawCalls": 23,
+      "triangles": 6546,
+      "textures": 21,
+      "durationMs": 20369,
+      "sampleCount": 52,
+      "meanMs": 391.71,
+      "p50Ms": 399.8,
+      "p95Ms": 433,
+      "maxMs": 449.9
+    },
+    "static": {
+      "tier": "static",
+      "actualQuality": "static",
+      "landscapeMode": "static-fallback",
+      "drawingBuffer": "0x0",
+      "bufPixels": 0,
+      "drawCalls": 0,
+      "triangles": 0,
+      "textures": 0,
+      "durationMs": 20064,
+      "sampleCount": 793,
+      "meanMs": 25.3,
+      "p50Ms": 16.7,
+      "p95Ms": 16.7,
+      "maxMs": 1899.1
+    }
+  },
+  "contextLossCheck": {
+    "landscapeMode": "static-fallback",
+    "staticVisible": true,
+    "allCreatureFallbacksPresent": true
+  },
+  "effectsToggleOffMode": "static-fallback",
+  "capturedMotionFrames": 12
+}
