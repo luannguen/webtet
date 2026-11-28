@@ -251,6 +251,11 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
           renderComposite();
           return isWireframe;
         },
+        setWaterMaskDebug: (enabled: boolean) => {
+          landscapePass.setWaterMaskDebug(Boolean(enabled));
+          renderComposite();
+          return Boolean(enabled);
+        },
         setAnchorDebug: (enabled: boolean) => {
           onToggleAnchorDebugRef.current?.(Boolean(enabled));
           return emitResolvedAnchors();

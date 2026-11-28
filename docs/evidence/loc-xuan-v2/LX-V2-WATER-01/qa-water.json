@@ -1,0 +1,114 @@
+{
+  "stage": "LX-V2-WATER-01",
+  "consoleErrors": [],
+  "pageExceptions": [],
+  "failedRequests": [],
+  "metrics": {
+    "landscapeMode": "webgl-3d",
+    "webglCanvases": 1,
+    "renderStats": {
+      "drawCalls": 16,
+      "triangles": 5764,
+      "geometries": 16,
+      "textures": 15,
+      "cameraPreset": "default",
+      "wireframe": false,
+      "landscapeReady": true,
+      "dragonReady": true,
+      "phoenixReady": true
+    },
+    "anchors": {
+      "sunHorizon": {
+        "normX": 0.5553,
+        "normY": 0.357,
+        "cssX": 791.3,
+        "cssY": 321.3,
+        "world": {
+          "x": 4.8,
+          "y": 6.2,
+          "z": -56
+        }
+      },
+      "groundLaunch": {
+        "normX": 0.1859,
+        "normY": 0.8016,
+        "cssX": 265,
+        "cssY": 721.4,
+        "world": {
+          "x": -8.8,
+          "y": -4.25,
+          "z": -11.4
+        }
+      },
+      "pavilionRoof": {
+        "normX": 0.8213,
+        "normY": 0.4592,
+        "cssX": 1170.4,
+        "cssY": 413.3,
+        "world": {
+          "x": 12.05,
+          "y": 1.95,
+          "z": -18.8
+        }
+      },
+      "stoneBridge": {
+        "normX": 0.7195,
+        "normY": 0.5884,
+        "cssX": 1025.3,
+        "cssY": 529.6,
+        "world": {
+          "x": 8.15,
+          "y": -0.92,
+          "z": -17.8
+        }
+      },
+      "dragonSkyNeutral": {
+        "normX": 0.435,
+        "normY": 0.195,
+        "cssX": 619.9,
+        "cssY": 175.5
+      },
+      "phoenixSkyNeutral": {
+        "normX": 0.815,
+        "normY": 0.215,
+        "cssX": 1161.4,
+        "cssY": 193.5
+      },
+      "goatGround": {
+        "normX": 0.7955,
+        "normY": 0.7932,
+        "cssX": 1133.6,
+        "cssY": 713.8,
+        "world": {
+          "x": 8.85,
+          "y": -4.05,
+          "z": -11
+        }
+      },
+      "goatNeckPivot": {
+        "normX": 0.758,
+        "normY": 0.6224,
+        "cssX": 1080.1,
+        "cssY": 560.2
+      },
+      "goatEye": {
+        "normX": 0.7532,
+        "normY": 0.6025,
+        "cssX": 1073.3,
+        "cssY": 542.3
+      },
+      "bronzePlinth": {
+        "normX": 0.63,
+        "normY": 0.74,
+        "cssX": 897.8,
+        "cssY": 666
+      },
+      "giftBox": {
+        "normX": 0.63,
+        "normY": 0.575,
+        "cssX": 897.8,
+        "cssY": 517.5
+      }
+    }
+  }
+}

@@ -7,6 +7,7 @@ import {
   type HeroCameraPreset,
   type Vec3Tuple,
 } from '@animation/index';
+import { RIVER_WATER_FRAG, RIVER_WATER_VERT } from './shaders/riverWaterShader';
 
 const DAWN_SKY_VERT = /* glsl */ `
 varying vec2 vUv;
@@ -106,6 +107,7 @@ export class HeroLandscapePass {
   private readonly skyMat: THREE.ShaderMaterial;
   private readonly boatGroup = new THREE.Group();
   private readonly riverMesh: THREE.Mesh;
+  private readonly riverMat: THREE.ShaderMaterial;
   private readonly projVec = new THREE.Vector3();
 
   private stageW: number;
@@ -196,8 +198,10 @@ export class HeroLandscapePass {
       renderOrder: 2,
     });
 
-    // 4. Recessed Winding 3D River Valley Channel Plane (z = -28..-9.5, y = -2.55 — reused directly by Stage B WATER-01!)
-    this.riverMesh = this.buildRiverChannelMesh(loader, maxAniso);
+    // 4. Recessed Winding 3D River Valley Channel Plane with LX-V2-WATER-01 Custom GLSL Water Shader
+    const riverBuilt = this.buildRiverChannelMesh(loader, maxAniso);
+    this.riverMesh = riverBuilt.mesh;
+    this.riverMat = riverBuilt.mat;
 
     // 5. Sunlit Vietnamese Village & Terraced Fields on Sloped 3D Bank Geometry (z = -24.2)
     this.addSculptedReliefMesh(loader, maxAniso, LANDSCAPE_ASSETS.villageTerracesBank, {
@@ -482,12 +486,12 @@ export class HeroLandscapePass {
   /**
    * Real 3D recessed winding river valley channel mesh (z = -28..-9.5, y = -2.65)
    * bounded cleanly between banks and flowing directly beneath the 3D Stone Arch Bridge.
-   * Reused & upgraded in-place by Stage B (`WATER-01`).
+   * Driven by LX-V2-WATER-01 custom GLSL water shader (UV flow, dual-octave ripples, dawn reflection, shoreline mask).
    */
   private buildRiverChannelMesh(
     loader: THREE.TextureLoader,
     maxAniso: number,
-  ): THREE.Mesh {
+  ): { mesh: THREE.Mesh; mat: THREE.ShaderMaterial } {
     const riverGeo = this.trackGeo(new THREE.PlaneGeometry(25, 22, 34, 24));
     riverGeo.rotateX(-Math.PI / 2);
     const rPos = riverGeo.attributes.position as THREE.BufferAttribute;
@@ -502,30 +506,15 @@ export class HeroLandscapePass {
 
     const riverMat = this.trackMat(
       new THREE.ShaderMaterial({
-        vertexShader: UNLIT_ALPHA_VERT,
-        fragmentShader: /* glsl */ `
-          uniform sampler2D uMap;
-          uniform float uOpacity;
-          varying vec2 vUv;
-          varying float vCamDist;
-          void main() {
-            float edgeX = smoothstep(0.02, 0.17, vUv.x) * smoothstep(0.98, 0.80, vUv.x);
-            float edgeY = smoothstep(0.0, 0.14, vUv.y) * smoothstep(1.0, 0.86, vUv.y);
-            float mask = edgeX * edgeY;
-            if (mask < 0.01) discard;
-            vec4 texel = texture2D(uMap, vec2(vUv.x, 1.0 - vUv.y));
-            float sunBand = exp(-pow((vUv.x - 0.56) / 0.19, 2.0));
-            vec3 baseWater = mix(vec3(0.14, 0.34, 0.38), vec3(0.94, 0.72, 0.38), sunBand * 0.72);
-            vec3 col = mix(baseWater, texel.rgb / max(texel.a, 0.08), clamp(texel.a * 0.88, 0.0, 0.88));
-            float farFade = smoothstep(32.0, 48.0, vCamDist);
-            col = mix(col, vec3(0.95, 0.79, 0.54), farFade * 0.44);
-            float a = mask * uOpacity;
-            gl_FragColor = vec4(col * a, a);
-          }
-        `,
+        vertexShader: RIVER_WATER_VERT,
+        fragmentShader: RIVER_WATER_FRAG,
         uniforms: {
           uMap: { value: null },
+          uTime: { value: 0 },
+          uMotion: { value: 1.0 },
+          uQuality: { value: 2.0 },
           uOpacity: { value: 0.96 },
+          uDebugMask: { value: 0.0 },
         },
         transparent: true,
         depthWrite: true,
@@ -544,7 +533,7 @@ export class HeroLandscapePass {
       riverMat.uniforms.uMap.value = tex;
     });
 
-    return riverMesh;
+    return { mesh: riverMesh, mat: riverMat };
   }
 
   public isReady(): boolean {
@@ -575,6 +564,10 @@ export class HeroLandscapePass {
         mat.wireframe = enabled;
       }
     }
+  }
+
+  public setWaterMaskDebug(enabled: boolean): void {
+    this.riverMat.uniforms.uDebugMask.value = enabled ? 1.0 : 0.0;
   }
 
   public getRiverMesh(): THREE.Mesh {
@@ -625,6 +618,10 @@ export class HeroLandscapePass {
 
     const t = ctx.isReducedMotion ? 0 : ctx.elapsedSec;
     this.skyMat.uniforms.uTime.value = t;
+    this.riverMat.uniforms.uTime.value = t;
+    this.riverMat.uniforms.uMotion.value = ctx.isReducedMotion ? 0.0 : 1.0;
+    this.riverMat.uniforms.uQuality.value =
+      ctx.config.quality === 'high' ? 2.0 : ctx.config.quality === 'balanced' ? 1.0 : 0.0;
 
     if (!ctx.isReducedMotion) {
       this.boatGroup.position.y = -2.02 + Math.sin(t * 1.15) * 0.045;
