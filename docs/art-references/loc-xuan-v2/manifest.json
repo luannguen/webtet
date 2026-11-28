@@ -79,6 +79,18 @@
       "width": 908,
       "height": 191,
       "sha256": "66746456bf010722843c54e7a140a24195d01e1cd70a14f7e8dec3da6aa8732c"
+    },
+    {
+      "path": "14-cinematic-landscape-concept.webp",
+      "width": 1774,
+      "height": 887,
+      "sha256": "972f2af3a2c63f8bb0e314198d4faf497c51fd995d9a090d793f49c8f53f1d88"
+    },
+    {
+      "path": "15-handwritten-order-concept.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "3f11aa9757823dfd355b575bd5c15036de76b1e2f2fd0a822cfda2ac14dbfb81"
     }
   ]
 }
