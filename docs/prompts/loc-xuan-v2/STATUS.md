@@ -112,3 +112,6 @@ No production code, image upload, build or deploy by author in this extension. D
 
 ## LETTER-01 typography preparation
 Added two exact upstream OFL fonts and scoped lazy-load CSS in asset/fonts/letter/, plus design guidance. Title brush baseline Kolker Brush; handwritten input Playwrite Việt Nam. No production import, runtime changes, font render test or deploy by author. LETTER-01 remains PROMPT_READY; DRAGON-03 unchanged. 
+
+## 2.5.2 preparation (owner concept files local)
+Owner reports both concept images downloaded into original web tet/docs/art-references/loc-xuan-v2/. Remote listing at cc57b39a confirms only original 13 images and README/manifest; exact local filenames/content/hash not verified by author. CONCEPT-SYNC-01 PROMPT_READY; must execute on next handoff after DRAGON-03 result, then review merge. New scoped prompts in NEXT-CHECKPOINTS-252.md PROMPT_READY subject to dependency review. No change to DRAGON-03 current command or execution evidence, no new runtime code, build or deployment. See NEXT-HANDOFF-252.md. 
