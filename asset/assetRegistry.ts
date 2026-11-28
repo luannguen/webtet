@@ -161,9 +161,10 @@ const preloadedUrls = new Set<string>();
  */
 export function preloadDecorativeAssets(): void {
   const run = () => {
+    const isDesktop = typeof window === 'undefined' || window.innerWidth >= 1024;
     const urls = [
       ASSET_REGISTRY.swallows.atlas,
-      ASSET_REGISTRY.dragon.poster,
+      isDesktop ? ASSET_REGISTRY.dragon.poster : ASSET_REGISTRY.dragon.mobile,
       ASSET_REGISTRY.phoenix.poster,
       ASSET_REGISTRY.product.openedEditions['son-son'],
     ];

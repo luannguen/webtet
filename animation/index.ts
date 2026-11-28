@@ -9,6 +9,18 @@ export { SeasonalExperienceEngine, seasonalEngine } from './engine/SeasonalExper
 
 export { DragonKinematics } from './creatures/DragonKinematics';
 export type { DragonFramePose, DragonSegmentPose } from './creatures/DragonKinematics';
+export {
+  DragonMeshDeformer,
+  dragonRootPose,
+  dragonWarpOffset,
+  evaluateDragonMotionFrame,
+  clampDragonRootOffset,
+  DRAGON_RIG_META,
+  DRAGON_RIG_ANCHORS,
+  DRAGON_MESH_PACKED_VERTS,
+  DRAGON_MESH_INDICES,
+} from './creatures/DragonMeshRig';
+export type { DragonMotionFrame } from './creatures/DragonMeshRig';
 
 export { PhoenixChoreography } from './creatures/PhoenixChoreography';
 export type { PhoenixFramePose, TailPlumePose } from './creatures/PhoenixChoreography';
