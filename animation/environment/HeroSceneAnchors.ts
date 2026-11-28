@@ -107,21 +107,21 @@ export const GOAT_LEFT_CALIBRATION = {
     hindNear: { x: 0.8864, y: 0.9660 },
   },
   /** Desktop secondary mascot width as fraction of Hero stage width (Concept 16 lower-right scale). */
-  stageWidthFrac: 0.145,
+  stageWidthFrac: 0.162,
 } as const;
 
 export const HERO_NORMALIZED_DEFAULTS = {
   // Neutral sky compositions aligned to Concept 16 & existing Dragon/Phoenix WebGL overlays
-  dragonSkyNeutral: { x: 0.435, y: 0.195 },
-  phoenixSkyNeutral: { x: 0.815, y: 0.215 },
+  dragonSkyNeutral: { x: 0.425, y: 0.185 },
+  phoenixSkyNeutral: { x: 0.805, y: 0.185 },
   // Bronze plinth & gift seat reuse BRONZE_PLINTH_ANCHOR directly!
   bronzePlinth: {
-    x: BRONZE_PLINTH_ANCHOR.stageNormalizedCenter.x - 0.04, // ~0.63 center-right matching Concept 16 valley balance
-    y: BRONZE_PLINTH_ANCHOR.stageNormalizedCenter.y + 0.02, // ~0.74
+    x: BRONZE_PLINTH_ANCHOR.stageNormalizedCenter.x - 0.05, // ~0.62 center-right matching Concept 16 valley balance
+    y: BRONZE_PLINTH_ANCHOR.stageNormalizedCenter.y + 0.04, // ~0.76 low wide drum seated into foreground clouds
   },
   giftBox: {
-    x: BRONZE_PLINTH_ANCHOR.stageNormalizedCenter.x - 0.04,
-    y: BRONZE_PLINTH_ANCHOR.stageNormalizedCenter.y - 0.145, // ~0.575 seated flush atop bronze tympanum
+    x: BRONZE_PLINTH_ANCHOR.stageNormalizedCenter.x - 0.05,
+    y: BRONZE_PLINTH_ANCHOR.stageNormalizedCenter.y - 0.115, // ~0.605 seated flush atop low bronze tympanum
   },
 } as const;
 
@@ -287,7 +287,7 @@ export function resolveHeroSceneAnchors(
   const pavilionRoofWidthPx = Math.max(48, Math.abs(roofR.normX - roofL.normX) * w);
 
   // Derive Goat neck & eye pivots directly from grounded lower-right goat rect!
-  const goatW = Math.min(220, Math.max(118, w * GOAT_LEFT_CALIBRATION.stageWidthFrac));
+  const goatW = Math.min(248, Math.max(128, w * GOAT_LEFT_CALIBRATION.stageWidthFrac));
   const goatH = goatW * (GOAT_LEFT_CALIBRATION.nativeHeight / GOAT_LEFT_CALIBRATION.nativeWidth);
   const goatLeftPx = goatGround.cssX - goatW * GOAT_LEFT_CALIBRATION.stanceCenterNormX;
   const goatTopPx = goatGround.cssY - goatH * GOAT_LEFT_CALIBRATION.groundLineNormY;

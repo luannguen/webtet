@@ -98,14 +98,34 @@ export const BronzeDrumArtifact: React.FC<BronzeDrumArtifactProps> = React.memo(
           className="pointer-events-none absolute -inset-x-6 -top-8 bottom-0 transition-opacity duration-500"
         />
 
-        {/* Stationary Antique Bronze Drum Pedestal (ZERO rotation; gift box rests stably on top face) */}
+        {/* Stationary Wide Low Antique Bronze Drum Pedestal (Concept 16 proportions — ZERO squashing of Đông Sơn relief!) */}
         <div className="relative w-full drop-shadow-[0_18px_32px_rgba(14,2,3,0.72)]">
-          <img
-            src={plinthUrl}
-            alt=""
-            className="pointer-events-none block h-auto w-full select-none object-contain"
-            draggable={false}
-            decoding="async"
+          {/* Lower soft mask trims tall bottom skirt seamlessly into auspicious clouds while preserving crisp top relief */}
+          <div
+            className="relative w-full overflow-hidden"
+            style={{
+              WebkitMaskImage:
+                'linear-gradient(180deg, black 0%, black 66%, rgba(0, 0, 0, 0.82) 78%, transparent 94%)',
+              maskImage:
+                'linear-gradient(180deg, black 0%, black 66%, rgba(0, 0, 0, 0.82) 78%, transparent 94%)',
+            }}
+          >
+            <img
+              src={plinthUrl}
+              alt=""
+              className="pointer-events-none block h-auto w-full select-none object-contain brightness-[1.14] contrast-[1.06] saturate-[1.15]"
+              draggable={false}
+              decoding="async"
+            />
+          </div>
+
+          {/* Warm Dawn Sunlight Gold Rim Kiss along the sculpted top tympanum rim */}
+          <div
+            className="pointer-events-none absolute left-[10%] right-[10%] top-[6%] h-[16%] rounded-full mix-blend-screen"
+            style={{
+              background:
+                'radial-gradient(ellipse at center, rgba(255, 232, 162, 0.56) 0%, rgba(233, 184, 77, 0.18) 54%, transparent 80%)',
+            }}
           />
 
           {/* Soft contact shadow cast directly onto top drum face under the seated Gift Box */}

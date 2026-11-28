@@ -32,6 +32,7 @@ uniform sampler2D uMap;
 uniform float uSweepIntensity;
 uniform float uSweepPos;
 uniform float uOpacity;
+uniform float uSunRimIntensity;
 varying vec2 vUv;
 varying float vSpineU;
 varying float vBodyMask;
@@ -40,8 +41,14 @@ void main() {
   vec4 texel = texture2D(uMap, vUv);
   if (texel.a < 0.004 || uOpacity < 0.004) discard;
   vec3 rgb = texel.rgb;
+  vec3 straight = rgb / max(texel.a, 0.004);
+  if (uSunRimIntensity > 0.001) {
+    // Subtle localized dawn sunrise warm kiss along Dragon's sun-facing right-lower belly/jaw (no double tone-mapping!)
+    float sunFace = smoothstep(0.35, 0.94, vUv.x) * smoothstep(0.88, 0.16, vUv.y);
+    float goldMask = smoothstep(0.18, 0.72, straight.r);
+    rgb = min(vec3(texel.a), rgb + vec3(0.095, 0.062, 0.018) * sunFace * goldMask * uSunRimIntensity * texel.a);
+  }
   if (uSweepIntensity > 0.001 && vBodyMask > 0.01) {
-    vec3 straight = rgb / max(texel.a, 0.004);
     float band = exp(-pow((vSpineU - uSweepPos) / 0.115, 2.0));
     float goldCrest = smoothstep(0.24, 0.72, straight.r) * smoothstep(0.14, 0.56, straight.g);
     vec3 shimmer = vec3(0.38, 0.27, 0.09) * band * goldCrest * vBodyMask * uSweepIntensity * texel.a;
@@ -125,6 +132,7 @@ export class DragonWebGLOverlay {
         uSweepIntensity: { value: 0 },
         uSweepPos: { value: -0.25 },
         uOpacity: { value: 1.0 },
+        uSunRimIntensity: { value: 1.0 },
       },
       transparent: true,
       depthTest: false,
@@ -196,7 +204,7 @@ export class DragonWebGLOverlay {
   }
 
   /**
-   * Computes exact pixel box matching live DRAGON-02 DOM slot (left: 36%, top: 8%, w: min(34vw, 560px)),
+   * Computes exact pixel box matching Concept 16 Dragon composition (left: 33.5%, top: 6.8%, w: min(35.5vw, 575px)),
    * applies clamped rigid root offset, and writes deformed vertices in-place.
    */
   private writeLayoutPositions(
@@ -208,10 +216,10 @@ export class DragonWebGLOverlay {
   ): void {
     const aspect = DRAGON_RIG_META.aspectHeight / DRAGON_RIG_META.aspectWidth;
     const viewportW = typeof window !== 'undefined' ? window.innerWidth : this.stageW;
-    const baseW = Math.min(viewportW * 0.34, 560);
+    const baseW = Math.min(viewportW * 0.355, 575);
     const baseH = baseW * aspect;
-    const baseLeft = this.stageW * 0.36;
-    const baseTop = this.stageH * 0.08;
+    const baseLeft = this.stageW * 0.335;
+    const baseTop = this.stageH * 0.068;
 
     const scaledW = baseW * scale;
     const scaledH = baseH * scale;
@@ -219,7 +227,7 @@ export class DragonWebGLOverlay {
     const centeredTop = baseTop - (scaledH - baseH) * 0.5;
 
     // During ambient mode protect left headline/CTA safe zone; during one-shot ENTRANCE-01 allow lower-left corridor launch!
-    const ambientMinLeft = this.stageW < 1160 ? this.stageW * 0.355 : this.stageW * 0.335;
+    const ambientMinLeft = this.stageW < 1160 ? this.stageW * 0.345 : this.stageW * 0.315;
     const safeMinLeft = entranceBlend > 0.001 ? ambientMinLeft * (1 - entranceBlend) + 12 * entranceBlend : ambientMinLeft;
     const safeMinTop = 58;
     const clamped = clampDragonRootOffset(
@@ -289,6 +297,7 @@ export class DragonWebGLOverlay {
     this.material.uniforms.uSweepIntensity.value = frame.lightSweepIntensity;
     this.material.uniforms.uSweepPos.value = frame.lightSweepPos;
     this.material.uniforms.uOpacity.value = frame.opacity;
+    this.material.uniforms.uSunRimIntensity.value = ctx.config.lighting.enabled ? 1.0 : 0.0;
     return frame;
   }
 

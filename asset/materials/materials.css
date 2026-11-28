@@ -126,20 +126,25 @@
   );
 }
 
-/* Concept 16 Gold Calligraphic Hero Title (semantic live text with metallic dawn sheen) */
+/* Concept 16 Gold Calligraphic Hero Title (bold gold-leaf live semantic text matching Concept 16 hierarchy) */
 .lx-hero-calligraphy {
   font-family: var(--lx-font-brush);
   font-weight: 400;
   font-synthesis: none;
   background: linear-gradient(
     180deg,
-    #fff7d6 0%,
-    #ffe18b 34%,
-    #f0b94b 72%,
-    #c88424 100%
+    #fffbe4 0%,
+    #ffe694 28%,
+    #f5be4a 64%,
+    #cf8320 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 3px 0 rgba(78, 22, 8, 0.72)) drop-shadow(0 8px 24px rgba(255, 198, 92, 0.34));
+  -webkit-text-stroke: 1.5px rgba(255, 224, 134, 0.56);
+  paint-order: stroke fill;
+  filter:
+    drop-shadow(0 2px 0 rgba(92, 30, 8, 0.92))
+    drop-shadow(0 5px 0 rgba(48, 8, 6, 0.78))
+    drop-shadow(0 12px 26px rgba(255, 198, 88, 0.34));
 }

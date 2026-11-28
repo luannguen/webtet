@@ -32,6 +32,7 @@ uniform sampler2D uMap;
 uniform float uSweepIntensity;
 uniform float uSweepPos;
 uniform float uOpacity;
+uniform float uSunRimIntensity;
 varying vec2 vUv;
 varying float vSweepU;
 varying float vShimmerMask;
@@ -40,8 +41,14 @@ void main() {
   vec4 texel = texture2D(uMap, vUv);
   if (texel.a < 0.004 || uOpacity < 0.004) discard;
   vec3 rgb = texel.rgb;
+  vec3 straight = rgb / max(texel.a, 0.004);
+  if (uSunRimIntensity > 0.001) {
+    // Subtle localized dawn sunrise warm rim along Phoenix's sun-facing left breast & underwing (no double tone-mapping!)
+    float sunFace = smoothstep(0.68, 0.08, vUv.x) * smoothstep(0.92, 0.18, vUv.y);
+    float warmMask = smoothstep(0.22, 0.75, straight.r);
+    rgb = min(vec3(texel.a), rgb + vec3(0.095, 0.058, 0.016) * sunFace * warmMask * uSunRimIntensity * texel.a);
+  }
   if (uSweepIntensity > 0.001 && vShimmerMask > 0.01) {
-    vec3 straight = rgb / max(texel.a, 0.004);
     float band = exp(-pow((vSweepU - uSweepPos) / 0.13, 2.0));
     float warmFeather = smoothstep(0.28, 0.80, straight.r) * smoothstep(0.14, 0.62, straight.g);
     vec3 sheen = vec3(0.40, 0.26, 0.08) * band * warmFeather * vShimmerMask * uSweepIntensity * texel.a;
@@ -125,6 +132,7 @@ export class PhoenixWebGLOverlay {
         uSweepIntensity: { value: 0 },
         uSweepPos: { value: -0.25 },
         uOpacity: { value: 1.0 },
+        uSunRimIntensity: { value: 1.0 },
       },
       transparent: true,
       depthTest: false,
@@ -193,7 +201,7 @@ export class PhoenixWebGLOverlay {
   }
 
   /**
-   * Matches exact PHOENIX-01 DOM slot (right: 1.8%, top: 12.5%, w: min(28.5vw, 425px))
+   * Matches Concept 16 Phoenix upper-right framing (right: 1.5%, top: 7.5%, w: min(30.5vw, 455px))
    * with safe-margin clamping so articulated wingtips & tail plumes never clip right edge or navbar.
    */
   private writeLayoutPositions(
@@ -205,18 +213,18 @@ export class PhoenixWebGLOverlay {
   ): void {
     const aspect = PHOENIX_RIG_META.aspectHeight / PHOENIX_RIG_META.aspectWidth;
     const viewportW = typeof window !== 'undefined' ? window.innerWidth : this.stageW;
-    const baseW = Math.min(viewportW * 0.285, 425);
+    const baseW = Math.min(viewportW * 0.305, 455);
     const baseH = baseW * aspect;
-    const baseLeft = this.stageW * (1 - 0.018) - baseW;
-    const baseTop = this.stageH * 0.125;
+    const baseLeft = this.stageW * (1 - 0.015) - baseW;
+    const baseTop = this.stageH * 0.075;
 
     const scaledW = baseW * scale;
     const scaledH = baseH * scale;
     const centeredLeft = baseLeft - (scaledW - baseW) * 0.5;
     const centeredTop = baseTop - (scaledH - baseH) * 0.5;
 
-    // Keep full wing/tail silhouette inside stage & safely below navbar (>= 66px)
-    const minLeftPx = entranceBlend > 0.001 ? this.stageW * 0.48 : this.stageW * 0.56;
+    // Keep full wing/tail silhouette inside stage & safely below navbar (>= 62px)
+    const minLeftPx = entranceBlend > 0.001 ? this.stageW * 0.48 : this.stageW * 0.55;
     const clamped = clampPhoenixRootOffset(
       rootX,
       rootY,
@@ -225,7 +233,7 @@ export class PhoenixWebGLOverlay {
       scaledW,
       scaledH,
       minLeftPx,
-      68,
+      62,
       this.stageW - 14,
       this.stageH - 16,
     );
@@ -285,6 +293,7 @@ export class PhoenixWebGLOverlay {
     this.material.uniforms.uSweepIntensity.value = frame.lightSweepIntensity;
     this.material.uniforms.uSweepPos.value = frame.lightSweepPos;
     this.material.uniforms.uOpacity.value = frame.opacity;
+    this.material.uniforms.uSunRimIntensity.value = ctx.config.lighting.enabled ? 1.0 : 0.0;
     return frame;
   }
 

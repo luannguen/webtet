@@ -53,6 +53,7 @@ void main() {
 const GOAT_FRAGMENT_SHADER = /* glsl */ `
 uniform sampler2D uMap;
 uniform float uBlink;
+uniform float uSunRim;
 uniform vec2 uEyeNorm;
 varying vec2 vUv;
 varying vec2 vArtNorm;
@@ -64,8 +65,10 @@ void main() {
   vec3 straight = rgb / max(texel.a, 0.006);
 
   // Restrained upper-left dawn sunlight kiss matching Concept 16 valley horizon sun (zero washout)
-  float sunRim = smoothstep(0.45, 0.02, vArtNorm.x) * smoothstep(0.62, 0.06, vArtNorm.y);
-  straight += vec3(0.055, 0.036, 0.014) * sunRim;
+  if (uSunRim > 0.001) {
+    float sunRim = smoothstep(0.48, 0.02, vArtNorm.x) * smoothstep(0.68, 0.04, vArtNorm.y);
+    straight += vec3(0.072, 0.046, 0.016) * sunRim * uSunRim;
+  }
 
   // Natural brief eyelid blink localized strictly to the calibrated eye ellipse (0.1995, 0.1064)
   if (uBlink > 0.01) {
@@ -154,7 +157,7 @@ export class GoatWebGLOverlay {
       vertexShader: GOAT_SHADOW_VERT,
       fragmentShader: GOAT_SHADOW_FRAG,
       uniforms: {
-        uOpacity: { value: 0.72 },
+        uOpacity: { value: 0.78 },
       },
       transparent: true,
       depthTest: false,
@@ -195,6 +198,7 @@ export class GoatWebGLOverlay {
       uniforms: {
         uMap: { value: null },
         uBlink: { value: 0 },
+        uSunRim: { value: 1.0 },
         uEyeNorm: {
           value: new THREE.Vector2(
             GOAT_LEFT_CALIBRATION.eyePivot.x,
@@ -280,7 +284,7 @@ export class GoatWebGLOverlay {
     snapSmoothing = false,
   ): GoatMotionFrame {
     const gGround = anchors.points.goatGround;
-    const goatW = Math.min(224, Math.max(126, this.stageW * GOAT_LEFT_CALIBRATION.stageWidthFrac));
+    const goatW = Math.min(248, Math.max(128, this.stageW * GOAT_LEFT_CALIBRATION.stageWidthFrac));
     const goatH = goatW * (GOAT_LEFT_CALIBRATION.nativeHeight / GOAT_LEFT_CALIBRATION.nativeWidth);
 
     // Clamp cleanly inside right edge so tail/hind leg never clips while keeping hooves anchored on rock plinth
@@ -344,6 +348,7 @@ export class GoatWebGLOverlay {
     this.shadowMesh.scale.set(shadowW, shadowH, 1);
 
     this.material.uniforms.uBlink.value = frame.blinkAmount;
+    this.material.uniforms.uSunRim.value = ctx.config.lighting.enabled ? 1.0 : 0.0;
     return frame;
   }
 

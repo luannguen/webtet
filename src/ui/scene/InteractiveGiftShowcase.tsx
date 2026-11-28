@@ -126,11 +126,11 @@ export const InteractiveGiftShowcase: React.FC<InteractiveGiftShowcaseProps> = (
         }
       }}
     >
-      {/* Gift Box + Grounded Bronze Drum Pedestal Stage (Concept 16 balanced scale, locked pedestal) */}
-      <div className={`relative w-full ${pedestal ? 'max-w-[238px] sm:max-w-[254px] lg:max-w-[256px]' : 'max-w-[430px]'}`}>
+      {/* Gift Box + Low Wide Grounded Bronze Drum Pedestal Stage (Concept 16 balanced scale, locked pedestal) */}
+      <div className={`relative w-full ${pedestal ? 'max-w-[248px] sm:max-w-[266px] lg:max-w-[274px]' : 'max-w-[430px]'}`}>
         <div className="relative w-full">
           {pedestal && (
-            <div className="pointer-events-auto absolute left-1/2 top-[70%] z-[12] w-[132%] -translate-x-1/2">
+            <div className="pointer-events-auto absolute left-1/2 top-[67%] z-[12] w-[148%] -translate-x-1/2">
               {pedestal}
             </div>
           )}
@@ -231,7 +231,7 @@ export const InteractiveGiftShowcase: React.FC<InteractiveGiftShowcaseProps> = (
             </div>
           </div>
         </div>
-        {pedestal && <div className="pointer-events-none w-full pt-[77%]" aria-hidden="true" />}
+        {pedestal && <div className="pointer-events-none w-full pt-[56%]" aria-hidden="true" />}
       </div>
 
       {/* Action Controls cleanly BELOW Bronze Drum Pedestal (Touch Target >= 44px, zero relief overlap) */}

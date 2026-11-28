@@ -65,10 +65,10 @@ function cubicBezierDeriv(p0: number, p1: number, p2: number, p3: number, t: num
  */
 export function getDragonNeutralSlot(stageW: number, stageH: number, viewportW = stageW) {
   const aspect = DRAGON_RIG_META.aspectHeight / DRAGON_RIG_META.aspectWidth;
-  const width = Math.min(viewportW * 0.34, 560);
+  const width = Math.min(viewportW * 0.355, 575);
   const height = width * aspect;
-  const left = stageW * 0.36;
-  const top = stageH * 0.08;
+  const left = stageW * 0.335;
+  const top = stageH * 0.068;
   return {
     left,
     top,
@@ -84,10 +84,10 @@ export function getDragonNeutralSlot(stageW: number, stageH: number, viewportW =
  */
 export function getPhoenixNeutralSlot(stageW: number, stageH: number, viewportW = stageW) {
   const aspect = PHOENIX_RIG_META.aspectHeight / PHOENIX_RIG_META.aspectWidth;
-  const width = Math.min(viewportW * 0.285, 425);
+  const width = Math.min(viewportW * 0.305, 455);
   const height = width * aspect;
-  const left = stageW * (1 - 0.018) - width;
-  const top = stageH * 0.125;
+  const left = stageW * (1 - 0.015) - width;
+  const top = stageH * 0.075;
   return {
     left,
     top,
@@ -352,6 +352,7 @@ export class EntranceChoreographyController {
     }
     this.state = 'INTRO';
     this.introActiveSec = clamped;
+    this.sustainedSlowIntroFrames = 0;
     this.skipReason = null;
     const pose = evaluateEntrancePose(this.introActiveSec, anchors, viewportW);
     this.lastTargets = pose.targets;

@@ -258,7 +258,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
       const { layers, lighting } = ctx.config;
 
       if (skyRaysRef.current) {
-        const op = lighting.enabled ? Math.min(0.22, env.skyRayOpacity * lighting.skyRaysIntensity * 1.15) : 0;
+        const op = lighting.enabled ? Math.min(0.12, env.skyRayOpacity * lighting.skyRaysIntensity * 0.72) : 0;
         skyRaysRef.current.style.opacity = op.toFixed(3);
         skyRaysRef.current.style.transform = `rotate(${env.skyRayTiltDeg.toFixed(2)}deg)`;
       }
@@ -378,7 +378,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
     if (!resolvedAnchors) return undefined;
     const sw = resolvedAnchors.stageWidth;
     const sh = resolvedAnchors.stageHeight;
-    const gw = Math.min(224, Math.max(126, sw * GOAT_LEFT_CALIBRATION.stageWidthFrac));
+    const gw = Math.min(248, Math.max(128, sw * GOAT_LEFT_CALIBRATION.stageWidthFrac));
     const gh = gw * (GOAT_LEFT_CALIBRATION.nativeHeight / GOAT_LEFT_CALIBRATION.nativeWidth);
     const left = Math.min(sw - gw - 16, Math.max(sw * 0.68, resolvedAnchors.points.goatGround.cssX - gw * GOAT_LEFT_CALIBRATION.stanceCenterNormX));
     const top = Math.min(sh - gh - 6, resolvedAnchors.points.goatGround.cssY - gh * GOAT_LEFT_CALIBRATION.groundLineNormY);
@@ -441,8 +441,8 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
         className="pointer-events-none absolute inset-0 z-[3] hidden lg:block"
         style={{
           background: [
-            'linear-gradient(96deg, rgba(46, 5, 8, 0.94) 0%, rgba(68, 8, 12, 0.86) 24%, rgba(74, 10, 14, 0.58) 38%, rgba(72, 12, 14, 0.16) 50%, transparent 62%)',
-            'linear-gradient(180deg, rgba(36, 4, 7, 0.72) 0%, transparent 15%, transparent 86%, rgba(28, 4, 6, 0.56) 100%)',
+            'linear-gradient(96deg, rgba(42, 4, 8, 0.96) 0%, rgba(62, 6, 11, 0.90) 25%, rgba(68, 8, 13, 0.66) 39%, rgba(64, 10, 14, 0.22) 51%, transparent 63%)',
+            'linear-gradient(180deg, rgba(32, 3, 6, 0.78) 0%, transparent 14%, transparent 87%, rgba(24, 3, 5, 0.64) 100%)',
           ].join(', '),
         }}
         aria-hidden="true"
@@ -451,13 +451,13 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
       {/* Restrained Volumetric Dawn Sun Rays radiating from Valley Horizon Sun */}
       <div
         ref={skyRaysRef}
-        className="pointer-events-none absolute -inset-x-12 -top-12 bottom-0 z-[4] hidden opacity-[0.11] mix-blend-screen will-change-transform lg:block"
+        className="pointer-events-none absolute -inset-x-12 -top-12 bottom-0 z-[4] hidden opacity-[0.07] mix-blend-screen will-change-transform lg:block"
         style={{
-          transformOrigin: '62% 28%',
+          transformOrigin: '60% 31%',
           background:
-            'conic-gradient(from 148deg at 62% 28%, transparent 0deg, rgba(255, 232, 166, 0.52) 12deg, transparent 26deg, rgba(255, 214, 126, 0.42) 40deg, transparent 54deg, rgba(255, 232, 166, 0.44) 68deg, transparent 84deg)',
-          WebkitMaskImage: 'radial-gradient(ellipse 68% 66% at 62% 28%, black 12%, transparent 72%)',
-          maskImage: 'radial-gradient(ellipse 68% 66% at 62% 28%, black 12%, transparent 72%)',
+            'conic-gradient(from 148deg at 60% 31%, transparent 0deg, rgba(255, 224, 142, 0.44) 10deg, transparent 24deg, rgba(255, 206, 114, 0.36) 38deg, transparent 52deg, rgba(255, 224, 142, 0.38) 66deg, transparent 82deg)',
+          WebkitMaskImage: 'radial-gradient(ellipse 62% 58% at 60% 31%, black 10%, transparent 68%)',
+          maskImage: 'radial-gradient(ellipse 62% 58% at 60% 31%, black 10%, transparent 68%)',
         }}
         aria-hidden="true"
       />
@@ -501,7 +501,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
             alt=""
             aria-hidden="true"
             data-artwork="dragon-03-fallback"
-            className="pointer-events-none absolute left-[36%] top-[8%] w-[34vw] max-w-[560px] select-none object-contain"
+            className="pointer-events-none absolute left-[33.5%] top-[6.8%] w-[35.5vw] max-w-[575px] select-none object-contain"
             style={Math.abs(dragonScale - 1) > 0.005 ? { transform: `scale(${dragonScale})` } : undefined}
             draggable={false}
             decoding="async"
@@ -513,7 +513,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
             alt=""
             aria-hidden="true"
             data-artwork="phoenix-02-fallback"
-            className="pointer-events-none absolute right-[1.8%] top-[12.5%] w-[28.5vw] max-w-[425px] select-none object-contain"
+            className="pointer-events-none absolute right-[1.5%] top-[7.5%] w-[30.5vw] max-w-[455px] select-none object-contain"
             style={Math.abs(phoenixScale - 1) > 0.005 ? { transform: `scale(${phoenixScale})` } : undefined}
             draggable={false}
             decoding="async"
@@ -528,8 +528,8 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
               staticGoatStyle ?? {
                 right: '4%',
                 bottom: '4%',
-                width: '14.5vw',
-                maxWidth: '224px',
+                width: '16.2vw',
+                maxWidth: '248px',
               }
             }
           >
@@ -566,7 +566,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
           mainBranchRef={peachTopMainRef}
           twigLayerRef={peachTopTwigRef}
           clusterLayerRef={peachTopClusterRef}
-          className="absolute -left-8 top-12 hidden w-[140px] sm:block lg:-left-8 lg:-top-5 lg:w-[205px]"
+          className="absolute -left-8 top-11 hidden w-[150px] sm:block lg:-left-11 lg:-top-5 lg:w-[218px]"
         />
         <SwayingBlossomBranch
           src={ASSET_REGISTRY.blossoms.peachBottomLeft}
@@ -574,7 +574,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
           parallaxRef={peachBotPxRef}
           mainBranchRef={peachBotMainRef}
           twigLayerRef={peachBotTwigRef}
-          className="absolute -bottom-10 -left-10 hidden w-[165px] lg:block xl:w-[198px]"
+          className="absolute -bottom-8 -left-8 hidden w-[210px] lg:block xl:w-[248px]"
         />
         <SwayingBlossomBranch
           src={ASSET_REGISTRY.blossoms.apricotTopRight}
@@ -583,7 +583,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
           mainBranchRef={apricotTopMainRef}
           twigLayerRef={apricotTopTwigRef}
           clusterLayerRef={apricotTopClusterRef}
-          className="absolute -right-8 top-12 hidden w-[135px] sm:block lg:-right-8 lg:-top-5 lg:w-[195px]"
+          className="absolute -right-6 top-11 hidden w-[150px] sm:block lg:-right-6 lg:-top-3 lg:w-[228px]"
         />
         <SwayingBlossomBranch
           src={ASSET_REGISTRY.blossoms.apricotBottomRight}
@@ -591,7 +591,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
           parallaxRef={apricotBotPxRef}
           mainBranchRef={apricotBotMainRef}
           twigLayerRef={apricotBotTwigRef}
-          className="absolute -bottom-12 -right-10 hidden w-[155px] lg:block xl:w-[184px]"
+          className="absolute -bottom-8 -right-8 hidden w-[195px] lg:block xl:w-[228px]"
         />
 
         <PalaceLanternRig
@@ -639,34 +639,34 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
           Uses lg:items-start with fixed vertical anchor so opening/closing the gift box produces 0.0px text/CTA shift! */}
       <div className="relative z-20 mx-auto grid h-full w-full max-w-[1380px] grid-cols-1 items-start gap-7 px-5 sm:px-8 lg:grid-cols-12 lg:gap-4 lg:px-14">
         {/* Left Commercial Content Safe Zone (Concept 16 hierarchy, 0px pointer shift, 0px open/close shift) */}
-        <div className="relative z-20 flex flex-col items-start pt-3 lg:col-span-5 lg:pt-[clamp(26px,4.5vh,62px)] xl:pl-14">
-          <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#FFE4A0]/95 sm:text-xs">
+        <div className="relative z-20 flex flex-col items-start pt-2 lg:col-span-5 lg:pl-8 lg:pt-[clamp(18px,3.2vh,44px)] xl:pl-16">
+          <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#FFE4A0]/95 sm:text-xs">
             Bộ Sưu Tập Quà Tết · Xuân Đinh Mùi 2027
           </p>
 
           {/* Concept 16 Gold Calligraphic Hero Headline (Real semantic <h1>, deduplicated LX Hero Brush) */}
           <h1
             data-hero-headline="true"
-            className="lx-hero-calligraphy py-1 text-[clamp(3.6rem,6.3vw,5.75rem)] leading-[0.88] tracking-[0.01em]"
+            className="lx-hero-calligraphy py-1 text-[clamp(4.15rem,7.2vw,6.65rem)] leading-[0.82] tracking-[0.01em]"
           >
             <span className="block whitespace-nowrap">Lộc Xuân</span>
-            <span className="block whitespace-nowrap pl-6 sm:pl-10">Đinh Mùi</span>
+            <span className="block whitespace-nowrap pl-5 sm:pl-9">Đinh Mùi</span>
           </h1>
 
           {/* Supporting Tagline */}
-          <p className="mt-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#FFE8B5] drop-shadow-[0_2px_10px_rgba(20,2,4,0.85)] sm:text-[13.5px]">
+          <p className="mt-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#FFE8B5] drop-shadow-[0_2px_10px_rgba(20,2,4,0.85)] sm:text-[13.5px]">
             Gói trọn trao tay người thương
           </p>
-          <div className="mat-gold-hairline my-3 w-full max-w-[340px] opacity-80" aria-hidden="true" />
+          <div className="mat-gold-hairline my-2.5 w-full max-w-[340px] opacity-80" aria-hidden="true" />
 
-          <p className="max-w-[41ch] text-[13.5px] leading-[1.64] text-[#FFF1D6]/92 drop-shadow-[0_2px_12px_rgba(20,2,4,0.75)] sm:text-[14.5px]">
+          <p className="max-w-[40ch] text-[13.5px] leading-[1.6] text-[#FFF1D6]/92 drop-shadow-[0_2px_12px_rgba(20,2,4,0.75)] sm:text-[14.5px]">
             Hộp quà Tết đan mây sơn son, quai đồng và mặt dây nón lá — tinh tuyển đặc sản ba miền, gửi trọn lời chúc an khang thịnh vượng trong năm mới Đinh Mùi 2027.
           </p>
 
           {/* Primary Concept 16 CTA Row + Quick Corporate Trigger (all open canonical lazy OrderLetterDialog!) */}
           <div
             data-hero-cta-group="true"
-            className="mt-5 flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:items-center"
+            className="mt-4 flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:items-center"
           >
             <a
               href="#bo-suu-tap"
@@ -754,16 +754,21 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
         </div>
 
         {/* Right Scenic Focal Stage: Center-Right Gift Box seated on Antique Bronze Drum Plinth (Concept 16 proportions) */}
-        <div className="relative z-20 flex flex-col items-center lg:col-span-7 lg:items-start lg:pl-[5%] lg:pt-[clamp(192px,28vh,252px)]">
-          {/* Mobile / Tablet Dedicated Portrait Valley Art Window (lightweight same-scene derived art, no cramped squeeze!) */}
-          <div className="relative mb-2 w-full overflow-hidden rounded-3xl border border-[#E9B84D]/28 bg-[#220406] shadow-[0_18px_40px_rgba(12,2,3,0.6)] lg:hidden">
-            <div className="relative h-[220px] w-full overflow-hidden">
+        <div className="relative z-20 flex flex-col items-center lg:col-span-7 lg:items-start lg:pl-[3%] lg:pt-[clamp(215px,31.5vh,282px)]">
+          {/* Mobile / Tablet Cohesive Full-Bleed Portrait Valley Scene seamlessly joined to Gift + Low Bronze Plinth */}
+          <div
+            data-mobile-valley-stage="true"
+            className="relative -mx-5 mb-0 w-[calc(100%+2.5rem)] overflow-hidden sm:-mx-8 sm:w-[calc(100%+4rem)] lg:hidden"
+          >
+            <div className="relative h-[285px] w-full overflow-hidden">
               <HeroLandscapeStatic visible={landscapeLayerVisible} />
               <div
                 className="pointer-events-none absolute inset-0"
                 style={{
-                  background:
-                    'linear-gradient(180deg, rgba(46, 6, 9, 0.25) 0%, transparent 35%, rgba(34, 4, 6, 0.72) 100%)',
+                  background: [
+                    'linear-gradient(180deg, #3c070b 0%, rgba(60, 7, 11, 0.42) 18%, transparent 38%, rgba(36, 4, 7, 0.25) 74%, #2f0609 100%)',
+                    'radial-gradient(ellipse 85% 65% at 50% 88%, rgba(255, 200, 108, 0.16) 0%, transparent 70%)',
+                  ].join(', '),
                 }}
               />
               {!isDesktopStage && (
@@ -771,7 +776,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
                   isStaticFallback={isCreatureStaticFallback}
                   layerVisible={dragonLayerVisible}
                   scale={dragonScale}
-                  className="absolute left-1 top-2 z-10 w-[52%]"
+                  className="absolute left-0 top-4 z-10 w-[56%]"
                 />
               )}
               {!isDesktopStage && (
@@ -779,7 +784,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
                   isStaticFallback={isCreatureStaticFallback}
                   layerVisible={phoenixLayerVisible}
                   scale={phoenixScale}
-                  className="absolute right-1 top-3 z-10 w-[45%]"
+                  className="absolute right-0 top-5 z-10 w-[46%]"
                 />
               )}
               {!isDesktopStage && landscapeLayerVisible && (
@@ -789,7 +794,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
                   aria-hidden="true"
                   data-artwork="goat-01-mobile"
                   data-facing="screen-left"
-                  className="pointer-events-none absolute bottom-[3%] right-[4%] z-[12] w-[24%] max-w-[92px] select-none object-contain drop-shadow-[0_6px_8px_rgba(12,6,4,0.65)]"
+                  className="pointer-events-none absolute bottom-[4%] right-[3%] z-[12] w-[26%] max-w-[104px] select-none object-contain drop-shadow-[0_8px_10px_rgba(12,6,4,0.72)]"
                   draggable={false}
                   decoding="async"
                 />
@@ -801,7 +806,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
           <div
             ref={giftWrapRef}
             data-hero-gift-pedestal="true"
-            className="relative -mt-14 w-full max-w-[390px] will-change-transform lg:mt-0 lg:max-w-[400px]"
+            className="relative -mt-20 w-full max-w-[390px] will-change-transform lg:mt-0 lg:max-w-[408px]"
           >
             <InteractiveGiftShowcase
               edition={edition}
@@ -818,7 +823,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
                     src={ATMOSPHERE_ASSETS.cloudAuspiciousLarge}
                     alt=""
                     aria-hidden="true"
-                    className="pointer-events-none absolute -bottom-3 -left-14 z-[14] w-[46%] max-w-[186px] opacity-94 drop-shadow-[0_12px_22px_rgba(20,2,4,0.42)] will-change-transform"
+                    className="pointer-events-none absolute -bottom-4 -left-16 z-[14] w-[48%] max-w-[198px] opacity-94 drop-shadow-[0_12px_22px_rgba(20,2,4,0.42)] will-change-transform"
                     draggable={false}
                   />
                   <img
@@ -826,7 +831,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
                     src={ATMOSPHERE_ASSETS.cloudAuspiciousWide}
                     alt=""
                     aria-hidden="true"
-                    className="pointer-events-none absolute -bottom-2 -right-14 z-[14] w-[44%] max-w-[178px] opacity-94 drop-shadow-[0_12px_22px_rgba(20,2,4,0.42)] will-change-transform"
+                    className="pointer-events-none absolute -bottom-3 -right-16 z-[14] w-[46%] max-w-[190px] opacity-94 drop-shadow-[0_12px_22px_rgba(20,2,4,0.42)] will-change-transform"
                     draggable={false}
                   />
                 </div>

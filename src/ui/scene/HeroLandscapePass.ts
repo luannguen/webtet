@@ -32,30 +32,41 @@ void main() {
   float y = clamp(vUv.y, 0.0, 1.0);
   float x = clamp(vUv.x, 0.0, 1.0);
 
-  vec3 zenithLeft = vec3(0.24, 0.035, 0.065);
-  vec3 zenithRight = vec3(0.36, 0.13, 0.20);
-  vec3 midSky = vec3(0.76, 0.36, 0.25);
-  vec3 horizonGold = vec3(0.99, 0.78, 0.44);
-  vec3 horizonPale = vec3(1.0, 0.93, 0.72);
+  // Deep imperial crimson-plum upper sky matching Concept 16 (makes gold Dragon & crimson Phoenix pop!)
+  vec3 zenithLeft = vec3(0.19, 0.024, 0.052);
+  vec3 zenithRight = vec3(0.32, 0.085, 0.145);
+  vec3 midSky = vec3(0.66, 0.26, 0.21);
+  vec3 horizonAmber = vec3(0.95, 0.68, 0.36);
+  vec3 sunRimGold = vec3(1.0, 0.89, 0.62);
 
-  vec3 zenith = mix(zenithLeft, zenithRight, smoothstep(0.12, 0.88, x));
-  vec3 col = mix(horizonGold, midSky, smoothstep(0.30, 0.66, y));
-  col = mix(col, zenith, smoothstep(0.56, 0.98, y));
+  vec3 zenith = mix(zenithLeft, zenithRight, smoothstep(0.14, 0.90, x));
+  vec3 col = mix(horizonAmber, midSky, smoothstep(0.36, 0.64, y));
+  col = mix(col, zenith, smoothstep(0.54, 0.94, y));
 
-  vec2 d = (vUv - uSunUv) * vec2(1.55, 1.0);
-  float dist = length(d);
-  float sunCore = exp(-dist * dist * 135.0);
-  float sunHalo = exp(-dist * dist * 11.5);
-  float warmBand = exp(-pow((y - uSunUv.y) / 0.18, 2.0)) * smoothstep(0.18, 0.62, x);
+  // Controlled compact golden sunrise disc + amber-peach aura (Concept 16 scale, zero white blowout!)
+  vec2 d = (vUv - uSunUv) * vec2(1.68, 1.0);
+  float distSq = dot(d, d);
+  float sunDisc = smoothstep(0.00095, 0.00022, distSq);
+  float sunCoreGlow = exp(-distSq * 280.0);
+  float sunHalo = exp(-distSq * 30.0);
+  float horizonBand = exp(-pow((y - uSunUv.y) / 0.12, 2.0)) * smoothstep(0.26, 0.58, x) * smoothstep(0.96, 0.70, x);
 
-  col = mix(col, horizonPale, clamp(sunHalo * 0.64 + warmBand * 0.28, 0.0, 0.86));
-  col += vec3(1.0, 0.97, 0.84) * sunCore * 0.95;
+  col = mix(col, sunRimGold, clamp(sunHalo * 0.46 + horizonBand * 0.22, 0.0, 0.64));
+  col += vec3(1.0, 0.91, 0.66) * (sunCoreGlow * 0.36 + sunDisc * 0.56);
 
-  // Lower valley warm reflection / jade earth floor (zero flat ugly color cutoffs!)
-  vec3 valleyBase = mix(vec3(0.16, 0.12, 0.11), vec3(0.17, 0.28, 0.28), smoothstep(0.22, 0.82, x));
-  col = mix(valleyBase, col, smoothstep(0.16, 0.44, y));
+  // Continuous deep jade-pine valley hillside & riverbank floor below horizon (eliminates flat beige patch!)
+  float hillUndulation = 0.44 + sin(x * 7.5 + 0.8) * 0.024 + cos(x * 14.0) * 0.012;
+  vec3 farBankJade = vec3(0.13, 0.25, 0.24);
+  vec3 rightHillForest = vec3(0.11, 0.22, 0.20);
+  vec3 nearBankEarth = vec3(0.12, 0.13, 0.11);
+  vec3 valleyFloor = mix(nearBankEarth, farBankJade, smoothstep(0.18, 0.42, y));
+  // Rich dark pine hillside behind & right of Đình Làng pavilion so zero beige gap appears!
+  float rightTerrainMask = smoothstep(0.58, 0.84, x) * smoothstep(0.56, 0.34, y);
+  valleyFloor = mix(valleyFloor, rightHillForest, rightTerrainMask * 0.82);
 
-  col *= 1.0 + sin(uTime * 0.35) * 0.015;
+  col = mix(valleyFloor, col, smoothstep(hillUndulation - 0.08, hillUndulation + 0.07, y));
+
+  col *= 1.0 + sin(uTime * 0.35) * 0.012;
   gl_FragColor = vec4(col, 1.0);
 }
 `;
@@ -78,17 +89,70 @@ uniform vec3 uFogColor;
 uniform float uFogStart;
 uniform float uFogEnd;
 uniform float uFogStrength;
+uniform vec4 uEdgeFade;    // (left, bottom, right, top) smooth edge grounding/feathered integration
+uniform float uSunRim;     // subtle directional dawn sunlight warmth (-1..+1: + left rim, - right rim)
+uniform float uGroundAO;   // subtle base grounding darkening along bottom contact edge
+uniform float uWarmWindow; // localized warm interior window/lantern glow on Đình Làng pavilion
 varying vec2 vUv;
 varying float vCamDist;
 
 void main() {
   vec4 texel = texture2D(uMap, vUv);
   if (texel.a < 0.008) discard;
+
+  float ef = 1.0;
+  if (uEdgeFade.x > 0.001) ef *= smoothstep(0.0, uEdgeFade.x, vUv.x);
+  if (uEdgeFade.y > 0.001) ef *= smoothstep(0.0, uEdgeFade.y, vUv.y);
+  if (uEdgeFade.z > 0.001) ef *= smoothstep(1.0, 1.0 - uEdgeFade.z, vUv.x);
+  if (uEdgeFade.w > 0.001) ef *= smoothstep(1.0, 1.0 - uEdgeFade.w, vUv.y);
+  if (ef < 0.006) discard;
+
   float fogT = clamp((vCamDist - uFogStart) / max(1.0, uFogEnd - uFogStart), 0.0, 1.0) * uFogStrength;
   vec3 straight = texel.rgb / max(texel.a, 0.008);
-  vec3 blended = mix(straight, uFogColor, fogT);
-  float a = texel.a * uOpacity;
+
+  // Subtle unified dawn sunlight rim from valley center-horizon (no double tone-mapping!)
+  if (abs(uSunRim) > 0.001) {
+    float side = uSunRim > 0.0 ? smoothstep(0.68, 0.04, vUv.x) : smoothstep(0.32, 0.96, vUv.x);
+    float upper = smoothstep(0.18, 0.92, vUv.y);
+    straight += vec3(0.09, 0.056, 0.018) * side * upper * abs(uSunRim);
+  }
+  // Localized warm window & colonnade lantern radiance strictly under pavilion eaves
+  if (uWarmWindow > 0.001) {
+    float winY = smoothstep(0.14, 0.25, vUv.y) * smoothstep(0.49, 0.35, vUv.y);
+    float winX = smoothstep(0.15, 0.28, vUv.x) * smoothstep(0.86, 0.72, vUv.x);
+    float warmMask = smoothstep(0.32, 0.72, straight.r) * smoothstep(0.18, 0.56, straight.g);
+    straight += vec3(0.24, 0.14, 0.03) * winY * winX * (0.45 + 0.55 * warmMask) * uWarmWindow;
+  }
+  // Ground contact ambient occlusion at base edge of buildings/rocks/banks
+  if (uGroundAO > 0.001) {
+    float ao = mix(1.0 - uGroundAO, 1.0, smoothstep(0.02, 0.24, vUv.y));
+    straight *= ao;
+  }
+
+  vec3 blended = mix(min(vec3(1.0), straight), uFogColor, fogT);
+  float a = texel.a * uOpacity * ef;
   gl_FragColor = vec4(blended * a, a);
+}
+`;
+
+const CONTACT_SHADOW_VERT = /* glsl */ `
+varying vec2 vUv;
+void main() {
+  vUv = uv;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+}
+`;
+
+const CONTACT_SHADOW_FRAG = /* glsl */ `
+uniform float uOpacity;
+varying vec2 vUv;
+void main() {
+  vec2 d = (vUv - vec2(0.5, 0.5)) * vec2(2.05, 2.35);
+  float s = exp(-dot(d, d) * 2.1);
+  float a = s * uOpacity;
+  if (a < 0.005) discard;
+  vec3 col = vec3(0.05, 0.03, 0.03);
+  gl_FragColor = vec4(col * a, a);
 }
 `;
 
@@ -109,6 +173,7 @@ export class HeroLandscapePass {
   private readonly materials: THREE.Material[] = [];
   private readonly textures: THREE.Texture[] = [];
   private readonly wireframeTargets: THREE.Mesh[] = [];
+  private readonly litReliefMats: { mat: THREE.ShaderMaterial; baseSunRim: number; baseWarmWindow: number }[] = [];
 
   private readonly skyMat: THREE.ShaderMaterial;
   private readonly boatGroup = new THREE.Group();
@@ -176,7 +241,7 @@ export class HeroLandscapePass {
         vertexShader: DAWN_SKY_VERT,
         fragmentShader: DAWN_SKY_FRAG,
         uniforms: {
-          uSunUv: { value: new THREE.Vector2(0.585, 0.605) },
+          uSunUv: { value: new THREE.Vector2(0.625, 0.565) },
           uTime: { value: 0 },
         },
         depthWrite: false,
@@ -195,34 +260,37 @@ export class HeroLandscapePass {
 
     // 2. Far Dawn Mountain Ridges on Curved 3D Amphitheater Mesh (z = -53.5)
     this.addSculptedReliefMesh(loader, maxAniso, LANDSCAPE_ASSETS.farMountainsDawn, {
-      width: 68,
-      height: 8.8,
+      width: 78,
+      height: 12.2,
       segX: 28,
       segY: 4,
-      x: 1.5,
-      y: 5.55,
+      x: 1.8,
+      y: 4.95,
       z: -53.5,
       displace: (lx, _ly) => ({ dz: lx * lx * 3.6, dy: 0 }),
-      fogStrength: 0.08,
+      fogStrength: 0.18,
+      edgeFade: [0.06, 0.28, 0.04, 0],
+      sunRim: 0.22,
       renderOrder: 1,
     });
 
     // 3. Mid Forested Karst Limestone Peaks on Real 3D Displaced Ridge Relief Mesh (z = -35.2)
     this.addSculptedReliefMesh(loader, maxAniso, LANDSCAPE_ASSETS.midLimestoneHills, {
-      width: 50,
-      height: 6.2,
+      width: 56,
+      height: 7.6,
       segX: 36,
       segY: 8,
-      x: 1.8,
-      y: 2.25,
+      x: 2.6,
+      y: 2.15,
       z: -35.2,
       displace: (lx, ly) => {
-        // Real 3D karst depth bulges: closer flanks, recessed sunlit valley pass in center
         const peakBulge = (Math.sin(lx * 4.5 + 0.6) * 0.5 + 0.5) * 1.45 * (1.0 - Math.abs(ly) * 0.6);
         const valleyRecess = -1.6 * Math.exp(-Math.pow((lx - 0.08) / 0.35, 2));
         return { dz: peakBulge + valleyRecess + lx * lx * 1.6, dy: peakBulge * 0.18 };
       },
-      fogStrength: 0.14,
+      fogStrength: 0.18,
+      edgeFade: [0.06, 0.18, 0.02, 0],
+      sunRim: 0.3,
       renderOrder: 2,
     });
 
@@ -233,18 +301,35 @@ export class HeroLandscapePass {
 
     // 5. Sunlit Vietnamese Village & Terraced Fields on Sloped 3D Bank Geometry (z = -24.2)
     this.addSculptedReliefMesh(loader, maxAniso, LANDSCAPE_ASSETS.villageTerracesBank, {
-      width: 21.0,
-      height: 6.2,
+      width: 23.0,
+      height: 6.8,
       segX: 22,
       segY: 10,
-      x: -4.9,
-      y: -0.15,
+      x: -4.4,
+      y: -0.22,
       z: -24.2,
-      displace: (lx, ly) => {
-        // Bank rises backward into the hillside (ly > 0) and slopes forward toward water edge (ly < 0)
-        return { dz: -ly * 2.1 + (1.0 - lx) * 0.65, dy: ly * 0.25 };
-      },
+      displace: (lx, ly) => ({ dz: -ly * 2.1 + (1.0 - lx) * 0.65, dy: ly * 0.25 }),
       fogStrength: 0.10,
+      edgeFade: [0.08, 0.14, 0.08, 0],
+      sunRim: -0.25,
+      groundAO: 0.22,
+      renderOrder: 4,
+    });
+
+    // 5b. Continuous Right-Bank Verdant Terrace Extension anchoring Đình Làng & eliminating flat beige void!
+    this.addSculptedReliefMesh(loader, maxAniso, LANDSCAPE_ASSETS.villageTerracesBank, {
+      width: 15.5,
+      height: 5.4,
+      segX: 10,
+      segY: 4,
+      x: 14.5,
+      y: -1.1,
+      z: -22.8,
+      displace: (lx, ly) => ({ dz: -ly * 1.4 + lx * 0.4, dy: 0 }),
+      fogStrength: 0.14,
+      edgeFade: [0.22, 0.28, 0.02, 0.16],
+      sunRim: 0.35,
+      groundAO: 0.3,
       renderOrder: 4,
     });
 
@@ -259,59 +344,69 @@ export class HeroLandscapePass {
       z: -20.6,
       displace: (lx) => ({ dz: (1.0 - lx * lx) * 0.35, dy: 0 }),
       fogStrength: 0.08,
+      edgeFade: [0.04, 0.10, 0.04, 0],
+      sunRim: -0.25,
+      groundAO: 0.22,
       renderOrder: 5,
     });
 
     // 7. Peach Blossom Tree seated BEHIND the Đình Làng Pavilion (z = -21.8 -> true parallax depth!)
     this.addSculptedReliefMesh(loader, maxAniso, LANDSCAPE_ASSETS.peachTree, {
-      width: 5.5,
-      height: 3.4,
+      width: 6.2,
+      height: 3.8,
       segX: 6,
       segY: 4,
-      x: 9.2,
-      y: 0.35,
+      x: 9.4,
+      y: 0.25,
       z: -21.8,
       displace: (lx) => ({ dz: (1.0 - lx * lx) * 0.4, dy: 0 }),
       fogStrength: 0.10,
+      edgeFade: [0.06, 0.12, 0.06, 0],
+      sunRim: 0.35,
       renderOrder: 5,
     });
 
+    // 7b. Soft Grounded Contact Shadow beneath Đình Làng Pavilion & Stone Bridge abutments
+    this.addContactShadow(HERO_WORLD_ANCHORS.pavilionCenter.x, HERO_WORLD_ANCHORS.pavilionCenter.y - 1.75, -19.5, 11.2, 1.9, 0.48, 5);
+    this.addContactShadow(HERO_WORLD_ANCHORS.stoneBridge.x, HERO_WORLD_ANCHORS.stoneBridge.y - 0.78, -18.0, 6.8, 1.2, 0.42, 6);
+
     // 8. Traditional Vietnamese Đình Làng Pavilion on Curved 3D Architectural Relief Mesh (z = -19.2)
-    //    Curved roof eaves & stone staircase step forward in Z so camera truck shifts eaves vs background trees!
     this.addSculptedReliefMesh(loader, maxAniso, LANDSCAPE_ASSETS.dinhLangPavilion, {
-      width: 10.2,
-      height: 5.0,
+      width: 10.4,
+      height: 5.1,
       segX: 16,
       segY: 10,
       x: HERO_WORLD_ANCHORS.pavilionCenter.x,
-      y: HERO_WORLD_ANCHORS.pavilionCenter.y + 0.45,
+      y: HERO_WORLD_ANCHORS.pavilionCenter.y + 0.42,
       z: HERO_WORLD_ANCHORS.pavilionCenter.z,
       displace: (lx, ly) => {
-        // Center hall & steps project slightly forward; flared upturned eaves bow subtly in 3D!
         const hallDepth = (1.0 - Math.min(1, lx * lx)) * 0.85;
         const eaveFlare = ly > 0.1 ? lx * lx * 0.55 : 0;
         const stairForward = ly < -0.45 ? (1.0 - Math.min(1, lx * lx * 2.2)) * 0.45 : 0;
         return { dz: hallDepth + eaveFlare + stairForward, dy: 0 };
       },
       fogStrength: 0.05,
+      edgeFade: [0.03, 0.06, 0.02, 0],
+      sunRim: 0.42,
+      groundAO: 0.24,
+      warmWindow: 0.82,
       renderOrder: 6,
     });
 
     // 9. Stone Arch Bridge on Real 3D Arched Span Geometry seated across the River Channel (z = -17.8)
-    //    Arch opening is 100% transparent so the recessed river flows visibly right underneath!
     this.addSculptedReliefMesh(loader, maxAniso, LANDSCAPE_ASSETS.stoneArchBridge, {
-      width: 6.3,
-      height: 1.98,
+      width: 6.5,
+      height: 2.04,
       segX: 16,
       segY: 6,
       x: HERO_WORLD_ANCHORS.stoneBridge.x,
       y: HERO_WORLD_ANCHORS.stoneBridge.y,
       z: HERO_WORLD_ANCHORS.stoneBridge.z,
-      displace: (lx, _ly) => {
-        // Real 3D arched crown projecting slightly closer to viewer across the span
-        return { dz: (1.0 - lx * lx) * 0.65, dy: (1.0 - lx * lx) * 0.08 };
-      },
+      displace: (lx, _ly) => ({ dz: (1.0 - lx * lx) * 0.65, dy: (1.0 - lx * lx) * 0.08 }),
       fogStrength: 0.04,
+      edgeFade: [0.04, 0.06, 0.04, 0],
+      sunRim: 0.32,
+      groundAO: 0.18,
       renderOrder: 7,
     });
 
@@ -326,6 +421,8 @@ export class HeroLandscapePass {
       z: 0,
       displace: () => ({ dz: 0, dy: 0 }),
       fogStrength: 0.04,
+      sunRim: -0.2,
+      groundAO: 0.15,
       renderOrder: 8,
       parent: this.boatGroup,
       trackWireframe: false,
@@ -335,57 +432,69 @@ export class HeroLandscapePass {
 
     // 11. Mid-Right Blossoming Apricot Tree framing bank beside bridge & goat terrace (z = -13.6)
     this.addSculptedReliefMesh(loader, maxAniso, LANDSCAPE_ASSETS.apricotTree, {
-      width: 4.1,
-      height: 2.6,
+      width: 4.5,
+      height: 2.85,
       segX: 6,
       segY: 4,
-      x: 6.5,
-      y: -2.45,
+      x: 6.75,
+      y: -2.42,
       z: -13.6,
       displace: (lx) => ({ dz: (1.0 - lx * lx) * 0.35, dy: 0 }),
       fogStrength: 0.03,
+      edgeFade: [0.05, 0.14, 0.05, 0],
+      sunRim: 0.32,
+      groundAO: 0.2,
       renderOrder: 9,
     });
 
-    // 12. Near Lower-Left Mossy Bank Outcrop (Dragon Ground Emergence Anchor at z = -11.4!)
+    // 12. Near Lower-Left Mossy Bank Outcrop (Dragon Ground Emergence Anchor at z = -11.4, feathered base -> zero floating rock!)
     this.addSculptedReliefMesh(loader, maxAniso, LANDSCAPE_ASSETS.mossyRocksTall, {
-      width: 4.9,
-      height: 1.85,
+      width: 5.8,
+      height: 2.1,
       segX: 12,
       segY: 6,
-      x: HERO_WORLD_ANCHORS.groundLaunch.x + 0.25,
-      y: HERO_WORLD_ANCHORS.groundLaunch.y + 0.2,
+      x: HERO_WORLD_ANCHORS.groundLaunch.x + 0.15,
+      y: HERO_WORLD_ANCHORS.groundLaunch.y - 0.15,
       z: HERO_WORLD_ANCHORS.groundLaunch.z,
       displace: (lx, ly) => ({ dz: (1.0 - lx * lx) * 0.72 - ly * 0.4, dy: 0 }),
       fogStrength: 0.02,
+      edgeFade: [0.16, 0.34, 0.14, 0],
+      sunRim: -0.25,
+      groundAO: 0.36,
       renderOrder: 10,
     });
 
-    // 13. Near Lower-Right Wide Mossy Rock Plinth (Seats Left-Facing Đinh Mùi Goat at z = -11.0!)
+    // 13. Near Lower-Right Continuous Wide Mossy Rock Bank (Seats Left-Facing Đinh Mùi Goat at z = -11.0, integrated to edge!)
     this.addSculptedReliefMesh(loader, maxAniso, LANDSCAPE_ASSETS.mossyRocksWide, {
-      width: 7.4,
-      height: 1.95,
+      width: 10.6,
+      height: 2.55,
       segX: 16,
       segY: 6,
-      x: HERO_WORLD_ANCHORS.goatGround.x - 0.18,
-      y: HERO_WORLD_ANCHORS.goatGround.y - 0.36,
+      x: HERO_WORLD_ANCHORS.goatGround.x - 0.55,
+      y: HERO_WORLD_ANCHORS.goatGround.y - 0.42,
       z: HERO_WORLD_ANCHORS.goatGround.z,
       displace: (lx, ly) => ({ dz: (1.0 - lx * lx) * 0.85 - ly * 0.55, dy: 0 }),
       fogStrength: 0.02,
+      edgeFade: [0.16, 0.28, 0.02, 0],
+      sunRim: 0.36,
+      groundAO: 0.32,
       renderOrder: 10,
     });
 
-    // 14. Near Riverbank Reeds & Wildflowers along lower-right shore (z = -10.4)
+    // 14. Near Riverbank Reeds & Wildflowers tying center-right bank into goat mossy rock terrace (z = -10.4)
     this.addSculptedReliefMesh(loader, maxAniso, LANDSCAPE_ASSETS.riverReeds, {
-      width: 4.8,
-      height: 1.88,
+      width: 6.8,
+      height: 2.35,
       segX: 10,
       segY: 4,
-      x: 4.5,
-      y: -3.72,
+      x: 5.6,
+      y: -3.88,
       z: -10.4,
       displace: (lx) => ({ dz: (1.0 - lx * lx) * 0.45, dy: 0 }),
       fogStrength: 0.02,
+      edgeFade: [0.14, 0.28, 0.12, 0],
+      sunRim: 0.30,
+      groundAO: 0.28,
       renderOrder: 11,
     });
 
@@ -551,6 +660,36 @@ export class HeroLandscapePass {
     );
   }
 
+  private addContactShadow(
+    x: number,
+    y: number,
+    z: number,
+    width: number,
+    height: number,
+    opacity: number,
+    renderOrder: number,
+  ): void {
+    const geo = this.trackGeo(new THREE.PlaneGeometry(width, height));
+    const mat = this.trackMat(
+      new THREE.ShaderMaterial({
+        vertexShader: CONTACT_SHADOW_VERT,
+        fragmentShader: CONTACT_SHADOW_FRAG,
+        uniforms: { uOpacity: { value: opacity } },
+        transparent: true,
+        depthWrite: false,
+        depthTest: true,
+        toneMapped: false,
+        premultipliedAlpha: true,
+      }),
+    );
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set(x, y, z);
+    mesh.renderOrder = renderOrder;
+    mesh.matrixAutoUpdate = false;
+    mesh.updateMatrix();
+    this.scene.add(mesh);
+  }
+
   private addSculptedReliefMesh(
     loader: THREE.TextureLoader,
     maxAniso: number,
@@ -565,6 +704,10 @@ export class HeroLandscapePass {
       z: number;
       displace: (lx: number, ly: number) => { dz: number; dy: number };
       fogStrength: number;
+      edgeFade?: [number, number, number, number];
+      sunRim?: number;
+      groundAO?: number;
+      warmWindow?: number;
       renderOrder: number;
       parent?: THREE.Object3D;
       trackWireframe?: boolean;
@@ -584,6 +727,9 @@ export class HeroLandscapePass {
     pos.needsUpdate = true;
     geo.computeVertexNormals();
 
+    const ef = spec.edgeFade ?? [0, 0, 0, 0];
+    const baseSunRim = spec.sunRim ?? 0;
+    const baseWarmWindow = spec.warmWindow ?? 0;
     const mat = this.trackMat(
       new THREE.ShaderMaterial({
         vertexShader: UNLIT_ALPHA_VERT,
@@ -591,10 +737,14 @@ export class HeroLandscapePass {
         uniforms: {
           uMap: { value: null },
           uOpacity: { value: 1.0 },
-          uFogColor: { value: new THREE.Color(0xf6cf92) },
+          uFogColor: { value: new THREE.Color(0xf0be7a) },
           uFogStart: { value: 24.0 },
           uFogEnd: { value: 82.0 },
           uFogStrength: { value: spec.fogStrength },
+          uEdgeFade: { value: new THREE.Vector4(ef[0], ef[1], ef[2], ef[3]) },
+          uSunRim: { value: baseSunRim },
+          uGroundAO: { value: spec.groundAO ?? 0 },
+          uWarmWindow: { value: baseWarmWindow },
         },
         transparent: true,
         depthWrite: false,
@@ -604,6 +754,9 @@ export class HeroLandscapePass {
         blending: THREE.NormalBlending,
       }),
     );
+    if (Math.abs(baseSunRim) > 0.001 || baseWarmWindow > 0.001) {
+      this.litReliefMats.push({ mat, baseSunRim, baseWarmWindow });
+    }
 
     const mesh = new THREE.Mesh(geo, mat);
     mesh.position.set(spec.x, spec.y, spec.z);
@@ -653,10 +806,14 @@ export class HeroLandscapePass {
         uniforms: {
           uMap: { value: null },
           uOpacity: { value: spec.opacity },
-          uFogColor: { value: new THREE.Color(0xffe0aa) },
+          uFogColor: { value: new THREE.Color(0xf5cb8c) },
           uFogStart: { value: 26.0 },
           uFogEnd: { value: 85.0 },
           uFogStrength: { value: 0.08 },
+          uEdgeFade: { value: new THREE.Vector4(0, 0, 0, 0) },
+          uSunRim: { value: 0 },
+          uGroundAO: { value: 0 },
+          uWarmWindow: { value: 0 },
         },
         transparent: true,
         depthWrite: false,
@@ -827,6 +984,13 @@ export class HeroLandscapePass {
 
     const t = ctx.isReducedMotion ? 0 : ctx.elapsedSec;
     const budget = getRenderBudgetProfile(ctx.config.quality, ctx.viewport.devicePixelRatio);
+    const lightGain = ctx.config.lighting.enabled ? 1.0 : 0.0;
+    const winPulse = ctx.isReducedMotion ? 1.0 : 0.92 + 0.08 * Math.sin(t * 2.1);
+    for (let i = 0; i < this.litReliefMats.length; i++) {
+      const entry = this.litReliefMats[i];
+      entry.mat.uniforms.uSunRim.value = entry.baseSunRim * lightGain;
+      entry.mat.uniforms.uWarmWindow.value = entry.baseWarmWindow * lightGain * winPulse;
+    }
     this.skyMat.uniforms.uTime.value = t;
     this.riverMat.uniforms.uTime.value = t;
     this.riverMat.uniforms.uMotion.value = ctx.isReducedMotion ? 0.0 : 1.0;
