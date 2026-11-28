@@ -2,7 +2,8 @@ import dragonHeadUrl from './seasonal/spring-2027/dragon/head.webp';
 import dragonPosterUrl from './seasonal/spring-2027/dragon/dragon-artwork-v243-hero.webp';
 import dragonMobileUrl from './seasonal/spring-2027/dragon/dragon-artwork-v243-mobile.webp';
 import phoenixBodyUrl from './seasonal/spring-2027/phoenix/body.webp';
-import phoenixPosterUrl from './seasonal/spring-2027/phoenix/phoenix-poster.webp';
+import phoenixPosterUrl from './seasonal/spring-2027/phoenix/phoenix-artwork-v255-hero.webp';
+import phoenixMobileUrl from './seasonal/spring-2027/phoenix/phoenix-artwork-v255-mobile.webp';
 import swallowAtlasUrl from './seasonal/spring-2027/swallows/swallow-atlas.webp';
 
 import peachTopLeftUrl from './seasonal/spring-2027/peach-blossoms/branch-top-left.webp';
@@ -54,7 +55,7 @@ export interface AssetProvenance {
   kind: 'webp' | 'svg' | 'glb';
   origin: 'blender-5.3-local' | 'project-concept-art' | 'procedural-svg';
   representation: 'illustrative-design-render' | 'concept-artwork' | 'decorative-heritage-art';
-  license: 'Project-Original (Local Blender / Repo Asset)';
+  license: 'Project-Original (Local Blender / Repo Asset)' | 'Project-Original (Supplied Native Crop / Alpha WebP)';
 }
 
 export const ASSET_REGISTRY = {
@@ -66,6 +67,7 @@ export const ASSET_REGISTRY = {
   phoenix: {
     body: phoenixBodyUrl,
     poster: phoenixPosterUrl,
+    mobile: phoenixMobileUrl,
   },
   swallows: {
     atlas: swallowAtlasUrl,
@@ -133,6 +135,8 @@ export const ASSET_REGISTRY = {
 export const ASSET_MANIFEST: AssetProvenance[] = [
   { id: 'dragon-artwork-v243-hero', url: dragonPosterUrl, kind: 'webp', origin: 'project-concept-art', representation: 'decorative-heritage-art', license: 'Project-Original (Local Blender / Repo Asset)' },
   { id: 'dragon-artwork-v243-mobile', url: dragonMobileUrl, kind: 'webp', origin: 'project-concept-art', representation: 'decorative-heritage-art', license: 'Project-Original (Local Blender / Repo Asset)' },
+  { id: 'phoenix-artwork-v255-hero', url: phoenixPosterUrl, kind: 'webp', origin: 'project-concept-art', representation: 'decorative-heritage-art', license: 'Project-Original (Supplied Native Crop / Alpha WebP)' },
+  { id: 'phoenix-artwork-v255-mobile', url: phoenixMobileUrl, kind: 'webp', origin: 'project-concept-art', representation: 'decorative-heritage-art', license: 'Project-Original (Supplied Native Crop / Alpha WebP)' },
   { id: 'model-dragon', url: dragonModelUrl, kind: 'glb', origin: 'blender-5.3-local', representation: 'decorative-heritage-art', license: 'Project-Original (Local Blender / Repo Asset)' },
   { id: 'model-phoenix', url: phoenixModelUrl, kind: 'glb', origin: 'blender-5.3-local', representation: 'decorative-heritage-art', license: 'Project-Original (Local Blender / Repo Asset)' },
   { id: 'model-swallow', url: swallowModelUrl, kind: 'glb', origin: 'blender-5.3-local', representation: 'decorative-heritage-art', license: 'Project-Original (Local Blender / Repo Asset)' },
@@ -165,7 +169,7 @@ export function preloadDecorativeAssets(): void {
     const urls = [
       ASSET_REGISTRY.swallows.atlas,
       isDesktop ? ASSET_REGISTRY.dragon.poster : ASSET_REGISTRY.dragon.mobile,
-      ASSET_REGISTRY.phoenix.poster,
+      isDesktop ? ASSET_REGISTRY.phoenix.poster : ASSET_REGISTRY.phoenix.mobile,
       ASSET_REGISTRY.product.openedEditions['son-son'],
     ];
     for (const url of urls) {

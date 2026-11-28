@@ -141,6 +141,12 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
   const [dragonScale, setDragonScale] = useState<number>(
     () => seasonalEngine.getConfig().dragon.scale,
   );
+  const [phoenixLayerVisible, setPhoenixLayerVisible] = useState<boolean>(
+    () => seasonalEngine.getConfig().layers.phoenix,
+  );
+  const [phoenixScale, setPhoenixScale] = useState<number>(
+    () => seasonalEngine.getConfig().phoenix.scale,
+  );
   const [isDragonGpuActive, setIsDragonGpuActive] = useState<boolean>(false);
 
   const isCreatureStaticFallback = quality === 'static' || !isMotionActive;
@@ -163,6 +169,8 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
     return seasonalEngine.subscribeConfig((cfg) => {
       setDragonLayerVisible((prev) => (prev === cfg.layers.dragon ? prev : cfg.layers.dragon));
       setDragonScale((prev) => (Math.abs(prev - cfg.dragon.scale) < 0.001 ? prev : cfg.dragon.scale));
+      setPhoenixLayerVisible((prev) => (prev === cfg.layers.phoenix ? prev : cfg.layers.phoenix));
+      setPhoenixScale((prev) => (Math.abs(prev - cfg.phoenix.scale) < 0.001 ? prev : cfg.phoenix.scale));
     });
   }, []);
 
@@ -506,7 +514,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
           className="absolute inset-0 z-[6] will-change-transform"
           data-dragon-mode={isDesktopStage && isDragonGpuActive && !isCreatureStaticFallback ? 'webgl-mesh' : 'static-poster'}
         >
-          {dragonLayerVisible && (!isDragonGpuActive || isCreatureStaticFallback || !isDesktopStage) && (
+          {isDesktopStage && dragonLayerVisible && (!isDragonGpuActive || isCreatureStaticFallback) && (
             <img
               src={ASSET_REGISTRY.dragon.poster}
               alt=""
@@ -518,19 +526,20 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
               decoding="async"
             />
           )}
+          {isDesktopStage && phoenixLayerVisible && (
+            <img
+              src={ASSET_REGISTRY.phoenix.poster}
+              alt=""
+              aria-hidden="true"
+              data-artwork="phoenix-01-supplied"
+              className="pointer-events-none absolute right-[1.8%] top-[12.5%] w-[28.5vw] max-w-[425px] select-none object-contain"
+              style={Math.abs(phoenixScale - 1) > 0.005 ? { transform: `scale(${phoenixScale})` } : undefined}
+              draggable={false}
+              decoding="async"
+            />
+          )}
           {isDesktopStage && (
-            <Suspense
-              fallback={
-                <div className="pointer-events-none relative h-full w-full">
-                  <img
-                    src={ASSET_REGISTRY.phoenix.poster}
-                    alt=""
-                    className="absolute right-[2.5%] top-[12%] w-[21vw] max-w-[300px] select-none drop-shadow-[0_14px_24px_rgba(20,2,4,0.62)]"
-                    draggable={false}
-                  />
-                </div>
-              }
-            >
+            <Suspense fallback={null}>
               <HeroCreatureStage
                 isStaticFallback={isCreatureStaticFallback}
                 onDragonGpuActiveChange={handleDragonGpuActiveChange}
@@ -712,12 +721,18 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
                 className="absolute -left-2 -top-2 z-10 w-[50%]"
               />
             )}
-            <img
-              src={ASSET_REGISTRY.phoenix.poster}
-              alt=""
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-2 -top-3 w-32 opacity-95 drop-shadow-[0_10px_18px_rgba(20,2,4,0.72)]"
-            />
+            {!isDesktopStage && phoenixLayerVisible && (
+              <img
+                src={ASSET_REGISTRY.phoenix.mobile}
+                alt=""
+                aria-hidden="true"
+                data-artwork="phoenix-01-mobile"
+                className="pointer-events-none absolute -right-2 -top-2 z-10 w-[45%] select-none object-contain"
+                style={Math.abs(phoenixScale - 1) > 0.005 ? { transform: `scale(${phoenixScale})` } : undefined}
+                draggable={false}
+                decoding="async"
+              />
+            )}
           </div>
 
           {/* Gift Box + Volumetric Auspicious Clouds Wrapper */}

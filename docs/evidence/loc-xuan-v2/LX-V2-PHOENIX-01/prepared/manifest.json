@@ -1,0 +1,69 @@
+{
+  "provenance": "Supplied ChatGPT native crop (ART-SOURCE-GATE-254 / HANDOFF-02 native-crop visual trial exception, ZERO upscaling)",
+  "originSourcePath": "f:/code duan/webtet-handoff-255/docs/art-references/loc-xuan-v2/production-sources/phoenix/03-downstroke-crop.png",
+  "originSourceSha256": "a4337544061d792a88636d757c3ef6bc60c8f3e8d2a2d79e9e6d16c00980dc03",
+  "mattedSource": "phoenix_03_final_rgba.png",
+  "mattedSourceSha256": "2359bd991d76d2d44ae7d8d95a9473ec389dbb3cf1a677515226b830391b9204",
+  "sourceSize": [
+    862,
+    473
+  ],
+  "sourceAlphaBounds": [
+    12,
+    11,
+    851,
+    461
+  ],
+  "nativeSubjectSize": [
+    839,
+    450
+  ],
+  "upscaled": false,
+  "outputs": [
+    {
+      "file": "phoenix-master.webp",
+      "size": [
+        887,
+        498
+      ],
+      "bytes": 305002,
+      "sha256": "9682fc4133c691c08f71b9b2552d4ea415df1c715af30f37c7d08a4dd0402255"
+    },
+    {
+      "file": "phoenix-hero.webp",
+      "size": [
+        887,
+        498
+      ],
+      "bytes": 123494,
+      "sha256": "eb50fceccde3a4b73eebe0160405495b0578a24b0f7fec1d9df7ddcc6e35e477"
+    },
+    {
+      "file": "phoenix-mobile.webp",
+      "size": [
+        640,
+        359
+      ],
+      "bytes": 80636,
+      "sha256": "d42d42a6bce6a55784dc453fc600c940041316e0696a6857f499de4ead652726"
+    },
+    {
+      "file": "alpha-review.webp",
+      "size": [
+        1560,
+        456
+      ],
+      "bytes": 92026,
+      "sha256": "db5e804cc117c78161b8fd1f742a6fb31757ff19697cca6b75cd2e056788c9c3"
+    },
+    {
+      "file": "alpha-200-audit.webp",
+      "size": [
+        1320,
+        710
+      ],
+      "bytes": 218998,
+      "sha256": "0e3b6c8930d26896e64938f35e03d8ffbc023385b682dcd8b24c0c56b3c242ab"
+    }
+  ]
+}
