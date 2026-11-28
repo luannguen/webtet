@@ -36,6 +36,7 @@ export const PalaceLanternRig: React.FC<PalaceLanternRigProps> = ({
       {/* Top-cord pendulum pivot */}
       <div
         ref={swingRef}
+        data-lantern-swing={side}
         className="relative flex w-full flex-col items-center will-change-transform"
         style={{ transformOrigin: '50% 0%' }}
       >
@@ -76,9 +77,10 @@ export const PalaceLanternRig: React.FC<PalaceLanternRigProps> = ({
           </div>
         )}
 
-        {/* Separately Articulated Multi-Strand Silk Tassel (tightly cropped, pivoted cleanly at top knot with 240ms lag!) */}
+        {/* Separately Articulated Multi-Strand Silk Tassel (tightly cropped, pivoted cleanly at top knot with 260ms lag!) */}
         <div
           ref={tasselRef}
+          data-lantern-tassel={side}
           className={`relative z-10 w-[24%] will-change-transform ${showPlaque ? '-mt-0.5' : '-mt-1.5'}`}
           style={{ transformOrigin: '50% 0%' }}
         >

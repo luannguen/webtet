@@ -96,6 +96,9 @@ export type { PetalParticle } from './environment/PetalParticleSystem';
 export { evaluateBotanicalAndLanternPose } from './environment/BotanicalAndLanternMotion';
 export type { EnvironmentalRigPose } from './environment/BotanicalAndLanternMotion';
 
+export { sampleWindField, sampleFrameWind } from './environment/WindField';
+export type { WindSample, WindSampleOptions } from './environment/WindField';
+
 export { GiftUnboxingStateMachine } from './product/GiftUnboxingStateMachine';
 export type { UnboxingSnapshot } from './product/GiftUnboxingStateMachine';
 

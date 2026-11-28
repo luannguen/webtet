@@ -104,6 +104,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
   const peachTopMainRef = useRef<HTMLDivElement>(null);
   const peachTopTwigRef = useRef<HTMLDivElement>(null);
   const peachTopClusterRef = useRef<HTMLDivElement>(null);
+  const peachTopWarmRimRef = useRef<HTMLDivElement>(null);
   const peachBotPxRef = useRef<HTMLDivElement>(null);
   const peachBotMainRef = useRef<HTMLDivElement>(null);
   const peachBotTwigRef = useRef<HTMLDivElement>(null);
@@ -112,6 +113,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
   const apricotTopMainRef = useRef<HTMLDivElement>(null);
   const apricotTopTwigRef = useRef<HTMLDivElement>(null);
   const apricotTopClusterRef = useRef<HTMLDivElement>(null);
+  const apricotTopWarmRimRef = useRef<HTMLDivElement>(null);
   const apricotBotPxRef = useRef<HTMLDivElement>(null);
   const apricotBotMainRef = useRef<HTMLDivElement>(null);
   const apricotBotTwigRef = useRef<HTMLDivElement>(null);
@@ -325,10 +327,18 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
       if (leftLanternTasselRef.current) leftLanternTasselRef.current.style.transform = `rotate(${env.leftTasselDelayDeg.toFixed(2)}deg)`;
       if (leftLanternGlowRef.current) leftLanternGlowRef.current.style.opacity = (0.78 * env.leftLanternGlow * spillBase).toFixed(3);
 
+      // Localized receiving-surface light spill tracks exact pendulum displacement (crimson lacquer backdrop + adjacent peach flowers)
       if (leftSpillRef.current) {
-        const swingPx = -Math.sin((env.leftLanternSwingDeg * Math.PI) / 180) * 115;
-        leftSpillRef.current.style.transform = `translate3d(${(lOff.mouseX * 0.75 + swingPx).toFixed(2)}px, ${(lOff.mouseY * 0.75).toFixed(2)}px, 0)`;
-        leftSpillRef.current.style.opacity = Math.min(0.42, 0.26 * env.leftLanternGlow * spillBase).toFixed(3);
+        const sx = lOff.mouseX * 0.75 + env.leftLightShiftPx.x;
+        const sy = lOff.mouseY * 0.75 + env.leftLightShiftPx.y;
+        leftSpillRef.current.style.transform = `translate3d(${sx.toFixed(2)}px, ${sy.toFixed(2)}px, 0)`;
+        leftSpillRef.current.style.opacity = Math.min(0.42, 0.28 * env.leftLanternGlow * spillBase).toFixed(3);
+      }
+      if (peachTopWarmRimRef.current) {
+        const rx = env.leftLightShiftPx.x * 1.15;
+        const ry = env.leftLightShiftPx.y * 1.15;
+        peachTopWarmRimRef.current.style.transform = `translate3d(${rx.toFixed(2)}px, ${ry.toFixed(2)}px, 0)`;
+        peachTopWarmRimRef.current.style.opacity = Math.min(0.62, 0.44 * env.leftLanternGlow * spillBase).toFixed(3);
       }
 
       if (rightLanternPxRef.current) {
@@ -340,9 +350,16 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
       if (rightLanternGlowRef.current) rightLanternGlowRef.current.style.opacity = (0.78 * env.rightLanternGlow * spillBase).toFixed(3);
 
       if (rightSpillRef.current) {
-        const swingPx = -Math.sin((env.rightLanternSwingDeg * Math.PI) / 180) * 115;
-        rightSpillRef.current.style.transform = `translate3d(${(lOff.mouseX * 0.75 + swingPx).toFixed(2)}px, ${(lOff.mouseY * 0.75).toFixed(2)}px, 0)`;
-        rightSpillRef.current.style.opacity = Math.min(0.36, 0.22 * env.rightLanternGlow * spillBase).toFixed(3);
+        const sx = lOff.mouseX * 0.75 + env.rightLightShiftPx.x;
+        const sy = lOff.mouseY * 0.75 + env.rightLightShiftPx.y;
+        rightSpillRef.current.style.transform = `translate3d(${sx.toFixed(2)}px, ${sy.toFixed(2)}px, 0)`;
+        rightSpillRef.current.style.opacity = Math.min(0.38, 0.25 * env.rightLanternGlow * spillBase).toFixed(3);
+      }
+      if (apricotTopWarmRimRef.current) {
+        const rx = env.rightLightShiftPx.x * 1.15;
+        const ry = env.rightLightShiftPx.y * 1.15;
+        apricotTopWarmRimRef.current.style.transform = `translate3d(${rx.toFixed(2)}px, ${ry.toFixed(2)}px, 0)`;
+        apricotTopWarmRimRef.current.style.opacity = Math.min(0.58, 0.40 * env.rightLanternGlow * spillBase).toFixed(3);
       }
 
       if (reunionArcRef.current) {
@@ -462,22 +479,24 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
         aria-hidden="true"
       />
 
-      {/* Dynamic Lantern Warm Light Spill */}
+      {/* Localized Dynamic Lantern Warm Light Spill (strictly bounded radius on near lacquer backdrop, no full-screen bloom) */}
       <div
         ref={leftSpillRef}
-        className="pointer-events-none absolute -left-24 top-4 z-[4] hidden h-[400px] w-[400px] rounded-full mix-blend-screen will-change-transform xl:block"
+        data-lantern-spill="left"
+        className="pointer-events-none absolute -left-20 top-6 z-[4] hidden h-[340px] w-[340px] rounded-full mix-blend-screen will-change-transform xl:block"
         style={{
           background:
-            'radial-gradient(circle at 44% 46%, rgba(255, 198, 102, 0.48) 0%, rgba(255, 136, 52, 0.22) 38%, transparent 76%)',
+            'radial-gradient(circle at 46% 46%, rgba(255, 204, 108, 0.50) 0%, rgba(255, 138, 52, 0.22) 36%, transparent 72%)',
         }}
         aria-hidden="true"
       />
       <div
         ref={rightSpillRef}
-        className="pointer-events-none absolute -right-24 top-2 z-[4] hidden h-[380px] w-[380px] rounded-full mix-blend-screen will-change-transform xl:block"
+        data-lantern-spill="right"
+        className="pointer-events-none absolute -right-20 top-4 z-[4] hidden h-[320px] w-[320px] rounded-full mix-blend-screen will-change-transform xl:block"
         style={{
           background:
-            'radial-gradient(circle at 56% 46%, rgba(255, 198, 102, 0.44) 0%, rgba(255, 136, 52, 0.18) 38%, transparent 76%)',
+            'radial-gradient(circle at 54% 46%, rgba(255, 204, 108, 0.46) 0%, rgba(255, 138, 52, 0.18) 36%, transparent 72%)',
         }}
         aria-hidden="true"
       />
@@ -566,6 +585,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
           mainBranchRef={peachTopMainRef}
           twigLayerRef={peachTopTwigRef}
           clusterLayerRef={peachTopClusterRef}
+          warmRimRef={peachTopWarmRimRef}
           className="absolute -left-8 top-11 hidden w-[150px] sm:block lg:-left-11 lg:-top-5 lg:w-[218px]"
         />
         <SwayingBlossomBranch
@@ -583,6 +603,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
           mainBranchRef={apricotTopMainRef}
           twigLayerRef={apricotTopTwigRef}
           clusterLayerRef={apricotTopClusterRef}
+          warmRimRef={apricotTopWarmRimRef}
           className="absolute -right-6 top-11 hidden w-[150px] sm:block lg:-right-6 lg:-top-3 lg:w-[228px]"
         />
         <SwayingBlossomBranch

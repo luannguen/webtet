@@ -4,6 +4,7 @@ import {
   getCameraPoseForPreset,
   getRenderBudgetProfile,
   HERO_WORLD_ANCHORS,
+  sampleFrameWind,
   type EngineFrameContext,
   type HeroCameraPreset,
   type Vec3Tuple,
@@ -1024,9 +1025,12 @@ export class HeroLandscapePass {
       if (!item.mesh.visible) continue;
       activePlates += 1;
       if (!ctx.isReducedMotion) {
+        const normX = Math.min(1, Math.max(0, (item.baseX + 12) / 28));
+        const normY = Math.min(1, Math.max(0, 0.5 - item.baseY / 14));
+        const wind = sampleFrameWind(ctx, normX, normY);
         const ang = (t / item.periodSec) * Math.PI * 2 + item.phase;
-        item.mesh.position.x = item.baseX + Math.sin(ang) * item.driftAmpX;
-        item.mesh.position.y = item.baseY + Math.cos(ang * 0.7) * 0.08;
+        item.mesh.position.x = item.baseX + Math.sin(ang) * item.driftAmpX + wind.vx * 0.55;
+        item.mesh.position.y = item.baseY + Math.cos(ang * 0.7) * 0.08 + wind.vy * 0.18;
         item.mat.uniforms.uOpacity.value = item.baseOpacity * (0.86 + 0.14 * Math.sin(ang * 0.5));
       } else {
         item.mesh.position.x = item.baseX;

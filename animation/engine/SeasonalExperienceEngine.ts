@@ -11,6 +11,7 @@ import { TimelineController } from './TimelineController';
 import { AccessibilityController } from './AccessibilityController';
 import { ScrollController } from './ScrollController';
 import { AdaptiveBudgetGuard } from './renderBudget';
+import { sampleWindField, type WindSample } from '../environment/WindField';
 
 const ENABLE_QA_HOOKS = Boolean(import.meta.env.DEV || import.meta.env.VITE_LX_QA === '1');
 
@@ -108,6 +109,16 @@ export class SeasonalExperienceEngine {
         pause: () => this.setUserPaused(true),
         play: () => this.setUserPaused(false),
         changeQuality: (q: QualityLevel) => this.changeQuality(q, true),
+        updateConfig: (patch: Partial<SeasonalSceneConfig>) =>
+          this.updateConfig((prev) => ({
+            ...prev,
+            ...patch,
+            lighting: patch.lighting ? { ...prev.lighting, ...patch.lighting } : prev.lighting,
+            layers: patch.layers ? { ...prev.layers, ...patch.layers } : prev.layers,
+            parallax: patch.parallax ? { ...prev.parallax, ...patch.parallax } : prev.parallax,
+          })),
+        sampleWind: (normX: number, normY: number, timeOverrideSec?: number) =>
+          this.sampleWind(normX, normY, timeOverrideSec),
         getConfig: () => this.getConfig(),
         getTimeline: () => this.timeline.evaluate(this.timeline.getTime()),
         getLastFrameMs: () => this.lastFrameMsMetric,
@@ -248,6 +259,21 @@ export class SeasonalExperienceEngine {
 
   public getCurrentCycleTime(): number {
     return this.timeline.getTime();
+  }
+
+  /**
+   * Shared deterministic spatial/time wind sampler exposed directly on the single engine
+   * (zero new global store or rAF loop). Consumed by blossoms, lanterns, petals & clouds.
+   */
+  public sampleWind(normX: number, normY: number, timeOverrideSec?: number): WindSample {
+    const t = typeof timeOverrideSec === 'number' ? timeOverrideSec : this.elapsedSec;
+    const snap = this.timeline.evaluate(typeof timeOverrideSec === 'number' ? timeOverrideSec : this.timeline.getTime());
+    return sampleWindField(t, normX, normY, {
+      timelineGust: snap.windGust,
+      windMultiplier: this.config.lighting.windMultiplier,
+      pointer: this.pointer,
+      isReducedMotion: this.accessibility.isReducedMotion() || !this.config.enabled || this.config.quality === 'static',
+    });
   }
 
   public changeQuality(quality: QualityLevel, isManualOverride = true): void {
