@@ -363,3 +363,6 @@ Owner clarified project is frontend practice/demo, not business. HANDOFF-07 2.6.
 
 ## Latest owner addendum — GIFT-HOVER-FOCUS-01
 Hero gift rests slightly smaller on drum, hover only enlarges closed gift, explicit click/tap/keyboard opens lid. No hover-to-open (supersedes historical UNBOX-01 behavior for Hero); fixed contact pivot, drum unchanged, hold enlarged while opened, smooth return after close. Chapter04 scroll/manual unchanged. Mandatory addendum in HERO-VISUAL-RECOVERY-01.md, command/version unchanged 2.6.3. Prompt-only update.
+
+## Execution entry — RUN-HERO-263
+Owner requests short CLI-style handoff prompts and switches Antigravity model. [RUN-HERO-263.md](RUN-HERO-263.md) is the single execution entry for 2.6.3, requiring full HERO-VISUAL-RECOVERY-01.md and mandatory hover addendum. No runtime scope change; no HANDOFF-07. Resume from actual Git/evidence, not prior model chat. Prompt-only update.
