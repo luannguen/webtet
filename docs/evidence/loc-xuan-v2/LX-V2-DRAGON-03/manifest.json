@@ -1,0 +1,677 @@
+{
+  "checkpoint": "LX-V2-DRAGON-03",
+  "version": "2.5.0",
+  "seamRmse0vs30": 0.0,
+  "staticVsWebglHeadRmse": 12.5098,
+  "rootCompensatedTailTorsoRmse15vs45": 30.3234,
+  "rootCompensatedHeadRmse15vs45": 34.5171,
+  "rootShiftAlignPx": {
+    "t1_5_to_t0": [
+      -4,
+      -1
+    ],
+    "t4_5_to_t0": [
+      -10,
+      3
+    ]
+  },
+  "browserQA": {
+    "url": "http://127.0.0.1:4179/",
+    "useSwiftShaderFlag": false,
+    "glInfo": {
+      "supported": true,
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "vendor": "Google Inc. (Intel)",
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00003EA0) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    "consoleErrors": [],
+    "pageExceptions": [],
+    "failedRequests": [],
+    "fpsDesktopHigh": {
+      "samples": 153,
+      "windowMs": 3503,
+      "p50Ms": 16.8,
+      "p95Ms": 33.5,
+      "avgMs": 22.76,
+      "fpsAvg": 43.9,
+      "fpsP50": 59.5
+    },
+    "fpsMobileLow": {
+      "samples": 115,
+      "windowMs": 3001,
+      "p50Ms": 16.7,
+      "p95Ms": 50.1,
+      "avgMs": 26.07,
+      "fpsAvg": 38.4,
+      "fpsP50": 59.9
+    },
+    "viewports": [
+      {
+        "label": "desktop-1440x900",
+        "viewport": [
+          1440,
+          900
+        ],
+        "desktopMode": "webgl-mesh",
+        "mobileMode": null,
+        "fallbackImgCount": 0,
+        "stageCanvases": [
+          {
+            "w": 1425,
+            "h": 855,
+            "cls": ""
+          },
+          {
+            "w": 1425,
+            "h": 855,
+            "cls": "pointer-events-none h-full w-full "
+          }
+        ],
+        "dragonRect": {
+          "left": 529,
+          "top": 84,
+          "right": 987,
+          "bottom": 316
+        },
+        "navBottom": 72,
+        "h1Right": 578,
+        "ctaOverlapArea": 0,
+        "navOverlapArea": 0,
+        "h1OverlapArea": 7891,
+        "clippedLeft": false,
+        "clippedRight": false
+      },
+      {
+        "label": "desktop-1024x768",
+        "viewport": [
+          1024,
+          768
+        ],
+        "desktopMode": "webgl-mesh",
+        "mobileMode": null,
+        "fallbackImgCount": 0,
+        "stageCanvases": [
+          {
+            "w": 1009,
+            "h": 1232,
+            "cls": ""
+          },
+          {
+            "w": 1009,
+            "h": 1232,
+            "cls": "pointer-events-none h-full w-full "
+          }
+        ],
+        "dragonRect": {
+          "left": 374,
+          "top": 110,
+          "right": 701,
+          "bottom": 275
+        },
+        "navBottom": 72,
+        "h1Right": 364,
+        "ctaOverlapArea": 0,
+        "navOverlapArea": 0,
+        "h1OverlapArea": 0,
+        "clippedLeft": false,
+        "clippedRight": false
+      },
+      {
+        "label": "desktop-1280x720",
+        "viewport": [
+          1280,
+          720
+        ],
+        "desktopMode": "webgl-mesh",
+        "mobileMode": null,
+        "fallbackImgCount": 0,
+        "stageCanvases": [
+          {
+            "w": 1265,
+            "h": 854,
+            "cls": ""
+          },
+          {
+            "w": 1265,
+            "h": 854,
+            "cls": "pointer-events-none h-full w-full "
+          }
+        ],
+        "dragonRect": {
+          "left": 469,
+          "top": 82,
+          "right": 877,
+          "bottom": 288
+        },
+        "navBottom": 72,
+        "h1Right": 497,
+        "ctaOverlapArea": 0,
+        "navOverlapArea": 0,
+        "h1OverlapArea": 3715,
+        "clippedLeft": false,
+        "clippedRight": false
+      },
+      {
+        "label": "desktop-1920x1080",
+        "viewport": [
+          1920,
+          1080
+        ],
+        "desktopMode": "webgl-mesh",
+        "mobileMode": null,
+        "fallbackImgCount": 0,
+        "stageCanvases": [
+          {
+            "w": 1905,
+            "h": 858,
+            "cls": ""
+          },
+          {
+            "w": 1905,
+            "h": 858,
+            "cls": "pointer-events-none h-full w-full "
+          }
+        ],
+        "dragonRect": {
+          "left": 704,
+          "top": 86,
+          "right": 1228,
+          "bottom": 352
+        },
+        "navBottom": 72,
+        "h1Right": 824,
+        "ctaOverlapArea": 0,
+        "navOverlapArea": 0,
+        "h1OverlapArea": 23532,
+        "clippedLeft": false,
+        "clippedRight": false
+      },
+      {
+        "label": "mobile-390x844",
+        "viewport": [
+          390,
+          844
+        ],
+        "desktopMode": "static-poster",
+        "mobileMode": "canvas-mesh",
+        "fallbackImgCount": 1,
+        "stageCanvases": [
+          {
+            "w": 390,
+            "h": 1424,
+            "cls": "pointer-events-none h-full w-full "
+          },
+          {
+            "w": 203,
+            "h": 109,
+            "cls": "pointer-events-none absolute -inset-[8%] h-[116%] w-[116%]"
+          }
+        ],
+        "dragonRect": {
+          "left": 12,
+          "top": 677,
+          "right": 187,
+          "bottom": 771
+        },
+        "navBottom": 72,
+        "h1Right": 269,
+        "ctaOverlapArea": 0,
+        "navOverlapArea": 0,
+        "h1OverlapArea": 0,
+        "clippedLeft": false,
+        "clippedRight": false
+      },
+      {
+        "label": "mobile-430x932",
+        "viewport": [
+          430,
+          932
+        ],
+        "desktopMode": "static-poster",
+        "mobileMode": "canvas-mesh",
+        "fallbackImgCount": 1,
+        "stageCanvases": [
+          {
+            "w": 430,
+            "h": 1446,
+            "cls": "pointer-events-none h-full w-full "
+          },
+          {
+            "w": 209,
+            "h": 112,
+            "cls": "pointer-events-none absolute -inset-[8%] h-[116%] w-[116%]"
+          }
+        ],
+        "dragonRect": {
+          "left": 27,
+          "top": 661,
+          "right": 207,
+          "bottom": 758
+        },
+        "navBottom": 72,
+        "h1Right": 269,
+        "ctaOverlapArea": 0,
+        "navOverlapArea": 0,
+        "h1OverlapArea": 0,
+        "clippedLeft": false,
+        "clippedRight": false
+      }
+    ],
+    "modeChecks": {
+      "qualityStatic": {
+        "label": "desktop-static-quality",
+        "viewport": [
+          1440,
+          900
+        ],
+        "desktopMode": "static-poster",
+        "mobileMode": null,
+        "fallbackImgCount": 1,
+        "stageCanvases": [
+          {
+            "w": 1425,
+            "h": 855,
+            "cls": "pointer-events-none h-full w-full "
+          }
+        ],
+        "dragonRect": {
+          "left": 529,
+          "top": 84,
+          "right": 987,
+          "bottom": 316
+        },
+        "navBottom": 72,
+        "h1Right": 578,
+        "ctaOverlapArea": 0,
+        "navOverlapArea": 0,
+        "h1OverlapArea": 7891,
+        "clippedLeft": false,
+        "clippedRight": false
+      },
+      "qualityBalanced": {
+        "label": "desktop-balanced",
+        "viewport": [
+          1440,
+          900
+        ],
+        "desktopMode": "static-poster",
+        "mobileMode": null,
+        "fallbackImgCount": 1,
+        "stageCanvases": [
+          {
+            "w": 1425,
+            "h": 855,
+            "cls": ""
+          },
+          {
+            "w": 1425,
+            "h": 855,
+            "cls": "pointer-events-none h-full w-full "
+          }
+        ],
+        "dragonRect": {
+          "left": 529,
+          "top": 84,
+          "right": 987,
+          "bottom": 316
+        },
+        "navBottom": 72,
+        "h1Right": 578,
+        "ctaOverlapArea": 0,
+        "navOverlapArea": 0,
+        "h1OverlapArea": 7891,
+        "clippedLeft": false,
+        "clippedRight": false
+      },
+      "qualityLow": {
+        "label": "desktop-low",
+        "viewport": [
+          1440,
+          900
+        ],
+        "desktopMode": "webgl-mesh",
+        "mobileMode": null,
+        "fallbackImgCount": 0,
+        "stageCanvases": [
+          {
+            "w": 1425,
+            "h": 855,
+            "cls": ""
+          },
+          {
+            "w": 1425,
+            "h": 855,
+            "cls": "pointer-events-none h-full w-full "
+          }
+        ],
+        "dragonRect": {
+          "left": 529,
+          "top": 84,
+          "right": 987,
+          "bottom": 316
+        },
+        "navBottom": 72,
+        "h1Right": 578,
+        "ctaOverlapArea": 0,
+        "navOverlapArea": 0,
+        "h1OverlapArea": 7891,
+        "clippedLeft": false,
+        "clippedRight": false
+      },
+      "effectsOffToggle": {
+        "label": "desktop-effects-off",
+        "viewport": [
+          1440,
+          900
+        ],
+        "desktopMode": "static-poster",
+        "mobileMode": null,
+        "fallbackImgCount": 1,
+        "stageCanvases": [
+          {
+            "w": 1425,
+            "h": 855,
+            "cls": "pointer-events-none h-full w-full "
+          }
+        ],
+        "dragonRect": {
+          "left": 529,
+          "top": 84,
+          "right": 987,
+          "bottom": 316
+        },
+        "navBottom": 72,
+        "h1Right": 578,
+        "ctaOverlapArea": 0,
+        "navOverlapArea": 0,
+        "h1OverlapArea": 7891,
+        "clippedLeft": false,
+        "clippedRight": false
+      },
+      "effectsBackOn": {
+        "label": "desktop-effects-back-on",
+        "viewport": [
+          1440,
+          900
+        ],
+        "desktopMode": "webgl-mesh",
+        "mobileMode": null,
+        "fallbackImgCount": 0,
+        "stageCanvases": [
+          {
+            "w": 1425,
+            "h": 855,
+            "cls": ""
+          },
+          {
+            "w": 1425,
+            "h": 855,
+            "cls": "pointer-events-none h-full w-full "
+          }
+        ],
+        "dragonRect": {
+          "left": 529,
+          "top": 84,
+          "right": 987,
+          "bottom": 316
+        },
+        "navBottom": 72,
+        "h1Right": 578,
+        "ctaOverlapArea": 0,
+        "navOverlapArea": 0,
+        "h1OverlapArea": 7891,
+        "clippedLeft": false,
+        "clippedRight": false
+      },
+      "reducedMotion": {
+        "label": "desktop-reduced-motion",
+        "viewport": [
+          1440,
+          900
+        ],
+        "desktopMode": "static-poster",
+        "mobileMode": null,
+        "fallbackImgCount": 1,
+        "stageCanvases": [
+          {
+            "w": 1425,
+            "h": 855,
+            "cls": "pointer-events-none h-full w-full "
+          }
+        ],
+        "dragonRect": {
+          "left": 529,
+          "top": 84,
+          "right": 987,
+          "bottom": 316
+        },
+        "navBottom": 72,
+        "h1Right": 578,
+        "ctaOverlapArea": 0,
+        "navOverlapArea": 0,
+        "h1OverlapArea": 7891,
+        "clippedLeft": false,
+        "clippedRight": false
+      },
+      "mobileReducedMotion": {
+        "label": "mobile-reduced-motion",
+        "viewport": [
+          430,
+          932
+        ],
+        "desktopMode": "static-poster",
+        "mobileMode": "static-poster",
+        "fallbackImgCount": 1,
+        "stageCanvases": [
+          {
+            "w": 430,
+            "h": 1392,
+            "cls": "pointer-events-none h-full w-full "
+          }
+        ],
+        "dragonRect": {
+          "left": 27,
+          "top": 661,
+          "right": 207,
+          "bottom": 758
+        },
+        "navBottom": 72,
+        "h1Right": 269,
+        "ctaOverlapArea": 0,
+        "navOverlapArea": 0,
+        "h1OverlapArea": 0,
+        "clippedLeft": false,
+        "clippedRight": false
+      }
+    },
+    "interactionChecks": {
+      "afterScroll": {
+        "label": "desktop-after-scroll",
+        "viewport": [
+          1440,
+          900
+        ],
+        "desktopMode": "webgl-mesh",
+        "mobileMode": null,
+        "fallbackImgCount": 0,
+        "stageCanvases": [
+          {
+            "w": 1425,
+            "h": 855,
+            "cls": ""
+          },
+          {
+            "w": 1425,
+            "h": 855,
+            "cls": "pointer-events-none h-full w-full "
+          }
+        ],
+        "dragonRect": {
+          "left": 529,
+          "top": 84,
+          "right": 987,
+          "bottom": 316
+        },
+        "navBottom": 72,
+        "h1Right": 578,
+        "ctaOverlapArea": 0,
+        "navOverlapArea": 0,
+        "h1OverlapArea": 7891,
+        "clippedLeft": false,
+        "clippedRight": false
+      },
+      "duringOpen": {
+        "label": "desktop-box-open",
+        "viewport": [
+          1440,
+          900
+        ],
+        "desktopMode": "webgl-mesh",
+        "mobileMode": null,
+        "fallbackImgCount": 0,
+        "stageCanvases": [
+          {
+            "w": 1425,
+            "h": 1232,
+            "cls": ""
+          },
+          {
+            "w": 1425,
+            "h": 1232,
+            "cls": "pointer-events-none h-full w-full "
+          }
+        ],
+        "dragonRect": {
+          "left": 529,
+          "top": 114,
+          "right": 987,
+          "bottom": 346
+        },
+        "navBottom": 72,
+        "h1Right": 578,
+        "ctaOverlapArea": 0,
+        "navOverlapArea": 0,
+        "h1OverlapArea": 79,
+        "clippedLeft": false,
+        "clippedRight": false
+      },
+      "afterClose": {
+        "label": "desktop-box-closed",
+        "viewport": [
+          1440,
+          900
+        ],
+        "desktopMode": "webgl-mesh",
+        "mobileMode": null,
+        "fallbackImgCount": 0,
+        "stageCanvases": [
+          {
+            "w": 1425,
+            "h": 855,
+            "cls": ""
+          },
+          {
+            "w": 1425,
+            "h": 855,
+            "cls": "pointer-events-none h-full w-full "
+          }
+        ],
+        "dragonRect": {
+          "left": 529,
+          "top": 84,
+          "right": 987,
+          "bottom": 316
+        },
+        "navBottom": 72,
+        "h1Right": 578,
+        "ctaOverlapArea": 0,
+        "navOverlapArea": 0,
+        "h1OverlapArea": 7891,
+        "clippedLeft": false,
+        "clippedRight": false
+      }
+    },
+    "networkSummary": {
+      "desktopDragonGlbRequests": [],
+      "desktopPhoenixGlbRequests": [
+        "http://127.0.0.1:4179/assets/vietnamese-phoenix-CeICyBK2.glb",
+        "http://127.0.0.1:4179/assets/vietnamese-phoenix-CeICyBK2.glb",
+        "http://127.0.0.1:4179/assets/vietnamese-phoenix-CeICyBK2.glb",
+        "http://127.0.0.1:4179/assets/vietnamese-phoenix-CeICyBK2.glb"
+      ],
+      "mobileGlbRequests": [
+        "http://127.0.0.1:4179/assets/gift-box-son-son-Ciuk-QKD.glb"
+      ],
+      "mobileDragonWebpRequests": [
+        "http://127.0.0.1:4179/assets/dragon-artwork-v243-hero-BOO4RDBB.webp",
+        "http://127.0.0.1:4179/assets/dragon-artwork-v243-mobile-ICcIBfqM.webp"
+      ]
+    }
+  },
+  "evidenceFiles": [
+    {
+      "file": "01-keyframes-contact-sheet.webp",
+      "size": [
+        1448,
+        994
+      ],
+      "bytes": 258590,
+      "sha256": "576e7a8b41931476e843e7ed01ff54981099b6587e3571924d23982bbb0078af"
+    },
+    {
+      "file": "02-root-compensated-deformation-proof.webp",
+      "size": [
+        1628,
+        758
+      ],
+      "bytes": 166830,
+      "sha256": "b93ac6e0430b797c5cd01f964976d469bb51be823c003f1dcfce7370efd45dc9"
+    },
+    {
+      "file": "03-dragon-motion-loop.gif",
+      "size": [
+        540,
+        305
+      ],
+      "frames": 24,
+      "bytes": 1818713,
+      "sha256": "86e074954f21360e75176d85ad09e033a74bb11ecbd05e1d296d4bc755c8727c"
+    },
+    {
+      "file": "04-desktop-multi-viewport.webp",
+      "size": [
+        1574,
+        1081
+      ],
+      "bytes": 213934,
+      "sha256": "99cbefe5e6c6453bef8465e62d61d563cdbd9bc6f4ef68b13d0892c76fc88b1f"
+    },
+    {
+      "file": "05-mobile-motion-and-reduced.webp",
+      "size": [
+        1442,
+        876
+      ],
+      "bytes": 187824,
+      "sha256": "fde10a1425312cc0bcf54a527702b36798e30cfb69a2dcebc96297f03b7dc355"
+    },
+    {
+      "file": "06-static-effects-off-reduced-motion.webp",
+      "size": [
+        1748,
+        496
+      ],
+      "bytes": 168746,
+      "sha256": "5d21e5d0eb2126a869504e9326012bbbb9a4780ab0441e2a2efbe12ce74b5812"
+    },
+    {
+      "file": "07-rig-calibration-overlay.webp",
+      "size": [
+        1200,
+        645
+      ],
+      "bytes": 172704,
+      "sha256": "b062317436d54afdf40e60dfa72ccc7a833a5855ca53897a5068332a143caa1c"
+    }
+  ]
+}

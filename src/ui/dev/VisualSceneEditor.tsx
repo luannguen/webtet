@@ -273,6 +273,26 @@ export const VisualSceneEditor: React.FC<VisualSceneEditorProps> = ({ config, on
               </label>
               <label className="block">
                 <div className="flex justify-between text-[11px]">
+                  <span>Biên độ sóng Rồng (2.5D)</span>
+                  <span>{config.dragon.bodyWaveAmplitude.toFixed(2)}</span>
+                </div>
+                <input
+                  type="range"
+                  min={0}
+                  max={1.4}
+                  step={0.05}
+                  value={config.dragon.bodyWaveAmplitude}
+                  onChange={(e) =>
+                    seasonalEngine.updateConfig((prev) => ({
+                      ...prev,
+                      dragon: { ...prev.dragon, bodyWaveAmplitude: Number(e.target.value) },
+                    }))
+                  }
+                  className="w-full accent-[#E9B84D]"
+                />
+              </label>
+              <label className="block">
+                <div className="flex justify-between text-[11px]">
                   <span>Tỉ lệ Phượng Hoàng</span>
                   <span>{config.phoenix.scale.toFixed(2)}×</span>
                 </div>

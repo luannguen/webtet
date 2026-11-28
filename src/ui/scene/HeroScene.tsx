@@ -15,6 +15,7 @@ import { BirdsAndPetalsLayer } from './BirdsAndPetalsLayer';
 import { InteractiveGiftShowcase } from './InteractiveGiftShowcase';
 import { SwayingBlossomBranch } from './SwayingBlossomBranch';
 import { PalaceLanternRig } from './PalaceLanternRig';
+import { DragonMobileCanvas } from './DragonMobileCanvas';
 
 // Code-split Three.js WebGL creature stage so FCP paints immediately with Cycles posters
 const HeroCreatureStage = lazy(() =>
@@ -96,8 +97,6 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
 
   const drumWrapRef = useRef<HTMLDivElement>(null);
   const creaturesWrapRef = useRef<HTMLDivElement>(null);
-  const dragonArtRef = useRef<HTMLImageElement>(null);
-  const dragonMobileRef = useRef<HTMLImageElement>(null);
   const giftWrapRef = useRef<HTMLDivElement>(null);
   const cloudBackRef = useRef<HTMLImageElement>(null);
   const cloudLeftRef = useRef<HTMLImageElement>(null);
@@ -133,6 +132,49 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
 
   const [activePhase, setActivePhase] = useState<MasterPhase>('awakening');
   const lastPhaseRef = useRef<MasterPhase>('awakening');
+  const [isDesktopStage, setIsDesktopStage] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(min-width: 1024px)').matches : true,
+  );
+  const [dragonLayerVisible, setDragonLayerVisible] = useState<boolean>(
+    () => seasonalEngine.getConfig().layers.dragon,
+  );
+  const [dragonScale, setDragonScale] = useState<number>(
+    () => seasonalEngine.getConfig().dragon.scale,
+  );
+  const [isDragonGpuActive, setIsDragonGpuActive] = useState<boolean>(false);
+
+  const isCreatureStaticFallback = quality === 'static' || !isMotionActive;
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const onChange = () => {
+      const desktop = mq.matches;
+      setIsDesktopStage(desktop);
+      if (!desktop) setIsDragonGpuActive(false);
+    };
+    onChange();
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  // Subscribe to config directly so layer visibility & scale react immediately even when engine is paused/static
+  useEffect(() => {
+    return seasonalEngine.subscribeConfig((cfg) => {
+      setDragonLayerVisible((prev) => (prev === cfg.layers.dragon ? prev : cfg.layers.dragon));
+      setDragonScale((prev) => (Math.abs(prev - cfg.dragon.scale) < 0.001 ? prev : cfg.dragon.scale));
+    });
+  }, []);
+
+  useEffect(() => {
+    if (isCreatureStaticFallback) {
+      setIsDragonGpuActive(false);
+    }
+  }, [isCreatureStaticFallback]);
+
+  const handleDragonGpuActiveChange = useCallback((active: boolean) => {
+    setIsDragonGpuActive(active);
+  }, []);
 
   // Cache hero bounding rect via ResizeObserver + passive scroll (ZERO getBoundingClientRect per pointermove!)
   useEffect(() => {
@@ -209,14 +251,6 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
       if (creaturesWrapRef.current) {
         const o = offsets.dragon;
         creaturesWrapRef.current.style.transform = `translate3d(${o.mouseX}px, ${(o.mouseY + o.scrollY * 0.72).toFixed(2)}px, 0)`;
-      }
-      // Artwork-only visual pilot: keep existing parallax; no simulated skeletal flight.
-      const dragonVisible = ctx.config.layers.dragon && ctx.config.dragon.enabled;
-      if (dragonArtRef.current) {
-        dragonArtRef.current.style.visibility = dragonVisible ? 'visible' : 'hidden';
-      }
-      if (dragonMobileRef.current) {
-        dragonMobileRef.current.style.visibility = dragonVisible ? 'visible' : 'hidden';
       }
       if (giftWrapRef.current) {
         const o = offsets.giftBox;
@@ -466,32 +500,43 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
           }}
         />
 
-        {/* Artwork dragon visual pilot + existing 3D phoenix stage */}
-        <div ref={creaturesWrapRef} className="absolute inset-0 z-[6] will-change-transform">
-          <img
-            ref={dragonArtRef}
-            src={ASSET_REGISTRY.dragon.poster}
-            alt=""
-            aria-hidden="true"
-            data-artwork="dragon-02"
-            className="pointer-events-none absolute left-[36%] top-[8%] w-[34vw] max-w-[560px] select-none object-contain"
-            draggable={false}
-            decoding="async"
-          />
-          <Suspense
-            fallback={
-              <div className="pointer-events-none relative h-full w-full">
-                <img
-                  src={ASSET_REGISTRY.phoenix.poster}
-                  alt=""
-                  className="absolute right-[2.5%] top-[12%] w-[21vw] max-w-[300px] select-none drop-shadow-[0_14px_24px_rgba(20,2,4,0.62)]"
-                  draggable={false}
-                />
-              </div>
-            }
-          >
-            <HeroCreatureStage isStaticFallback={quality === 'static' || !isMotionActive} />
-          </Suspense>
+        {/* Shared single-context WebGL stage (Pass 1: Dragon 2.5D organic mesh, Pass 2: Phoenix 3D) + mutual-exclusive neutral fallback */}
+        <div
+          ref={creaturesWrapRef}
+          className="absolute inset-0 z-[6] will-change-transform"
+          data-dragon-mode={isDesktopStage && isDragonGpuActive && !isCreatureStaticFallback ? 'webgl-mesh' : 'static-poster'}
+        >
+          {dragonLayerVisible && (!isDragonGpuActive || isCreatureStaticFallback || !isDesktopStage) && (
+            <img
+              src={ASSET_REGISTRY.dragon.poster}
+              alt=""
+              aria-hidden="true"
+              data-artwork="dragon-03-fallback"
+              className="pointer-events-none absolute left-[36%] top-[8%] w-[34vw] max-w-[560px] select-none object-contain"
+              style={Math.abs(dragonScale - 1) > 0.005 ? { transform: `scale(${dragonScale})` } : undefined}
+              draggable={false}
+              decoding="async"
+            />
+          )}
+          {isDesktopStage && (
+            <Suspense
+              fallback={
+                <div className="pointer-events-none relative h-full w-full">
+                  <img
+                    src={ASSET_REGISTRY.phoenix.poster}
+                    alt=""
+                    className="absolute right-[2.5%] top-[12%] w-[21vw] max-w-[300px] select-none drop-shadow-[0_14px_24px_rgba(20,2,4,0.62)]"
+                    draggable={false}
+                  />
+                </div>
+              }
+            >
+              <HeroCreatureStage
+                isStaticFallback={isCreatureStaticFallback}
+                onDragonGpuActiveChange={handleDragonGpuActiveChange}
+              />
+            </Suspense>
+          )}
         </div>
       </div>
 
@@ -659,14 +704,14 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
             <div className="aspect-square w-[70%] max-w-[240px] opacity-92">
               <BronzeDrumArtifact unboxingIntensity={unboxing.openProgress} className="h-full w-full" />
             </div>
-            <img
-              ref={dragonMobileRef}
-              src={ASSET_REGISTRY.dragon.mobile}
-              alt=""
-              aria-hidden="true"
-              data-artwork="dragon-02-mobile"
-              className="pointer-events-none absolute -left-1 -top-2 w-[48%] select-none object-contain"
-            />
+            {!isDesktopStage && (
+              <DragonMobileCanvas
+                isStaticFallback={isCreatureStaticFallback}
+                layerVisible={dragonLayerVisible}
+                scale={dragonScale}
+                className="absolute -left-2 -top-2 z-10 w-[50%]"
+              />
+            )}
             <img
               src={ASSET_REGISTRY.phoenix.poster}
               alt=""
