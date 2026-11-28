@@ -56,9 +56,10 @@ export const BronzeDrumArtifact: React.FC<BronzeDrumArtifactProps> = React.memo(
           containerRef.current.style.transform = `scale3d(${pose.scrollScale}, ${pose.scrollScale}, 1)`;
         }
         if (sweepRef.current) {
-          const sweepEnabled = ctx.config.drum.lightSweepEnabled && !ctx.isReducedMotion && ctx.config.enabled;
+          const sweepEnabled =
+            ctx.config.layers.vfx && ctx.config.drum.lightSweepEnabled && !ctx.isReducedMotion && ctx.config.enabled;
           sweepRef.current.style.opacity = sweepEnabled
-            ? String(Math.min(0.55, 0.16 + pose.illumination * 0.34))
+            ? String(Math.min(0.52, 0.15 + pose.illumination * 0.32))
             : '0';
           sweepRef.current.style.transform = `translate3d(${pose.lightSweepOffsetPct.toFixed(1)}%, 0, 0) skewX(-22deg)`;
         }

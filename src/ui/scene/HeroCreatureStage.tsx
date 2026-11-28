@@ -8,6 +8,7 @@ import {
   seasonalEngine,
   type EngineFrameContext,
   type EntrancePhaseState,
+  type EntranceSnapshot,
   type GoatGazeMode,
   type GoatGazeOverride,
   type HeroCameraPreset,
@@ -45,6 +46,7 @@ interface HeroCreatureStageProps {
   onPhoenixGpuActiveChange?: (active: boolean) => void;
   onGoatGpuActiveChange?: (active: boolean) => void;
   onAnchorsResolved?: (anchors: ResolvedHeroAnchors) => void;
+  onEntranceFrame?: (snap: EntranceSnapshot, anchors: ResolvedHeroAnchors) => void;
   onToggleAnchorDebug?: (enabled: boolean) => void;
 }
 
@@ -70,6 +72,7 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
     onPhoenixGpuActiveChange,
     onGoatGpuActiveChange,
     onAnchorsResolved,
+    onEntranceFrame,
     onToggleAnchorDebug,
   }) => {
     const hostRef = useRef<HTMLDivElement>(null);
@@ -78,6 +81,7 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
     const onPhoenixGpuActiveRef = useRef(onPhoenixGpuActiveChange);
     const onGoatGpuActiveRef = useRef(onGoatGpuActiveChange);
     const onAnchorsResolvedRef = useRef(onAnchorsResolved);
+    const onEntranceFrameRef = useRef(onEntranceFrame);
     const onToggleAnchorDebugRef = useRef(onToggleAnchorDebug);
 
     onLandscapeGpuActiveRef.current = onLandscapeGpuActiveChange;
@@ -85,6 +89,7 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
     onPhoenixGpuActiveRef.current = onPhoenixGpuActiveChange;
     onGoatGpuActiveRef.current = onGoatGpuActiveChange;
     onAnchorsResolvedRef.current = onAnchorsResolved;
+    onEntranceFrameRef.current = onEntranceFrame;
     onToggleAnchorDebugRef.current = onToggleAnchorDebug;
 
     const [canvasVisible, setCanvasVisible] = useState(false);
@@ -288,8 +293,9 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
         if (entSnap.state === 'AMBIENT') {
           sessionEntranceSettled = true;
         }
-        landscapePass.update(ctx);
+        landscapePass.update(ctx, entSnap);
         const liveAnchors = resolveCurrentAnchors(false);
+        onEntranceFrameRef.current?.(entSnap, liveAnchors);
         dragonOverlay.update(ctx, entSnap.dragon);
         phoenixOverlay.update(ctx, entSnap.phoenix);
         goatOverlay.update(ctx, liveAnchors, manualGoatGaze ?? entSnap.goatGaze, snapGoat);
@@ -427,7 +433,8 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
             const anchors = resolveCurrentAnchors(true);
             const ctx = lastFrameCtx ?? buildFallbackCtx();
             const entSnap = entrance.seekForQA(activeSec, anchors, window.innerWidth || stageW);
-            landscapePass.update(ctx);
+            landscapePass.update(ctx, entSnap);
+            onEntranceFrameRef.current?.(entSnap, anchors);
             dragonOverlay.update(ctx, entSnap.dragon);
             phoenixOverlay.update(ctx, entSnap.phoenix);
             goatOverlay.update(ctx, anchors, manualGoatGaze ?? entSnap.goatGaze, true);
@@ -445,7 +452,20 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
             onContextLost(new Event('webglcontextlost'));
             return true;
           },
-          getEntranceState: () => entrance.getLastSnapshotMeta(),
+          getEntranceState: () => {
+            const meta = entrance.getLastSnapshotMeta();
+            const isIntro = meta.state === 'INTRO';
+            const t = meta.introActiveSec;
+            const dragonEmergenceVfxWeight =
+              isIntro && t >= 0.15 && t <= 2.8 ? Number(Math.sin(((t - 0.15) / 2.65) * Math.PI).toFixed(3)) : 0;
+            const phoenixTakeoffVfxWeight =
+              isIntro && t >= 1.9 && t <= 3.85 ? Number(Math.sin(((t - 1.9) / 1.95) * Math.PI).toFixed(3)) : 0;
+            return {
+              ...meta,
+              dragonEmergenceVfxWeight,
+              phoenixTakeoffVfxWeight,
+            };
+          },
           getGoatTelemetry: () => goatOverlay.getTelemetry(),
           getAnchors: () => emitResolvedAnchors(),
           getRenderStats: (): HeroRenderTelemetry => ({

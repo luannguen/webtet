@@ -8,6 +8,7 @@ import {
   ParallaxController,
   resolveHeroSceneAnchors,
   seasonalEngine,
+  type EntranceSnapshot,
   type MasterPhase,
   type QualityLevel,
   type ResolvedHeroAnchors,
@@ -15,7 +16,7 @@ import {
 import type { GiftEditionDTO, RegionalSpecialtyDTO } from '@/services/types';
 import type { UnboxingSnapshot } from '@animation/index';
 import { BronzeDrumArtifact } from './BronzeDrumArtifact';
-import { BirdsAndPetalsLayer } from './BirdsAndPetalsLayer';
+import { BirdsAndPetalsLayer, type EntranceVfxFrameState } from './BirdsAndPetalsLayer';
 import { InteractiveGiftShowcase } from './InteractiveGiftShowcase';
 import { SwayingBlossomBranch } from './SwayingBlossomBranch';
 import { PalaceLanternRig } from './PalaceLanternRig';
@@ -87,6 +88,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
   const heroRef = useRef<HTMLElement>(null);
   const heroRectRef = useRef<DOMRect | null>(null);
   const parallaxRef = useRef<ParallaxController | null>(null);
+  const entranceVfxRef = useRef<EntranceVfxFrameState | null>(null);
   if (!parallaxRef.current) parallaxRef.current = new ParallaxController();
 
   // Layer refs (no double parallax on WebGL stage — WebGL camera owns perspective depth!)
@@ -215,6 +217,9 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
   }, []);
   const handleAnchorsResolved = useCallback((anchors: ResolvedHeroAnchors) => {
     setResolvedAnchors(anchors);
+  }, []);
+  const handleEntranceFrame = useCallback((snap: EntranceSnapshot, anchors: ResolvedHeroAnchors) => {
+    entranceVfxRef.current = { snap, anchors };
   }, []);
   const handleToggleAnchorDebug = useCallback((enabled: boolean) => {
     setAnchorDebugVisible(enabled);
@@ -363,10 +368,10 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
       }
 
       if (reunionArcRef.current) {
-        const glow = Math.min(
-          0.9,
-          (ctx.timeline.reunionIntensity * 0.62 + ctx.timeline.blessingIntensity * 0.8) * lighting.bloomIntensity,
-        );
+        const allowReunion = layers.vfx && lighting.enabled && !ctx.isReducedMotion && ctx.config.enabled;
+        const glow = allowReunion
+          ? Math.min(0.75, (ctx.timeline.reunionIntensity * 0.56 + ctx.timeline.blessingIntensity * 0.72) * lighting.bloomIntensity)
+          : 0;
         reunionArcRef.current.style.opacity = glow.toFixed(3);
       }
 
@@ -447,6 +452,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
               onPhoenixGpuActiveChange={handlePhoenixGpuActiveChange}
               onGoatGpuActiveChange={handleGoatGpuActiveChange}
               onAnchorsResolved={handleAnchorsResolved}
+              onEntranceFrame={handleEntranceFrame}
               onToggleAnchorDebug={handleToggleAnchorDebug}
             />
           </Suspense>
@@ -571,9 +577,9 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
         )}
       </div>
 
-      {/* LAYER 9 (z-9): Swallows, Đông Sơn Lạc Birds, Pooled Petals & Restrained Dawn Sparkles */}
+      {/* LAYER 9 (z-9): Swallows, Đông Sơn Lạc Birds, Pooled Petals & Restrained Dawn Sparkles / One-Shot Entrance VFX */}
       <div className="pointer-events-none absolute inset-0 z-[9]">
-        <BirdsAndPetalsLayer />
+        <BirdsAndPetalsLayer entranceVfxRef={entranceVfxRef} />
       </div>
 
       {/* LAYER 12 (z-12): Outer Corner Framing Peach/Apricot Blossoms & Articulated Palace Lanterns */}

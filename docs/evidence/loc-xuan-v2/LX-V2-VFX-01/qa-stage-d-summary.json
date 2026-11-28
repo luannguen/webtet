@@ -1,0 +1,337 @@
+{
+  "status": "VFX_01_CDP_PASS",
+  "errors": [],
+  "oneShotActive": true,
+  "noReplayAtWrap": true,
+  "seam29_9_to_30_0_RMSE": 3.83,
+  "timelineChecks": {
+    "intro_0.8s": {
+      "state": "INTRO",
+      "introActiveSec": 0.8,
+      "playCount": 1,
+      "skipReason": null,
+      "targets": {
+        "dragonHeadNorm": {
+          "x": 0.40804993078420004,
+          "y": 0.6853566371377555
+        },
+        "phoenixTorsoNorm": {
+          "x": 0.8131902877192984,
+          "y": 0.4286890518351497
+        },
+        "dragonScale": 0.303,
+        "phoenixScale": 0.3278
+      },
+      "dragonEmergenceVfxWeight": 0.697,
+      "phoenixTakeoffVfxWeight": 0
+    },
+    "intro_2.6s": {
+      "state": "INTRO",
+      "introActiveSec": 2.6,
+      "playCount": 1,
+      "skipReason": null,
+      "targets": {
+        "dragonHeadNorm": {
+          "x": 0.4649852531694171,
+          "y": 0.47677412014385623
+        },
+        "phoenixTorsoNorm": {
+          "x": 0.8288202662085691,
+          "y": 0.36498226427406444
+        },
+        "dragonScale": 0.5415,
+        "phoenixScale": 0.4128
+      },
+      "dragonEmergenceVfxWeight": 0.235,
+      "phoenixTakeoffVfxWeight": 0.903
+    },
+    "ambient_8s": {
+      "entrance": {
+        "state": "AMBIENT",
+        "introActiveSec": 8,
+        "playCount": 1,
+        "skipReason": null,
+        "targets": {
+          "dragonHeadNorm": {
+            "x": 0.5932905263157895,
+            "y": 0.15959
+          },
+          "phoenixTorsoNorm": {
+            "x": 0.7877452631578947,
+            "y": 0.19007337091319054
+          },
+          "dragonScale": 1,
+          "phoenixScale": 1
+        },
+        "dragonEmergenceVfxWeight": 0,
+        "phoenixTakeoffVfxWeight": 0
+      },
+      "timeline": {
+        "cycleTime": 8,
+        "normalized": 0.26666666666666666,
+        "phase": "phoenix-dance",
+        "phaseProgress": 0,
+        "dragonState": "SerpentineFlight",
+        "phoenixState": "FeatherDance",
+        "reunionIntensity": 0,
+        "blessingIntensity": 0,
+        "windGust": 0.02054012345679011
+      },
+      "render": {
+        "drawCalls": 27,
+        "triangles": 6554,
+        "geometries": 27,
+        "textures": 21,
+        "cameraPreset": "default",
+        "wireframe": false,
+        "landscapeReady": true,
+        "dragonReady": true,
+        "phoenixReady": true,
+        "goatReady": true,
+        "entranceState": "AMBIENT",
+        "entranceActiveSec": 8,
+        "entrancePlayCount": 1
+      }
+    },
+    "ambient_15s": {
+      "entrance": {
+        "state": "AMBIENT",
+        "introActiveSec": 8,
+        "playCount": 1,
+        "skipReason": null,
+        "targets": {
+          "dragonHeadNorm": {
+            "x": 0.5932905263157895,
+            "y": 0.15959
+          },
+          "phoenixTorsoNorm": {
+            "x": 0.7877452631578947,
+            "y": 0.19007337091319054
+          },
+          "dragonScale": 1,
+          "phoenixScale": 1
+        },
+        "dragonEmergenceVfxWeight": 0,
+        "phoenixTakeoffVfxWeight": 0
+      },
+      "timeline": {
+        "cycleTime": 15,
+        "normalized": 0.5,
+        "phase": "harmony",
+        "phaseProgress": 0.5,
+        "dragonState": "CirclingDrum",
+        "phoenixState": "Gliding",
+        "reunionIntensity": 0,
+        "blessingIntensity": 0,
+        "windGust": 0
+      },
+      "render": {
+        "drawCalls": 27,
+        "triangles": 6554,
+        "geometries": 27,
+        "textures": 21,
+        "cameraPreset": "default",
+        "wireframe": false,
+        "landscapeReady": true,
+        "dragonReady": true,
+        "phoenixReady": true,
+        "goatReady": true,
+        "entranceState": "AMBIENT",
+        "entranceActiveSec": 8,
+        "entrancePlayCount": 1
+      }
+    },
+    "ambient_20s": {
+      "entrance": {
+        "state": "AMBIENT",
+        "introActiveSec": 8,
+        "playCount": 1,
+        "skipReason": null,
+        "targets": {
+          "dragonHeadNorm": {
+            "x": 0.5932905263157895,
+            "y": 0.15959
+          },
+          "phoenixTorsoNorm": {
+            "x": 0.7877452631578947,
+            "y": 0.19007337091319054
+          },
+          "dragonScale": 1,
+          "phoenixScale": 1
+        },
+        "dragonEmergenceVfxWeight": 0,
+        "phoenixTakeoffVfxWeight": 0
+      },
+      "timeline": {
+        "cycleTime": 20,
+        "normalized": 0.6666666666666666,
+        "phase": "reunion",
+        "phaseProgress": 0.6,
+        "dragonState": "ReunionDance",
+        "phoenixState": "ReunionDance",
+        "reunionIntensity": 0.9944675071554087,
+        "blessingIntensity": 0,
+        "windGust": 0.5469571289354748
+      },
+      "render": {
+        "drawCalls": 27,
+        "triangles": 6554,
+        "geometries": 27,
+        "textures": 21,
+        "cameraPreset": "default",
+        "wireframe": false,
+        "landscapeReady": true,
+        "dragonReady": true,
+        "phoenixReady": true,
+        "goatReady": true,
+        "entranceState": "AMBIENT",
+        "entranceActiveSec": 8,
+        "entrancePlayCount": 1
+      }
+    },
+    "ambient_29.9s": {
+      "entrance": {
+        "state": "AMBIENT",
+        "introActiveSec": 8,
+        "playCount": 1,
+        "skipReason": null,
+        "targets": {
+          "dragonHeadNorm": {
+            "x": 0.5932905263157895,
+            "y": 0.15959
+          },
+          "phoenixTorsoNorm": {
+            "x": 0.7877452631578947,
+            "y": 0.19007337091319054
+          },
+          "dragonScale": 1,
+          "phoenixScale": 1
+        },
+        "dragonEmergenceVfxWeight": 0,
+        "phoenixTakeoffVfxWeight": 0
+      },
+      "timeline": {
+        "cycleTime": 29.9,
+        "normalized": 0.9966666666666666,
+        "phase": "return",
+        "phaseProgress": 0.9799999999999998,
+        "dragonState": "Returning",
+        "phoenixState": "Returning",
+        "reunionIntensity": 0,
+        "blessingIntensity": 0,
+        "windGust": 0
+      },
+      "render": {
+        "drawCalls": 27,
+        "triangles": 6554,
+        "geometries": 27,
+        "textures": 21,
+        "cameraPreset": "default",
+        "wireframe": false,
+        "landscapeReady": true,
+        "dragonReady": true,
+        "phoenixReady": true,
+        "goatReady": true,
+        "entranceState": "AMBIENT",
+        "entranceActiveSec": 8,
+        "entrancePlayCount": 1
+      }
+    },
+    "ambient_30s": {
+      "entrance": {
+        "state": "AMBIENT",
+        "introActiveSec": 8,
+        "playCount": 1,
+        "skipReason": null,
+        "targets": {
+          "dragonHeadNorm": {
+            "x": 0.5932905263157895,
+            "y": 0.15959
+          },
+          "phoenixTorsoNorm": {
+            "x": 0.7877452631578947,
+            "y": 0.19007337091319054
+          },
+          "dragonScale": 1,
+          "phoenixScale": 1
+        },
+        "dragonEmergenceVfxWeight": 0,
+        "phoenixTakeoffVfxWeight": 0
+      },
+      "timeline": {
+        "cycleTime": 0,
+        "normalized": 0,
+        "phase": "awakening",
+        "phaseProgress": 0,
+        "dragonState": "EmergingFromCloud",
+        "phoenixState": "Awakening",
+        "reunionIntensity": 0,
+        "blessingIntensity": 0,
+        "windGust": 0
+      },
+      "render": {
+        "drawCalls": 27,
+        "triangles": 6554,
+        "geometries": 27,
+        "textures": 21,
+        "cameraPreset": "default",
+        "wireframe": false,
+        "landscapeReady": true,
+        "dragonReady": true,
+        "phoenixReady": true,
+        "goatReady": true,
+        "entranceState": "AMBIENT",
+        "entranceActiveSec": 8,
+        "entrancePlayCount": 1
+      }
+    },
+    "ambient_31s": {
+      "entrance": {
+        "state": "AMBIENT",
+        "introActiveSec": 8,
+        "playCount": 1,
+        "skipReason": null,
+        "targets": {
+          "dragonHeadNorm": {
+            "x": 0.5932905263157895,
+            "y": 0.15959
+          },
+          "phoenixTorsoNorm": {
+            "x": 0.7877452631578947,
+            "y": 0.19007337091319054
+          },
+          "dragonScale": 1,
+          "phoenixScale": 1
+        },
+        "dragonEmergenceVfxWeight": 0,
+        "phoenixTakeoffVfxWeight": 0
+      },
+      "timeline": {
+        "cycleTime": 1,
+        "normalized": 0.03333333333333333,
+        "phase": "awakening",
+        "phaseProgress": 0.3333333333333333,
+        "dragonState": "EmergingFromCloud",
+        "phoenixState": "Awakening",
+        "reunionIntensity": 0,
+        "blessingIntensity": 0,
+        "windGust": 0
+      },
+      "render": {
+        "drawCalls": 27,
+        "triangles": 6554,
+        "geometries": 27,
+        "textures": 21,
+        "cameraPreset": "default",
+        "wireframe": false,
+        "landscapeReady": true,
+        "dragonReady": true,
+        "phoenixReady": true,
+        "goatReady": true,
+        "entranceState": "AMBIENT",
+        "entranceActiveSec": 8,
+        "entrancePlayCount": 1
+      }
+    }
+  }
+}

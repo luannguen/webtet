@@ -6,6 +6,7 @@ import {
   HERO_WORLD_ANCHORS,
   sampleFrameWind,
   type EngineFrameContext,
+  type EntranceSnapshot,
   type HeroCameraPreset,
   type Vec3Tuple,
 } from '@animation/index';
@@ -963,7 +964,7 @@ export class HeroLandscapePass {
     this.camera.updateMatrixWorld(true);
   }
 
-  public update(ctx: EngineFrameContext): void {
+  public update(ctx: EngineFrameContext, entranceSnap?: EntranceSnapshot | null): void {
     if (this.disposed) return;
     this.visible = ctx.config.layers.landscape;
     if (!this.visible) return;
@@ -1014,6 +1015,20 @@ export class HeroLandscapePass {
       this.sunShaftsMat.uniforms.uIntensity.value = Math.min(0.28, ctx.config.lighting.skyRaysIntensity * 0.24);
     }
 
+    // One-shot Dragon emergence mist parting strictly during INTRO 0.1..2.6s (NEVER replays on 30s loop wrap!)
+    let groundMistPart = 0;
+    if (
+      entranceSnap &&
+      entranceSnap.state === 'INTRO' &&
+      ctx.config.layers.vfx &&
+      !ctx.isReducedMotion &&
+      entranceSnap.introActiveSec >= 0.1 &&
+      entranceSnap.introActiveSec <= 2.6
+    ) {
+      const u = (entranceSnap.introActiveSec - 0.1) / 2.5;
+      groundMistPart = Math.sin(u * Math.PI);
+    }
+
     // Prioritize clouds/foreground mist within quality plate budget (high: 4, balanced: 3, low: 2)
     let activePlates = 0;
     for (let i = this.atmosphereDriftItems.length - 1; i >= 0; i--) {
@@ -1029,9 +1044,13 @@ export class HeroLandscapePass {
         const normY = Math.min(1, Math.max(0, 0.5 - item.baseY / 14));
         const wind = sampleFrameWind(ctx, normX, normY);
         const ang = (t / item.periodSec) * Math.PI * 2 + item.phase;
-        item.mesh.position.x = item.baseX + Math.sin(ang) * item.driftAmpX + wind.vx * 0.55;
-        item.mesh.position.y = item.baseY + Math.cos(ang * 0.7) * 0.08 + wind.vy * 0.18;
-        item.mat.uniforms.uOpacity.value = item.baseOpacity * (0.86 + 0.14 * Math.sin(ang * 0.5));
+        // Foreground groundLaunch auspicious cloud (last index) gently parts aside during Dragon emergence!
+        const isLaunchCloud = i === this.atmosphereDriftItems.length - 1;
+        const partX = isLaunchCloud ? groundMistPart * 0.92 : 0;
+        const partY = isLaunchCloud ? groundMistPart * 0.24 : 0;
+        item.mesh.position.x = item.baseX + Math.sin(ang) * item.driftAmpX + wind.vx * 0.55 + partX;
+        item.mesh.position.y = item.baseY + Math.cos(ang * 0.7) * 0.08 + wind.vy * 0.18 + partY;
+        item.mat.uniforms.uOpacity.value = item.baseOpacity * (0.86 + 0.14 * Math.sin(ang * 0.5)) * (1 - (isLaunchCloud ? groundMistPart * 0.18 : 0));
       } else {
         item.mesh.position.x = item.baseX;
         item.mesh.position.y = item.baseY;
