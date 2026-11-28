@@ -1,4 +1,7 @@
 # LX-V2-PHOENIX-01 — independent artwork candidate / 2.5.0
+
+> ACTIVE OWNER POLICY 2.5.3: read [DIRECT-MAIN-253.md](DIRECT-MAIN-253.md) first. Its direct-main release rules override all earlier review-branch / approval / stop-before-integration rules in this file. Existing artistic, scope and technical quality requirements remain.
+
 RUN LX-V2-PHOENIX-01 VERSION 2.5.0
 Execute only when explicitly invoked after dragon motion review or as an independently authorized task. Read WORKFLOW-250.md. No runtime changes, no other artwork. Review branch review/lx-v2-phoenix-01. Same successful DRAGON-02 artwork-first process, no procedural Blender feather blades.
 
@@ -8,3 +11,6 @@ Create an elegant lifelike Vietnamese-inspired East Asian phoenix (phượng ho�
 ## Processing / evidence
 Reuse successful local matte/prepare tools from DRAGON-02 only after inspecting assumptions (blue chroma may overlap jade accents; use adapted mask with manual protected regions or different backdrop). Do not hard-key jade/blue plumage. Preserve native source, genuine alpha, inspect at 200% on burgundy/ivory/neutral. Use existing prepare_dragon_art.py as generic starting point but avoid dragon-specific filenames in canonical phoenix outputs; optional generalize on review branch only if useful and no regression. Produce master/hero/mobile WebP and manifest; no upscale to meet threshold. If native tool resolution limits require different framing, retry at most two targeted iterations; report if cannot meet. 
 Proof: source + alpha review, full-body burgundy, head/wing/feather/tail detail, reference vs existing vs candidate, static Hero composite replacing phoenix only, including dragon already deployed. Show all wing/tail inside stage and keep product/title unobstructed; no fake screenshot. Evidence under docs/evidence/loc-xuan-v2/LX-V2-PHOENIX-01/, report.md with embedded links, source/matting script, hashes/dimensions, cost note and limitations. Commit/push scoped evidence and STATUS on review branch; no production registry or runtime update. If accepted ChatGPT integrates same art on desktop/mobile and removes old phoenix 3D from default Hero, then separate PHOENIX-02 motion. Future motion requires true wing joint deformation or coherent poses; no static translation claimed as dance. Stop at review.
+
+## 2.5.3 preparation and integration
+Under DIRECT-MAIN-253, integrate passing art into existing registry/Hero desktop/mobile, replace old default phoenix GLB loading while maintaining same-art fallback; do not wait for manual merge. Prepare compatible wing-layer/pose source for PHOENIX-02 and future roof launch ENTRANCE-01 (same identity and feather markings, crest/tail, wing root). A static image is not flight. No need to produce full intro yet.

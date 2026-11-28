@@ -1,5 +1,8 @@
 # Lộc Xuân — LX-V2 / 2.5.0 ACTIVE — Artwork & Motion
 
+> ACTIVE OWNER POLICY 2.5.3: read [DIRECT-MAIN-253.md](DIRECT-MAIN-253.md) first. Its direct-main release rules override all earlier review-branch / approval / stop-before-integration rules in this file. Existing artistic, scope and technical quality requirements remain.
+
+
 **Chỉ thực thi mục ACTIVE 2.5.0 bên dưới.** Các mục 2.3.0 bên dưới là lịch sử và đặc tả kỹ thuật kế thừa, KHÔNG phải lệnh chạy hiện tại.
 
 ## Historical 2.3.0 baseline (không chạy lại)
@@ -127,3 +130,6 @@ These are ready scoped prompts, NOT authorization to launch all simultaneously. 
 
 ## 2.5.2 — Concept intake and prepared follow-on tasks
 Owner placed the two newly generated landscape/letter concepts in local docs/art-references/loc-xuan-v2/. They are not yet tracked remotely at cc57b39a. Next handoff must include RUN LX-V2-CONCEPT-SYNC-01 VERSION 2.5.2 ([CONCEPT-SYNC-01.md](CONCEPT-SYNC-01.md)), independent docs-only commit/push. See [NEXT-HANDOFF-252.md](NEXT-HANDOFF-252.md). [CONCEPT-VISUAL-252.md](CONCEPT-VISUAL-252.md) binds new visual refs to existing landscape and commerce prompts. [NEXT-CHECKPOINTS-252.md](NEXT-CHECKPOINTS-252.md) contains individually executable future task contracts, not ALL. Current DRAGON-03 2.5.0 untouched; prior existing commands retain versions. Wait for current result before new execution. No source changes or deploy by prompt author.
+
+## ACTIVE 2.5.3 — Direct main + Long Phụng Nghênh Xuân
+Owner no longer requires per-checkpoint review or ChatGPT merge. Antigravity completes safe verified scoped work and pushes main itself under DIRECT-MAIN-253.md. New [ENTRANCE-01.md](ENTRANCE-01.md) coordinates ground-to-sky dragon, roof-to-sky flapping phoenix, goat gaze, after creature/landscape/goat dependencies. Existing task versions unchanged; no restart DRAGON-03. CONCEPT-SYNC-01 in progress per prior handoff; publish its scoped result to main directly. Next PHOENIX-01 -> PHOENIX-02 -> SWALLOW/BRONZE -> LANDSCAPE -> ZODIAC -> ENTRANCE-01; later environment/commerce as planned. Only execute explicitly requested scope/sequence. New mascot concept is optional 16-zodiac-hero-concept if locally available; not yet committed by author.

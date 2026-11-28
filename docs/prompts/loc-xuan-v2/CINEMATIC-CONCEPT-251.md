@@ -1,4 +1,7 @@
 # LX-V2 / 2.5.1 — Approved cinematic concept and UX direction
+
+> ACTIVE OWNER POLICY 2.5.3: read [DIRECT-MAIN-253.md](DIRECT-MAIN-253.md) first. Its direct-main release rules override all earlier review-branch / approval / stop-before-integration rules in this file. Existing artistic, scope and technical quality requirements remain.
+
 Date 2026-11-28. Owner accepted the generated Hero concept in chat: "được cứ theo concep này", with goat mascot, refined opening and handwritten ordering requirements. This is an incremental design extension, no full rewrite.
 ## Visual composition
 Reference filename (owner may supply separately): Loc_Xuan_2027_Cinematic_Landscape_Concept.webp. Generated concept 1774x887, includes UI text and illustrative assets; not a production background or actual product photo. Existing Git art 08-landscape.webp and 03-original-hero-concept.webp remain available. If new image missing, use written composition plus existing references, report missing file; do not claim viewed it.
@@ -14,3 +17,6 @@ Read scoped prompts for implementation. Keep single source of truth and quality/
 
 ## Reference intake addendum (2.5.2; existing task version unchanged)
 Owner already downloaded both new concepts into original local art-reference directory. Use canonical filenames/actual extension recorded in manifest by CONCEPT-SYNC-01, and read CONCEPT-VISUAL-252.md for detailed visual contract before execution. No assumption that images are already remote until verified. No regenerate/reference screenshot used as runtime background. Preserve existing task scope.
+
+## 2.5.3 zodiac concept and choreography
+New chat concept shows white goat with curved horns and restrained red ornament lower right near riverbank, bronze plinth and gift centered right, pavilion roof behind it, dragon upper left of art, phoenix upper right. Use optional 16-zodiac-hero-concept if synced; do not copy generated UI text or literal price. Owner requests dragon rises from lower-left ground and phoenix from roof, both grow to current sky poses, goat looks up following them; canonical timing/anchors in ENTRANCE-01. Keep final art and real 3D scenic depth.

@@ -1,4 +1,7 @@
 # LX-V2-LANDSCAPE-01 — Cinematic Vietnamese environment / 2.5.1
+
+> ACTIVE OWNER POLICY 2.5.3: read [DIRECT-MAIN-253.md](DIRECT-MAIN-253.md) first. Its direct-main release rules override all earlier review-branch / approval / stop-before-integration rules in this file. Existing artistic, scope and technical quality requirements remain.
+
 RUN LX-V2-LANDSCAPE-01 VERSION 2.5.1. Read CINEMATIC-CONCEPT-251.md and WORKFLOW-250.md. Scope landscape and its local compositing only, not creature redesign, goat, box, order form or whole-site refactor. Review branch review/lx-v2-landscape-01.
 ## Goal & art proof
 Owner likes detailed 08-landscape.webp and approved full cinematic river valley concept. Wants genuine 3D depth, not eliminate 3D. Inspect actual art and existing environment assets, build_environment_assets.py, HeroScene, shared renderer/engine. Avoid old procedural blob mountains and cushion forms. Create isolated static proof first from actual high-quality artwork/terrain, then depth proof. No paid tools or repeat MIT audit. Use existing Blender CLI and Three.js, local image generation within included quota only where needed. One primary scene renderer/context where feasible, do not add context per object; evaluate actual code at HEAD because creature stage may change. 
@@ -16,3 +19,6 @@ Static contact sheet comparing approved reference and current landscape, actual 
 
 ## Reference intake addendum (2.5.2; existing task version unchanged)
 Owner already downloaded both new concepts into original local art-reference directory. Use canonical filenames/actual extension recorded in manifest by CONCEPT-SYNC-01, and read CONCEPT-VISUAL-252.md for detailed visual contract before execution. No assumption that images are already remote until verified. No regenerate/reference screenshot used as runtime background. Preserve existing task scope.
+
+## 2.5.3 entrance anchor requirement
+Expose canonical visible lower-left ground origin, roof/eave takeoff point, and lower-right goat ground anchor in scene coordinate space, including parallax/camera projection. Record actual geometry/anchors and occlusion layers for ENTRANCE-01. Ensure ground corridor and roof flight path can avoid text/CTA. Do not bake creatures into landscape. Follow DIRECT-MAIN-253.

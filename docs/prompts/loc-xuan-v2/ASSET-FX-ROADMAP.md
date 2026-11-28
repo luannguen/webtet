@@ -25,3 +25,6 @@ Retain creature sequence; do not change running DRAGON-03. Replace prior LANDSCA
 
 ## 2.5.2 prepared contracts
 Add CONCEPT-SYNC-01 (first next handoff, docs only), PHOENIX-02, SWALLOW-01, BRONZE-01, WATER-01, ATMOSPHERE-01 (includes cloud/mist scope; do not run duplicate CLOUD-01), WIND-01, BLOSSOM-01, LANTERN-01, LIGHTING-01, VFX-01, PARALLAX-01, CINEMATIC-01, PRODUCT-01, COMPOSITION-01, INTERACTION-01, PERFORMANCE-01. Each RUN LX-V2-<ID> VERSION 2.5.2 maps to exact section in NEXT-CHECKPOINTS-252.md except sync standalone. Existing 2.5.0/2.5.1 tasks unchanged, no ALL. See NEXT-HANDOFF-252.md for dependency-based order. Prepare only, review before invoking each.
+
+## 2.5.3 owner extension
+Direct main publication per DIRECT-MAIN-253. Add ENTRANCE-01 after DRAGON-03 (live), PHOENIX-02, LANDSCAPE-01 and ZODIAC-01: shared one-time 0–8s ground/roof launch with growing perspective scale, ongoing wing/body motion and reactive goat gaze, transition to seamless ambient 30s cycle. Prepare actual anchors in landscape and creature/goat rigs before integration. No repeat intro on ambient wrap. Existing VFX/CINEMATIC extend but must not duplicate intro controller. 

@@ -1,4 +1,7 @@
 # LX-V2-CONCEPT-SYNC-01 / 2.5.2 — Receive owner's two concept images
+
+> ACTIVE OWNER POLICY 2.5.3: read [DIRECT-MAIN-253.md](DIRECT-MAIN-253.md) first. Its direct-main release rules override all earlier review-branch / approval / stop-before-integration rules in this file. Existing artistic, scope and technical quality requirements remain.
+
 Command: RUN LX-V2-CONCEPT-SYNC-01 VERSION 2.5.2
 Purpose: at the NEXT Antigravity session after the current DRAGON-03 result is delivered, persist the two images already downloaded by owner. No app implementation. This is an independent documentation-only task, not a redo of DRAGON-03. Read WORKFLOW-250.md; this contract authorizes only scoped commit/push on review/lx-v2-concept-sync-01. No main merge/deploy by Antigravity.
 
@@ -17,3 +20,6 @@ git fetch origin
 git worktree add -b review/lx-v2-concept-sync-01 "../webtet-concept-review" origin/main
 ```
 Copy ONLY the two identified image files to that worktree, update manifest and art README. Stage explicit exact filenames + art manifest/README, inspect cached diff. Commit message: docs(art): add cinematic landscape and handwritten letter concepts. Push review/lx-v2-concept-sync-01 and compare local SHA to git ls-remote origin refs/heads/review/lx-v2-concept-sync-01. Return remote SHA, two direct GitHub image links, actual original/canonical filenames, dimensions, sha256, manifest and README links; report any missing/invalid file and remaining local change. ChatGPT will reconcile approved docs-only result with main; do not merge/deploy or initiate another task. A docs-only commit need not run app build. No license re-audit or new dependencies. 
+
+## ACTIVE 2.5.3 intake/release override
+If a third owner-downloaded concept exists showing the new white goat in the lower-right cinematic Hero, visually identify it and add as 16-zodiac-hero-concept with actual extension/hash/size. It is optional; do not block 14/15 sync if absent. Do not assume owner downloaded 16. Apply DIRECT-MAIN-253: commit scoped concept images/manifest/README and push main directly (reconcile existing review branch if already created); older instructions to push review only are superseded. No runtime changes/build needed.
