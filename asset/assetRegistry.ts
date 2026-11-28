@@ -25,10 +25,20 @@ import lanternBodyUrl from './seasonal/spring-2027/lanterns/palace-lantern-body.
 import lanternTasselUrl from './seasonal/spring-2027/lanterns/palace-lantern-tassel.webp';
 
 import closedBoxUrl from './seasonal/spring-2027/product/closed-box.webp';
+import studioClosedSonSonUrl from './seasonal/spring-2027/product/studio-closed-son-son.webp';
+import studioClosedNgocBichUrl from './seasonal/spring-2027/product/studio-closed-ngoc-bich.webp';
+import studioClosedHoangKimUrl from './seasonal/spring-2027/product/studio-closed-hoang-kim.webp';
+import studioClosedTramHuongUrl from './seasonal/spring-2027/product/studio-closed-tram-huong.webp';
+
 import openedSonSonUrl from './seasonal/spring-2027/product/opened-son-son.webp';
 import openedNgocBichUrl from './seasonal/spring-2027/product/opened-ngoc-bich.webp';
 import openedHoangKimUrl from './seasonal/spring-2027/product/opened-hoang-kim.webp';
 import openedTramHuongUrl from './seasonal/spring-2027/product/opened-tram-huong.webp';
+
+import unboxStripSonSonUrl from './seasonal/spring-2027/product/unbox-strip-son-son.webp';
+import unboxStripNgocBichUrl from './seasonal/spring-2027/product/unbox-strip-ngoc-bich.webp';
+import unboxStripHoangKimUrl from './seasonal/spring-2027/product/unbox-strip-hoang-kim.webp';
+import unboxStripTramHuongUrl from './seasonal/spring-2027/product/unbox-strip-tram-huong.webp';
 
 import editionSonSonUrl from './seasonal/spring-2027/product/edition-son-son.webp';
 import editionNgocBichUrl from './seasonal/spring-2027/product/edition-ngoc-bich.webp';
@@ -109,11 +119,23 @@ export const ASSET_REGISTRY = {
       'hoang-kim': editionHoangKimUrl,
       'tram-huong': editionTramHuongUrl,
     },
+    studioClosedEditions: {
+      'son-son': studioClosedSonSonUrl,
+      'ngoc-bich': studioClosedNgocBichUrl,
+      'hoang-kim': studioClosedHoangKimUrl,
+      'tram-huong': studioClosedTramHuongUrl,
+    },
     openedEditions: {
       'son-son': openedSonSonUrl,
       'ngoc-bich': openedNgocBichUrl,
       'hoang-kim': openedHoangKimUrl,
       'tram-huong': openedTramHuongUrl,
+    },
+    unboxStrips: {
+      'son-son': unboxStripSonSonUrl,
+      'ngoc-bich': unboxStripNgocBichUrl,
+      'hoang-kim': unboxStripHoangKimUrl,
+      'tram-huong': unboxStripTramHuongUrl,
     },
   },
   icons: {
@@ -153,6 +175,14 @@ export const ASSET_MANIFEST: AssetProvenance[] = [
   { id: 'model-gift-ngoc-bich', url: giftBoxNgocBichUrl, kind: 'glb', origin: 'blender-5.3-local', representation: 'illustrative-design-render', license: 'Project-Original (Local Blender / Repo Asset)' },
   { id: 'model-gift-hoang-kim', url: giftBoxHoangKimUrl, kind: 'glb', origin: 'blender-5.3-local', representation: 'illustrative-design-render', license: 'Project-Original (Local Blender / Repo Asset)' },
   { id: 'model-gift-tram-huong', url: giftBoxTramHuongUrl, kind: 'glb', origin: 'blender-5.3-local', representation: 'illustrative-design-render', license: 'Project-Original (Local Blender / Repo Asset)' },
+  { id: 'studio-closed-son-son', url: studioClosedSonSonUrl, kind: 'webp', origin: 'blender-5.3-local', representation: 'illustrative-design-render', license: 'Project-Original (Local Blender / Repo Asset)' },
+  { id: 'studio-closed-ngoc-bich', url: studioClosedNgocBichUrl, kind: 'webp', origin: 'blender-5.3-local', representation: 'illustrative-design-render', license: 'Project-Original (Local Blender / Repo Asset)' },
+  { id: 'studio-closed-hoang-kim', url: studioClosedHoangKimUrl, kind: 'webp', origin: 'blender-5.3-local', representation: 'illustrative-design-render', license: 'Project-Original (Local Blender / Repo Asset)' },
+  { id: 'studio-closed-tram-huong', url: studioClosedTramHuongUrl, kind: 'webp', origin: 'blender-5.3-local', representation: 'illustrative-design-render', license: 'Project-Original (Local Blender / Repo Asset)' },
+  { id: 'unbox-strip-son-son', url: unboxStripSonSonUrl, kind: 'webp', origin: 'blender-5.3-local', representation: 'illustrative-design-render', license: 'Project-Original (Local Blender / Repo Asset)' },
+  { id: 'unbox-strip-ngoc-bich', url: unboxStripNgocBichUrl, kind: 'webp', origin: 'blender-5.3-local', representation: 'illustrative-design-render', license: 'Project-Original (Local Blender / Repo Asset)' },
+  { id: 'unbox-strip-hoang-kim', url: unboxStripHoangKimUrl, kind: 'webp', origin: 'blender-5.3-local', representation: 'illustrative-design-render', license: 'Project-Original (Local Blender / Repo Asset)' },
+  { id: 'unbox-strip-tram-huong', url: unboxStripTramHuongUrl, kind: 'webp', origin: 'blender-5.3-local', representation: 'illustrative-design-render', license: 'Project-Original (Local Blender / Repo Asset)' },
   { id: 'opened-son-son', url: openedSonSonUrl, kind: 'webp', origin: 'blender-5.3-local', representation: 'illustrative-design-render', license: 'Project-Original (Local Blender / Repo Asset)' },
   { id: 'opened-ngoc-bich', url: openedNgocBichUrl, kind: 'webp', origin: 'blender-5.3-local', representation: 'illustrative-design-render', license: 'Project-Original (Local Blender / Repo Asset)' },
   { id: 'opened-hoang-kim', url: openedHoangKimUrl, kind: 'webp', origin: 'blender-5.3-local', representation: 'illustrative-design-render', license: 'Project-Original (Local Blender / Repo Asset)' },

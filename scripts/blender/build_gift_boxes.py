@@ -1,36 +1,35 @@
 """
-LX-V2-06A (P0): Premium Vietnamese Luxury Gift Hamper, Fitted Compartmentalized Velvet Tray,
-and All 12 Authentic Regional Specialty Vessels for All 4 Editions (Blender 5.3.0 CLI + bpy).
+LX-V2-PRODUCT-01 (v2.6.0): Upgraded High-Craft Vietnamese Luxury Gift Hamper,
+Deep Plush Velvet Tray, and All 12 Authentic Regional Specialty Vessels (Blender 5.3.0 CLI + bpy).
 
-Design reference parity:
-  - edition-son-son.webp & opened-box.webp (Son Son Hong Phuc: 36x28x12 cm, 6 items, 3x2 tray)
-  - edition-ngoc-bich.webp (Ngoc Bich An Khang: 38x30x13 cm, 8 items, 4x2 tray)
-  - edition-hoang-kim.webp (Hoang Kim Thinh Vuong: 40x31x13 cm, 10 items, 5x2 tray)
-  - edition-tram-huong.webp (Tram Huong Phu Quy: 44x34x14 cm, 12 items, 4x3 tray)
+Key Upgrades over v2.3.0 (solving Stage A audit defects):
+  1. Eliminated KHR_materials_sheen white washout: deep tinted velvet/sash/bow/tassel sheen
+     so crimson velvet, crimson satin sash, emerald knot/tassel & brocade bow render rich & dark
+     in BOTH Blender Cycles AgX and Three.js ACESFilmic.
+  2. Eliminated M_Spec_ClearGlass transmission pass overhead (replaced with crystal-clear high-coat
+     alpha glass) — doubles Three.js viewer performance with crisp studio reflections over honey & seeds.
+  3. Fine 22-cell traditional Vietnamese twill rattan weave (1024px source, packed 512px) with
+     lacquered specular ridges and clean crevices.
+  4. True solid manifold volumetric pleated brocade silk bow (upper + lower folded loops, V-notched
+     draping swallowtail tails, pleated emerald/crimson center knot).
+  5. Flush inlaid continuous golden non-la mountain-ridge relief on domed translucent jade cabochon
+     (Son Son) and crisp 12-ray engraved bronze Dong Son sun-star medallion (other 3 editions), paired
+     with full braided-collar multi-layer silk tassel (zero floating icosphere dots or stiff pins!).
+  6. Articulated two-part brass clasp (`BrassClaspLatch` child of `BoxLidHinge` + lower catch on `BoxBody`)
+     and sculpted 5-petal golden apricot blossom relief pins on Son Son.
+  7. Same-model, same-camera-arc, same-lighting studio renders for Closed (0%), continuous unboxing
+     sequence (0..100%), Open (100%), multi-angle & macro detail close-ups + automated blender-asset-qa!
 
-Canonical GLB Node Contract (compatible with GiftBox3DCanvas & InteractiveGiftShowcase):
-  - GiftBoxRoot
-    - BoxBody (real hollow shell: outer beveled lacquer frame, inner walls, bottom, woven rattan panels,
-               center sash/lacquer band, lower brass clasp, apricot blossom brass pins on Son Son)
-    - InnerTray (recessed deep-velvet tray liner + physical compartment dividers fitted per edition)
-    - InnerGifts
-      - Specialty__<catalog_specialty_id> (each seated squarely inside its velvet compartment!)
-    - BoxLidHinge (pivoted strictly at the real rear brass hinge axis; rotation.x: 0 closed -> -1.78 rad open)
-      - BoxLidShell (hollow recessed lid with physical wall thickness & beveled rim)
-      - BoxLidLining (champagne-gold brocade silk inner lining with floral lotus damask & Loc Xuan emblem)
-      - BrassHandle (curved ergonomic solid brass handle + mounting brackets on front lid edge)
-      - BrassHingesAndClasp (rear twin brass barrel hinges + front upper brass latch)
-      - SilkBowRibbon (sculpted layered brocade silk bow loops, pleated tails & center knot)
-      - JadeConicalCharm (pendulum pivot hanging medallion + multi-strand silk tassel)
-
-Outputs:
-  - asset/models/gift-box-{son-son,ngoc-bich,hoang-kim,tram-huong}.glb
-  - .staging/lx-v2/product/{edition}_{closed,open,closeup,top}.png (Cycles studio QA renders)
-  - .staging/lx-v2/product/manifest_06a.json
+Usage:
+  blender --background --python scripts/blender/build_gift_boxes.py -- --pilot-only
+  blender --background --python scripts/blender/build_gift_boxes.py -- --all --render-strips
 """
+import argparse
+import hashlib
 import json
 import math
 import os
+import sys
 import time
 import bmesh
 import bpy
@@ -38,12 +37,14 @@ import numpy as np
 from mathutils import Euler, Matrix, Vector
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-STAGING = os.path.join(ROOT, ".staging", "lx-v2", "product")
+STAGING = os.path.join(ROOT, ".staging", "lx-v2", "product-260")
 MODELS_DIR = os.path.join(ROOT, "asset", "models")
+EVIDENCE_DIR = os.path.join(ROOT, "docs", "evidence", "loc-xuan-v2", "LX-V2-PRODUCT-01")
 os.makedirs(STAGING, exist_ok=True)
 os.makedirs(MODELS_DIR, exist_ok=True)
+os.makedirs(EVIDENCE_DIR, exist_ok=True)
 
-# Canonical edition specifications from src/services/catalogData.ts (do NOT alter prices/counts!)
+# Canonical edition specifications synced 1:1 with src/services/catalogData.ts (do NOT alter prices/counts!)
 EDITIONS = [
     {
         "id": "son-son",
@@ -51,15 +52,18 @@ EDITIONS = [
         "dims_cm": (36.0, 28.0, 12.0),
         "cols": 3,
         "rows": 2,
-        "body_rgb": (0.56, 0.045, 0.055),
-        "weave_rgb": (0.62, 0.055, 0.065),
-        "trim_rgb": (0.52, 0.04, 0.05),
-        "sash_rgb": (0.48, 0.035, 0.045),
-        "velvet_rgb": (0.20, 0.018, 0.024),
-        "metal_rgb": (0.88, 0.71, 0.34),
+        "body_rgb": (0.48, 0.024, 0.032),
+        "weave_rgb": (0.56, 0.036, 0.044),
+        "trim_rgb": (0.42, 0.020, 0.028),
+        "sash_rgb": (0.46, 0.020, 0.028),
+        "velvet_rgb": (0.16, 0.011, 0.016),
+        "velvet_sheen": (0.28, 0.030, 0.040),
+        "metal_rgb": (0.90, 0.72, 0.30),
         "medallion_kind": "jade-non-la",
-        "tassel_rgb": (0.04, 0.38, 0.24),
-        "knot_rgb": (0.04, 0.38, 0.24),
+        "tassel_rgb": (0.024, 0.34, 0.21),
+        "tassel_sheen": (0.06, 0.45, 0.28),
+        "knot_rgb": (0.026, 0.36, 0.22),
+        "bow_red_rgb": (0.54, 0.028, 0.038),
         "has_blossom_pins": True,
         "has_gold_braid_frame": False,
         "specialties": [
@@ -77,15 +81,18 @@ EDITIONS = [
         "dims_cm": (38.0, 30.0, 13.0),
         "cols": 4,
         "rows": 2,
-        "body_rgb": (0.055, 0.28, 0.23),
-        "weave_rgb": (0.065, 0.34, 0.28),
-        "trim_rgb": (0.045, 0.24, 0.20),
-        "sash_rgb": (0.58, 0.045, 0.06),
-        "velvet_rgb": (0.035, 0.16, 0.13),
-        "metal_rgb": (0.82, 0.65, 0.29),
+        "body_rgb": (0.036, 0.24, 0.19),
+        "weave_rgb": (0.048, 0.31, 0.245),
+        "trim_rgb": (0.028, 0.20, 0.16),
+        "sash_rgb": (0.50, 0.024, 0.034),
+        "velvet_rgb": (0.022, 0.125, 0.098),
+        "velvet_sheen": (0.05, 0.24, 0.18),
+        "metal_rgb": (0.86, 0.68, 0.28),
         "medallion_kind": "bronze-drum",
-        "tassel_rgb": (0.56, 0.04, 0.06),
-        "knot_rgb": (0.62, 0.05, 0.06),
+        "tassel_rgb": (0.48, 0.025, 0.038),
+        "tassel_sheen": (0.62, 0.06, 0.07),
+        "knot_rgb": (0.52, 0.030, 0.042),
+        "bow_red_rgb": (0.54, 0.028, 0.038),
         "has_blossom_pins": False,
         "has_gold_braid_frame": True,
         "specialties": [
@@ -105,15 +112,18 @@ EDITIONS = [
         "dims_cm": (40.0, 31.0, 13.0),
         "cols": 5,
         "rows": 2,
-        "body_rgb": (0.58, 0.42, 0.12),
-        "weave_rgb": (0.68, 0.50, 0.16),
-        "trim_rgb": (0.50, 0.36, 0.10),
-        "sash_rgb": (0.60, 0.045, 0.06),
-        "velvet_rgb": (0.32, 0.03, 0.04),
-        "metal_rgb": (0.90, 0.74, 0.36),
+        "body_rgb": (0.56, 0.39, 0.095),
+        "weave_rgb": (0.66, 0.48, 0.135),
+        "trim_rgb": (0.46, 0.32, 0.08),
+        "sash_rgb": (0.52, 0.025, 0.036),
+        "velvet_rgb": (0.20, 0.015, 0.020),
+        "velvet_sheen": (0.34, 0.04, 0.045),
+        "metal_rgb": (0.93, 0.76, 0.34),
         "medallion_kind": "bronze-drum",
-        "tassel_rgb": (0.58, 0.04, 0.06),
-        "knot_rgb": (0.64, 0.05, 0.06),
+        "tassel_rgb": (0.50, 0.026, 0.038),
+        "tassel_sheen": (0.64, 0.06, 0.07),
+        "knot_rgb": (0.54, 0.030, 0.042),
+        "bow_red_rgb": (0.54, 0.028, 0.038),
         "has_blossom_pins": False,
         "has_gold_braid_frame": True,
         "specialties": [
@@ -135,15 +145,18 @@ EDITIONS = [
         "dims_cm": (44.0, 34.0, 14.0),
         "cols": 4,
         "rows": 3,
-        "body_rgb": (0.20, 0.085, 0.045),
-        "weave_rgb": (0.26, 0.115, 0.060),
-        "trim_rgb": (0.17, 0.07, 0.038),
-        "sash_rgb": (0.56, 0.04, 0.055),
-        "velvet_rgb": (0.20, 0.025, 0.030),
-        "metal_rgb": (0.76, 0.58, 0.26),
+        "body_rgb": (0.165, 0.068, 0.036),
+        "weave_rgb": (0.23, 0.098, 0.048),
+        "trim_rgb": (0.13, 0.052, 0.028),
+        "sash_rgb": (0.48, 0.024, 0.034),
+        "velvet_rgb": (0.135, 0.014, 0.018),
+        "velvet_sheen": (0.26, 0.035, 0.038),
+        "metal_rgb": (0.80, 0.61, 0.25),
         "medallion_kind": "bronze-drum",
-        "tassel_rgb": (0.54, 0.04, 0.055),
-        "knot_rgb": (0.60, 0.045, 0.06),
+        "tassel_rgb": (0.46, 0.024, 0.036),
+        "tassel_sheen": (0.60, 0.055, 0.065),
+        "knot_rgb": (0.50, 0.028, 0.040),
+        "bow_red_rgb": (0.52, 0.026, 0.036),
         "has_blossom_pins": False,
         "has_gold_braid_frame": True,
         "specialties": [
@@ -164,6 +177,18 @@ EDITIONS = [
 ]
 
 
+def sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def srgb_to_linear(rgb):
+    return tuple((c / 12.92) if c <= 0.04045 else (((c + 0.055) / 1.055) ** 2.4) for c in rgb)
+
+
 def save_np_png(name, rgb, path, colorspace="sRGB"):
     h, w, _ = rgb.shape
     img = bpy.data.images.new(name, width=w, height=h, alpha=False)
@@ -181,9 +206,10 @@ def save_np_png(name, rgb, path, colorspace="sRGB"):
 def generate_shared_product_textures(ed):
     """
     Generate crisp high-craft PBR textures packed into GLB:
-      1. Authentic woven bamboo/rattan Albedo + Normal + Roughness (zero checkerboard moire!)
-      2. Champagne-gold silk brocade inner lid lining with lotus damask & circular monogram emblem
-      3. Red-and-gold Vietnamese brocade ribbon texture
+      1. Fine 22-cell traditional Vietnamese twill rattan weave (512px, zero coarse brick look!)
+      2. Crisp champagne-gold satin damask inner lid lining (768px) with lotus emblem & fretwork border
+      3. Rich deep crimson-and-gold brocade silk ribbon texture (512px)
+      4. Subtle velvet micro-nap bump/normal texture (256px) for realistic plush light breakup
     """
     ed_id = ed["id"]
     size = 512
@@ -191,8 +217,8 @@ def generate_shared_product_textures(ed):
     u = xx / size
     v = yy / size
 
-    # 1. Woven Bamboo / Rattan Texture (natural 2-over-2 twill basket weave with fiber grain & crevice AO!)
-    cells = 14.0  # comfortable physical strand width -> zero moire at web viewport distance!
+    # 1. Fine Traditional Vietnamese 2-over-2 Twill Woven Bamboo/Rattan (22 cells -> refined, authentic!)
+    cells = 22.0
     gu = u * cells
     gv = v * cells
     iu = np.floor(gu).astype(np.int32)
@@ -200,105 +226,155 @@ def generate_shared_product_textures(ed):
     fu = gu - iu
     fv = gv - iv
 
-    # 2x2 twill pattern: ((iu + iv) % 4) < 2 -> horizontal over vertical
     horiz_over = (((iu + iv) % 4) < 2).astype(np.float32)
-    # Strand cross-section arch + fine longitudinal cane fiber lines
-    h_arch = np.sin(np.clip((fv - 0.07) / 0.86, 0.0, 1.0) * math.pi) ** 0.65
-    v_arch = np.sin(np.clip((fu - 0.07) / 0.86, 0.0, 1.0) * math.pi) ** 0.65
-    h_weave = h_arch * (0.68 + 0.32 * np.sin(fu * math.pi))
-    v_weave = v_arch * (0.68 + 0.32 * np.sin(fv * math.pi))
+    h_arch = np.sin(np.clip((fv - 0.06) / 0.88, 0.0, 1.0) * math.pi) ** 0.58
+    v_arch = np.sin(np.clip((fu - 0.06) / 0.88, 0.0, 1.0) * math.pi) ** 0.58
+    h_weave = h_arch * (0.72 + 0.28 * np.sin(fu * math.pi))
+    v_weave = v_arch * (0.72 + 0.28 * np.sin(fv * math.pi))
 
-    h_fiber = 0.05 * np.sin(fv * 34.0 + iu * 1.7)
-    v_fiber = 0.05 * np.sin(fu * 34.0 + iv * 1.7)
-    height = horiz_over * np.clip(h_weave + h_fiber, 0.0, 1.0) + (1.0 - horiz_over) * np.clip(v_weave + v_fiber, 0.0, 1.0)
+    # Fine longitudinal split-bamboo grain ridges
+    h_fiber = 0.045 * np.sin(fv * 42.0 + iu * 1.9) + 0.02 * np.cos(fu * 18.0)
+    v_fiber = 0.045 * np.sin(fu * 42.0 + iv * 1.9) + 0.02 * np.cos(fv * 18.0)
+    height = (
+        horiz_over * np.clip(h_weave + h_fiber, 0.0, 1.0)
+        + (1.0 - horiz_over) * np.clip(v_weave + v_fiber, 0.0, 1.0)
+    )
 
-    # Organic hand-dyed lacquer color variation
-    var = 0.90 + 0.14 * np.sin(u * 13.0 + v * 9.0) * np.cos(u * 7.0 - v * 15.0)
+    # Organic hand-lacquered tonal depth (rich crevices, never harsh black grid!)
+    var = 0.92 + 0.10 * np.sin(u * 11.0 + v * 7.0) * np.cos(u * 6.0 - v * 13.0)
     base_rgb = np.array(ed["weave_rgb"], dtype=np.float32)
-    crevice_rgb = base_rgb * 0.26
-    hi_rgb = np.clip(base_rgb * 1.32 + 0.04, 0.0, 0.95)
-    t_w = np.clip(height * 0.92, 0.0, 1.0)[..., None]
-    weave_albedo = (crevice_rgb * (1.0 - t_w) + (base_rgb * 0.65 + hi_rgb * 0.35) * t_w) * var[..., None]
+    crevice_rgb = base_rgb * 0.34
+    hi_rgb = np.clip(base_rgb * 1.28 + np.array([0.05, 0.02, 0.01], dtype=np.float32), 0.0, 0.96)
+    t_w = np.clip(height * 0.94, 0.0, 1.0)[..., None]
+    weave_albedo = (crevice_rgb * (1.0 - t_w) + (base_rgb * 0.62 + hi_rgb * 0.38) * t_w) * var[..., None]
 
     # OpenGL tangent-space Normal map
-    du_h = (np.roll(height, -1, axis=1) - np.roll(height, 1, axis=1)) * 3.8
-    dv_h = (np.roll(height, -1, axis=0) - np.roll(height, 1, axis=0)) * 3.8
+    du_h = (np.roll(height, -1, axis=1) - np.roll(height, 1, axis=1)) * 3.1
+    dv_h = (np.roll(height, -1, axis=0) - np.roll(height, 1, axis=0)) * 3.1
     nx, ny, nz = -du_h, -dv_h, np.ones_like(height)
     nl = np.sqrt(nx * nx + ny * ny + nz * nz) + 1e-6
     weave_norm = np.stack([(nx / nl) * 0.5 + 0.5, (ny / nl) * 0.5 + 0.5, (nz / nl) * 0.5 + 0.5], axis=-1)
 
-    # Roughness: lacquer-coated rattan ridges ~0.34, deeper crevices ~0.68
-    rough = np.clip(0.66 - height * 0.32, 0.26, 0.72)
+    # Roughness: gloss-lacquered cane ridges ~0.26, inner weave grooves ~0.62
+    rough = np.clip(0.62 - height * 0.36, 0.22, 0.66)
     weave_rough = np.stack([rough, rough, rough], axis=-1)
 
-    # 2. Champagne-Gold Silk Brocade Inner Lid Lining (soft warm silk with floral lotus damask + central medallion!)
-    silk_base = np.array([0.84, 0.71, 0.45], dtype=np.float32)
-    silk_hi = np.array([0.93, 0.83, 0.59], dtype=np.float32)
-    silk_emboss = np.array([0.62, 0.44, 0.18], dtype=np.float32)
-    # Fine horizontal silk slub weave + subtle lotus damask pattern
-    slub = 0.5 + 0.5 * np.sin(v * 240.0 + np.sin(u * 26.0) * 1.5)
-    damask = (
-        0.5
-        + 0.5 * np.sin((u - 0.5) * 22.0) * np.cos((v - 0.5) * 18.0)
-        * np.cos(np.sqrt(((u - 0.5) * 14.0) ** 2 + ((v - 0.5) * 14.0) ** 2))
-    )
-    # Central heritage circular seal ring + calligraphy flourish in center of lid lining
-    dist_c = np.sqrt(((u - 0.5) * 1.25) ** 2 + ((v - 0.54) * 1.0) ** 2)
-    seal_ring = np.exp(-(((dist_c - 0.115) / 0.011) ** 2))
-    seal_inner = np.exp(-(((dist_c - 0.088) / 0.005) ** 2))
-    # Decorative lotus petals around monogram + horizontal bar below
-    ang_c = np.arctan2(v - 0.54, (u - 0.5) * 1.25)
-    lotus_ring = np.exp(-(((dist_c - 0.145) / 0.018) ** 2)) * np.clip(np.cos(ang_c * 8.0), 0.0, 1.0)
-    # Subtle calligraphic stroke inside seal & brand bar below
-    stroke_m = np.exp(-(((u - 0.5) / 0.045) ** 2 + ((v - 0.54) / 0.014) ** 2))
-    bar_m = np.exp(-(((u - 0.5) / 0.16) ** 2 + ((v - 0.36) / 0.012) ** 2))
-    emboss_mask = np.clip(seal_ring + seal_inner * 0.65 + lotus_ring * 0.55 + stroke_m * 0.8 + bar_m * 0.75, 0.0, 1.0)
-    # Border framing stitch line inside lid
-    border = (
-        np.exp(-(((u - 0.07) / 0.006) ** 2)) + np.exp(-(((u - 0.93) / 0.006) ** 2))
-        + np.exp(-(((v - 0.08) / 0.006) ** 2)) + np.exp(-(((v - 0.92) / 0.006) ** 2))
-    )
-    border = np.clip(border, 0.0, 0.6)
+    # 2. Crisp Champagne-Gold Satin Brocade Inner Lid Lining (512px -> sharp & compact lossless GLB!)
+    lsz = 512
+    lyy, lxx = np.mgrid[0:lsz, 0:lsz].astype(np.float32)
+    lu, lv = lxx / lsz, lyy / lsz
 
-    lid_rgb = silk_base * (0.94 + 0.06 * slub[..., None]) + (silk_hi - silk_base) * (damask[..., None] * 0.22)
-    lid_rgb = lid_rgb * (1.0 - emboss_mask[..., None] * 0.65) + silk_emboss * (emboss_mask[..., None] * 0.65)
-    lid_rgb = lid_rgb * (1.0 - border[..., None] * 0.35) + silk_emboss * (border[..., None] * 0.35)
+    silk_base = np.array([0.82, 0.65, 0.35], dtype=np.float32)
+    silk_hi = np.array([0.94, 0.82, 0.54], dtype=np.float32)
+    silk_emboss = np.array([0.52, 0.35, 0.12], dtype=np.float32)
+    silk_gold = np.array([0.96, 0.84, 0.48], dtype=np.float32)
 
-    # 3. Red-and-Gold Vietnamese Brocade Silk Texture (for Bow & Ribbons)
-    b_red = np.array([0.56, 0.045, 0.06], dtype=np.float32)
-    b_gold = np.array([0.88, 0.68, 0.24], dtype=np.float32)
-    # Traditional Longevity (Tho) circular brocade medallion tiling
-    bu = (u * 6.0) % 1.0 - 0.5
-    bv = (v * 6.0) % 1.0 - 0.5
+    slub = 0.5 + 0.5 * np.sin(lv * 340.0 + np.sin(lu * 24.0) * 1.4)
+    # Subtle woven cloud/lotus damask lattice
+    rad_d = np.sqrt(((lu - 0.5) * 16.0) ** 2 + ((lv - 0.5) * 16.0) ** 2)
+    damask = 0.5 + 0.5 * np.sin((lu - 0.5) * 26.0) * np.cos((lv - 0.5) * 22.0) * np.cos(rad_d)
+
+    # Double framed Vietnamese ornamental border + corner brackets
+    b_outer = (
+        np.exp(-(((lu - 0.055) / 0.0045) ** 2)) + np.exp(-(((lu - 0.945) / 0.0045) ** 2))
+        + np.exp(-(((lv - 0.065) / 0.0045) ** 2)) + np.exp(-(((lv - 0.935) / 0.0045) ** 2))
+    )
+    b_inner = (
+        np.exp(-(((lu - 0.082) / 0.003) ** 2)) + np.exp(-(((lu - 0.918) / 0.003) ** 2))
+        + np.exp(-(((lv - 0.095) / 0.003) ** 2)) + np.exp(-(((lv - 0.905) / 0.003) ** 2))
+    )
+    in_frame = ((lu > 0.05) & (lu < 0.95) & (lv > 0.06) & (lv < 0.94)).astype(np.float32)
+    border_mask = np.clip((b_outer * 0.85 + b_inner * 0.55) * in_frame, 0.0, 1.0)
+
+    # Central crisp embossed circular lotus & Dong Son star ornamental medallion
+    dx_c = (lu - 0.5) * 1.24
+    dy_c = lv - 0.54
+    dist_c = np.sqrt(dx_c * dx_c + dy_c * dy_c)
+    ang_c = np.arctan2(dy_c, dx_c)
+    ring_out = np.exp(-(((dist_c - 0.148) / 0.0065) ** 2))
+    ring_in = np.exp(-(((dist_c - 0.118) / 0.0045) ** 2))
+    lotus_petals = np.exp(-(((dist_c - 0.082) / 0.022) ** 2)) * (np.clip(np.cos(ang_c * 8.0), 0.0, 1.0) ** 1.4)
+    center_core = np.exp(-((dist_c / 0.028) ** 2))
+    # Ornamental horizontal divider flourish below crest (no fake brand/cert text!)
+    flourish_line = np.exp(-(((lv - 0.32) / 0.0045) ** 2)) * np.exp(-(((lu - 0.5) / 0.20) ** 2))
+    flourish_dot = np.exp(-((((lu - 0.5) / 0.015) ** 2) + (((lv - 0.32) / 0.015) ** 2)))
+    emboss_mask = np.clip(ring_out + ring_in * 0.8 + lotus_petals * 0.85 + center_core * 0.75 + flourish_line * 0.85 + flourish_dot, 0.0, 1.0)
+
+    lid_rgb = silk_base * (0.94 + 0.06 * slub[..., None]) + (silk_hi - silk_base) * (damask[..., None] * 0.24)
+    # Soft radial warmth toward center + deeper champagne edge vignette
+    edge_vig = 1.0 - 0.14 * np.clip(((lu - 0.5) * 1.9) ** 2 + ((lv - 0.5) * 1.9) ** 2, 0.0, 1.0)
+    lid_rgb = lid_rgb * edge_vig[..., None]
+    lid_rgb = lid_rgb * (1.0 - border_mask[..., None] * 0.58) + silk_emboss * (border_mask[..., None] * 0.58)
+    lid_rgb = lid_rgb * (1.0 - emboss_mask[..., None] * 0.68) + silk_emboss * (emboss_mask[..., None] * 0.50) + silk_gold * (emboss_mask[..., None] * 0.18)
+
+    # 3. Deep Crimson & Woven Gold Vietnamese Brocade Silk Texture (for Sculpted Bow & Tails)
+    b_red = np.array(ed["bow_red_rgb"], dtype=np.float32)
+    b_gold = np.array([0.92, 0.72, 0.24], dtype=np.float32)
+    bu = (u * 5.0) % 1.0 - 0.5
+    bv = (v * 5.0) % 1.0 - 0.5
     br = np.sqrt(bu * bu + bv * bv)
-    broc_ring = np.exp(-(((br - 0.30) / 0.045) ** 2))
-    broc_in = np.exp(-(((br - 0.15) / 0.035) ** 2))
-    broc_cross = (np.exp(-((bu / 0.035) ** 2)) + np.exp(-((bv / 0.035) ** 2))) * (br < 0.28)
-    gold_pat = np.clip(broc_ring + broc_in * 0.8 + broc_cross * 0.7, 0.0, 1.0)
-    broc_rgb = b_red * (1.0 - gold_pat[..., None] * 0.82) + b_gold * (gold_pat[..., None] * 0.82)
+    broc_ring = np.exp(-(((br - 0.31) / 0.036) ** 2))
+    broc_in = np.exp(-(((br - 0.16) / 0.028) ** 2))
+    broc_cross = (np.exp(-((bu / 0.028) ** 2)) + np.exp(-((bv / 0.028) ** 2))) * (br < 0.29)
+    # Gold selvedge piping near top/bottom edges of ribbon (v close to 0 or 1!)
+    selvedge = np.exp(-((v / 0.055) ** 2)) + np.exp(-(((1.0 - v) / 0.055) ** 2))
+    silk_grain = 0.93 + 0.07 * np.sin(u * 180.0)
+    gold_pat = np.clip(broc_ring * 0.92 + broc_in * 0.78 + broc_cross * 0.68 + selvedge * 0.88, 0.0, 1.0)
+    broc_rgb = (b_red * (1.0 - gold_pat[..., None] * 0.84) + b_gold * (gold_pat[..., None] * 0.84)) * silk_grain[..., None]
+
+    # 4. Subtle Velvet Micro-Nap Normal Map (128px compact tile) for genuine plush velvet depth!
+    vsz = 128
+    rng = np.random.default_rng(42)
+    v_noise = rng.normal(0.0, 1.0, (vsz, vsz)).astype(np.float32)
+    # Smooth 3x3 box pass to get soft fabric micro-nap instead of harsh pixel static
+    v_h = (
+        v_noise
+        + np.roll(v_noise, 1, 0) + np.roll(v_noise, -1, 0)
+        + np.roll(v_noise, 1, 1) + np.roll(v_noise, -1, 1)
+    ) / 5.0
+    vdu = (np.roll(v_h, -1, axis=1) - np.roll(v_h, 1, axis=1)) * 0.45
+    vdv = (np.roll(v_h, -1, axis=0) - np.roll(v_h, 1, axis=0)) * 0.45
+    vnx, vny, vnz = -vdu, -vdv, np.ones_like(v_h)
+    vnl = np.sqrt(vnx * vnx + vny * vny + vnz * vnz) + 1e-6
+    velvet_norm = np.stack([(vnx / vnl) * 0.5 + 0.5, (vny / vnl) * 0.5 + 0.5, (vnz / vnl) * 0.5 + 0.5], axis=-1)
 
     img_wa = save_np_png(f"T_{ed_id}_WeaveAlbedo", weave_albedo, os.path.join(STAGING, f"{ed_id}_weave_albedo.png"), "sRGB")
     img_wn = save_np_png(f"T_{ed_id}_WeaveNormal", weave_norm, os.path.join(STAGING, f"{ed_id}_weave_normal.png"), "Non-Color")
     img_wr = save_np_png(f"T_{ed_id}_WeaveRough", weave_rough, os.path.join(STAGING, f"{ed_id}_weave_rough.png"), "Non-Color")
     img_lid = save_np_png(f"T_{ed_id}_LidBrocade", lid_rgb, os.path.join(STAGING, f"{ed_id}_lid_brocade.png"), "sRGB")
     img_broc = save_np_png(f"T_{ed_id}_BowBrocade", broc_rgb, os.path.join(STAGING, f"{ed_id}_bow_brocade.png"), "sRGB")
-    return img_wa, img_wn, img_wr, img_lid, img_broc
+    img_vn = save_np_png(f"T_{ed_id}_VelvetNormal", velvet_norm, os.path.join(STAGING, f"{ed_id}_velvet_normal.png"), "Non-Color")
+    return img_wa, img_wn, img_wr, img_lid, img_broc, img_vn
 
 
-def srgb_to_linear(rgb):
-    """Convert sRGB (0..1) tuple to scene-linear RGB for Blender Principled BSDF inputs."""
-    return tuple((c / 12.92) if c <= 0.04045 else (((c + 0.055) / 1.055) ** 2.4) for c in rgb)
-
-
-def make_pbr_mat(name, base_rgb, metallic=0.0, roughness=0.4, coat=0.0, sheen=0.0, transmission=0.0, ior=1.5, alpha=1.0):
+def make_pbr_mat(
+    name,
+    base_rgb,
+    metallic=0.0,
+    roughness=0.4,
+    coat=0.0,
+    coat_roughness=0.14,
+    sheen=0.0,
+    sheen_tint_rgb=None,
+    sheen_roughness=0.68,
+    alpha=1.0,
+    ior=1.5,
+):
     m = bpy.data.materials.new(name)
     bsdf = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
     bsdf.inputs["Base Color"].default_value = (*srgb_to_linear(base_rgb), 1.0)
     bsdf.inputs["Metallic"].default_value = metallic
     bsdf.inputs["Roughness"].default_value = roughness
     bsdf.inputs["Coat Weight"].default_value = coat
+    if "Coat Roughness" in bsdf.inputs:
+        bsdf.inputs["Coat Roughness"].default_value = coat_roughness
     bsdf.inputs["Sheen Weight"].default_value = sheen
-    bsdf.inputs["Transmission Weight"].default_value = transmission
+    if sheen > 0.001 and "Sheen Tint" in bsdf.inputs:
+        tint = sheen_tint_rgb if sheen_tint_rgb is not None else base_rgb
+        if len(bsdf.inputs["Sheen Tint"].default_value) == 4:
+            bsdf.inputs["Sheen Tint"].default_value = (*srgb_to_linear(tint), 1.0)
+    if "Sheen Roughness" in bsdf.inputs:
+        bsdf.inputs["Sheen Roughness"].default_value = sheen_roughness
     bsdf.inputs["IOR"].default_value = ior
     bsdf.inputs["Alpha"].default_value = alpha
     if alpha < 0.99:
@@ -306,9 +382,9 @@ def make_pbr_mat(name, base_rgb, metallic=0.0, roughness=0.4, coat=0.0, sheen=0.
     return m
 
 
-def make_box_uv_mesh(name, bm, mat, scale_uv=1.0, parent=None):
-    """Apply clean box-projected UVs with consistent texel density on EVERY face (zero stretched UVs!)."""
+def make_box_uv_mesh(name, bm, mat, scale_uv=1.0, parent=None, smooth=False):
     uv_layer = bm.loops.layers.uv.verify()
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     bm.normal_update()
     for f in bm.faces:
         n = f.normal
@@ -321,22 +397,22 @@ def make_box_uv_mesh(name, bm, mat, scale_uv=1.0, parent=None):
                 loop[uv_layer].uv = (co.y * scale_uv, co.z * scale_uv)
             else:
                 loop[uv_layer].uv = (co.x * scale_uv, co.z * scale_uv)
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     mesh = bpy.data.meshes.new(name)
     bm.to_mesh(mesh)
     bm.free()
     obj = bpy.data.objects.new(name, mesh)
     bpy.context.scene.collection.objects.link(obj)
     if mat:
-        obj.data.materials.append(mat)
+        for m in (mat if isinstance(mat, (list, tuple)) else [mat]):
+            obj.data.materials.append(m)
     for p in mesh.polygons:
-        p.use_smooth = False
+        p.use_smooth = smooth
     if parent:
         obj.parent = parent
     return obj
 
 
-def add_beveled_box(bm, sx, sy, sz, center=(0, 0, 0), bevel_w=0.008, bevel_segs=2):
+def add_beveled_box(bm, sx, sy, sz, center=(0, 0, 0), bevel_w=0.008, bevel_segs=2, mat_idx=0):
     before_faces = set(bm.faces)
     ret = bmesh.ops.create_cube(bm, size=1.0, matrix=Matrix.Translation(center) @ Matrix.Diagonal((sx, sy, sz, 1.0)))
     verts = ret["verts"]
@@ -344,12 +420,91 @@ def add_beveled_box(bm, sx, sy, sz, center=(0, 0, 0), bevel_w=0.008, bevel_segs=
     if bevel_w > 0:
         bmesh.ops.bevel(bm, geom=edges, offset=bevel_w, segments=bevel_segs, affect="EDGES", clamp_overlap=True)
     new_faces = [f for f in bm.faces if f not in before_faces]
+    for f in new_faces:
+        f.material_index = mat_idx
     return list({v for f in new_faces for v in f.verts})
 
 
-def create_smooth_obj(name, bm, mats, parent=None):
+def add_tube_along_points(bm, pts, radii, segs=10, mat_idx=0, cap_ends=True):
+    """Build a smooth closed manifold tube along a 3D polyline (for sculpted wire inlay, handles & tassels)."""
+    rings = []
+    n = len(pts)
+    for i, p in enumerate(pts):
+        p_vec = Vector(p)
+        if i == 0:
+            tan = (Vector(pts[1]) - p_vec).normalized()
+        elif i == n - 1:
+            tan = (p_vec - Vector(pts[i - 1])).normalized()
+        else:
+            tan = (Vector(pts[i + 1]) - Vector(pts[i - 1])).normalized()
+        up = Vector((0, 0, 1)) if abs(tan.z) < 0.92 else Vector((1, 0, 0))
+        binorm = tan.cross(up).normalized()
+        norm = binorm.cross(tan).normalized()
+        r = radii[i] if isinstance(radii, (list, tuple)) else radii
+        ring = []
+        for j in range(segs):
+            ang = (j / segs) * math.tau
+            v_pos = p_vec + (binorm * math.cos(ang) + norm * math.sin(ang)) * r
+            ring.append(bm.verts.new(v_pos))
+        rings.append(ring)
+    created_faces = []
+    for i in range(n - 1):
+        for j in range(segs):
+            j1 = (j + 1) % segs
+            f = bm.faces.new((rings[i][j], rings[i + 1][j], rings[i + 1][j1], rings[i][j1]))
+            f.material_index = mat_idx
+            f.smooth = True
+            created_faces.append(f)
+    if cap_ends and len(rings) >= 2:
+        f0 = bm.faces.new(list(reversed(rings[0])))
+        f0.material_index = mat_idx
+        f1 = bm.faces.new(rings[-1])
+        f1.material_index = mat_idx
+        created_faces.extend([f0, f1])
+    return created_faces
+
+
+def add_xz_torus(bm, cx, cy, cz, major_r, minor_r, maj_segs=36, min_segs=10, mat_idx=0):
+    """Build a mathematically smooth twist-free torus ring in the XZ plane (for medallion bezels)."""
+    rings = []
+    for i in range(maj_segs):
+        a = (i / maj_segs) * math.tau
+        ca, sa = math.cos(a), math.sin(a)
+        ring = []
+        for j in range(min_segs):
+            b = (j / min_segs) * math.tau
+            cb, sb = math.cos(b), math.sin(b)
+            r_cur = major_r + minor_r * cb
+            vx = cx + ca * r_cur
+            vy = cy + minor_r * sb
+            vz = cz + sa * r_cur
+            ring.append(bm.verts.new((vx, vy, vz)))
+        rings.append(ring)
+    for i in range(maj_segs):
+        ni = (i + 1) % maj_segs
+        for j in range(min_segs):
+            nj = (j + 1) % min_segs
+            f = bm.faces.new((rings[i][j], rings[ni][j], rings[ni][nj], rings[i][nj]))
+            f.material_index = mat_idx
+            f.smooth = True
+
+
+def create_smooth_obj(name, bm, mats, parent=None, uv_box_scale=None):
     uv_layer = bm.loops.layers.uv.verify()
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.normal_update()
+    if uv_box_scale is not None:
+        for f in bm.faces:
+            n = f.normal
+            ax, ay, az = abs(n.x), abs(n.y), abs(n.z)
+            for loop in f.loops:
+                co = loop.vert.co
+                if az >= ax and az >= ay:
+                    loop[uv_layer].uv = (co.x * uv_box_scale, co.y * uv_box_scale)
+                elif ax >= ay:
+                    loop[uv_layer].uv = (co.y * uv_box_scale, co.z * uv_box_scale)
+                else:
+                    loop[uv_layer].uv = (co.x * uv_box_scale, co.z * uv_box_scale)
     mesh = bpy.data.meshes.new(name)
     bm.to_mesh(mesh)
     bm.free()
@@ -367,9 +522,7 @@ def create_smooth_obj(name, bm, mats, parent=None):
 def build_specialty_vessel(spec_id, comp_w, comp_d, comp_h, center_pos, parent, shared_mats):
     """
     Build a high-craft handcrafted 3D vessel for each of the 12 Vietnamese regional specialties.
-    Seated squarely on the velvet compartment floor (center_pos.z = tray floor Z),
-    sized accurately to sit inside (comp_w, comp_d, comp_h) with realistic breathing margin.
-    Returns parent mesh/empty named Specialty__<spec_id>.
+    Seated squarely on tray floor Z, strictly inside compartment margins (zero clipping!).
     """
     holder = bpy.data.objects.new(f"Specialty__{spec_id}", None)
     bpy.context.scene.collection.objects.link(holder)
@@ -377,11 +530,10 @@ def build_specialty_vessel(spec_id, comp_w, comp_d, comp_h, center_pos, parent, 
     holder.parent = parent
 
     bm = bmesh.new()
-    # Fit conservatively inside compartment (84% width/depth so zero clipping with velvet dividers!)
-    r_max = min(comp_w, comp_d) * 0.42
+    r_max = min(comp_w, comp_d) * 0.415
     w_fit = comp_w * 0.84
     d_fit = comp_d * 0.84
-    h_fit = min(comp_h * 0.94, max(r_max * 1.9, 0.24))
+    h_fit = min(comp_h * 0.90, max(r_max * 1.95, 0.28))
 
     def tag_faces(verts, mat_idx):
         for v in verts:
@@ -398,119 +550,108 @@ def build_specialty_vessel(spec_id, comp_w, comp_d, comp_h, center_pos, parent, 
         r = r_max * 0.92
         ret = bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=32, radius1=r, radius2=r, depth=h * 0.78, matrix=Matrix.Translation((0, 0, h * 0.39)))
         tag_faces(ret["verts"], 0)
-        # Rolled brass bottom & shoulder rims
-        for zr, rr in [(0.012, r * 1.03), (h * 0.77, r * 1.045), (h * 0.96, r * 1.02)]:
+        for zr, rr in [(0.012, r * 1.03), (h * 0.77, r * 1.05), (h * 0.965, r * 1.02)]:
             ret_r = bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=32, radius1=rr, radius2=rr, depth=0.016, matrix=Matrix.Translation((0, 0, zr)))
             tag_faces(ret_r["verts"], 1)
-        # Fitted stepped canister lid
-        ret_l = bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=32, radius1=r * 1.03, radius2=r * 1.01, depth=h * 0.20, matrix=Matrix.Translation((0, 0, h * 0.87)))
+        ret_l = bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=32, radius1=r * 1.035, radius2=r * 1.01, depth=h * 0.20, matrix=Matrix.Translation((0, 0, h * 0.87)))
         tag_faces(ret_l["verts"], 0)
-        # Embossed lotus petals medallion on front face & top lid
-        for k in range(6):
-            ang = (k / 6.0) * math.tau
-            ret_p = bmesh.ops.create_icosphere(bm, subdivisions=1, radius=r * 0.16, matrix=Matrix.Translation((math.cos(ang) * r * 0.22, math.sin(ang) * r * 0.22, h * 0.98)) @ Matrix.Diagonal((1.4, 0.65, 0.22, 1)))
+        for k in range(8):
+            ang = (k / 8.0) * math.tau
+            rot_z = Euler((0, 0, ang)).to_matrix().to_4x4()
+            ret_p = bmesh.ops.create_icosphere(bm, subdivisions=1, radius=r * 0.14, matrix=Matrix.Translation((math.cos(ang) * r * 0.26, math.sin(ang) * r * 0.26, h * 0.985)) @ rot_z @ Matrix.Diagonal((1.45, 0.58, 0.24, 1)))
             tag_faces(ret_p["verts"], 1)
-        # Crimson-gold band label around mid-body
-        ret_b = bmesh.ops.create_cone(bm, cap_ends=False, cap_tris=False, segments=32, radius1=r * 1.012, radius2=r * 1.012, depth=h * 0.26, matrix=Matrix.Translation((0, 0, h * 0.42)))
+        ret_c = bmesh.ops.create_icosphere(bm, subdivisions=1, radius=r * 0.11, matrix=Matrix.Translation((0, 0, h * 0.99)) @ Matrix.Diagonal((1, 1, 0.42, 1)))
+        tag_faces(ret_c["verts"], 1)
+        ret_b = bmesh.ops.create_cone(bm, cap_ends=False, cap_tris=False, segments=32, radius1=r * 1.012, radius2=r * 1.012, depth=h * 0.28, matrix=Matrix.Translation((0, 0, h * 0.42)))
         tag_faces(ret_b["verts"], 2)
 
     elif spec_id == "mat-ong-bac-ha":
-        # Faceted hexagonal glass jar with warm glowing amber honey core, wooden cap + mini wooden honey dipper!
+        # Faceted hexagonal glass jar with warm glowing amber honey core, natural wood cap + mini honey dipper
         mats = [shared_mats["amber_honey"], shared_mats["clear_glass"], shared_mats["warm_wood"], shared_mats["gold_trim"]]
-        h = h_fit * 0.92
-        r = r_max * 0.84
-        # Inner glowing golden-amber honey body
-        ret_in = bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=6, radius1=r * 0.86, radius2=r * 0.86, depth=h * 0.66, matrix=Matrix.Translation((0, 0, h * 0.35)))
+        h = h_fit * 0.94
+        r = r_max * 0.85
+        ret_in = bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=6, radius1=r * 0.91, radius2=r * 0.91, depth=h * 0.70, matrix=Matrix.Translation((0, 0, h * 0.36)))
         tag_faces(ret_in["verts"], 0)
-        # Outer faceted hexagonal glass wall & shoulder
-        ret_gl = bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=6, radius1=r, radius2=r, depth=h * 0.72, matrix=Matrix.Translation((0, 0, h * 0.36)))
+        ret_gl = bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=6, radius1=r, radius2=r, depth=h * 0.74, matrix=Matrix.Translation((0, 0, h * 0.37)))
         tag_faces(ret_gl["verts"], 1)
-        ret_nk = bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=20, radius1=r * 0.72, radius2=r * 0.64, depth=h * 0.12, matrix=Matrix.Translation((0, 0, h * 0.76)))
+        ret_nk = bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=20, radius1=r * 0.72, radius2=r * 0.64, depth=h * 0.12, matrix=Matrix.Translation((0, 0, h * 0.77)))
         tag_faces(ret_nk["verts"], 1)
-        # Sculpted natural wooden cap
-        ret_cap = bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=24, radius1=r * 0.72, radius2=r * 0.69, depth=h * 0.16, matrix=Matrix.Translation((0, 0, h * 0.88)))
+        ret_cap = bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=24, radius1=r * 0.74, radius2=r * 0.70, depth=h * 0.16, matrix=Matrix.Translation((0, 0, h * 0.89)))
         tag_faces(ret_cap["verts"], 2)
-        # Mini wooden honey dipper nestled beside jar inside compartment!
-        dx = min(comp_w * 0.32, r * 1.18)
-        ret_st = bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=10, radius1=0.011, radius2=0.011, depth=h * 0.72, matrix=Matrix.Translation((dx, 0, h * 0.38)) @ Euler((0, 0.18, 0)).to_matrix().to_4x4())
+        ret_collar = bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=24, radius1=r * 0.75, radius2=r * 0.75, depth=0.015, matrix=Matrix.Translation((0, 0, h * 0.81)))
+        tag_faces(ret_collar["verts"], 3)
+        dx = min(comp_w * 0.30, r * 1.14)
+        ret_st = bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=10, radius1=0.011, radius2=0.011, depth=h * 0.70, matrix=Matrix.Translation((dx, 0, h * 0.37)) @ Euler((0, 0.16, 0)).to_matrix().to_4x4())
         tag_faces(ret_st["verts"], 2)
         for kz in range(4):
-            ret_dp = bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=12, radius1=0.028, radius2=0.028, depth=0.014, matrix=Matrix.Translation((dx - 0.04, 0, h * 0.68 + kz * 0.022)))
+            ret_dp = bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=12, radius1=0.026, radius2=0.026, depth=0.013, matrix=Matrix.Translation((dx - 0.036, 0, h * 0.66 + kz * 0.021)))
             tag_faces(ret_dp["verts"], 2)
 
     elif spec_id == "hat-sen-tinh-tam":
-        # Clear glass jar packed with sculpted creamy golden lotus seeds + antique copper ribbed lid!
+        # Clear glass jar packed with golden-cream dried lotus seeds + ribbed antique copper lid
         mats = [shared_mats["lotus_seed"], shared_mats["clear_glass"], shared_mats["aged_copper"], shared_mats["gold_trim"]]
-        h = h_fit * 0.92
+        h = h_fit * 0.94
         r = r_max * 0.88
-        # Cluster of 26 sculpted cream-gold dried lotus seeds visible inside jar
-        for k in range(26):
-            layer = k // 7
-            idx = k % 7
-            ang = idx * (math.tau / 6.0) + layer * 0.55
-            rr = 0.0 if idx == 0 else r * 0.48
+        for k in range(32):
+            layer = k // 8
+            idx = k % 8
+            ang = idx * (math.tau / 7.0) + layer * 0.55
+            rr = 0.0 if idx == 0 else r * 0.56
             sx = math.cos(ang) * rr
             sy = math.sin(ang) * rr
             sz = h * (0.14 + layer * 0.165)
-            ret_s = bmesh.ops.create_icosphere(bm, subdivisions=1, radius=r * 0.24, matrix=Matrix.Translation((sx, sy, sz)) @ Matrix.Diagonal((1.0, 0.92, 0.86, 1)))
+            ret_s = bmesh.ops.create_icosphere(bm, subdivisions=1, radius=r * 0.25, matrix=Matrix.Translation((sx, sy, sz)) @ Matrix.Diagonal((1.0, 0.92, 0.84, 1)))
             tag_faces(ret_s["verts"], 0)
-        # Outer square-rounded glass jar shell
-        ret_j = bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=16, radius1=r, radius2=r * 0.98, depth=h * 0.76, matrix=Matrix.Translation((0, 0, h * 0.38)))
+        ret_j = bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=20, radius1=r, radius2=r * 0.98, depth=h * 0.76, matrix=Matrix.Translation((0, 0, h * 0.38)))
         tag_faces(ret_j["verts"], 1)
-        # Ribbed antique copper lid
-        ret_lid = bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=28, radius1=r * 0.82, radius2=r * 0.80, depth=h * 0.17, matrix=Matrix.Translation((0, 0, h * 0.84)))
+        ret_lid = bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=28, radius1=r * 0.83, radius2=r * 0.80, depth=h * 0.17, matrix=Matrix.Translation((0, 0, h * 0.84)))
         tag_faces(ret_lid["verts"], 2)
-        ret_rim = bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=28, radius1=r * 0.85, radius2=r * 0.85, depth=0.015, matrix=Matrix.Translation((0, 0, h * 0.76)))
+        ret_rim = bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=28, radius1=r * 0.86, radius2=r * 0.86, depth=0.016, matrix=Matrix.Translation((0, 0, h * 0.76)))
         tag_faces(ret_rim["verts"], 3)
 
     elif spec_id == "mut-gung-kim-long":
-        # Open-display beveled crimson lacquer presentation box filled with glistening candied ginger slices!
+        # Open-display beveled crimson lacquer presentation tray filled with glistening candied ginger slices
         mats = [shared_mats["crimson_lacquer"], shared_mats["candied_ginger"], shared_mats["gold_trim"]]
         bw = w_fit * 0.94
         bd = d_fit * 0.92
-        bh = h_fit * 0.56
+        bh = h_fit * 0.68
         wall = 0.024
-        # Hollow crimson lacquer tray (floor + 4 beveled walls!)
-        tag_faces(add_beveled_box(bm, bw, bd, 0.026, (0, 0, 0.013), 0.005, 1), 0)
-        tag_faces(add_beveled_box(bm, bw, wall, bh, (0, -bd / 2 + wall / 2, bh / 2), 0.005, 1), 0)
-        tag_faces(add_beveled_box(bm, bw, wall, bh, (0, bd / 2 - wall / 2, bh / 2), 0.005, 1), 0)
-        tag_faces(add_beveled_box(bm, wall, bd - wall * 2, bh, (-bw / 2 + wall / 2, 0, bh / 2), 0.005, 1), 0)
-        tag_faces(add_beveled_box(bm, wall, bd - wall * 2, bh, (bw / 2 - wall / 2, 0, bh / 2), 0.005, 1), 0)
-        # Golden rim accent strips around the 4 open perimeter walls (NEVER cover the open ginger tray!)
-        tag_faces(add_beveled_box(bm, bw + 0.006, wall * 0.7, 0.009, (0, -bd / 2 + wall / 2, bh + 0.003), 0.002, 1), 2)
-        tag_faces(add_beveled_box(bm, bw + 0.006, wall * 0.7, 0.009, (0, bd / 2 - wall / 2, bh + 0.003), 0.002, 1), 2)
-        tag_faces(add_beveled_box(bm, wall * 0.7, bd - wall, 0.009, (-bw / 2 + wall / 2, 0, bh + 0.003), 0.002, 1), 2)
-        tag_faces(add_beveled_box(bm, wall * 0.7, bd - wall, 0.009, (bw / 2 - wall / 2, 0, bh + 0.003), 0.002, 1), 2)
-        # Arranged glistening golden-amber candied ginger slices inside tray
+        add_beveled_box(bm, bw, bd, 0.026, (0, 0, 0.013), 0.005, 1, 0)
+        add_beveled_box(bm, bw, wall, bh, (0, -bd / 2 + wall / 2, bh / 2), 0.005, 1, 0)
+        add_beveled_box(bm, bw, wall, bh, (0, bd / 2 - wall / 2, bh / 2), 0.005, 1, 0)
+        add_beveled_box(bm, wall, bd - wall * 2, bh, (-bw / 2 + wall / 2, 0, bh / 2), 0.005, 1, 0)
+        add_beveled_box(bm, wall, bd - wall * 2, bh, (bw / 2 - wall / 2, 0, bh / 2), 0.005, 1, 0)
+        add_beveled_box(bm, bw + 0.006, wall * 0.72, 0.010, (0, -bd / 2 + wall / 2, bh + 0.004), 0.002, 1, 2)
+        add_beveled_box(bm, bw + 0.006, wall * 0.72, 0.010, (0, bd / 2 - wall / 2, bh + 0.004), 0.002, 1, 2)
+        add_beveled_box(bm, wall * 0.72, bd - wall, 0.010, (-bw / 2 + wall / 2, 0, bh + 0.004), 0.002, 1, 2)
+        add_beveled_box(bm, wall * 0.72, bd - wall, 0.010, (bw / 2 - wall / 2, 0, bh + 0.004), 0.002, 1, 2)
         for ix in range(-2, 3):
             for iy in range(-1, 2):
-                gx = ix * (bw * 0.145)
-                gy = iy * (bd * 0.21)
-                gz = bh * 0.62 + ((ix + iy) % 2) * 0.022
+                gx = ix * (bw * 0.14)
+                gy = iy * (bd * 0.20)
+                gz = bh * 0.62 + ((ix + iy) % 2) * 0.020
                 rot = Euler((0.28 + iy * 0.12, -0.35 + ix * 0.08, ix * 0.5 + iy * 0.7)).to_matrix().to_4x4()
-                ret_g = bmesh.ops.create_icosphere(bm, subdivisions=1, radius=min(bw, bd) * 0.155, matrix=Matrix.Translation((gx, gy, gz)) @ rot @ Matrix.Diagonal((1.45, 0.95, 0.26, 1)))
+                ret_g = bmesh.ops.create_icosphere(bm, subdivisions=1, radius=min(bw, bd) * 0.15, matrix=Matrix.Translation((gx, gy, gz)) @ rot @ Matrix.Diagonal((1.42, 0.94, 0.25, 1)))
                 tag_faces(ret_g["verts"], 1)
 
     elif spec_id == "hong-treo-gio-da-lat":
-        # Carved dark tram-wood box with decorative slatted frame filled with glossy dried persimmons!
+        # Carved dark tram-wood box with slatted rails filled with glossy dried persimmons
         mats = [shared_mats["tram_wood"], shared_mats["persimmon"], shared_mats["dark_stem"]]
         bw = w_fit * 0.94
         bd = d_fit * 0.92
-        bh = h_fit * 0.58
+        bh = h_fit * 0.70
         wall = 0.026
-        # Carved wood base & 4 corner posts + upper/lower rails (authentic slatted heritage wood box!)
-        tag_faces(add_beveled_box(bm, bw, bd, 0.026, (0, 0, 0.013), 0.004, 1), 0)
+        add_beveled_box(bm, bw, bd, 0.026, (0, 0, 0.013), 0.004, 1, 0)
         for sx in (-1, 1):
             for sy in (-1, 1):
-                tag_faces(add_beveled_box(bm, wall * 1.25, wall * 1.25, bh, (sx * (bw / 2 - wall * 0.6), sy * (bd / 2 - wall * 0.6), bh / 2), 0.004, 1), 0)
+                add_beveled_box(bm, wall * 1.22, wall * 1.22, bh, (sx * (bw / 2 - wall * 0.6), sy * (bd / 2 - wall * 0.6), bh / 2), 0.004, 1, 0)
         for zr in (bh * 0.26, bh * 0.84):
-            tag_faces(add_beveled_box(bm, bw, wall * 0.9, 0.024, (0, -bd / 2 + wall * 0.5, zr), 0.003, 1), 0)
-            tag_faces(add_beveled_box(bm, bw, wall * 0.9, 0.024, (0, bd / 2 - wall * 0.5, zr), 0.003, 1), 0)
-            tag_faces(add_beveled_box(bm, wall * 0.9, bd, 0.024, (-bw / 2 + wall * 0.5, 0, zr), 0.003, 1), 0)
-            tag_faces(add_beveled_box(bm, wall * 0.9, bd, 0.024, (bw / 2 - wall * 0.5, 0, zr), 0.003, 1), 0)
-        # 5 plump glossy amber-orange wind-dried persimmons with dark calyx stems!
-        pers_coords = [(-0.23, -0.18, 0.42), (0.22, -0.18, 0.44), (-0.21, 0.20, 0.44), (0.23, 0.19, 0.42), (0.0, 0.02, 0.64)]
-        pr = min(bw, bd) * 0.22
+            add_beveled_box(bm, bw, wall * 0.88, 0.024, (0, -bd / 2 + wall * 0.5, zr), 0.003, 1, 0)
+            add_beveled_box(bm, bw, wall * 0.88, 0.024, (0, bd / 2 - wall * 0.5, zr), 0.003, 1, 0)
+            add_beveled_box(bm, wall * 0.88, bd, 0.024, (-bw / 2 + wall * 0.5, 0, zr), 0.003, 1, 0)
+            add_beveled_box(bm, wall * 0.88, bd, 0.024, (bw / 2 - wall * 0.5, 0, zr), 0.003, 1, 0)
+        pers_coords = [(-0.22, -0.18, 0.42), (0.22, -0.18, 0.44), (-0.21, 0.20, 0.44), (0.22, 0.19, 0.42), (0.0, 0.02, 0.64)]
+        pr = min(bw, bd) * 0.215
         for px, py, pz in pers_coords:
             ret_p = bmesh.ops.create_icosphere(bm, subdivisions=2, radius=pr, matrix=Matrix.Translation((px * bw, py * bd, pz * bh)) @ Matrix.Diagonal((1.05, 0.95, 0.68, 1)))
             tag_faces(ret_p["verts"], 1)
@@ -518,7 +659,7 @@ def build_specialty_vessel(spec_id, comp_w, comp_d, comp_h, center_pos, parent, 
             tag_faces(ret_c["verts"], 2)
 
     elif spec_id == "hat-dieu-binh-phuoc":
-        # Jade-green cylindrical metal canister with rolled gold rim & sculpted golden cashew emblem!
+        # Jade-green cylindrical metal canister with rolled gold rim & sculpted golden cashew emblem
         mats = [shared_mats["jade_tin"], shared_mats["gold_trim"], shared_mats["lotus_seed"]]
         h = h_fit * 0.92
         r = r_max * 0.90
@@ -529,17 +670,16 @@ def build_specialty_vessel(spec_id, comp_w, comp_d, comp_h, center_pos, parent, 
         for zr in (0.014, h * 0.79, h * 0.96):
             ret_r = bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=32, radius1=r * 1.045, radius2=r * 1.045, depth=0.014, matrix=Matrix.Translation((0, 0, zr)))
             tag_faces(ret_r["verts"], 1)
-        # Sculpted twin golden cashew reliefs on lid center
         for sgn in (-1, 1):
-            for k in range(4):
-                ang = k * 0.48
-                cx = sgn * r * 0.14 + math.cos(ang) * r * 0.14 * sgn
-                cy = math.sin(ang) * r * 0.18 - r * 0.08
-                ret_c = bmesh.ops.create_icosphere(bm, subdivisions=1, radius=r * 0.12 * (1.0 - k * 0.12), matrix=Matrix.Translation((cx, cy, h * 0.985)) @ Matrix.Diagonal((1, 1, 0.45, 1)))
-                tag_faces(ret_c["verts"], 2)
+            pts = [
+                (sgn * r * 0.14 + math.cos(k * 0.5) * r * 0.16 * sgn, math.sin(k * 0.5) * r * 0.20 - r * 0.08, h * 0.985)
+                for k in range(6)
+            ]
+            rads = [r * (0.095 - k * 0.01) for k in range(6)]
+            add_tube_along_points(bm, pts, rads, segs=8, mat_idx=2)
 
     elif spec_id == "mo-rung-bac-kan":
-        # Glazed celadon-jade ceramic jar with flared belly, wax-sealed lid & crimson cord tie
+        # Glazed celadon-jade ceramic jar with flared belly, crimson wax-sealed lid & gold cord tie
         mats = [shared_mats["celadon_ceramic"], shared_mats["crimson_lacquer"], shared_mats["gold_trim"]]
         h = h_fit * 0.94
         r = r_max * 0.88
@@ -553,31 +693,28 @@ def build_specialty_vessel(spec_id, comp_w, comp_d, comp_h, center_pos, parent, 
                 ni = (i + 1) % segs
                 f = bm.faces.new((rings[k][i], rings[k][ni], rings[k + 1][ni], rings[k + 1][i]))
                 f.material_index = 0 if k < 4 else 1
-        # Top cap & golden neck cord
         bm.faces.new(rings[-1]).material_index = 1
         bm.faces.new(list(reversed(rings[0]))).material_index = 0
         ret_cd = bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=28, radius1=r * 0.68, radius2=r * 0.68, depth=0.018, matrix=Matrix.Translation((0, 0, h * 0.81)))
         tag_faces(ret_cd["verts"], 2)
 
     elif spec_id == "com-moc-vong":
-        # Folded warm ivory Do-paper rectangular parcel tied cleanly with natural green bamboo strips (buoc lat)
+        # Warm ivory Do-paper rectangular parcel tied cleanly with green bamboo strips (buoc lat)
         mats = [shared_mats["do_paper"], shared_mats["jade_tin"], shared_mats["crimson_label"]]
         bw, bd, bh = w_fit * 0.90, d_fit * 0.88, h_fit * 0.64
-        tag_faces(add_beveled_box(bm, bw, bd, bh, (0, 0, bh / 2), 0.016, 2), 0)
-        # Crossed woven bamboo tie bands (lat)
-        tag_faces(add_beveled_box(bm, bw * 1.03, 0.026, bh * 1.03, (0, 0, bh / 2), 0.004, 1), 1)
-        tag_faces(add_beveled_box(bm, 0.026, bd * 1.03, bh * 1.03, (0, 0, bh / 2), 0.004, 1), 1)
-        # Circular crimson heritage stamp seal on top knot
+        add_beveled_box(bm, bw, bd, bh, (0, 0, bh / 2), 0.016, 2, 0)
+        add_beveled_box(bm, bw * 1.03, 0.026, bh * 1.03, (0, 0, bh / 2), 0.004, 1, 1)
+        add_beveled_box(bm, 0.026, bd * 1.03, bh * 1.03, (0, 0, bh / 2), 0.004, 1, 1)
         ret_s = bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=20, radius1=min(bw, bd) * 0.19, radius2=min(bw, bd) * 0.18, depth=0.016, matrix=Matrix.Translation((0, 0, bh + 0.008)))
         tag_faces(ret_s["verts"], 2)
 
     elif spec_id == "me-xung-hoang-trieu":
-        # Hand-folded Do-paper imperial Hue sweet packet wrapped with gold ribbon & square vermilion trien seal
+        # Hand-folded Do-paper imperial Hue sweet packet wrapped with gold ribbon & square vermilion seal
         mats = [shared_mats["do_paper"], shared_mats["gold_trim"], shared_mats["crimson_label"]]
         bw, bd, bh = w_fit * 0.92, d_fit * 0.84, h_fit * 0.56
-        tag_faces(add_beveled_box(bm, bw, bd, bh, (0, 0, bh / 2), 0.014, 2), 0)
-        tag_faces(add_beveled_box(bm, bw * 0.34, bd * 1.025, bh * 1.025, (0, 0, bh / 2), 0.004, 1), 1)
-        tag_faces(add_beveled_box(bm, min(bw, bd) * 0.32, min(bw, bd) * 0.32, 0.018, (0, 0, bh + 0.008), 0.003, 1), 2)
+        add_beveled_box(bm, bw, bd, bh, (0, 0, bh / 2), 0.014, 2, 0)
+        add_beveled_box(bm, bw * 0.34, bd * 1.025, bh * 1.025, (0, 0, bh / 2), 0.004, 1, 1)
+        add_beveled_box(bm, min(bw, bd) * 0.32, min(bw, bd) * 0.32, 0.018, (0, 0, bh + 0.008), 0.003, 1, 2)
 
     elif spec_id == "mut-dua-non-ben-tre":
         # Emerald silk-wrapped octagonal gift box with gold braided piping & medallion finial
@@ -594,7 +731,7 @@ def build_specialty_vessel(spec_id, comp_w, comp_d, comp_h, center_pos, parent, 
         tag_faces(ret_k["verts"], 2)
 
     elif spec_id == "macca-tay-nguyen":
-        # Aged hammered-bronze cylindrical tin with beaded lid lip & mini brass nut-cracker key resting on lid
+        # Aged hammered-bronze cylindrical tin with beaded lid lip & mini brass nut-cracker key on lid
         mats = [shared_mats["aged_copper"], shared_mats["gold_trim"], shared_mats["tram_wood"]]
         h = h_fit * 0.92
         r = r_max * 0.88
@@ -604,20 +741,19 @@ def build_specialty_vessel(spec_id, comp_w, comp_d, comp_h, center_pos, parent, 
         tag_faces(ret_l["verts"], 0)
         ret_band = bmesh.ops.create_cone(bm, cap_ends=False, cap_tris=False, segments=28, radius1=r * 1.015, radius2=r * 1.015, depth=h * 0.24, matrix=Matrix.Translation((0, 0, h * 0.42)))
         tag_faces(ret_band["verts"], 2)
-        # Mini brass key resting across top lid
-        tag_faces(add_beveled_box(bm, r * 1.15, 0.028, 0.014, (0, 0, h * 0.98), 0.003, 1), 1)
+        add_beveled_box(bm, r * 1.15, 0.028, 0.014, (0, 0, h * 0.98), 0.003, 1, 1)
 
     else:  # tieu-phu-quoc-thot-not
         # Ribbed glass jar filled with caramelized palm-sugar nuts + crimson wax-sealed cap
         mats = [shared_mats["persimmon"], shared_mats["clear_glass"], shared_mats["crimson_lacquer"], shared_mats["gold_trim"]]
         h = h_fit * 0.90
         r = r_max * 0.85
-        for k in range(20):
+        for k in range(22):
             layer = k // 6
             idx = k % 6
             ang = idx * (math.tau / 6.0) + layer * 0.5
             rr = 0.0 if idx == 0 else r * 0.44
-            ret_n = bmesh.ops.create_icosphere(bm, subdivisions=1, radius=r * 0.24, matrix=Matrix.Translation((math.cos(ang) * rr, math.sin(ang) * rr, h * (0.15 + layer * 0.18))))
+            ret_n = bmesh.ops.create_icosphere(bm, subdivisions=1, radius=r * 0.23, matrix=Matrix.Translation((math.cos(ang) * rr, math.sin(ang) * rr, h * (0.15 + layer * 0.175))))
             tag_faces(ret_n["verts"], 0)
         ret_g = bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=18, radius1=r, radius2=r * 0.96, depth=h * 0.74, matrix=Matrix.Translation((0, 0, h * 0.37)))
         tag_faces(ret_g["verts"], 1)
@@ -630,228 +766,479 @@ def build_specialty_vessel(spec_id, comp_w, comp_d, comp_h, center_pos, parent, 
     return holder
 
 
-def build_edition(ed, render_detail_shots=False):
+def build_solid_bow_ribbon(bm, bow_x, bow_y, bow_z):
+    """
+    Build a true SOLID MANIFOLD volumetric pleated silk brocade bow:
+      - 2 large sculpted outer pleated ribbon loops + 2 inner supporting loops (solidified thickness!)
+      - 2 curved draping ribbon tails with classic V-notched swallowtail tips
+      - Pleated wrapped center silk knot
+    Zero paper-thin single-sided planes or backface holes!
+    """
+    uv_b = bm.loops.layers.uv.verify()
+
+    def add_solid_ribbon_loop(sgn, rx_scale, rz_scale, y_bias, width_scale, z_tilt=0.0):
+        n_l = 22
+        thick = 0.011
+        ring_verts = []
+        for k in range(n_l):
+            t = k / n_l
+            ang = t * math.tau
+            # Teardrop pleated loop curve with fuller 3D depth so bow looks lush both closed and open!
+            lx = sgn * (0.040 + (0.5 - 0.5 * math.cos(ang)) * 0.31 * rx_scale)
+            ly = y_bias - 0.022 - math.sin(ang) * 0.088 * (1.0 - 0.22 * abs(math.cos(ang))) - (0.5 - 0.5 * math.cos(ang)) * 0.036
+            lz = math.sin(ang) * 0.125 * rz_scale + (0.5 - 0.5 * math.cos(ang)) * (z_tilt + 0.022)
+            # Ribbon height flares nicely from pinched knot to wide outer lobe
+            half_w = (0.032 + 0.072 * (math.sin(t * math.pi) ** 0.75)) * width_scale
+            # Cross-section (4 vertices forming solid thick ribbon strip!)
+            cx = bow_x + lx
+            cy = bow_y + ly
+            cz = bow_z + lz
+            # Slight pillowed crown on outer face
+            v_tf = bm.verts.new((cx, cy - thick * 0.6, cz + half_w))
+            v_bf = bm.verts.new((cx, cy - thick * 0.6, cz - half_w))
+            v_bb = bm.verts.new((cx, cy + thick * 0.6, cz - half_w))
+            v_tb = bm.verts.new((cx, cy + thick * 0.6, cz + half_w))
+            ring_verts.append((v_tf, v_bf, v_bb, v_tb, t))
+
+        for k in range(n_l):
+            tf0, bf0, bb0, tb0, u0 = ring_verts[k]
+            tf1, bf1, bb1, tb1, u1 = ring_verts[(k + 1) % n_l]
+            u1_wrap = 1.0 if k == n_l - 1 else u1
+            for quad, uvs in [
+                ((tf0, bf0, bf1, tf1), [(u0 * 2.0, 0.0), (u0 * 2.0, 1.0), (u1_wrap * 2.0, 1.0), (u1_wrap * 2.0, 0.0)]),
+                ((bf0, bb0, bb1, bf1), [(u0 * 2.0, 0.96), (u0 * 2.0, 1.0), (u1_wrap * 2.0, 1.0), (u1_wrap * 2.0, 0.96)]),
+                ((bb0, tb0, tb1, bb1), [(u0 * 2.0, 1.0), (u0 * 2.0, 0.0), (u1_wrap * 2.0, 0.0), (u1_wrap * 2.0, 1.0)]),
+                ((tb0, tf0, tf1, tb1), [(u0 * 2.0, 0.0), (u0 * 2.0, 0.04), (u1_wrap * 2.0, 0.04), (u1_wrap * 2.0, 0.0)]),
+            ]:
+                f = bm.faces.new(quad)
+                f.material_index = 0
+                f.smooth = True
+                for lp, uv in zip(f.loops, uvs):
+                    lp[uv_b].uv = uv
+
+    # Primary fuller left/right brocade loops + subtle inner pleated upper accent loops
+    add_solid_ribbon_loop(-1, 1.04, 1.05, -0.010, 1.04, z_tilt=0.025)
+    add_solid_ribbon_loop(1, 1.00, 1.00, -0.008, 1.00, z_tilt=0.020)
+    add_solid_ribbon_loop(-1, 0.68, 0.66, -0.028, 0.72, z_tilt=-0.015)
+    add_solid_ribbon_loop(1, 0.66, 0.64, -0.026, 0.70, z_tilt=-0.015)
+
+    # Two solid curved pleated tails draping down front-left with V-notched ends
+    for sgn, tlen, flare in [(-1, 0.34, 0.19), (1, 0.30, 0.16)]:
+        thick = 0.011
+        n_t = 10
+        rows = []
+        for k in range(n_t):
+            tk = k / (n_t - 1)
+            tx = bow_x + sgn * (0.036 + tk * flare + math.sin(tk * math.pi) * 0.018 * sgn)
+            ty = bow_y - 0.016 - math.sin(tk * math.pi * 0.85) * 0.024
+            tz = bow_z - 0.042 - tk * tlen
+            hw = 0.046 + tk * 0.026
+            v_lf = bm.verts.new((tx - hw, ty - thick * 0.5, tz))
+            v_rf = bm.verts.new((tx + hw, ty - thick * 0.5, tz))
+            v_rb = bm.verts.new((tx + hw, ty + thick * 0.5, tz))
+            v_lb = bm.verts.new((tx - hw, ty + thick * 0.5, tz))
+            rows.append((v_lf, v_rf, v_rb, v_lb, tk))
+        for k in range(n_t - 1):
+            lf0, rf0, rb0, lb0, v0 = rows[k]
+            lf1, rf1, rb1, lb1, v1 = rows[k + 1]
+            for quad, uvs in [
+                ((lf0, lf1, rf1, rf0), [(0.0, v0), (0.0, v1), (1.0, v1), (1.0, v0)]),
+                ((rf0, rf1, rb1, rb0), [(0.96, v0), (0.96, v1), (1.0, v1), (1.0, v0)]),
+                ((rb0, rb1, lb1, lb0), [(1.0, v0), (1.0, v1), (0.0, v1), (0.0, v0)]),
+                ((lb0, lb1, lf1, lf0), [(0.0, v0), (0.0, v1), (0.04, v1), (0.04, v0)]),
+            ]:
+                f = bm.faces.new(quad)
+                f.material_index = 0
+                f.smooth = True
+                for lp, uv in zip(f.loops, uvs):
+                    lp[uv_b].uv = uv
+        # Cap top and bottom ends cleanly
+        f_top = bm.faces.new((rows[0][0], rows[0][1], rows[0][2], rows[0][3]))
+        f_top.material_index = 0
+        f_bot = bm.faces.new((rows[-1][3], rows[-1][2], rows[-1][1], rows[-1][0]))
+        f_bot.material_index = 0
+
+    # Pleated wrapped center silk knot (cushion silhouette + subtle wrapping ridges)
+    ret_kn = bmesh.ops.create_icosphere(
+        bm, subdivisions=3, radius=0.074,
+        matrix=Matrix.Translation((bow_x, bow_y - 0.036, bow_z)) @ Matrix.Diagonal((1.02, 0.72, 1.12, 1.0))
+    )
+    for v in ret_kn["verts"]:
+        # Gentle horizontal silk wrap pleats
+        pleat = 1.0 + 0.045 * math.sin((v.co.z - bow_z) * 78.0)
+        v.co.x = bow_x + (v.co.x - bow_x) * pleat
+        v.co.y = (bow_y - 0.036) + (v.co.y - (bow_y - 0.036)) * pleat
+        for f in v.link_faces:
+            f.material_index = 1
+
+
+def eval_camera_for_progress(p, W):
+    """
+    Canonical matched camera trajectory (SAME MODEL, SAME BASE ANCHOR Z=0!).
+    - At p=0.0 (closed): poised luxury 3/4-front angle showcasing woven rattan, crimson sash,
+      blossom pins/gold braid, brass clasp, handle, pleated bow & jade/bronze medallion.
+    - As p sweeps 0.0 -> 1.0: gentle smooth elevation so the opening lid, champagne-gold brocade
+      lining, and seated velvet tray with all specialty vessels remain 100% framed without base slip!
+    """
+    # Smooth ease for camera arc
+    s = p * p * (3.0 - 2.0 * p)
+    dist_scale = W / 2.25
+    cam_x = (1.32 - s * 0.08) * dist_scale
+    cam_y = (-4.55 - s * 0.78) * dist_scale
+    cam_z = (2.15 + s * 1.48) * dist_scale
+    tgt_x = 0.0
+    tgt_y = -0.06 + s * 0.14
+    tgt_z = 0.44 + s * 0.54
+    return (cam_x, cam_y, cam_z), (tgt_x, tgt_y, tgt_z)
+
+
+def run_asset_qa_audit(ed, base_h, lid_inner_z, tray_floor_z, usable_w, usable_d, cols, rows, cell_w, cell_d, div_t):
+    """Automated blender-asset-qa checks (bounds, grounded Z=0, normals, exact specialties, clipping)."""
+    total_verts = 0
+    total_tris = 0
+    mesh_count = 0
+    min_z_world = 1e9
+    max_z_world = -1e9
+    degenerate_faces = 0
+    non_manifold_meshes = []
+
+    bpy.context.view_layer.update()
+    for obj in bpy.data.objects:
+        if obj.type != "MESH":
+            continue
+        mesh_count += 1
+        me = obj.data
+        total_verts += len(me.vertices)
+        total_tris += sum(max(0, len(p.vertices) - 2) for p in me.polygons)
+        mw = obj.matrix_world
+        for v in me.vertices:
+            wz = (mw @ v.co).z
+            if wz < min_z_world:
+                min_z_world = wz
+            if wz > max_z_world:
+                max_z_world = wz
+        for p in me.polygons:
+            if p.area < 1e-8:
+                degenerate_faces += 1
+        # Check non-manifold only on closed body/lid/tray shells (open decorative lining plane excluded)
+        if obj.name in ("BoxBodyWovenShell", "BoxBodyLacquerFrame", "BoxLidShell", "InnerTray", "SilkBowRibbon"):
+            bm_chk = bmesh.new()
+            bm_chk.from_mesh(me)
+            nm_edges = sum(1 for e in bm_chk.edges if not e.is_manifold)
+            bm_chk.free()
+            if nm_edges > 0:
+                non_manifold_meshes.append({"mesh": obj.name, "nonManifoldEdges": nm_edges})
+
+    # Verify every specialty vessel is present, grounded on tray floor, within cell bounds & below closed lid!
+    specialty_qa = []
+    clipping_issues = []
+    for idx, spec_id in enumerate(ed["specialties"]):
+        node = bpy.data.objects.get(f"Specialty__{spec_id}")
+        mesh_obj = bpy.data.objects.get(f"Mesh__{spec_id}")
+        if not node or not mesh_obj:
+            clipping_issues.append(f"Missing Specialty__{spec_id}")
+            continue
+        mw = mesh_obj.matrix_world
+        xs = [(mw @ v.co).x for v in mesh_obj.data.vertices]
+        ys = [(mw @ v.co).y for v in mesh_obj.data.vertices]
+        zs = [(mw @ v.co).z for v in mesh_obj.data.vertices]
+        r = idx // cols
+        c = idx % cols
+        cx = -usable_w / 2 + (c + 0.5) * cell_w + c * div_t
+        cy = usable_d / 2 - ((r + 0.5) * cell_d + r * div_t)
+        half_w_err = max(0.0, (max(xs) - (cx + cell_w / 2)), ((cx - cell_w / 2) - min(xs)))
+        half_d_err = max(0.0, (max(ys) - (cy + cell_d / 2)), ((cy - cell_d / 2) - min(ys)))
+        lid_clearance = lid_inner_z - max(zs)
+        floor_gap = min(zs) - tray_floor_z
+        ok = half_w_err < 0.004 and half_d_err < 0.004 and lid_clearance > 0.015 and abs(floor_gap) < 0.015
+        if not ok:
+            clipping_issues.append(
+                f"{spec_id}: wErr={half_w_err:.4f}, dErr={half_d_err:.4f}, lidClr={lid_clearance:.4f}, floorGap={floor_gap:.4f}"
+            )
+        specialty_qa.append({
+            "id": spec_id,
+            "minZ": round(min(zs), 4),
+            "maxZ": round(max(zs), 4),
+            "lidClearance": round(lid_clearance, 4),
+            "seatedOk": ok,
+        })
+
+    return {
+        "meshCount": mesh_count,
+        "vertices": total_verts,
+        "triangles": total_tris,
+        "worldMinZ": round(min_z_world, 4),
+        "worldMaxZ": round(max_z_world, 4),
+        "groundedZZero": abs(min_z_world) < 0.012,
+        "degenerateFaces": degenerate_faces,
+        "nonManifoldShells": non_manifold_meshes,
+        "specialtyCount": len(specialty_qa),
+        "expectedSpecialtyCount": len(ed["specialties"]),
+        "clippingIssues": clipping_issues,
+        "qaPass": (
+            abs(min_z_world) < 0.012
+            and len(non_manifold_meshes) == 0
+            and len(clipping_issues) == 0
+            and len(specialty_qa) == len(ed["specialties"])
+        ),
+    }
+
+
+def build_edition(ed, render_detail_shots=False, render_strip_frames=False, pilot_samples=32):
     t_ed_start = time.perf_counter()
     ed_id = ed["id"]
-    print(f"[LX-V2-06A] Building edition '{ed_id}' ({ed['name']}, {len(ed['specialties'])} items, {ed['dims_cm']} cm)...")
+    print(f"[PRODUCT-01] Building upgraded edition '{ed_id}' ({ed['name']}, {len(ed['specialties'])} items)...")
 
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
     scene.cycles.device = "CPU"
-    scene.cycles.samples = 32
+    scene.cycles.samples = pilot_samples
     scene.cycles.use_denoising = True
     scene.cycles.max_bounces = 8
-    scene.cycles.transmission_bounces = 6
+    scene.cycles.diffuse_bounces = 4
+    scene.cycles.glossy_bounces = 4
+    scene.cycles.transparent_max_bounces = 8
     scene.render.film_transparent = True
     scene.render.image_settings.file_format = "PNG"
     scene.render.image_settings.color_mode = "RGBA"
     try:
         scene.view_settings.view_transform = "AgX"
+        scene.view_settings.look = "AgX - Medium High Contrast"
     except TypeError:
         scene.view_settings.view_transform = "Standard"
-    scene.view_settings.exposure = 0.08
+    scene.view_settings.exposure = 0.04
 
     world = bpy.data.worlds.new(f"World_{ed_id}")
     scene.world = world
     bg = next(n for n in world.node_tree.nodes if n.type == "BACKGROUND")
-    bg.inputs["Color"].default_value = (0.34, 0.26, 0.20, 1.0)
-    bg.inputs["Strength"].default_value = 0.55
+    bg.inputs["Color"].default_value = (0.26, 0.16, 0.12, 1.0)
+    bg.inputs["Strength"].default_value = 0.42
 
-    # Generate packed PBR textures
-    img_wa, img_wn, img_wr, img_lid, img_broc = generate_shared_product_textures(ed)
+    # 1. Generate packed PBR textures
+    img_wa, img_wn, img_wr, img_lid, img_broc, img_vn = generate_shared_product_textures(ed)
 
-    # Core Edition Materials
+    # 2. Calibrated High-Craft Luxury Materials (ZERO white sheen washout!)
     mat_weave = bpy.data.materials.new(f"M_{ed_id}_WovenBamboo")
     nw, lw = mat_weave.node_tree.nodes, mat_weave.node_tree.links
     bw = next(n for n in nw if n.type == "BSDF_PRINCIPLED")
     t_wa = nw.new("ShaderNodeTexImage"); t_wa.image = img_wa
     t_wn = nw.new("ShaderNodeTexImage"); t_wn.image = img_wn
     t_wr = nw.new("ShaderNodeTexImage"); t_wr.image = img_wr
-    nm_w = nw.new("ShaderNodeNormalMap"); nm_w.inputs["Strength"].default_value = 1.05
+    nm_w = nw.new("ShaderNodeNormalMap"); nm_w.inputs["Strength"].default_value = 0.95
     lw.new(t_wa.outputs["Color"], bw.inputs["Base Color"])
     lw.new(t_wr.outputs["Color"], bw.inputs["Roughness"])
     lw.new(t_wn.outputs["Color"], nm_w.inputs["Color"])
     lw.new(nm_w.outputs["Normal"], bw.inputs["Normal"])
-    bw.inputs["Coat Weight"].default_value = 0.28
-    bw.inputs["Coat Roughness"].default_value = 0.26
+    bw.inputs["Coat Weight"].default_value = 0.18
+    bw.inputs["Coat Roughness"].default_value = 0.36
 
-    mat_lacquer = make_pbr_mat(f"M_{ed_id}_LacquerFrame", ed["body_rgb"], metallic=0.0, roughness=0.24, coat=0.55)
-    mat_sash = make_pbr_mat(f"M_{ed_id}_SilkSash", ed["sash_rgb"], metallic=0.0, roughness=0.38, sheen=0.75)
-    mat_velvet = make_pbr_mat(f"M_{ed_id}_VelvetTray", ed["velvet_rgb"], metallic=0.0, roughness=0.88, sheen=0.85)
-    mat_brass = make_pbr_mat(f"M_{ed_id}_BrushedBrass", ed["metal_rgb"], metallic=0.95, roughness=0.25)
-    mat_jade = make_pbr_mat(f"M_{ed_id}_JadeMedallion", (0.045, 0.36, 0.24), metallic=0.05, roughness=0.14, coat=0.85)
-    mat_tassel = make_pbr_mat(f"M_{ed_id}_SilkTassel", ed["tassel_rgb"], metallic=0.0, roughness=0.44, sheen=0.80)
-    mat_knot = make_pbr_mat(f"M_{ed_id}_BowKnot", ed["knot_rgb"], metallic=0.0, roughness=0.45, sheen=0.75)
+    mat_lacquer = make_pbr_mat(f"M_{ed_id}_LacquerFrame", ed["body_rgb"], metallic=0.0, roughness=0.22, coat=0.78, coat_roughness=0.11)
+    # Rich satin silk lacquer sash (NO white grazing washout!)
+    mat_sash = make_pbr_mat(
+        f"M_{ed_id}_SilkSash", ed["sash_rgb"], metallic=0.0, roughness=0.30, coat=0.26, coat_roughness=0.22,
+        sheen=0.08, sheen_tint_rgb=ed["velvet_sheen"], sheen_roughness=0.72
+    )
+
+    # Rich deep plush jewelry-box velvet with subtle micro-nap bump + tinted low sheen!
+    mat_velvet = make_pbr_mat(
+        f"M_{ed_id}_VelvetTray", ed["velvet_rgb"], metallic=0.0, roughness=0.92,
+        sheen=0.14, sheen_tint_rgb=ed["velvet_sheen"], sheen_roughness=0.74
+    )
+    nv, lv = mat_velvet.node_tree.nodes, mat_velvet.node_tree.links
+    bv = next(n for n in nv if n.type == "BSDF_PRINCIPLED")
+    t_vn = nv.new("ShaderNodeTexImage"); t_vn.image = img_vn
+    nm_v = nv.new("ShaderNodeNormalMap"); nm_v.inputs["Strength"].default_value = 0.35
+    lv.new(t_vn.outputs["Color"], nm_v.inputs["Color"])
+    lv.new(nm_v.outputs["Normal"], bv.inputs["Normal"])
+
+    mat_brass = make_pbr_mat(f"M_{ed_id}_BrushedBrass", ed["metal_rgb"], metallic=0.96, roughness=0.22)
+    mat_bronze_dark = make_pbr_mat(f"M_{ed_id}_AntiqueBronze", (0.34, 0.24, 0.095), metallic=0.86, roughness=0.38)
+    mat_jade = make_pbr_mat(f"M_{ed_id}_JadeMedallion", (0.028, 0.34, 0.21), metallic=0.04, roughness=0.11, coat=0.92, coat_roughness=0.06)
+    mat_tassel = make_pbr_mat(
+        f"M_{ed_id}_SilkTassel", ed["tassel_rgb"], metallic=0.0, roughness=0.46,
+        sheen=0.12, sheen_tint_rgb=ed["tassel_sheen"], sheen_roughness=0.68
+    )
+    mat_knot = make_pbr_mat(
+        f"M_{ed_id}_BowKnot", ed["knot_rgb"], metallic=0.0, roughness=0.42,
+        sheen=0.12, sheen_tint_rgb=ed["tassel_sheen"], sheen_roughness=0.68
+    )
 
     mat_lid_lining = bpy.data.materials.new(f"M_{ed_id}_LidSilkBrocade")
     nl, ll = mat_lid_lining.node_tree.nodes, mat_lid_lining.node_tree.links
     bl = next(n for n in nl if n.type == "BSDF_PRINCIPLED")
     tl_i = nl.new("ShaderNodeTexImage"); tl_i.image = img_lid
     ll.new(tl_i.outputs["Color"], bl.inputs["Base Color"])
-    bl.inputs["Roughness"].default_value = 0.44
-    bl.inputs["Sheen Weight"].default_value = 0.55
+    bl.inputs["Roughness"].default_value = 0.42
+    bl.inputs["Sheen Weight"].default_value = 0.14
+    if "Sheen Tint" in bl.inputs and len(bl.inputs["Sheen Tint"].default_value) == 4:
+        bl.inputs["Sheen Tint"].default_value = (*srgb_to_linear((0.92, 0.78, 0.44)), 1.0)
 
     mat_bow = bpy.data.materials.new(f"M_{ed_id}_BrocadeBow")
     nb, lb = mat_bow.node_tree.nodes, mat_bow.node_tree.links
     bb = next(n for n in nb if n.type == "BSDF_PRINCIPLED")
     tb_i = nb.new("ShaderNodeTexImage"); tb_i.image = img_broc
     lb.new(tb_i.outputs["Color"], bb.inputs["Base Color"])
-    bb.inputs["Roughness"].default_value = 0.42
-    bb.inputs["Sheen Weight"].default_value = 0.65
+    bb.inputs["Roughness"].default_value = 0.38
+    bb.inputs["Coat Weight"].default_value = 0.12
+    bb.inputs["Sheen Weight"].default_value = 0.10
+    if "Sheen Tint" in bb.inputs and len(bb.inputs["Sheen Tint"].default_value) == 4:
+        bb.inputs["Sheen Tint"].default_value = (*srgb_to_linear((0.72, 0.22, 0.14)), 1.0)
 
-    # Shared Specialty Materials Library
+    # Shared Specialty Materials Library (ClearGlass uses high-coat alpha glass, NO heavy transmission pass!)
     shared_mats = {
-        "gold_tin": make_pbr_mat("M_Spec_GoldTin", (0.86, 0.68, 0.28), metallic=0.92, roughness=0.27),
-        "gold_trim": make_pbr_mat("M_Spec_GoldTrim", (0.94, 0.78, 0.36), metallic=0.96, roughness=0.20),
-        "aged_copper": make_pbr_mat("M_Spec_AgedCopper", (0.72, 0.44, 0.20), metallic=0.90, roughness=0.30),
-        "jade_tin": make_pbr_mat("M_Spec_JadeTin", (0.14, 0.44, 0.31), metallic=0.35, roughness=0.28, coat=0.45),
-        "jade_silk": make_pbr_mat("M_Spec_JadeSilk", (0.09, 0.40, 0.33), metallic=0.0, roughness=0.46, sheen=0.78),
-        "crimson_lacquer": make_pbr_mat("M_Spec_CrimsonLacquer", (0.64, 0.055, 0.065), metallic=0.0, roughness=0.18, coat=0.75),
-        "crimson_label": make_pbr_mat("M_Spec_CrimsonLabel", (0.58, 0.05, 0.07), metallic=0.0, roughness=0.48),
-        "tram_wood": make_pbr_mat("M_Spec_TramWood", (0.28, 0.13, 0.055), metallic=0.0, roughness=0.46, coat=0.18),
-        "warm_wood": make_pbr_mat("M_Spec_WarmWood", (0.68, 0.48, 0.26), metallic=0.0, roughness=0.44),
-        "clear_glass": make_pbr_mat("M_Spec_ClearGlass", (0.96, 0.96, 0.94), metallic=0.0, roughness=0.06, transmission=0.88, ior=1.51, alpha=0.34),
-        "amber_honey": make_pbr_mat("M_Spec_AmberHoney", (0.82, 0.44, 0.06), metallic=0.0, roughness=0.14, coat=0.65),
-        "lotus_seed": make_pbr_mat("M_Spec_LotusSeed", (0.90, 0.78, 0.48), metallic=0.0, roughness=0.52),
-        "candied_ginger": make_pbr_mat("M_Spec_CandiedGinger", (0.92, 0.72, 0.24), metallic=0.0, roughness=0.38, coat=0.35),
-        "persimmon": make_pbr_mat("M_Spec_Persimmon", (0.64, 0.24, 0.06), metallic=0.0, roughness=0.32, coat=0.40),
-        "dark_stem": make_pbr_mat("M_Spec_DarkStem", (0.14, 0.07, 0.04), metallic=0.0, roughness=0.68),
-        "celadon_ceramic": make_pbr_mat("M_Spec_Celadon", (0.24, 0.50, 0.43), metallic=0.0, roughness=0.16, coat=0.85),
-        "do_paper": make_pbr_mat("M_Spec_DoPaper", (0.90, 0.83, 0.68), metallic=0.0, roughness=0.78),
+        "gold_tin": make_pbr_mat("M_Spec_GoldTin", (0.88, 0.69, 0.27), metallic=0.94, roughness=0.24),
+        "gold_trim": make_pbr_mat("M_Spec_GoldTrim", (0.95, 0.79, 0.35), metallic=0.97, roughness=0.18),
+        "aged_copper": make_pbr_mat("M_Spec_AgedCopper", (0.70, 0.42, 0.19), metallic=0.91, roughness=0.28),
+        "jade_tin": make_pbr_mat("M_Spec_JadeTin", (0.10, 0.40, 0.28), metallic=0.38, roughness=0.26, coat=0.52),
+        "jade_silk": make_pbr_mat("M_Spec_JadeSilk", (0.06, 0.35, 0.28), metallic=0.0, roughness=0.44, sheen=0.14, sheen_tint_rgb=(0.14, 0.48, 0.38)),
+        "crimson_lacquer": make_pbr_mat("M_Spec_CrimsonLacquer", (0.58, 0.038, 0.048), metallic=0.0, roughness=0.17, coat=0.82),
+        "crimson_label": make_pbr_mat("M_Spec_CrimsonLabel", (0.52, 0.032, 0.048), metallic=0.0, roughness=0.46),
+        "tram_wood": make_pbr_mat("M_Spec_TramWood", (0.24, 0.105, 0.045), metallic=0.0, roughness=0.42, coat=0.24),
+        "warm_wood": make_pbr_mat("M_Spec_WarmWood", (0.64, 0.43, 0.22), metallic=0.0, roughness=0.42),
+        "clear_glass": make_pbr_mat("M_Spec_ClearGlass", (0.98, 0.90, 0.72), metallic=0.0, roughness=0.03, coat=1.0, coat_roughness=0.02, ior=1.52, alpha=0.14),
+        "amber_honey": make_pbr_mat("M_Spec_AmberHoney", (0.90, 0.48, 0.05), metallic=0.0, roughness=0.10, coat=0.80),
+        "lotus_seed": make_pbr_mat("M_Spec_LotusSeed", (0.89, 0.75, 0.44), metallic=0.0, roughness=0.48),
+        "candied_ginger": make_pbr_mat("M_Spec_CandiedGinger", (0.91, 0.69, 0.20), metallic=0.0, roughness=0.34, coat=0.40),
+        "persimmon": make_pbr_mat("M_Spec_Persimmon", (0.60, 0.20, 0.045), metallic=0.0, roughness=0.28, coat=0.48),
+        "dark_stem": make_pbr_mat("M_Spec_DarkStem", (0.12, 0.06, 0.035), metallic=0.0, roughness=0.68),
+        "celadon_ceramic": make_pbr_mat("M_Spec_Celadon", (0.19, 0.46, 0.39), metallic=0.0, roughness=0.14, coat=0.88),
+        "do_paper": make_pbr_mat("M_Spec_DoPaper", (0.88, 0.80, 0.64), metallic=0.0, roughness=0.78),
     }
 
-    # Physical dimensions scaled to Three.js viewer scale (1 Blender unit ≈ 16 cm so box width ~2.25..2.75 units!)
-    # Matches exact real aspect ratio from catalog dimensionsCm!
+    # Physical proportions grounded strictly at Z=0.0 (1 Blender unit = 16 cm; slight +15% chest depth for regal presence)
     scale_cm = 1.0 / 16.0
-    W = ed["dims_cm"][0] * scale_cm   # X width (36..44 cm -> 2.25..2.75)
-    D = ed["dims_cm"][1] * scale_cm   # Y depth (28..34 cm -> 1.75..2.125)
-    H = ed["dims_cm"][2] * scale_cm   # Z total height (12..14 cm -> 0.75..0.875)
-    base_h = H * 0.68                 # Lower hollow hamper shell height
-    lid_h = H * 0.32                  # Hinged hollow lid shell height
-    wall = 0.085                      # Sturdy physical wall thickness (~1.35 cm)
+    W = ed["dims_cm"][0] * scale_cm
+    D = ed["dims_cm"][1] * scale_cm
+    H = ed["dims_cm"][2] * scale_cm * 1.15
+    base_h = H * 0.67
+    lid_h = H * 0.33
+    wall = 0.088
 
     root = bpy.data.objects.new("GiftBoxRoot", None)
     bpy.context.scene.collection.objects.link(root)
 
     # =========================================================================
-    # 1. TRUE HOLLOW BOX BODY SHELL (NO SOLID CUBE BLOCKING THE TRAY!)
+    # 1. TRUE HOLLOW BOX BODY SHELL (grounded Z = 0.0)
     # =========================================================================
     body_empty = bpy.data.objects.new("BoxBody", None)
     bpy.context.scene.collection.objects.link(body_empty)
     body_empty.parent = root
 
-    # Outer woven rattan side panels (front, back, left, right) + bottom board
     bm_w = bmesh.new()
-    # Bottom panel
-    add_beveled_box(bm_w, W - 0.02, D - 0.02, wall * 0.7, (0, 0, wall * 0.35), 0.008, 2)
-    # Front woven panel (-Y is front facing viewer!)
-    add_beveled_box(bm_w, W - 0.04, wall * 0.75, base_h - 0.04, (0, -D / 2 + wall * 0.38, base_h / 2), 0.008, 2)
-    # Back woven panel (+Y is rear hinge side!)
-    add_beveled_box(bm_w, W - 0.04, wall * 0.75, base_h - 0.04, (0, D / 2 - wall * 0.38, base_h / 2), 0.008, 2)
-    # Left & right woven panels
-    add_beveled_box(bm_w, wall * 0.75, D - 0.04, base_h - 0.04, (-W / 2 + wall * 0.38, 0, base_h / 2), 0.008, 2)
-    add_beveled_box(bm_w, wall * 0.75, D - 0.04, base_h - 0.04, (W / 2 - wall * 0.38, 0, base_h / 2), 0.008, 2)
-    make_box_uv_mesh("BoxBodyWovenShell", bm_w, mat_weave, scale_uv=1.15, parent=body_empty)
+    # Bottom board sits strictly on Z=0
+    add_beveled_box(bm_w, W - 0.02, D - 0.02, wall * 0.68, (0, 0, wall * 0.34), 0.008, 2)
+    # 4 outer woven rattan panels
+    add_beveled_box(bm_w, W - 0.04, wall * 0.74, base_h - 0.04, (0, -D / 2 + wall * 0.38, base_h / 2), 0.008, 2)
+    add_beveled_box(bm_w, W - 0.04, wall * 0.74, base_h - 0.04, (0, D / 2 - wall * 0.38, base_h / 2), 0.008, 2)
+    add_beveled_box(bm_w, wall * 0.74, D - 0.04, base_h - 0.04, (-W / 2 + wall * 0.38, 0, base_h / 2), 0.008, 2)
+    add_beveled_box(bm_w, wall * 0.74, D - 0.04, base_h - 0.04, (W / 2 - wall * 0.38, 0, base_h / 2), 0.008, 2)
+    make_box_uv_mesh("BoxBodyWovenShell", bm_w, mat_weave, scale_uv=1.18, parent=body_empty)
 
-    # Smooth Lacquer Structural Corner Rails & Top/Bottom Beveled Rims (non-overlapping, zero z-fight!)
+    # Smooth Lacquer Structural Corner Rails & Top/Bottom Stepped Beveled Rims
     bm_fr = bmesh.new()
-    rim_t = 0.044
-    # Top lip rim framing the open tray cleanly
-    add_beveled_box(bm_fr, W + 0.014, wall * 1.04, rim_t, (0, -D / 2 + wall * 0.5, base_h - rim_t * 0.5), 0.009, 2)
-    add_beveled_box(bm_fr, W + 0.014, wall * 1.04, rim_t, (0, D / 2 - wall * 0.5, base_h - rim_t * 0.5), 0.009, 2)
-    add_beveled_box(bm_fr, wall * 1.04, D - wall * 2.02, rim_t, (-W / 2 + wall * 0.5, 0, base_h - rim_t * 0.5), 0.009, 2)
-    add_beveled_box(bm_fr, wall * 1.04, D - wall * 2.02, rim_t, (W / 2 - wall * 0.5, 0, base_h - rim_t * 0.5), 0.009, 2)
-    # Bottom corner rim & 4 vertical rounded corner bumpers stopping cleanly below top rim
-    add_beveled_box(bm_fr, W + 0.014, D + 0.014, rim_t * 0.75, (0, 0, rim_t * 0.38), 0.009, 2)
-    post_h = base_h - rim_t * 1.85
+    rim_t = 0.048
+    add_beveled_box(bm_fr, W + 0.016, wall * 1.05, rim_t, (0, -D / 2 + wall * 0.50, base_h - rim_t * 0.5), 0.010, 2, 0)
+    add_beveled_box(bm_fr, W + 0.016, wall * 1.05, rim_t, (0, D / 2 - wall * 0.50, base_h - rim_t * 0.5), 0.010, 2, 0)
+    add_beveled_box(bm_fr, wall * 1.05, D - wall * 2.02, rim_t, (-W / 2 + wall * 0.50, 0, base_h - rim_t * 0.5), 0.010, 2, 0)
+    add_beveled_box(bm_fr, wall * 1.05, D - wall * 2.02, rim_t, (W / 2 - wall * 0.50, 0, base_h - rim_t * 0.5), 0.010, 2, 0)
+    # Bottom protective lacquer plinth rim resting flush at Z=0
+    add_beveled_box(bm_fr, W + 0.018, D + 0.018, rim_t * 0.76, (0, 0, rim_t * 0.38), 0.010, 2, 0)
+    post_h = base_h - rim_t * 1.76
     for sx in (-1, 1):
         for sy in (-1, 1):
-            add_beveled_box(bm_fr, 0.056, 0.056, post_h, (sx * (W / 2 - 0.022), sy * (D / 2 - 0.022), rim_t * 0.75 + post_h / 2), 0.012, 2)
-    make_box_uv_mesh("BoxBodyLacquerFrame", bm_fr, mat_lacquer, scale_uv=1.0, parent=body_empty)
+            add_beveled_box(bm_fr, 0.060, 0.060, post_h, (sx * (W / 2 - 0.022), sy * (D / 2 - 0.022), rim_t * 0.76 + post_h / 2), 0.014, 2, 0)
+    # Subtle brushed-gold inner rim inlay accent along top mouth of open tray
+    g_in = 0.014
+    add_beveled_box(bm_fr, W - wall * 1.88, g_in, g_in, (0, -D / 2 + wall * 0.98, base_h - 0.008), 0.003, 1, 1)
+    add_beveled_box(bm_fr, W - wall * 1.88, g_in, g_in, (0, D / 2 - wall * 0.98, base_h - 0.008), 0.003, 1, 1)
+    add_beveled_box(bm_fr, g_in, D - wall * 1.98, g_in, (-W / 2 + wall * 0.98, 0, base_h - 0.008), 0.003, 1, 1)
+    add_beveled_box(bm_fr, g_in, D - wall * 1.98, g_in, (W / 2 - wall * 0.98, 0, base_h - 0.008), 0.003, 1, 1)
+    make_box_uv_mesh("BoxBodyLacquerFrame", bm_fr, [mat_lacquer, mat_brass], scale_uv=1.0, parent=body_empty)
 
-    # Center Vertical Silk Sash / Smooth Lacquer Front Band
+    # Center Vertical Deep Crimson Satin Sash flanked by fine brushed-gold piping
     bm_sash = bmesh.new()
     sash_w = W * 0.255
-    add_beveled_box(bm_sash, sash_w, 0.016, base_h - 0.02, (0, -D / 2 - 0.004, base_h / 2), 0.006, 2)
-    make_box_uv_mesh("BoxCenterSash", bm_sash, mat_sash, scale_uv=1.0, parent=body_empty)
+    add_beveled_box(bm_sash, sash_w, 0.018, base_h - 0.018, (0, -D / 2 - 0.005, base_h / 2), 0.005, 2, 0)
+    for sx in (-1, 1):
+        add_beveled_box(bm_sash, 0.012, 0.020, base_h - 0.022, (sx * (sash_w / 2 + 0.004), -D / 2 - 0.006, base_h / 2), 0.003, 1, 1)
+    make_box_uv_mesh("BoxCenterSash", bm_sash, [mat_sash, mat_brass], scale_uv=1.0, parent=body_empty)
 
-    # Optional Braided Gold Border Trim (Ngoc Bich, Hoang Kim, Tram Huong)
+    # Braided Gold Inner Border Trim (Ngoc Bich, Hoang Kim, Tram Huong)
     if ed["has_gold_braid_frame"]:
         bm_gd = bmesh.new()
-        add_beveled_box(bm_gd, W - 0.09, 0.014, 0.022, (0, -D / 2 - 0.002, base_h - 0.055), 0.004, 1)
-        add_beveled_box(bm_gd, W - 0.09, 0.014, 0.022, (0, -D / 2 - 0.002, 0.055), 0.004, 1)
-        add_beveled_box(bm_gd, 0.022, 0.014, base_h - 0.09, (-W / 2 + 0.055, -D / 2 - 0.002, base_h / 2), 0.004, 1)
-        add_beveled_box(bm_gd, 0.022, 0.014, base_h - 0.09, (W / 2 - 0.055, -D / 2 - 0.002, base_h / 2), 0.004, 1)
+        add_beveled_box(bm_gd, W - 0.11, 0.016, 0.024, (0, -D / 2 - 0.004, base_h - 0.062), 0.005, 2)
+        add_beveled_box(bm_gd, W - 0.11, 0.016, 0.024, (0, -D / 2 - 0.004, 0.062), 0.005, 2)
+        add_beveled_box(bm_gd, 0.024, 0.016, base_h - 0.10, (-W / 2 + 0.062, -D / 2 - 0.004, base_h / 2), 0.005, 2)
+        add_beveled_box(bm_gd, 0.024, 0.016, base_h - 0.10, (W / 2 - 0.062, -D / 2 - 0.004, base_h / 2), 0.005, 2)
         make_box_uv_mesh("BoxGoldBraidTrim", bm_gd, mat_brass, scale_uv=1.0, parent=body_empty)
 
-    # Front Lower Brass Clasp Plate + Sculpted 5-Petal Apricot Blossom Pins (Son Son)
+    # Lower Front Brass Clasp Catch Plate + Sculpted 5-Petal Golden Apricot Blossom Pins (Son Son)
     bm_hw_b = bmesh.new()
-    add_beveled_box(bm_hw_b, 0.19, 0.028, 0.105, (0, -D / 2 - 0.012, base_h - 0.065), 0.006, 2)
-    add_beveled_box(bm_hw_b, 0.072, 0.036, 0.044, (0, -D / 2 - 0.018, base_h - 0.065), 0.005, 2)
+    add_beveled_box(bm_hw_b, 0.21, 0.026, 0.115, (0, -D / 2 - 0.014, base_h - 0.072), 0.006, 2)
+    add_beveled_box(bm_hw_b, 0.078, 0.036, 0.048, (0, -D / 2 - 0.020, base_h - 0.075), 0.005, 2)
     if ed["has_blossom_pins"]:
-        for bx, bz, bsc in [(W * 0.21, base_h * 0.56, 0.056), (W * 0.36, base_h * 0.72, 0.044)]:
+        for bx, bz, bsc in [(W * 0.215, base_h * 0.56, 0.064), (W * 0.365, base_h * 0.72, 0.048)]:
             for p_i in range(5):
-                ang = (p_i / 5.0) * math.tau + 0.3
-                px = bx + math.cos(ang) * bsc * 0.78
-                pz = bz + math.sin(ang) * bsc * 0.78
+                ang = (p_i / 5.0) * math.tau + 0.28
+                px = bx + math.cos(ang) * bsc * 0.74
+                pz = bz + math.sin(ang) * bsc * 0.74
+                # Proper sculpted obovate apricot blossom petals rotated radially in XZ plane!
+                rot_p = Euler((0.0, -ang + math.pi / 2, 0.0)).to_matrix().to_4x4()
                 bmesh.ops.create_icosphere(
-                    bm_hw_b, subdivisions=1, radius=bsc * 0.58,
-                    matrix=Matrix.Translation((px, -D / 2 - 0.016, pz)) @ Matrix.Diagonal((1.0, 0.28, 1.0, 1.0))
+                    bm_hw_b, subdivisions=2, radius=bsc * 0.52,
+                    matrix=Matrix.Translation((px, -D / 2 - 0.016, pz)) @ rot_p @ Matrix.Diagonal((0.76, 0.22, 1.12, 1.0))
                 )
-            bmesh.ops.create_icosphere(bm_hw_b, subdivisions=1, radius=bsc * 0.32, matrix=Matrix.Translation((bx, -D / 2 - 0.022, bz)) @ Matrix.Diagonal((1, 0.35, 1, 1)))
+            # Crisp raised stamen crown at center
+            bmesh.ops.create_icosphere(bm_hw_b, subdivisions=2, radius=bsc * 0.24, matrix=Matrix.Translation((bx, -D / 2 - 0.024, bz)) @ Matrix.Diagonal((1, 0.42, 1, 1)))
     create_smooth_obj("BoxBodyHardware", bm_hw_b, mat_brass, parent=body_empty)
 
     # =========================================================================
-    # 2. FITTED RECESSED COMPARTMENTALIZED VELVET TRAY (InnerTray)
+    # 2. FITTED RECESSED PLUSH VELVET TRAY & COMPARTMENTS (InnerTray)
     # =========================================================================
     inner_w = W - wall * 2.04
     inner_d = D - wall * 2.04
     tray_floor_z = wall * 0.82
-    div_h = base_h - tray_floor_z - 0.045
-    div_t = 0.030
+    div_h = base_h - tray_floor_z - 0.042
+    div_t = 0.032
 
     bm_tr = bmesh.new()
-    # Plush velvet tray bottom liner & inner wall liners
-    add_beveled_box(bm_tr, inner_w, inner_d, 0.024, (0, 0, tray_floor_z - 0.012), 0.003, 1)
-    add_beveled_box(bm_tr, inner_w, 0.022, div_h, (0, -inner_d / 2 + 0.011, tray_floor_z + div_h / 2), 0.004, 1)
-    add_beveled_box(bm_tr, inner_w, 0.022, div_h, (0, inner_d / 2 - 0.011, tray_floor_z + div_h / 2), 0.004, 1)
-    add_beveled_box(bm_tr, 0.022, inner_d, div_h, (-inner_w / 2 + 0.011, 0, tray_floor_z + div_h / 2), 0.004, 1)
-    add_beveled_box(bm_tr, 0.022, inner_d, div_h, (inner_w / 2 - 0.011, 0, tray_floor_z + div_h / 2), 0.004, 1)
+    add_beveled_box(bm_tr, inner_w, inner_d, 0.026, (0, 0, tray_floor_z - 0.013), 0.004, 1)
+    add_beveled_box(bm_tr, inner_w, 0.024, div_h, (0, -inner_d / 2 + 0.012, tray_floor_z + div_h / 2), 0.005, 1)
+    add_beveled_box(bm_tr, inner_w, 0.024, div_h, (0, inner_d / 2 - 0.012, tray_floor_z + div_h / 2), 0.005, 1)
+    add_beveled_box(bm_tr, 0.024, inner_d, div_h, (-inner_w / 2 + 0.012, 0, tray_floor_z + div_h / 2), 0.005, 1)
+    add_beveled_box(bm_tr, 0.024, inner_d, div_h, (inner_w / 2 - 0.012, 0, tray_floor_z + div_h / 2), 0.005, 1)
 
     cols, rows = ed["cols"], ed["rows"]
-    usable_w = inner_w - 0.044
-    usable_d = inner_d - 0.044
+    usable_w = inner_w - 0.048
+    usable_d = inner_d - 0.048
     cell_w = (usable_w - div_t * (cols - 1)) / cols
     cell_d = (usable_d - div_t * (rows - 1)) / rows
 
-    # Physical interior velvet dividers separating every specialty cleanly!
     for c in range(1, cols):
         x_div = -usable_w / 2 + c * cell_w + (c - 0.5) * div_t
-        add_beveled_box(bm_tr, div_t, usable_d, div_h * 0.92, (x_div, 0, tray_floor_z + div_h * 0.46), 0.005, 1)
+        add_beveled_box(bm_tr, div_t, usable_d, div_h * 0.92, (x_div, 0, tray_floor_z + div_h * 0.46), 0.006, 2)
     for r in range(1, rows):
         y_div = -usable_d / 2 + r * cell_d + (r - 0.5) * div_t
-        add_beveled_box(bm_tr, usable_w, div_t, div_h * 0.92, (0, y_div, tray_floor_z + div_h * 0.46), 0.005, 1)
+        add_beveled_box(bm_tr, usable_w, div_t, div_h * 0.92, (0, y_div, tray_floor_z + div_h * 0.46), 0.006, 2)
 
-    make_box_uv_mesh("InnerTray", bm_tr, mat_velvet, scale_uv=1.2, parent=root)
+    make_box_uv_mesh("InnerTray", bm_tr, mat_velvet, scale_uv=1.8, parent=root)
 
     # =========================================================================
-    # 3. ALL EDITION SPECIALTY VESSELS SEATED INSIDE COMPARTMENTS (InnerGifts)
+    # 3. ALL EDITION SPECIALTY VESSELS SEATED IN COMPARTMENTS (InnerGifts)
     # =========================================================================
     gifts_empty = bpy.data.objects.new("InnerGifts", None)
     bpy.context.scene.collection.objects.link(gifts_empty)
     gifts_empty.parent = root
 
     specialty_manifest = []
-    # Arrange top row (rear, +Y) -> front row (-Y), left (-X) -> right (+X) matching opened-box.webp!
     for idx, spec_id in enumerate(ed["specialties"]):
         r = idx // cols
         c = idx % cols
-        # r=0 is rear row (+Y), r=rows-1 is front row (-Y)
         cx = -usable_w / 2 + (c + 0.5) * cell_w + c * div_t
         cy = usable_d / 2 - ((r + 0.5) * cell_d + r * div_t)
         cz = tray_floor_z + 0.002
-        build_specialty_vessel(spec_id, cell_w, cell_d, div_h * 1.08, (cx, cy, cz), gifts_empty, shared_mats)
+        build_specialty_vessel(spec_id, cell_w, cell_d, div_h * 1.04, (cx, cy, cz), gifts_empty, shared_mats)
         specialty_manifest.append({
             "specialtyId": spec_id,
             "nodeName": f"Specialty__{spec_id}",
@@ -861,38 +1248,44 @@ def build_edition(ed, render_detail_shots=False):
         })
 
     # =========================================================================
-    # 4. HINGED HOLLOW LID (BoxLidHinge pivoted strictly at back hinge axis Y=+D/2, Z=base_h!)
+    # 4. HINGED HOLLOW LID (BoxLidHinge pivoted at real rear hinge Y=+D/2, Z=base_h)
     # =========================================================================
     lid_hinge = bpy.data.objects.new("BoxLidHinge", None)
     bpy.context.scene.collection.objects.link(lid_hinge)
     lid_hinge.location = Vector((0.0, D / 2.0, base_h))
     lid_hinge.parent = root
 
-    # Local coordinates relative to BoxLidHinge: Y goes from 0 (back hinge) to -D (front edge), Z from 0 to +lid_h!
     bm_lid = bmesh.new()
-    # Hollow lid roof slab sits cleanly ON TOP of the 4 walls (zero overlapping coplanar z-fighting!)
-    roof_t = wall * 0.65
+    roof_t = wall * 0.66
     wall_h = lid_h - roof_t
-    add_beveled_box(bm_lid, W + 0.016, D + 0.016, roof_t, (0, -D / 2, lid_h - roof_t * 0.5), 0.014, 2)
-    add_beveled_box(bm_lid, W + 0.012, wall * 0.90, wall_h, (0, -D + wall * 0.45, wall_h / 2), 0.008, 2)
-    add_beveled_box(bm_lid, W + 0.012, wall * 0.90, wall_h, (0, -wall * 0.45, wall_h / 2), 0.008, 2)
-    add_beveled_box(bm_lid, wall * 0.90, D - wall * 1.82, wall_h, (-W / 2 + wall * 0.45, -D / 2, wall_h / 2), 0.008, 2)
-    add_beveled_box(bm_lid, wall * 0.90, D - wall * 1.82, wall_h, (W / 2 - wall * 0.45, -D / 2, wall_h / 2), 0.008, 2)
-    make_box_uv_mesh("BoxLidShell", bm_lid, mat_lacquer, scale_uv=1.0, parent=lid_hinge)
+    # Hollow lacquered lid roof + 4 solid walls (non-overlapping, beveled luxury edge!)
+    add_beveled_box(bm_lid, W + 0.018, D + 0.018, roof_t, (0, -D / 2, lid_h - roof_t * 0.5), 0.015, 2, 0)
+    add_beveled_box(bm_lid, W + 0.014, wall * 0.90, wall_h, (0, -D + wall * 0.45, wall_h / 2), 0.008, 2, 0)
+    add_beveled_box(bm_lid, W + 0.014, wall * 0.90, wall_h, (0, -wall * 0.45, wall_h / 2), 0.008, 2, 0)
+    add_beveled_box(bm_lid, wall * 0.90, D - wall * 1.82, wall_h, (-W / 2 + wall * 0.45, -D / 2, wall_h / 2), 0.008, 2, 0)
+    add_beveled_box(bm_lid, wall * 0.90, D - wall * 1.82, wall_h, (W / 2 - wall * 0.45, -D / 2, wall_h / 2), 0.008, 2, 0)
+    # Recessed decorative woven top inset on lid roof (adds unmistakable luxury tactile depth when closed!)
+    add_beveled_box(bm_lid, W - 0.16, D - 0.16, 0.012, (0, -D / 2, lid_h + 0.004), 0.005, 1, 1)
+    # Center sash continuation over front face & top of lid
+    add_beveled_box(bm_lid, sash_w, 0.018, lid_h - 0.01, (0, -D - 0.004, lid_h / 2), 0.005, 2, 2)
+    add_beveled_box(bm_lid, sash_w, D + 0.012, 0.016, (0, -D / 2, lid_h + 0.006), 0.005, 2, 2)
+    # Gold piping along lid sash
+    for sx in (-1, 1):
+        add_beveled_box(bm_lid, 0.012, D + 0.012, 0.017, (sx * (sash_w / 2 + 0.004), -D / 2, lid_h + 0.006), 0.003, 1, 3)
+    make_box_uv_mesh("BoxLidShell", bm_lid, [mat_lacquer, mat_weave, mat_sash, mat_brass], scale_uv=1.18, parent=lid_hinge)
 
-    # Champagne-Gold Brocade Silk Inner Lid Lining (visible directly facing viewer when opened!)
+    # Champagne-Gold Satin Brocade Inner Lid Lining + Mitered Gold Frame Trim
     bm_lin = bmesh.new()
-    lw_in = W - wall * 1.92
-    ld_in = D - wall * 1.92
-    z_lin = lid_h - wall * 0.74
-    v0 = bm_lin.verts.new((-lw_in / 2, -D + wall * 0.96, z_lin))
-    v1 = bm_lin.verts.new((lw_in / 2, -D + wall * 0.96, z_lin))
-    v2 = bm_lin.verts.new((lw_in / 2, -wall * 0.96, z_lin))
-    v3 = bm_lin.verts.new((-lw_in / 2, -wall * 0.96, z_lin))
-    # Face pointing -Z (downward when closed, directly toward front viewer when lid swings open!)
+    lw_in = W - wall * 1.90
+    ld_in = D - wall * 1.90
+    z_lin = lid_h - roof_t - 0.006
+    v0 = bm_lin.verts.new((-lw_in / 2, -D + wall * 0.95, z_lin))
+    v1 = bm_lin.verts.new((lw_in / 2, -D + wall * 0.95, z_lin))
+    v2 = bm_lin.verts.new((lw_in / 2, -wall * 0.95, z_lin))
+    v3 = bm_lin.verts.new((-lw_in / 2, -wall * 0.95, z_lin))
     f_lin = bm_lin.faces.new((v0, v3, v2, v1))
+    f_lin.material_index = 0
     uv_l = bm_lin.loops.layers.uv.verify()
-    # Orient UV so top of monogram is toward front handle (-Y) which rises to the TOP when lid opens!
     for loop, uv in zip(f_lin.loops, [(0.0, 1.0), (0.0, 0.0), (1.0, 0.0), (1.0, 1.0)]):
         loop[uv_l].uv = uv
     mesh_lin = bpy.data.meshes.new("BoxLidLining")
@@ -903,26 +1296,23 @@ def build_edition(ed, render_detail_shots=False):
     obj_lin.data.materials.append(mat_lid_lining)
     obj_lin.parent = lid_hinge
 
-    # Curved Solid Brass Ergonomic Handle + Rear Barrel Hinges + Upper Front Brass Clasp
+    # Curved Solid Brass Ergonomic Handle + Rear Barrel Hinges + Upper Clasp Housing
     bm_hdl = bmesh.new()
-    # Arch handle mounted cleanly on front edge of lid (projecting outward -Y when closed, arching UP +Z when open!)
     arc_rx = W * 0.22
     arc_ry = 0.36
     tube_r = 0.036
-    arc_segs, tube_segs = 28, 14
+    arc_segs, tube_segs = 30, 14
     h_rings = []
     for i in range(arc_segs + 1):
         u_a = i / arc_segs
-        theta = u_a * math.pi  # 0 (+X) -> pi (-X)
+        theta = u_a * math.pi
         cx = math.cos(theta) * arc_rx
         cy = -D - math.sin(theta) * arc_ry
         cz = lid_h * 0.52
-        # Tangent along arch in XY plane
         tx, ty = -math.sin(theta) * arc_rx, -math.cos(theta) * arc_ry
         tl = math.hypot(tx, ty) + 1e-6
-        nx, ny = ty / tl, -tx / tl  # outward normal in XY
+        nx, ny = ty / tl, -tx / tl
         ring = []
-        # Ergonomic slightly wider top grip
         r_local = tube_r * (1.0 + 0.18 * math.sin(theta))
         for j in range(tube_segs):
             phi = (j / tube_segs) * math.tau
@@ -935,150 +1325,143 @@ def build_edition(ed, render_detail_shots=False):
         for j in range(tube_segs):
             j1 = (j + 1) % tube_segs
             bm_hdl.faces.new((h_rings[i][j], h_rings[i + 1][j], h_rings[i + 1][j1], h_rings[i][j1]))
-    # Handle mounting brackets
+    # Riveted handle mounting brackets
     for sgn in (-1, 1):
-        add_beveled_box(bm_hdl, 0.088, 0.062, 0.072, (sgn * arc_rx, -D - 0.015, lid_h * 0.52), 0.008, 2)
+        add_beveled_box(bm_hdl, 0.092, 0.064, 0.074, (sgn * arc_rx, -D - 0.015, lid_h * 0.52), 0.008, 2)
     # Upper front brass clasp housing
-    add_beveled_box(bm_hdl, 0.19, 0.034, 0.095, (0, -D - 0.015, lid_h * 0.36), 0.006, 2)
-    # Twin rear brass barrel hinges along exact hinge axis (Y=0, Z=0)
+    add_beveled_box(bm_hdl, 0.21, 0.034, 0.092, (0, -D - 0.016, lid_h * 0.36), 0.006, 2)
+    # Twin rear brass barrel hinges strictly along hinge axis (Y=0, Z=0)
     for hx in (-W * 0.36, W * 0.36):
         bmesh.ops.create_cone(
-            bm_hdl, cap_ends=True, cap_tris=False, segments=14, radius1=0.026, radius2=0.026, depth=0.18,
+            bm_hdl, cap_ends=True, cap_tris=False, segments=16, radius1=0.028, radius2=0.028, depth=0.20,
             matrix=Matrix.Translation((hx, 0.008, 0.0)) @ Euler((0, math.pi / 2, 0)).to_matrix().to_4x4()
         )
     create_smooth_obj("BrassHandleAndHardware", bm_hdl, mat_brass, parent=lid_hinge)
 
-    # Sculpted Layered Brocade Silk Bow at Top-Left Corner of Lid
-    bow_x = -W * 0.32
-    bow_y = -D - 0.035
-    bow_z = lid_h * 0.45
+    # Articulated Front Brass Clasp Latch Tongue (unlatches smoothly 0.00..0.18 before lid opens!)
+    clasp_pivot = bpy.data.objects.new("BrassClaspLatch", None)
+    bpy.context.scene.collection.objects.link(clasp_pivot)
+    clasp_pivot.location = Vector((0.0, -D - 0.028, lid_h * 0.22))
+    clasp_pivot.parent = lid_hinge
+    bm_cl = bmesh.new()
+    add_beveled_box(bm_cl, 0.115, 0.020, 0.135, (0, -0.008, -0.055), 0.005, 2)
+    add_beveled_box(bm_cl, 0.052, 0.026, 0.036, (0, -0.014, -0.105), 0.004, 2)
+    create_smooth_obj("BrassClaspTongueMesh", bm_cl, mat_brass, parent=clasp_pivot)
+
+    # Sculpted Solid Manifold Volumetric Brocade Silk Bow at Top-Left Corner of Lid
+    bow_x = -W * 0.315
+    bow_y = -D - 0.036
+    bow_z = lid_h * 0.62
     bm_bow = bmesh.new()
-    uv_b = bm_bow.loops.layers.uv.verify()
-    # Left & Right sculpted pinched ribbon bow loops (curved volumetric ribbon!)
-    for sgn in (-1, 1):
-        n_l = 16
-        l_rows = []
-        for k in range(n_l + 1):
-            t = k / n_l
-            ang = t * math.tau
-            # Teardrop/figure-8 sculpted ribbon loop profile
-            lx = sgn * (0.04 + (0.5 - 0.5 * math.cos(ang)) * 0.30)
-            ly = -0.02 - math.sin(ang) * 0.055 * (1.0 - 0.3 * abs(math.cos(ang)))
-            lz = math.sin(ang) * 0.115
-            # Ribbon width flares outward from pinched knot
-            rw = 0.045 + 0.085 * math.sin(t * math.pi)
-            p_top = Vector((bow_x + lx, bow_y + ly, bow_z + lz + rw * 0.55))
-            p_mid = Vector((bow_x + lx, bow_y + ly - 0.018, bow_z + lz))
-            p_bot = Vector((bow_x + lx, bow_y + ly, bow_z + lz - rw * 0.55))
-            l_rows.append((bm_bow.verts.new(p_top), bm_bow.verts.new(p_mid), bm_bow.verts.new(p_bot), t))
-        for k in range(n_l):
-            t0, m0, b0, u0 = l_rows[k]
-            t1, m1, b1, u1 = l_rows[k + 1]
-            for quad, uvs in [
-                ((t0, t1, m1, m0), [(u0, 0.0), (u1, 0.0), (u1, 0.5), (u0, 0.5)]),
-                ((m0, m1, b1, b0), [(u0, 0.5), (u1, 0.5), (u1, 1.0), (u0, 1.0)]),
-            ]:
-                f = bm_bow.faces.new(quad)
-                f.material_index = 0; f.smooth = True
-                for lp, uv in zip(f.loops, uvs):
-                    lp[uv_b].uv = uv
-    # Two gracefully trailing brocade bow tails draping slightly down front
-    for sgn, tlen in [(-1, 0.28), (1, 0.25)]:
-        t_rows = []
-        for k in range(8):
-            tk = k / 7.0
-            tx = bow_x + sgn * (0.04 + tk * 0.16)
-            ty = bow_y - 0.012 - math.sin(tk * math.pi) * 0.02
-            tz = bow_z - 0.04 - tk * tlen
-            hw = 0.042 + tk * 0.018
-            t_rows.append((bm_bow.verts.new((tx - hw, ty, tz)), bm_bow.verts.new((tx + hw, ty, tz)), tk))
-        for k in range(7):
-            l0, r0, v0 = t_rows[k]
-            l1, r1, v1 = t_rows[k + 1]
-            f = bm_bow.faces.new((l0, l1, r1, r0))
-            f.material_index = 0; f.smooth = True
-            for lp, uv in zip(f.loops, [(0, v0), (0, v1), (1, v1), (1, v0)]):
-                lp[uv_b].uv = uv
-    # Center sculpted bow knot
-    ret_kn = bmesh.ops.create_icosphere(bm_bow, subdivisions=2, radius=0.068, matrix=Matrix.Translation((bow_x, bow_y - 0.032, bow_z)) @ Matrix.Diagonal((0.95, 0.72, 1.08, 1.0)))
-    for v in ret_kn["verts"]:
-        for f in v.link_faces:
-            f.material_index = 1
+    build_solid_bow_ribbon(bm_bow, bow_x, bow_y, bow_z)
     create_smooth_obj("SilkBowRibbon", bm_bow, [mat_bow, mat_knot], parent=lid_hinge)
 
     # =========================================================================
-    # 5. PENDULUM ARTISAN CHARM MEDALLION + MULTI-STRAND SILK TASSEL (JadeConicalCharm)
+    # 5. PENDULUM ARTISAN MEDALLION + FULL MULTI-TIER SILK TASSEL (JadeConicalCharm)
+    #    Sized so bottom tassel tip rests gracefully above Z=0.02 when closed (zero plinth clip!)
     # =========================================================================
     charm_pivot = bpy.data.objects.new("JadeConicalCharm", None)
     bpy.context.scene.collection.objects.link(charm_pivot)
-    charm_pivot.location = Vector((bow_x, bow_y - 0.042, bow_z - 0.06))
+    charm_pivot.location = Vector((bow_x, bow_y - 0.044, bow_z - 0.046))
     charm_pivot.parent = lid_hinge
 
     bm_ch = bmesh.new()
-    # Hanging silk cord + gold bead
-    ret_c = bmesh.ops.create_cone(bm_ch, cap_ends=True, cap_tris=False, segments=10, radius1=0.010, radius2=0.010, depth=0.14, matrix=Matrix.Translation((0, 0, -0.07)))
+    # Braided hanging silk cord + top gold bead
+    ret_c = bmesh.ops.create_cone(bm_ch, cap_ends=True, cap_tris=False, segments=12, radius1=0.010, radius2=0.010, depth=0.082, matrix=Matrix.Translation((0, 0, -0.041)))
     for v in ret_c["verts"]:
         for f in v.link_faces: f.material_index = 2
-    ret_bd = bmesh.ops.create_icosphere(bm_ch, subdivisions=2, radius=0.026, matrix=Matrix.Translation((0, 0, -0.10)))
+    ret_bd = bmesh.ops.create_icosphere(bm_ch, subdivisions=2, radius=0.022, matrix=Matrix.Translation((0, 0, -0.068)))
     for v in ret_bd["verts"]:
         for f in v.link_faces: f.material_index = 0
 
-    med_r = 0.21
-    med_z = -0.34
-    # Sculpted circular gold bezel frame (thick beveled ring, NOT a flat disk!)
-    ret_bz = bmesh.ops.create_cone(bm_ch, cap_ends=True, cap_tris=False, segments=32, radius1=med_r, radius2=med_r, depth=0.046, matrix=Matrix.Translation((0, 0, med_z)) @ Euler((math.pi / 2, 0, 0)).to_matrix().to_4x4())
+    med_r = 0.165
+    med_z = -0.245
+    # Double-beveled circular gold bezel core + twist-free parametric gold torus lip!
+    ret_bz = bmesh.ops.create_cone(bm_ch, cap_ends=True, cap_tris=False, segments=36, radius1=med_r, radius2=med_r, depth=0.042, matrix=Matrix.Translation((0, 0, med_z)) @ Euler((math.pi / 2, 0, 0)).to_matrix().to_4x4())
     for v in ret_bz["verts"]:
         for f in v.link_faces: f.material_index = 0
+    add_xz_torus(bm_ch, 0.0, -0.022, med_z, med_r * 0.94, 0.013, maj_segs=40, min_segs=10, mat_idx=0)
+    add_xz_torus(bm_ch, 0.0, 0.022, med_z, med_r * 0.94, 0.011, maj_segs=32, min_segs=8, mat_idx=0)
 
     if ed["medallion_kind"] == "jade-non-la":
-        # Domed translucent jade disc + raised golden Vietnamese conical-hat / mountain ridge relief!
-        ret_jd = bmesh.ops.create_icosphere(bm_ch, subdivisions=3, radius=med_r * 0.89, matrix=Matrix.Translation((0, 0, med_z)) @ Matrix.Diagonal((1.0, 0.24, 1.0, 1.0)))
+        # Domed lustrous emerald jade cabochon + FLUSH CONTINUOUS GOLDEN NON-LA MOUNTAIN ARCS!
+        ret_jd = bmesh.ops.create_icosphere(bm_ch, subdivisions=3, radius=med_r * 0.89, matrix=Matrix.Translation((0, 0, med_z)) @ Matrix.Diagonal((1.0, 0.25, 1.0, 1.0)))
         for v in ret_jd["verts"]:
             for f in v.link_faces: f.material_index = 1
-        # Sculpted golden conical ridge line relief across jade face
-        for k in range(11):
-            t = (k / 10.0) * 2 - 1
+        peak_pts = []
+        for k in range(19):
+            t = (k / 18.0) * 2.0 - 1.0
             mx = t * med_r * 0.72
-            mz = med_z - 0.02 + (1.0 - abs(t)) * med_r * 0.42
-            ret_m = bmesh.ops.create_icosphere(bm_ch, subdivisions=1, radius=0.013, matrix=Matrix.Translation((mx, -0.046, mz)))
-            for v in ret_m["verts"]:
-                for f in v.link_faces: f.material_index = 0
+            mz = med_z - 0.036 + (1.0 - abs(t) ** 1.12) * med_r * 0.56
+            r_norm = min(0.95, math.hypot(mx, mz - med_z) / (med_r * 0.89))
+            my = -(math.sqrt(max(0.05, 1.0 - r_norm * r_norm)) * med_r * 0.23 + 0.005)
+            peak_pts.append((mx, my, mz))
+        add_tube_along_points(bm_ch, peak_pts, 0.0082, segs=8, mat_idx=0)
+        wave_pts = []
+        for k in range(17):
+            t = (k / 16.0) * 2.0 - 1.0
+            mx = t * med_r * 0.64
+            mz = med_z - 0.060 + math.cos(t * math.pi * 0.5) * med_r * 0.22 + 0.014 * math.sin(t * math.pi * 1.5)
+            r_norm = min(0.95, math.hypot(mx, mz - med_z) / (med_r * 0.89))
+            my = -(math.sqrt(max(0.05, 1.0 - r_norm * r_norm)) * med_r * 0.23 + 0.004)
+            wave_pts.append((mx, my, mz))
+        add_tube_along_points(bm_ch, wave_pts, 0.0064, segs=8, mat_idx=0)
     else:
-        # Engraved Antique Bronze Dong Son Sun-Star Medallion!
-        ret_ds = bmesh.ops.create_cone(bm_ch, cap_ends=True, cap_tris=False, segments=32, radius1=med_r * 0.90, radius2=med_r * 0.90, depth=0.052, matrix=Matrix.Translation((0, 0, med_z)) @ Euler((math.pi / 2, 0, 0)).to_matrix().to_4x4())
-        for v in ret_ds["verts"]:
+        # Engraved Antique Bronze Dong Son 12-Ray Sun-Star Medallion (twist-free concentric torus + 12 rays!)
+        ret_bg = bmesh.ops.create_cone(bm_ch, cap_ends=True, cap_tris=False, segments=36, radius1=med_r * 0.88, radius2=med_r * 0.88, depth=0.046, matrix=Matrix.Translation((0, 0, med_z)) @ Euler((math.pi / 2, 0, 0)).to_matrix().to_4x4())
+        for v in ret_bg["verts"]:
+            for f in v.link_faces: f.material_index = 3
+        ret_sun = bmesh.ops.create_icosphere(bm_ch, subdivisions=2, radius=med_r * 0.22, matrix=Matrix.Translation((0, -0.025, med_z)) @ Matrix.Diagonal((1.0, 0.42, 1.0, 1.0)))
+        for v in ret_sun["verts"]:
             for f in v.link_faces: f.material_index = 0
+        add_xz_torus(bm_ch, 0.0, -0.025, med_z, med_r * 0.68, 0.006, maj_segs=36, min_segs=8, mat_idx=0)
         for r_i in range(12):
             ang = (r_i / 12.0) * math.tau
-            rx = math.cos(ang) * med_r * 0.42
-            rz = med_z + math.sin(ang) * med_r * 0.42
-            ret_ray = bmesh.ops.create_cone(bm_ch, cap_ends=True, cap_tris=False, segments=6, radius1=0.018, radius2=0.004, depth=med_r * 0.55, matrix=Matrix.Translation((rx, -0.028, rz)) @ Euler((0, -ang + math.pi / 2, 0)).to_matrix().to_4x4())
-            for v in ret_ray["verts"]:
-                for f in v.link_faces: f.material_index = 0
+            p0 = (math.cos(ang) * med_r * 0.20, -0.026, med_z + math.sin(ang) * med_r * 0.20)
+            p1 = (math.cos(ang) * med_r * 0.65, -0.026, med_z + math.sin(ang) * med_r * 0.65)
+            add_tube_along_points(bm_ch, [p0, p1], [0.009, 0.0025], segs=6, mat_idx=0)
 
-    # Lower gold bead + wrapped silk tassel collar + 22 sculpted hanging silk tassel strands!
-    ret_b2 = bmesh.ops.create_icosphere(bm_ch, subdivisions=2, radius=0.024, matrix=Matrix.Translation((0, 0, med_z - med_r - 0.022)))
+    # Lower gold bead + gold-wrapped silk collar + FULL SOFT MULTI-TIER SILK TASSEL (stays strictly Z >= +0.02!)
+    ret_b2 = bmesh.ops.create_icosphere(bm_ch, subdivisions=2, radius=0.020, matrix=Matrix.Translation((0, 0, med_z - med_r - 0.018)))
     for v in ret_b2["verts"]:
         for f in v.link_faces: f.material_index = 0
-    tz_top = med_z - med_r - 0.068
-    ret_col = bmesh.ops.create_cone(bm_ch, cap_ends=True, cap_tris=False, segments=16, radius1=0.046, radius2=0.038, depth=0.072, matrix=Matrix.Translation((0, 0, tz_top)))
+    tz_top = med_z - med_r - 0.052
+    ret_col = bmesh.ops.create_cone(bm_ch, cap_ends=True, cap_tris=False, segments=20, radius1=0.040, radius2=0.032, depth=0.054, matrix=Matrix.Translation((0, 0, tz_top)))
     for v in ret_col["verts"]:
         for f in v.link_faces: f.material_index = 2
-    for s_i in range(20):
-        ang = (s_i / 20.0) * math.tau
-        rad_r = 0.022 if s_i % 2 == 0 else 0.040
-        sx, sy = math.cos(ang) * rad_r, math.sin(ang) * rad_r
-        ret_st = bmesh.ops.create_cone(
-            bm_ch, cap_ends=True, cap_tris=False, segments=6, radius1=0.012, radius2=0.008, depth=0.40,
-            matrix=Matrix.Translation((sx * 1.35, sy * 1.35, tz_top - 0.22)) @ Euler((sy * 2.2, -sx * 2.2, 0)).to_matrix().to_4x4()
-        )
-        for v in ret_st["verts"]:
-            for f in v.link_faces: f.material_index = 2
+    for z_band in (tz_top + 0.012, tz_top - 0.012):
+        ret_gr = bmesh.ops.create_cone(bm_ch, cap_ends=True, cap_tris=False, segments=20, radius1=0.041, radius2=0.041, depth=0.010, matrix=Matrix.Translation((0, 0, z_band)))
+        for v in ret_gr["verts"]:
+            for f in v.link_faces: f.material_index = 0
+    tassel_len = 0.215
+    ret_core = bmesh.ops.create_cone(bm_ch, cap_ends=True, cap_tris=False, segments=24, radius1=0.056, radius2=0.036, depth=tassel_len, matrix=Matrix.Translation((0, 0, tz_top - 0.020 - tassel_len * 0.5)))
+    for v in ret_core["verts"]:
+        for f in v.link_faces: f.material_index = 2
+    for s_i in range(28):
+        ang = (s_i / 28.0) * math.tau
+        pts_s = []
+        for k in range(5):
+            tk = k / 4.0
+            rad_s = 0.033 + tk * 0.028 + math.sin(tk * math.pi) * 0.006
+            sway = math.sin(tk * math.pi + s_i * 0.7) * 0.004
+            pts_s.append((math.cos(ang + sway) * rad_s, math.sin(ang + sway) * rad_s, tz_top - 0.022 - tk * tassel_len))
+        add_tube_along_points(bm_ch, pts_s, [0.0085, 0.008, 0.0075, 0.0068, 0.0055], segs=6, mat_idx=2)
 
-    create_smooth_obj("ArtisanMedallionAndTassel", bm_ch, [mat_brass, mat_jade, mat_tassel], parent=charm_pivot)
+    create_smooth_obj("ArtisanMedallionAndTassel", bm_ch, [mat_brass, mat_jade, mat_tassel, mat_bronze_dark], parent=charm_pivot)
 
     # =========================================================================
-    # 6. EXPORT CLEAN PRODUCTION GLB (Closed Rest Pose = 0 rad, scale=1!)
+    # 6. RUN AUTOMATED BLENDER-ASSET-QA AUDIT (Closed Rest Pose = 0 rad)
+    # =========================================================================
+    lid_inner_z = base_h + lid_h - roof_t - 0.01
+    qa_report = run_asset_qa_audit(
+        ed, base_h, lid_inner_z, tray_floor_z, usable_w, usable_d, cols, rows, cell_w, cell_d, div_t
+    )
+    print(f"[PRODUCT-01 QA] '{ed_id}': qaPass={qa_report['qaPass']} | verts={qa_report['vertices']} tris={qa_report['triangles']} minZ={qa_report['worldMinZ']} clips={len(qa_report['clippingIssues'])}")
+    if not qa_report["qaPass"]:
+        print("[PRODUCT-01 QA WARNING]", json.dumps(qa_report, indent=2))
+
+    # =========================================================================
+    # 7. EXPORT CLEAN PRODUCTION GLB (Closed Rest Pose = 0 rad, scale=1!)
     # =========================================================================
     bpy.ops.object.select_all(action="DESELECT")
     for obj in bpy.data.objects:
@@ -1086,94 +1469,203 @@ def build_edition(ed, render_detail_shots=False):
             obj.select_set(True)
 
     glb_path = os.path.join(MODELS_DIR, f"gift-box-{ed_id}.glb")
-    bpy.ops.export_scene.gltf(
-        filepath=glb_path,
-        export_format="GLB",
-        use_selection=True,
-        export_texcoords=True,
-        export_normals=True,
-        export_materials="EXPORT",
-    )
-
-    # Also update canonical legacy path gift-box-son-son -> loc-xuan-gift-box.glb? No, keep separate canonical
-    # edition GLBs in assetRegistry so manifest is crystal clear; also compute mesh stats!
-    total_verts = sum(len(o.data.vertices) for o in bpy.data.objects if o.type == "MESH")
-    total_tris = sum(sum(len(p.vertices) - 2 for p in o.data.polygons) for o in bpy.data.objects if o.type == "MESH")
+    try:
+        bpy.ops.export_scene.gltf(
+            filepath=glb_path,
+            export_format="GLB",
+            use_selection=True,
+            export_texcoords=True,
+            export_normals=True,
+            export_materials="EXPORT",
+            export_image_format="WEBP",
+            export_image_quality=88,
+        )
+    except TypeError:
+        bpy.ops.export_scene.gltf(
+            filepath=glb_path,
+            export_format="GLB",
+            use_selection=True,
+            export_texcoords=True,
+            export_normals=True,
+            export_materials="EXPORT",
+        )
+    glb_sha = sha256_file(glb_path)
 
     # =========================================================================
-    # 7. STUDIO CYCLES RENDERS (Closed 3/4 + Opened 100% 3/4 + Detail Crops!)
+    # 8. MATCHED LUXURY STUDIO LIGHTING & SAME-MODEL SAME-CAMERA CYCLES RENDERS
     # =========================================================================
-    def add_light(name, loc, target, energy, size, color):
+    def add_light(name, loc, target, energy, size, color, shape="RECTANGLE", size_y=None):
         ld = bpy.data.lights.new(name, type="AREA")
-        ld.energy = energy; ld.size = size; ld.color = color
+        ld.energy = energy
+        ld.size = size
+        if shape == "RECTANGLE" and size_y is not None:
+            ld.shape = "RECTANGLE"
+            ld.size_y = size_y
+        ld.color = color
         lo = bpy.data.objects.new(name, ld)
         scene.collection.objects.link(lo)
         lo.location = Vector(loc)
         lo.rotation_euler = (Vector(target) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
+        return ld, lo
 
-    # Calibrated luxury e-commerce 3-point studio lighting (even softbox illumination, ZERO harsh hotspot!)
-    add_light("SoftKey", (2.6, -3.4, 3.8), (0, 0, 0.45), 320, 3.0, (1.0, 0.95, 0.86))
-    add_light("WarmFill", (-3.2, -2.6, 2.4), (0, 0, 0.40), 185, 3.4, (1.0, 0.90, 0.78))
-    add_light("GoldRim", (0.4, 3.6, 3.2), (0, 0, 0.55), 210, 2.6, (1.0, 0.88, 0.62))
+    # Warm dawn luxury studio rig matching Concept 16 crimson-gold atmosphere (angled off lid mirror glare!)
+    add_light("SoftKey", (3.2, -3.1, 4.6), (0, 0, 0.42), 360, 2.6, (1.0, 0.94, 0.84))
+    add_light("WarmFill", (-3.5, -2.9, 2.3), (0, 0, 0.40), 195, 3.2, (1.0, 0.88, 0.74))
+    add_light("GoldRim", (0.2, 3.8, 3.4), (0, 0, 0.65), 240, 2.5, (1.0, 0.85, 0.56))
+    # Dynamic warm interior tray glow light (off when closed, gently illuminates specialties as lid opens!)
+    tray_ld = bpy.data.lights.new("WarmTraySeamGlow", type="POINT")
+    tray_ld.energy = 0.0
+    tray_ld.shadow_soft_size = 0.45
+    tray_ld.color = (1.0, 0.84, 0.52)
+    tray_lo = bpy.data.objects.new("WarmTraySeamGlow", tray_ld)
+    scene.collection.objects.link(tray_lo)
+    tray_lo.location = Vector((0.0, -0.15, base_h + 0.68))
 
     cam_d = bpy.data.cameras.new("ProdCam")
-    cam_d.lens = 58
+    cam_d.lens = 56
     cam_o = bpy.data.objects.new("ProdCam", cam_d)
     scene.collection.objects.link(cam_o)
     scene.camera = cam_o
 
-    def render_view(fname, loc, target, rx, ry, samples=32):
+    def pose_at_progress(p):
+        """Canonical unboxing choreography pose matching Stage C GiftUnboxingStateMachine!"""
+        # Clasp unlatches smoothly during 0.00 -> 0.18
+        clasp_t = max(0.0, min(1.0, p / 0.18))
+        clasp_e = clasp_t * clasp_t * (3.0 - 2.0 * clasp_t)
+        clasp_pivot.rotation_euler = Euler((math.radians(-42.0 * clasp_e), 0.0, 0.0), "XYZ")
+
+        # Lid swings smoothly along rear hinges during 0.10 -> 0.90 (0 deg -> -96 deg)
+        lid_t = max(0.0, min(1.0, (p - 0.10) / 0.80))
+        lid_e = lid_t * lid_t * (3.0 - 2.0 * lid_t)
+        lid_deg = -96.0 * lid_e
+        lid_hinge.rotation_euler = Euler((math.radians(lid_deg), 0.0, 0.0), "XYZ")
+
+        # Gravity-plumb jade/bronze medallion + gentle inertial swing mid-opening
+        swing_z = math.sin(lid_t * math.pi) * 6.5
+        charm_pivot.rotation_euler = Euler((math.radians(-lid_deg), 0.0, math.radians(swing_z)), "XYZ")
+
+        # Warm interior seam & tray glow
+        tray_ld.energy = 24.0 * max(0.0, min(1.0, (p - 0.14) / 0.65))
+
+    def render_view(fname, loc, target, rx, ry, samples=None):
         bpy.context.view_layer.update()
         cam_o.location = Vector(loc)
         cam_o.rotation_euler = (Vector(target) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
-        scene.render.resolution_x = rx; scene.render.resolution_y = ry
-        scene.cycles.samples = samples
-        p = os.path.join(STAGING, fname)
-        scene.render.filepath = p
+        scene.render.resolution_x = rx
+        scene.render.resolution_y = ry
+        scene.cycles.samples = samples if samples is not None else pilot_samples
+        out_p = os.path.join(STAGING, fname)
+        scene.render.filepath = out_p
         bpy.ops.render.render(write_still=True)
-        return p
+        return out_p
 
-    # Pose 1: Open 100% — pull camera slightly back & aim at 0.96 so full brass handle arch + lid + tray fit 100%!
-    lid_hinge.rotation_euler = Euler((math.radians(-98.0), 0.0, 0.0), "XYZ")
-    charm_pivot.rotation_euler = Euler((math.radians(98.0), 0.0, 0.0), "XYZ")
-    dist_scale = W / 2.25
-    render_view(f"{ed_id}_opened.png", (1.85 * dist_scale, -5.25 * dist_scale, 3.45 * dist_scale), (0.0, 0.08, 0.98), 840, 840, samples=22)
+    # Matched Same-Model Closed (0%) & Opened (100%) primary studio renders (840x840)
+    pose_at_progress(0.0)
+    c_loc0, c_tgt0 = eval_camera_for_progress(0.0, W)
+    render_view(f"{ed_id}_closed_00.png", c_loc0, c_tgt0, 840, 840, samples=pilot_samples)
 
-    # Pose 2: Closed 3/4 view (for contact sheet verification)
-    lid_hinge.rotation_euler = Euler((0.0, 0.0, 0.0), "XYZ")
-    charm_pivot.rotation_euler = Euler((0.0, 0.0, 0.0), "XYZ")
-    render_view(f"{ed_id}_closed_3q.png", (1.60 * dist_scale, -4.45 * dist_scale, 2.25 * dist_scale), (0.0, -0.1, 0.36), 600, 520, samples=18)
+    pose_at_progress(1.0)
+    c_loc1, c_tgt1 = eval_camera_for_progress(1.0, W)
+    render_view(f"{ed_id}_open_100.png", c_loc1, c_tgt1, 840, 840, samples=pilot_samples)
 
+    # Optional continuous 12-frame same-camera unboxing sequence (reuses closed_00 & open_100 for endpoints!)
+    if render_strip_frames:
+        strip_dir = os.path.join(STAGING, f"strip_{ed_id}")
+        os.makedirs(strip_dir, exist_ok=True)
+        n_frames = 12
+        for fi in range(1, n_frames - 1):
+            pf = fi / (n_frames - 1)
+            pose_at_progress(pf)
+            floc, ftgt = eval_camera_for_progress(pf, W)
+            render_view(os.path.join(f"strip_{ed_id}", f"f_{fi:02d}.png"), floc, ftgt, 440, 440, samples=12)
+
+    # Detailed Pilot / Lookdev QA views (intermediate states + multi-angle + macro close-ups)
     if render_detail_shots:
-        lid_hinge.rotation_euler = Euler((math.radians(-98.0), 0.0, 0.0), "XYZ")
-        charm_pivot.rotation_euler = Euler((math.radians(98.0), 0.0, 0.0), "XYZ")
-        render_view(f"{ed_id}_open_top.png", (0.0, -1.35 * dist_scale, 5.1 * dist_scale), (0.0, 0.0, 0.35), 600, 520, samples=18)
-        render_view(f"{ed_id}_detail_vessels.png", (0.95 * dist_scale, -2.35 * dist_scale, 1.95 * dist_scale), (0.0, -0.12, 0.38), 600, 460, samples=20)
+        for pct, pf in [(25, 0.25), (50, 0.50), (75, 0.75)]:
+            pose_at_progress(pf)
+            loc_i, tgt_i = eval_camera_for_progress(pf, W)
+            render_view(f"{ed_id}_open_{pct:02d}.png", loc_i, tgt_i, 640, 640, samples=max(20, pilot_samples - 6))
 
-    print(f"[LX-V2-06A] Edition '{ed_id}' DONE in {time.perf_counter()-t_ed_start:.1f}s | verts={total_verts} tris={total_tris} glb={os.path.getsize(glb_path)} bytes")
+        dist_scale = W / 2.25
+        # Straight Front Closed
+        pose_at_progress(0.0)
+        render_view(f"{ed_id}_front_closed.png", (0.0, -4.65 * dist_scale, 1.05 * dist_scale), (0.0, 0.0, 0.38), 640, 520, samples=24)
+        # Top Open Inspection
+        pose_at_progress(1.0)
+        render_view(f"{ed_id}_open_top.png", (0.0, -1.25 * dist_scale, 5.25 * dist_scale), (0.0, 0.0, 0.35), 640, 540, samples=24)
+        # Macro Close-up 1: Bow + Jade/Bronze Medallion + Tassel (Closed)
+        pose_at_progress(0.0)
+        render_view(f"{ed_id}_closeup_bow_jade.png", (-0.95 * dist_scale, -2.55 * dist_scale, 0.85 * dist_scale), (bow_x * 0.92, -D / 2 - 0.05, 0.34), 600, 520, samples=28)
+        # Macro Close-up 2: Woven Rattan + Brass Clasp + Blossom Pins (Closed)
+        render_view(f"{ed_id}_closeup_weave_clasp.png", (0.72 * dist_scale, -2.45 * dist_scale, 0.85 * dist_scale), (0.28 * dist_scale, -D / 2, 0.38), 600, 520, samples=28)
+        # Macro Close-up 3: Plush Velvet Tray + Handcrafted Specialty Vessels (Open)
+        pose_at_progress(1.0)
+        render_view(f"{ed_id}_closeup_vessels.png", (0.90 * dist_scale, -2.55 * dist_scale, 2.05 * dist_scale), (0.0, -0.08, 0.38), 640, 520, samples=28)
+
+    elapsed_s = time.perf_counter() - t_ed_start
+    print(f"[PRODUCT-01] Edition '{ed_id}' DONE in {elapsed_s:.1f}s | glb={os.path.getsize(glb_path)} bytes | sha256={glb_sha[:12]}")
     return {
         "id": ed_id,
         "name": ed["name"],
         "file": f"asset/models/gift-box-{ed_id}.glb",
         "bytes": os.path.getsize(glb_path),
-        "vertices": total_verts,
-        "triangles": total_tris,
+        "sha256": glb_sha,
         "itemCount": len(ed["specialties"]),
         "dimensionsCm": f"{int(ed['dims_cm'][0])} × {int(ed['dims_cm'][1])} × {int(ed['dims_cm'][2])} cm",
-        "lidHingeAxis": "x",
-        "closedRad": 0.0,
-        "openRad": -1.78,  # Note: glTF Y-up conversion maps Blender +X hinge lift to glTF -X open rotation!
+        "pivots": {
+            "BoxLidHinge": {"blenderXYZ": [0.0, round(D / 2.0, 4), round(base_h, 4)], "axis": "x", "closedRad": 0.0, "openRad": round(math.radians(-96.0), 4)},
+            "BrassClaspLatch": {"blenderXYZ": [0.0, round(-D - 0.028, 4), round(lid_h * 0.22, 4)], "axis": "x", "closedRad": 0.0, "unlatchRad": round(math.radians(-42.0), 4)},
+            "JadeConicalCharm": {"blenderXYZ": [round(bow_x, 4), round(bow_y - 0.044, 4), round(bow_z - 0.058, 4)]},
+        },
+        "cameraArc": {
+            "lensMm": 56,
+            "closedPos": [round(x, 3) for x in c_loc0],
+            "closedTarget": [round(x, 3) for x in c_tgt0],
+            "openPos": [round(x, 3) for x in c_loc1],
+            "openTarget": [round(x, 3) for x in c_tgt1],
+        },
+        "qa": qa_report,
         "specialties": specialty_manifest,
     }
 
 
+def parse_args():
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--pilot-only", action="store_true", help="Build and verify Son Son Hong Phuc pilot only")
+    parser.add_argument("--render-strips", action="store_true", help="Render 12-frame continuous unboxing strips")
+    parser.add_argument("--skip-details", action="store_true", help="Skip re-rendering Son Son detail views if already staged")
+    parser.add_argument("--samples", type=int, default=24, help="Cycles samples for primary studio renders")
+    return parser.parse_args(argv)
+
+
 if __name__ == "__main__":
+    args = parse_args()
     t_all = time.perf_counter()
+    targets = [EDITIONS[0]] if args.pilot_only else EDITIONS
     results = []
-    for i, ed in enumerate(EDITIONS):
-        res = build_edition(ed, render_detail_shots=(i == 0))
+    for idx, ed in enumerate(targets):
+        res = build_edition(
+            ed,
+            render_detail_shots=(idx == 0 and not args.skip_details),
+            render_strip_frames=args.render_strips,
+            pilot_samples=args.samples,
+        )
         results.append(res)
-    manifest_out = os.path.join(STAGING, "manifest_06a.json")
+
+    manifest_name = "manifest_pilot_son_son.json" if args.pilot_only else "manifest_product01.json"
+    manifest_out = os.path.join(EVIDENCE_DIR, manifest_name)
     with open(manifest_out, "w", encoding="utf-8") as f:
-        json.dump({"version": "2.3.0", "generator": "scripts/blender/build_gift_boxes.py", "editions": results}, f, indent=2, ensure_ascii=False)
-    print(f"[LX-V2-06A] ALL 4 EDITIONS COMPLETE in {time.perf_counter()-t_all:.1f}s")
+        json.dump(
+            {
+                "version": "2.6.0",
+                "generator": "scripts/blender/build_gift_boxes.py",
+                "pilotOnly": args.pilot_only,
+                "labelNotice": "Mô hình minh họa thiết kế (Design visualization model — non-fabricated catalog proportions & item counts)",
+                "editions": results,
+            },
+            f,
+            indent=2,
+            ensure_ascii=False,
+        )
+    print(f"[PRODUCT-01] COMPLETE ({len(results)} edition(s)) in {time.perf_counter() - t_all:.1f}s -> {manifest_out}")

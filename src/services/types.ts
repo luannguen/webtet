@@ -56,7 +56,9 @@ export interface GiftEditionDTO {
   themeAccent: string;
   themeBorder: string;
   imageClosed: string;
+  imageStudioClosed: string;
   imageOpened: string;
+  unboxStrip: string;
   dimensionsCm: string;
   isSignature: boolean;
 }

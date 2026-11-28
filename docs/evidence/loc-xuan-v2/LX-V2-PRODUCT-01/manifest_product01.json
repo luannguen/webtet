@@ -1,0 +1,816 @@
+{
+  "version": "2.6.0",
+  "generator": "scripts/blender/build_gift_boxes.py",
+  "pilotOnly": false,
+  "labelNotice": "Mô hình minh họa thiết kế (Design visualization model — non-fabricated catalog proportions & item counts)",
+  "editions": [
+    {
+      "id": "son-son",
+      "name": "Sơn Son Hồng Phúc",
+      "file": "asset/models/gift-box-son-son.glb",
+      "bytes": 647524,
+      "sha256": "e6054950131dfed9605c15d55154fb153e5ccfae18187b9e4bb1df0ca7458e28",
+      "itemCount": 6,
+      "dimensionsCm": "36 × 28 × 12 cm",
+      "pivots": {
+        "BoxLidHinge": {
+          "blenderXYZ": [
+            0,
+            0.875,
+            0.5779
+          ],
+          "axis": "x",
+          "closedRad": 0,
+          "openRad": -1.6755
+        },
+        "BrassClaspLatch": {
+          "blenderXYZ": [
+            0,
+            -1.778,
+            0.0626
+          ],
+          "axis": "x",
+          "closedRad": 0,
+          "unlatchRad": -0.733
+        },
+        "JadeConicalCharm": {
+          "blenderXYZ": [
+            -0.7087,
+            -1.83,
+            0.1185
+          ]
+        }
+      },
+      "cameraArc": {
+        "lensMm": 56,
+        "closedPos": [
+          1.32,
+          -4.55,
+          2.15
+        ],
+        "closedTarget": [
+          0,
+          -0.06,
+          0.44
+        ],
+        "openPos": [
+          1.24,
+          -5.33,
+          3.63
+        ],
+        "openTarget": [
+          0,
+          0.08,
+          0.98
+        ]
+      },
+      "qa": {
+        "meshCount": 17,
+        "vertices": 7942,
+        "triangles": 14926,
+        "worldMinZ": 0,
+        "worldMaxZ": 1.006,
+        "groundedZZero": true,
+        "degenerateFaces": 0,
+        "nonManifoldShells": [],
+        "specialtyCount": 6,
+        "expectedSpecialtyCount": 6,
+        "clippingIssues": [],
+        "qaPass": true
+      },
+      "specialties": [
+        {
+          "specialtyId": "tra-sen-tay-ho",
+          "nodeName": "Specialty__tra-sen-tay-ho",
+          "row": 0,
+          "col": 0,
+          "localPos": [
+            -0.6848,
+            0.3886,
+            0.0742
+          ]
+        },
+        {
+          "specialtyId": "hat-sen-tinh-tam",
+          "nodeName": "Specialty__hat-sen-tinh-tam",
+          "row": 0,
+          "col": 1,
+          "localPos": [
+            0,
+            0.3886,
+            0.0742
+          ]
+        },
+        {
+          "specialtyId": "hat-dieu-binh-phuoc",
+          "nodeName": "Specialty__hat-dieu-binh-phuoc",
+          "row": 0,
+          "col": 2,
+          "localPos": [
+            0.6848,
+            0.3886,
+            0.0742
+          ]
+        },
+        {
+          "specialtyId": "mat-ong-bac-ha",
+          "nodeName": "Specialty__mat-ong-bac-ha",
+          "row": 1,
+          "col": 0,
+          "localPos": [
+            -0.6848,
+            -0.3886,
+            0.0742
+          ]
+        },
+        {
+          "specialtyId": "mut-gung-kim-long",
+          "nodeName": "Specialty__mut-gung-kim-long",
+          "row": 1,
+          "col": 1,
+          "localPos": [
+            0,
+            -0.3886,
+            0.0742
+          ]
+        },
+        {
+          "specialtyId": "hong-treo-gio-da-lat",
+          "nodeName": "Specialty__hong-treo-gio-da-lat",
+          "row": 1,
+          "col": 2,
+          "localPos": [
+            0.6848,
+            -0.3886,
+            0.0742
+          ]
+        }
+      ],
+      "assets": {
+        "conceptArtPreserved": {
+          "path": "asset/seasonal/spring-2027/product/edition-son-son.webp",
+          "bytes": 78510,
+          "sha256": "fe002cd8bf7ec2841c3cf15b69c2904906495d65fe0b52c824ab72708dae4573"
+        },
+        "studioClosed": {
+          "path": "asset/seasonal/spring-2027/product/studio-closed-son-son.webp",
+          "bytes": 61018,
+          "sha256": "535e27ad86c875f7c6162d3eae43a13c0faa1c222e2cc691d69653d176be3022"
+        },
+        "studioOpened": {
+          "path": "asset/seasonal/spring-2027/product/opened-son-son.webp",
+          "bytes": 58804,
+          "sha256": "832c397268e60192554deec3827b5cc9186311018ef55ee8c8f9f4e9dad301a5"
+        },
+        "unboxStrip12": {
+          "path": "asset/seasonal/spring-2027/product/unbox-strip-son-son.webp",
+          "grid": "4x3 (12 frames @ 440x440)",
+          "bytes": 224566,
+          "sha256": "faf368a8dbdbb5dd81fc7f88998fea2e4aab190038a772222986b525114c0ed6"
+        }
+      }
+    },
+    {
+      "id": "ngoc-bich",
+      "name": "Ngọc Bích An Khang",
+      "file": "asset/models/gift-box-ngoc-bich.glb",
+      "bytes": 658704,
+      "sha256": "e20f4ee7f64c95883ad146aac722076a27cb7307c088bfbf0d63bb430d613dd1",
+      "itemCount": 8,
+      "dimensionsCm": "38 × 30 × 13 cm",
+      "pivots": {
+        "BoxLidHinge": {
+          "blenderXYZ": [
+            0,
+            0.9375,
+            0.626
+          ],
+          "axis": "x",
+          "closedRad": 0,
+          "openRad": -1.6755
+        },
+        "BrassClaspLatch": {
+          "blenderXYZ": [
+            0,
+            -1.903,
+            0.0678
+          ],
+          "axis": "x",
+          "closedRad": 0,
+          "unlatchRad": -0.733
+        },
+        "JadeConicalCharm": {
+          "blenderXYZ": [
+            -0.7481,
+            -1.955,
+            0.1332
+          ]
+        }
+      },
+      "cameraArc": {
+        "lensMm": 56,
+        "closedPos": [
+          1.393,
+          -4.803,
+          2.269
+        ],
+        "closedTarget": [
+          0,
+          -0.06,
+          0.44
+        ],
+        "openPos": [
+          1.309,
+          -5.626,
+          3.832
+        ],
+        "openTarget": [
+          0,
+          0.08,
+          0.98
+        ]
+      },
+      "qa": {
+        "meshCount": 20,
+        "vertices": 7904,
+        "triangles": 14802,
+        "worldMinZ": 0,
+        "worldMaxZ": 1.0689,
+        "groundedZZero": true,
+        "degenerateFaces": 0,
+        "nonManifoldShells": [],
+        "specialtyCount": 8,
+        "expectedSpecialtyCount": 8,
+        "clippingIssues": [],
+        "qaPass": true
+      },
+      "specialties": [
+        {
+          "specialtyId": "tra-sen-tay-ho",
+          "nodeName": "Specialty__tra-sen-tay-ho",
+          "row": 0,
+          "col": 0,
+          "localPos": [
+            -0.8173,
+            0.4199,
+            0.0742
+          ]
+        },
+        {
+          "specialtyId": "hat-sen-tinh-tam",
+          "nodeName": "Specialty__hat-sen-tinh-tam",
+          "row": 0,
+          "col": 1,
+          "localPos": [
+            -0.2724,
+            0.4199,
+            0.0742
+          ]
+        },
+        {
+          "specialtyId": "hat-dieu-binh-phuoc",
+          "nodeName": "Specialty__hat-dieu-binh-phuoc",
+          "row": 0,
+          "col": 2,
+          "localPos": [
+            0.2724,
+            0.4199,
+            0.0742
+          ]
+        },
+        {
+          "specialtyId": "mat-ong-bac-ha",
+          "nodeName": "Specialty__mat-ong-bac-ha",
+          "row": 0,
+          "col": 3,
+          "localPos": [
+            0.8173,
+            0.4199,
+            0.0742
+          ]
+        },
+        {
+          "specialtyId": "mut-gung-kim-long",
+          "nodeName": "Specialty__mut-gung-kim-long",
+          "row": 1,
+          "col": 0,
+          "localPos": [
+            -0.8173,
+            -0.4199,
+            0.0742
+          ]
+        },
+        {
+          "specialtyId": "hong-treo-gio-da-lat",
+          "nodeName": "Specialty__hong-treo-gio-da-lat",
+          "row": 1,
+          "col": 1,
+          "localPos": [
+            -0.2724,
+            -0.4199,
+            0.0742
+          ]
+        },
+        {
+          "specialtyId": "com-moc-vong",
+          "nodeName": "Specialty__com-moc-vong",
+          "row": 1,
+          "col": 2,
+          "localPos": [
+            0.2724,
+            -0.4199,
+            0.0742
+          ]
+        },
+        {
+          "specialtyId": "mut-dua-non-ben-tre",
+          "nodeName": "Specialty__mut-dua-non-ben-tre",
+          "row": 1,
+          "col": 3,
+          "localPos": [
+            0.8173,
+            -0.4199,
+            0.0742
+          ]
+        }
+      ],
+      "assets": {
+        "conceptArtPreserved": {
+          "path": "asset/seasonal/spring-2027/product/edition-ngoc-bich.webp",
+          "bytes": 91990,
+          "sha256": "83054ca1f759ad2b1834226e6094f2ef22259f0225003d42efdbd41c8fc7f547"
+        },
+        "studioClosed": {
+          "path": "asset/seasonal/spring-2027/product/studio-closed-ngoc-bich.webp",
+          "bytes": 58040,
+          "sha256": "a65d197c39f75d834832b8a262216a1904906c49623630084b3f2982744a8d51"
+        },
+        "studioOpened": {
+          "path": "asset/seasonal/spring-2027/product/opened-ngoc-bich.webp",
+          "bytes": 53448,
+          "sha256": "ef819ca3591292d5ec10d1952b50a547ba2864df5da26d467908c77ad717c6a7"
+        },
+        "unboxStrip12": {
+          "path": "asset/seasonal/spring-2027/product/unbox-strip-ngoc-bich.webp",
+          "grid": "4x3 (12 frames @ 440x440)",
+          "bytes": 209172,
+          "sha256": "9dfd76e0b18834d24e8419bdaac73bdc8b9d72a9519b6117e1d5c65ceb77d1c6"
+        }
+      }
+    },
+    {
+      "id": "hoang-kim",
+      "name": "Hoàng Kim Thịnh Vượng",
+      "file": "asset/models/gift-box-hoang-kim.glb",
+      "bytes": 713708,
+      "sha256": "60b8c1093487429bcc7357e1faa0791f03329fcf442324f5f4060a0614534bd6",
+      "itemCount": 10,
+      "dimensionsCm": "40 × 31 × 13 cm",
+      "pivots": {
+        "BoxLidHinge": {
+          "blenderXYZ": [
+            0,
+            0.9688,
+            0.626
+          ],
+          "axis": "x",
+          "closedRad": 0,
+          "openRad": -1.6755
+        },
+        "BrassClaspLatch": {
+          "blenderXYZ": [
+            0,
+            -1.9655,
+            0.0678
+          ],
+          "axis": "x",
+          "closedRad": 0,
+          "unlatchRad": -0.733
+        },
+        "JadeConicalCharm": {
+          "blenderXYZ": [
+            -0.7875,
+            -2.0175,
+            0.1332
+          ]
+        }
+      },
+      "cameraArc": {
+        "lensMm": 56,
+        "closedPos": [
+          1.467,
+          -5.056,
+          2.389
+        ],
+        "closedTarget": [
+          0,
+          -0.06,
+          0.44
+        ],
+        "openPos": [
+          1.378,
+          -5.922,
+          4.033
+        ],
+        "openTarget": [
+          0,
+          0.08,
+          0.98
+        ]
+      },
+      "qa": {
+        "meshCount": 22,
+        "vertices": 8646,
+        "triangles": 16126,
+        "worldMinZ": 0,
+        "worldMaxZ": 1.0689,
+        "groundedZZero": true,
+        "degenerateFaces": 0,
+        "nonManifoldShells": [],
+        "specialtyCount": 10,
+        "expectedSpecialtyCount": 10,
+        "clippingIssues": [],
+        "qaPass": true
+      },
+      "specialties": [
+        {
+          "specialtyId": "tra-sen-tay-ho",
+          "nodeName": "Specialty__tra-sen-tay-ho",
+          "row": 0,
+          "col": 0,
+          "localPos": [
+            -0.9218,
+            0.4355,
+            0.0742
+          ]
+        },
+        {
+          "specialtyId": "hat-sen-tinh-tam",
+          "nodeName": "Specialty__hat-sen-tinh-tam",
+          "row": 0,
+          "col": 1,
+          "localPos": [
+            -0.4609,
+            0.4355,
+            0.0742
+          ]
+        },
+        {
+          "specialtyId": "hat-dieu-binh-phuoc",
+          "nodeName": "Specialty__hat-dieu-binh-phuoc",
+          "row": 0,
+          "col": 2,
+          "localPos": [
+            0,
+            0.4355,
+            0.0742
+          ]
+        },
+        {
+          "specialtyId": "mat-ong-bac-ha",
+          "nodeName": "Specialty__mat-ong-bac-ha",
+          "row": 0,
+          "col": 3,
+          "localPos": [
+            0.4609,
+            0.4355,
+            0.0742
+          ]
+        },
+        {
+          "specialtyId": "mut-gung-kim-long",
+          "nodeName": "Specialty__mut-gung-kim-long",
+          "row": 0,
+          "col": 4,
+          "localPos": [
+            0.9218,
+            0.4355,
+            0.0742
+          ]
+        },
+        {
+          "specialtyId": "hong-treo-gio-da-lat",
+          "nodeName": "Specialty__hong-treo-gio-da-lat",
+          "row": 1,
+          "col": 0,
+          "localPos": [
+            -0.9218,
+            -0.4355,
+            0.0742
+          ]
+        },
+        {
+          "specialtyId": "mo-rung-bac-kan",
+          "nodeName": "Specialty__mo-rung-bac-kan",
+          "row": 1,
+          "col": 1,
+          "localPos": [
+            -0.4609,
+            -0.4355,
+            0.0742
+          ]
+        },
+        {
+          "specialtyId": "me-xung-hoang-trieu",
+          "nodeName": "Specialty__me-xung-hoang-trieu",
+          "row": 1,
+          "col": 2,
+          "localPos": [
+            0,
+            -0.4355,
+            0.0742
+          ]
+        },
+        {
+          "specialtyId": "macca-tay-nguyen",
+          "nodeName": "Specialty__macca-tay-nguyen",
+          "row": 1,
+          "col": 3,
+          "localPos": [
+            0.4609,
+            -0.4355,
+            0.0742
+          ]
+        },
+        {
+          "specialtyId": "tieu-phu-quoc-thot-not",
+          "nodeName": "Specialty__tieu-phu-quoc-thot-not",
+          "row": 1,
+          "col": 4,
+          "localPos": [
+            0.9218,
+            -0.4355,
+            0.0742
+          ]
+        }
+      ],
+      "assets": {
+        "conceptArtPreserved": {
+          "path": "asset/seasonal/spring-2027/product/edition-hoang-kim.webp",
+          "bytes": 104608,
+          "sha256": "2df72ce3b64505022c9583f56ace19cf7599c4ef68f73cbb3f3859a42bb42681"
+        },
+        "studioClosed": {
+          "path": "asset/seasonal/spring-2027/product/studio-closed-hoang-kim.webp",
+          "bytes": 65086,
+          "sha256": "cb2a8b4d89ced0d2e3f8b4ee9783f0b76eb72a949ee3079249ea60eb7d35c3cc"
+        },
+        "studioOpened": {
+          "path": "asset/seasonal/spring-2027/product/opened-hoang-kim.webp",
+          "bytes": 57070,
+          "sha256": "1930a4e3981a1de4d2119af62f361da5cbdff491163119a0c5d9a24fe70941a8"
+        },
+        "unboxStrip12": {
+          "path": "asset/seasonal/spring-2027/product/unbox-strip-hoang-kim.webp",
+          "grid": "4x3 (12 frames @ 440x440)",
+          "bytes": 226822,
+          "sha256": "1b52bcdf6a1ad819b75270c4401a416eec717280ef5e83a24c5ea587a6b4a7f8"
+        }
+      }
+    },
+    {
+      "id": "tram-huong",
+      "name": "Trầm Hương Phú Quý",
+      "file": "asset/models/gift-box-tram-huong.glb",
+      "bytes": 708488,
+      "sha256": "27eaf076d847b0bee77e5394c10d70abb1558664bb33e80269eab20e40d88632",
+      "itemCount": 12,
+      "dimensionsCm": "44 × 34 × 14 cm",
+      "pivots": {
+        "BoxLidHinge": {
+          "blenderXYZ": [
+            0,
+            1.0625,
+            0.6742
+          ],
+          "axis": "x",
+          "closedRad": 0,
+          "openRad": -1.6755
+        },
+        "BrassClaspLatch": {
+          "blenderXYZ": [
+            0,
+            -2.153,
+            0.0731
+          ],
+          "axis": "x",
+          "closedRad": 0,
+          "unlatchRad": -0.733
+        },
+        "JadeConicalCharm": {
+          "blenderXYZ": [
+            -0.8662,
+            -2.205,
+            0.1479
+          ]
+        }
+      },
+      "cameraArc": {
+        "lensMm": 56,
+        "closedPos": [
+          1.613,
+          -5.561,
+          2.628
+        ],
+        "closedTarget": [
+          0,
+          -0.06,
+          0.44
+        ],
+        "openPos": [
+          1.516,
+          -6.514,
+          4.437
+        ],
+        "openTarget": [
+          0,
+          0.08,
+          0.98
+        ]
+      },
+      "qa": {
+        "meshCount": 24,
+        "vertices": 8856,
+        "triangles": 16514,
+        "worldMinZ": 0,
+        "worldMaxZ": 1.1318,
+        "groundedZZero": true,
+        "degenerateFaces": 0,
+        "nonManifoldShells": [],
+        "specialtyCount": 12,
+        "expectedSpecialtyCount": 12,
+        "clippingIssues": [],
+        "qaPass": true
+      },
+      "specialties": [
+        {
+          "specialtyId": "tra-sen-tay-ho",
+          "nodeName": "Specialty__tra-sen-tay-ho",
+          "row": 0,
+          "col": 0,
+          "localPos": [
+            -0.9579,
+            0.6432,
+            0.0742
+          ]
+        },
+        {
+          "specialtyId": "mat-ong-bac-ha",
+          "nodeName": "Specialty__mat-ong-bac-ha",
+          "row": 0,
+          "col": 1,
+          "localPos": [
+            -0.3193,
+            0.6432,
+            0.0742
+          ]
+        },
+        {
+          "specialtyId": "mo-rung-bac-kan",
+          "nodeName": "Specialty__mo-rung-bac-kan",
+          "row": 0,
+          "col": 2,
+          "localPos": [
+            0.3193,
+            0.6432,
+            0.0742
+          ]
+        },
+        {
+          "specialtyId": "com-moc-vong",
+          "nodeName": "Specialty__com-moc-vong",
+          "row": 0,
+          "col": 3,
+          "localPos": [
+            0.9579,
+            0.6432,
+            0.0742
+          ]
+        },
+        {
+          "specialtyId": "hat-sen-tinh-tam",
+          "nodeName": "Specialty__hat-sen-tinh-tam",
+          "row": 1,
+          "col": 0,
+          "localPos": [
+            -0.9579,
+            0,
+            0.0742
+          ]
+        },
+        {
+          "specialtyId": "mut-gung-kim-long",
+          "nodeName": "Specialty__mut-gung-kim-long",
+          "row": 1,
+          "col": 1,
+          "localPos": [
+            -0.3193,
+            0,
+            0.0742
+          ]
+        },
+        {
+          "specialtyId": "hong-treo-gio-da-lat",
+          "nodeName": "Specialty__hong-treo-gio-da-lat",
+          "row": 1,
+          "col": 2,
+          "localPos": [
+            0.3193,
+            0,
+            0.0742
+          ]
+        },
+        {
+          "specialtyId": "me-xung-hoang-trieu",
+          "nodeName": "Specialty__me-xung-hoang-trieu",
+          "row": 1,
+          "col": 3,
+          "localPos": [
+            0.9579,
+            0,
+            0.0742
+          ]
+        },
+        {
+          "specialtyId": "hat-dieu-binh-phuoc",
+          "nodeName": "Specialty__hat-dieu-binh-phuoc",
+          "row": 2,
+          "col": 0,
+          "localPos": [
+            -0.9579,
+            -0.6432,
+            0.0742
+          ]
+        },
+        {
+          "specialtyId": "mut-dua-non-ben-tre",
+          "nodeName": "Specialty__mut-dua-non-ben-tre",
+          "row": 2,
+          "col": 1,
+          "localPos": [
+            -0.3193,
+            -0.6432,
+            0.0742
+          ]
+        },
+        {
+          "specialtyId": "macca-tay-nguyen",
+          "nodeName": "Specialty__macca-tay-nguyen",
+          "row": 2,
+          "col": 2,
+          "localPos": [
+            0.3193,
+            -0.6432,
+            0.0742
+          ]
+        },
+        {
+          "specialtyId": "tieu-phu-quoc-thot-not",
+          "nodeName": "Specialty__tieu-phu-quoc-thot-not",
+          "row": 2,
+          "col": 3,
+          "localPos": [
+            0.9579,
+            -0.6432,
+            0.0742
+          ]
+        }
+      ],
+      "assets": {
+        "conceptArtPreserved": {
+          "path": "asset/seasonal/spring-2027/product/edition-tram-huong.webp",
+          "bytes": 88102,
+          "sha256": "699b115ba2cdd5ff2f9b598f41b58494324aeba48d1a7161f8271f5702e5e2e0"
+        },
+        "studioClosed": {
+          "path": "asset/seasonal/spring-2027/product/studio-closed-tram-huong.webp",
+          "bytes": 53892,
+          "sha256": "eaed89626b8ef9c358f491657b30882b5755ea6dcaaa7bed27c7deed77b226e5"
+        },
+        "studioOpened": {
+          "path": "asset/seasonal/spring-2027/product/opened-tram-huong.webp",
+          "bytes": 49278,
+          "sha256": "894cbcf3670cbaa665adaf361f877c3bcc3f7788949d30b3e7cc9590a115c81e"
+        },
+        "unboxStrip12": {
+          "path": "asset/seasonal/spring-2027/product/unbox-strip-tram-huong.webp",
+          "grid": "4x3 (12 frames @ 440x440)",
+          "bytes": 186154,
+          "sha256": "5c4b374d26739cdffedf06fc71dbd167333257767b8dcc87f9d3f08719c7ba8b"
+        }
+      }
+    }
+  ],
+  "evidenceBoards": {
+    "pilotSonSon": {
+      "path": "docs/evidence/loc-xuan-v2/LX-V2-PRODUCT-01/sheet-pilot-son-son.webp",
+      "bytes": 147764,
+      "sha256": "620396560408434aa509394441f7c32b71d3fdbfe520488305c55cd5ee4db245"
+    },
+    "all4EditionsClosedOpen": {
+      "path": "docs/evidence/loc-xuan-v2/LX-V2-PRODUCT-01/sheet-all-4-editions-closed-open.webp",
+      "bytes": 114386,
+      "sha256": "d2cd102aa4cdc77fe06010279640f369b277f03da32bde1b0a3e2be45a6b3fa7"
+    }
+  }
+}
