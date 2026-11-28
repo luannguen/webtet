@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useEffect, useMemo } from 'react';
+import React, { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { seasonalEngine } from '@animation/index';
 import { computeOrderPricing } from '@/services/orderService';
 import { useSeasonalEngine } from '@/hooks/useSeasonalEngine';
@@ -15,9 +15,13 @@ import { ScrollUnboxingSection } from '@/ui/sections/ScrollUnboxingSection';
 import { RegionalSpecialtiesSection } from '@/ui/sections/RegionalSpecialtiesSection';
 import { TraditionsSection } from '@/ui/sections/TraditionsSection';
 import { ClosingOrderSection } from '@/ui/sections/ClosingOrderSection';
+import { OrderLetterLazyBoundary } from '@/ui/letter/OrderLetterLazyBoundary';
+import { createRetryableLazy } from '@/ui/letter/retryableLazy';
+import type { OrderLetterDialogProps } from '@/ui/letter/OrderLetterDialog';
 
 // Strictly Lazy-Loaded Interactive Order Letter Dialog (0 letter fonts/assets loaded in Hero!)
-const OrderLetterDialog = lazy(() =>
+// Retryable wrapper guarantees failed dynamic imports can genuinely re-fetch on user Retry.
+const lazyOrderLetter = createRetryableLazy<OrderLetterDialogProps>(() =>
   import('@/ui/letter/OrderLetterDialog').then((m) => ({ default: m.OrderLetterDialog })),
 );
 
@@ -29,12 +33,20 @@ const VisualSceneEditor = import.meta.env.DEV
 export const App: React.FC = () => {
   const { config, isMotionActive, toggleMotion, setQuality } = useSeasonalEngine();
   const catalog = useGiftCatalog('son-son');
+  const activeSpecialtyIds = useMemo(
+    () => catalog.activeEditionSpecialties.map((s) => s.id),
+    [catalog.activeEditionSpecialties],
+  );
   const unboxing = useUnboxingExperience(
     config.unboxing.hoverEnabled && isMotionActive,
     config.unboxing.hoverDwellMs,
     isMotionActive,
+    activeSpecialtyIds,
   );
   const orderFlow = useOrderFlow();
+  const [letterRetryAttempt, setLetterRetryAttempt] = useState(0);
+  const [letterLoadError, setLetterLoadError] = useState(false);
+
   const closingPricing = useMemo(
     () => computeOrderPricing(catalog.activeEdition.id, orderFlow.form.orderType, orderFlow.form.quantity),
     [catalog.activeEdition.id, orderFlow.form.orderType, orderFlow.form.quantity],
@@ -42,12 +54,36 @@ export const App: React.FC = () => {
 
   useScrollReveal(isMotionActive);
 
-  // Pause background Hero WebGL/Canvas2D engine while opaque OrderLetterDialog covers the viewport;
-  // resumes cleanly on close without restarting entrance or jumping timeline!
+  // Reset error flag whenever the dialog closes so next open starts fresh
   useEffect(() => {
-    seasonalEngine.setExternalOverlayPaused(orderFlow.isDialogOpen);
-    return () => seasonalEngine.setExternalOverlayPaused(false);
+    if (!orderFlow.isDialogOpen) {
+      setLetterLoadError(false);
+    }
   }, [orderFlow.isDialogOpen]);
+
+  // Pause background Hero WebGL/Canvas2D engine while OrderLetterDialog covers viewport,
+  // but NEVER leave Hero paused indefinitely if the lazy dialog chunk fails to load!
+  useEffect(() => {
+    seasonalEngine.setExternalOverlayPaused(orderFlow.isDialogOpen && !letterLoadError);
+    return () => seasonalEngine.setExternalOverlayPaused(false);
+  }, [orderFlow.isDialogOpen, letterLoadError]);
+
+  const handleRetryOrderLetter = useCallback(() => {
+    setLetterLoadError(false);
+    setLetterRetryAttempt((prev) => prev + 1);
+  }, []);
+
+  const handleCloseOrderLetter = useCallback(() => {
+    if (letterLoadError) {
+      setLetterRetryAttempt((prev) => prev + 1);
+    }
+    setLetterLoadError(false);
+    orderFlow.closeDialog();
+  }, [letterLoadError, orderFlow]);
+
+  const LazyOrderLetterDialog = orderFlow.isDialogOpen
+    ? lazyOrderLetter.getComponent(letterRetryAttempt)
+    : null;
 
   return (
     <div className="min-h-screen bg-[#350507] text-[#FFF1D6]">
@@ -137,10 +173,15 @@ export const App: React.FC = () => {
         />
       </main>
 
-      {/* Single Lazy-Loaded Order Letter Dialog mounted only when opened (0 Hero font/asset preload!) */}
-      {orderFlow.isDialogOpen && (
-        <Suspense fallback={null}>
-          <OrderLetterDialog
+      {/* Single Lazy-Loaded Order Letter Dialog with accessible loading/error/retry boundary (0 Hero preload!) */}
+      {orderFlow.isDialogOpen && LazyOrderLetterDialog && (
+        <OrderLetterLazyBoundary
+          retryAttempt={letterRetryAttempt}
+          onRetry={handleRetryOrderLetter}
+          onClose={handleCloseOrderLetter}
+          onLoadErrorChange={setLetterLoadError}
+        >
+          <LazyOrderLetterDialog
             isOpen={orderFlow.isDialogOpen}
             isMotionActive={isMotionActive}
             editions={catalog.editions}
@@ -153,9 +194,9 @@ export const App: React.FC = () => {
             onUpdateField={orderFlow.updateField}
             onSubmit={orderFlow.submit}
             onResetConfirmation={orderFlow.resetConfirmation}
-            onClose={orderFlow.closeDialog}
+            onClose={handleCloseOrderLetter}
           />
-        </Suspense>
+        </OrderLetterLazyBoundary>
       )}
 
       <ToastHost toasts={orderFlow.toasts} onDismiss={orderFlow.dismissToast} />

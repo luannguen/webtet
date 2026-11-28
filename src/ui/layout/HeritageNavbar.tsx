@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { HeritageIcon } from '@asset/icons/icons';
 import type { QualityLevel } from '@animation/index';
 
@@ -35,6 +35,7 @@ export const HeritageNavbar: React.FC<HeritageNavbarProps> = ({
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState<string>('');
   const [mobileOpen, setMobileOpen] = useState(false);
+  const mobileMenuBtnRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => {
@@ -59,9 +60,13 @@ export const HeritageNavbar: React.FC<HeritageNavbarProps> = ({
     if (!mobileOpen) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
-      // Topmost modal precedence: never close nav drawer simultaneously while OrderLetterDialog is open
-      if (document.querySelector('dialog[open]')) return;
+      // Topmost modal precedence: never close nav drawer simultaneously while OrderLetterDialog (or lazy boundary) is open
+      if (document.querySelector('dialog[open], [data-lx-topmost-modal="true"]')) return;
+      e.preventDefault();
       setMobileOpen(false);
+      window.requestAnimationFrame(() => {
+        mobileMenuBtnRef.current?.focus({ preventScroll: true });
+      });
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -149,6 +154,7 @@ export const HeritageNavbar: React.FC<HeritageNavbarProps> = ({
 
           {/* Mobile Drawer Trigger (Strict >= 44x44px touch target) */}
           <button
+            ref={mobileMenuBtnRef}
             type="button"
             onClick={() => setMobileOpen((o) => !o)}
             className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full border border-[#E9B84D]/40 bg-[#350507] text-[#FFE4A0] lg:hidden"

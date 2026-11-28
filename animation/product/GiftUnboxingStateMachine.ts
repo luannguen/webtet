@@ -310,6 +310,17 @@ export class GiftUnboxingStateMachine {
     this.emitSemantic();
   }
 
+  /**
+   * Clears stale `inspectedItemId` whenever the active catalog edition changes
+   * and the previously inspected specialty does not belong to the new edition.
+   */
+  public syncValidItemIds(validItemIds: readonly string[]): void {
+    if (this.inspectedItemId !== null && !validItemIds.includes(this.inspectedItemId)) {
+      this.inspectedItemId = null;
+      this.emitSemantic();
+    }
+  }
+
   /** Deterministic QA / scroll / debug seek without triggering transitions */
   public seekProgress(progress: number): void {
     this.clearDwellTimer();

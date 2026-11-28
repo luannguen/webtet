@@ -287,26 +287,26 @@ export const OrderLetterDialog: React.FC<OrderLetterDialogProps> = ({
               </p>
 
               <dl className="mx-auto mt-4 grid max-w-xl grid-cols-1 gap-3 rounded-2xl border border-[#b88648]/45 bg-[#fff8ea]/85 p-4 text-left text-sm sm:grid-cols-2">
-                <div>
+                <div className="min-w-0">
                   <dt className="text-xs text-[#784b2a]">Người gửi thư</dt>
-                  <dd className="mt-0.5 font-semibold text-[#3c2418]">{confirmation.customerName}</dd>
+                  <dd className="mt-0.5 break-words font-semibold text-[#3c2418]">{confirmation.customerName}</dd>
                 </div>
-                <div>
+                <div className="min-w-0">
                   <dt className="text-xs text-[#784b2a]">Số điện thoại (ẩn bớt)</dt>
-                  <dd className="mt-0.5 font-semibold text-[#3c2418]">
+                  <dd className="mt-0.5 break-words font-semibold text-[#3c2418]">
                     {maskPhoneForDisplay(confirmation.phone)}
                   </dd>
                 </div>
-                <div>
+                <div className="min-w-0">
                   <dt className="text-xs text-[#784b2a]">Phiên bản & Số lượng</dt>
-                  <dd className="mt-0.5 font-semibold text-[#781216]">
+                  <dd className="mt-0.5 break-words font-semibold text-[#781216]">
                     {confirmation.editionName} · {confirmation.quantity} hộp (
                     {confirmation.orderType === 'corporate' ? 'Doanh nghiệp' : 'Cá nhân'})
                   </dd>
                 </div>
-                <div>
+                <div className="min-w-0">
                   <dt className="text-xs text-[#784b2a]">Tạm tính (bản demo)</dt>
-                  <dd className="mt-0.5 font-bold text-[#83151b]">
+                  <dd className="mt-0.5 break-words font-bold text-[#83151b]">
                     {confirmation.formattedTotal}
                     {confirmation.discountPercent > 0 ? ` (đã giảm ${confirmation.discountPercent}%)` : ''}
                   </dd>

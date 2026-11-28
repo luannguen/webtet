@@ -19,6 +19,7 @@ export function useUnboxingExperience(
   hoverEnabled: boolean,
   hoverDwellMs: number,
   isMotionActive: boolean,
+  validSpecialtyIds?: readonly string[],
 ) {
   const machineRef = useRef<GiftUnboxingStateMachine | null>(null);
   if (!machineRef.current) {
@@ -28,6 +29,13 @@ export function useUnboxingExperience(
   const [snapshot, setSnapshot] = useState<UnboxingSnapshot>(() =>
     machineRef.current!.getSnapshot(),
   );
+
+  // Never keep a stale inspected specialty when switching catalog editions (6/8/10/12 items)
+  useEffect(() => {
+    if (validSpecialtyIds) {
+      machineRef.current?.syncValidItemIds(validSpecialtyIds);
+    }
+  }, [validSpecialtyIds]);
 
   useEffect(() => {
     const machine = machineRef.current!;
@@ -39,10 +47,14 @@ export function useUnboxingExperience(
       machine.step(ctx.dtSec, reduced);
     });
 
-    // Capture-phase listener guarantees we see `<dialog open>` BEFORE native dialog cancels itself on Escape!
+    // Capture-phase listener guarantees strict topmost-only Escape precedence:
+    // OrderLetterDialog (loaded/loading/error) > Mobile Nav Drawer > Hero Gift Box!
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
-      if (typeof document !== 'undefined' && document.querySelector('dialog[open]')) {
+      if (
+        typeof document !== 'undefined' &&
+        document.querySelector('dialog[open], [data-lx-topmost-modal="true"], #mobile-nav-drawer')
+      ) {
         return;
       }
       const cur = machine.getSnapshot();

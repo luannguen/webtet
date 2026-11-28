@@ -39,6 +39,7 @@ export function useOrderFlow() {
   // Synchronous in-flight guard (React state alone cannot stop same-tick double clicks)
   const submittingRef = useRef(false);
   const openerElRef = useRef<HTMLElement | null>(null);
+  const savedScrollYRef = useRef<number>(0);
 
   const pushToast = useCallback((message: string, tone: ToastNotice['tone'] = 'info') => {
     const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
@@ -87,7 +88,14 @@ export function useOrderFlow() {
    */
   const startOrderFor = useCallback(
     (editionId: EditionSlug, orderType: 'personal' | 'corporate' = 'personal') => {
-      if (typeof document !== 'undefined' && document.activeElement instanceof HTMLElement) {
+      if (typeof window !== 'undefined') {
+        savedScrollYRef.current = window.scrollY;
+      }
+      if (
+        typeof document !== 'undefined' &&
+        document.activeElement instanceof HTMLElement &&
+        document.activeElement !== document.body
+      ) {
         openerElRef.current = document.activeElement;
       }
       setConfirmation(null);
@@ -113,17 +121,25 @@ export function useOrderFlow() {
 
   const closeDialog = useCallback(() => {
     setIsDialogOpen(false);
-    // Restore focus cleanly to the triggering CTA without scrolling the page
+    const targetScrollY = savedScrollYRef.current;
+    // Restore exact focus & scroll position without jumping the page
     const opener = openerElRef.current;
-    if (opener && opener.isConnected) {
-      window.requestAnimationFrame(() => {
+    window.requestAnimationFrame(() => {
+      const focusTarget =
+        opener && opener.isConnected
+          ? opener
+          : document.querySelector<HTMLElement>('[data-nav-order-cta="true"]');
+      if (focusTarget) {
         try {
-          opener.focus({ preventScroll: true });
+          focusTarget.focus({ preventScroll: true });
         } catch {
-          opener.focus();
+          focusTarget.focus();
         }
-      });
-    }
+      }
+      if (typeof window !== 'undefined' && Math.abs(window.scrollY - targetScrollY) > 1) {
+        window.scrollTo({ top: targetScrollY, behavior: 'instant' as ScrollBehavior });
+      }
+    });
   }, []);
 
   const pricingSummary = useMemo(
