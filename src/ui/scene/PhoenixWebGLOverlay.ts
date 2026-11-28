@@ -31,13 +31,14 @@ const PHOENIX_FRAGMENT_SHADER = /* glsl */ `
 uniform sampler2D uMap;
 uniform float uSweepIntensity;
 uniform float uSweepPos;
+uniform float uOpacity;
 varying vec2 vUv;
 varying float vSweepU;
 varying float vShimmerMask;
 
 void main() {
   vec4 texel = texture2D(uMap, vUv);
-  if (texel.a < 0.004) discard;
+  if (texel.a < 0.004 || uOpacity < 0.004) discard;
   vec3 rgb = texel.rgb;
   if (uSweepIntensity > 0.001 && vShimmerMask > 0.01) {
     vec3 straight = rgb / max(texel.a, 0.004);
@@ -46,7 +47,7 @@ void main() {
     vec3 sheen = vec3(0.40, 0.26, 0.08) * band * warmFeather * vShimmerMask * uSweepIntensity * texel.a;
     rgb = min(vec3(texel.a), rgb + sheen);
   }
-  gl_FragColor = vec4(rgb, texel.a);
+  gl_FragColor = vec4(rgb * uOpacity, texel.a * uOpacity);
 }
 `;
 
@@ -123,6 +124,7 @@ export class PhoenixWebGLOverlay {
         uMap: { value: null },
         uSweepIntensity: { value: 0 },
         uSweepPos: { value: -0.25 },
+        uOpacity: { value: 1.0 },
       },
       transparent: true,
       depthTest: false,
@@ -199,6 +201,7 @@ export class PhoenixWebGLOverlay {
     rootY: number,
     rootRotationRad: number,
     scale: number,
+    entranceBlend = 0,
   ): void {
     const aspect = PHOENIX_RIG_META.aspectHeight / PHOENIX_RIG_META.aspectWidth;
     const viewportW = typeof window !== 'undefined' ? window.innerWidth : this.stageW;
@@ -213,6 +216,7 @@ export class PhoenixWebGLOverlay {
     const centeredTop = baseTop - (scaledH - baseH) * 0.5;
 
     // Keep full wing/tail silhouette inside stage & safely below navbar (>= 66px)
+    const minLeftPx = entranceBlend > 0.001 ? this.stageW * 0.48 : this.stageW * 0.56;
     const clamped = clampPhoenixRootOffset(
       rootX,
       rootY,
@@ -220,7 +224,7 @@ export class PhoenixWebGLOverlay {
       centeredTop,
       scaledW,
       scaledH,
-      this.stageW * 0.56,
+      minLeftPx,
       68,
       this.stageW - 14,
       this.stageH - 16,
@@ -241,7 +245,7 @@ export class PhoenixWebGLOverlay {
   public update(ctx: EngineFrameContext, entranceOverride?: PhoenixEntranceOverride | null): PhoenixMotionFrame {
     const frame = evaluatePhoenixMotionFrame(ctx, entranceOverride);
     this.lastMotion = frame;
-    this.mesh.visible = this.ready && frame.isLayerVisible;
+    this.mesh.visible = this.ready && frame.isLayerVisible && frame.opacity > 0.004;
 
     if (!this.ready || !frame.isLayerVisible) {
       return frame;
@@ -249,6 +253,7 @@ export class PhoenixWebGLOverlay {
 
     const geometryDirty =
       frame.isAnimationActive ||
+      frame.entranceBlend > 0.001 ||
       this.lastCycle !== frame.cycle ||
       this.lastWingAmp !== frame.wingAmplitude ||
       this.lastScale !== frame.scale ||
@@ -263,7 +268,13 @@ export class PhoenixWebGLOverlay {
         frame.tailAmplitude,
         frame.headNodRad,
       );
-      this.writeLayoutPositions(frame.rootX, frame.rootY, frame.rootRotationRad, frame.scale);
+      this.writeLayoutPositions(
+        frame.rootX,
+        frame.rootY,
+        frame.rootRotationRad,
+        frame.scale,
+        frame.entranceBlend,
+      );
       this.lastCycle = frame.cycle;
       this.lastWingAmp = frame.wingAmplitude;
       this.lastScale = frame.scale;
@@ -273,6 +284,7 @@ export class PhoenixWebGLOverlay {
 
     this.material.uniforms.uSweepIntensity.value = frame.lightSweepIntensity;
     this.material.uniforms.uSweepPos.value = frame.lightSweepPos;
+    this.material.uniforms.uOpacity.value = frame.opacity;
     return frame;
   }
 

@@ -6,6 +6,14 @@ export { ParallaxController, HERO_PARALLAX_LAYERS } from './engine/ParallaxContr
 export { ScrollController } from './engine/ScrollController';
 export { AccessibilityController } from './engine/AccessibilityController';
 export { SeasonalExperienceEngine, seasonalEngine } from './engine/SeasonalExperienceEngine';
+export {
+  EntranceChoreographyController,
+  ENTRANCE_DURATION_SEC,
+  evaluateEntrancePose,
+  getDragonNeutralSlot,
+  getPhoenixNeutralSlot,
+} from './engine/EntranceChoreography';
+export type { EntrancePhaseState, EntranceSnapshot } from './engine/EntranceChoreography';
 
 export { DragonKinematics } from './creatures/DragonKinematics';
 export type { DragonFramePose, DragonSegmentPose } from './creatures/DragonKinematics';
@@ -20,7 +28,7 @@ export {
   DRAGON_MESH_PACKED_VERTS,
   DRAGON_MESH_INDICES,
 } from './creatures/DragonMeshRig';
-export type { DragonMotionFrame } from './creatures/DragonMeshRig';
+export type { DragonEntranceOverride, DragonMotionFrame } from './creatures/DragonMeshRig';
 
 export { PhoenixChoreography } from './creatures/PhoenixChoreography';
 export type { PhoenixFramePose, TailPlumePose } from './creatures/PhoenixChoreography';

@@ -7,6 +7,7 @@ import {
   DRAGON_RIG_META,
   DragonMeshDeformer,
   evaluateDragonMotionFrame,
+  type DragonEntranceOverride,
   type DragonMotionFrame,
   type EngineFrameContext,
 } from '@animation/index';
@@ -30,13 +31,14 @@ const DRAGON_FRAGMENT_SHADER = /* glsl */ `
 uniform sampler2D uMap;
 uniform float uSweepIntensity;
 uniform float uSweepPos;
+uniform float uOpacity;
 varying vec2 vUv;
 varying float vSpineU;
 varying float vBodyMask;
 
 void main() {
   vec4 texel = texture2D(uMap, vUv);
-  if (texel.a < 0.004) discard;
+  if (texel.a < 0.004 || uOpacity < 0.004) discard;
   vec3 rgb = texel.rgb;
   if (uSweepIntensity > 0.001 && vBodyMask > 0.01) {
     vec3 straight = rgb / max(texel.a, 0.004);
@@ -45,7 +47,7 @@ void main() {
     vec3 shimmer = vec3(0.38, 0.27, 0.09) * band * goldCrest * vBodyMask * uSweepIntensity * texel.a;
     rgb = min(vec3(texel.a), rgb + shimmer);
   }
-  gl_FragColor = vec4(rgb, texel.a);
+  gl_FragColor = vec4(rgb * uOpacity, texel.a * uOpacity);
 }
 `;
 
@@ -122,6 +124,7 @@ export class DragonWebGLOverlay {
         uMap: { value: null },
         uSweepIntensity: { value: 0 },
         uSweepPos: { value: -0.25 },
+        uOpacity: { value: 1.0 },
       },
       transparent: true,
       depthTest: false,
@@ -201,6 +204,7 @@ export class DragonWebGLOverlay {
     rootY: number,
     rootRotationRad: number,
     scale: number,
+    entranceBlend = 0,
   ): void {
     const aspect = DRAGON_RIG_META.aspectHeight / DRAGON_RIG_META.aspectWidth;
     const viewportW = typeof window !== 'undefined' ? window.innerWidth : this.stageW;
@@ -214,8 +218,9 @@ export class DragonWebGLOverlay {
     const centeredLeft = baseLeft - (scaledW - baseW) * 0.5;
     const centeredTop = baseTop - (scaledH - baseH) * 0.5;
 
-    // Protect top navbar (>= 60px) and left headline/CTA safe zone across 1024..1920px viewports
-    const safeMinLeft = this.stageW < 1160 ? this.stageW * 0.355 : this.stageW * 0.335;
+    // During ambient mode protect left headline/CTA safe zone; during one-shot ENTRANCE-01 allow lower-left corridor launch!
+    const ambientMinLeft = this.stageW < 1160 ? this.stageW * 0.355 : this.stageW * 0.335;
+    const safeMinLeft = entranceBlend > 0.001 ? ambientMinLeft * (1 - entranceBlend) + 12 * entranceBlend : ambientMinLeft;
     const safeMinTop = 58;
     const clamped = clampDragonRootOffset(
       rootX,
@@ -242,10 +247,10 @@ export class DragonWebGLOverlay {
     this.positionAttr.needsUpdate = true;
   }
 
-  public update(ctx: EngineFrameContext): DragonMotionFrame {
-    const frame = evaluateDragonMotionFrame(ctx);
+  public update(ctx: EngineFrameContext, entranceOverride?: DragonEntranceOverride | null): DragonMotionFrame {
+    const frame = evaluateDragonMotionFrame(ctx, entranceOverride);
     this.lastMotion = frame;
-    this.mesh.visible = this.ready && frame.isLayerVisible;
+    this.mesh.visible = this.ready && frame.isLayerVisible && frame.opacity > 0.004;
 
     if (!this.ready || !frame.isLayerVisible) {
       return frame;
@@ -253,6 +258,7 @@ export class DragonWebGLOverlay {
 
     const geometryDirty =
       frame.isAnimationActive ||
+      frame.entranceBlend > 0.001 ||
       this.lastCycle !== frame.cycle ||
       this.lastAmp !== frame.warpAmplitude ||
       this.lastScale !== frame.scale ||
@@ -266,7 +272,13 @@ export class DragonWebGLOverlay {
         frame.targetHeadPitchRad,
         ctx.dtSec,
       );
-      this.writeLayoutPositions(frame.rootX, frame.rootY, frame.rootRotationRad, frame.scale);
+      this.writeLayoutPositions(
+        frame.rootX,
+        frame.rootY,
+        frame.rootRotationRad,
+        frame.scale,
+        frame.entranceBlend,
+      );
       this.lastCycle = frame.cycle;
       this.lastAmp = frame.warpAmplitude;
       this.lastScale = frame.scale;
@@ -276,6 +288,7 @@ export class DragonWebGLOverlay {
 
     this.material.uniforms.uSweepIntensity.value = frame.lightSweepIntensity;
     this.material.uniforms.uSweepPos.value = frame.lightSweepPos;
+    this.material.uniforms.uOpacity.value = frame.opacity;
     return frame;
   }
 

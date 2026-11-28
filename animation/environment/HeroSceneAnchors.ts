@@ -76,7 +76,7 @@ export const HERO_WORLD_ANCHORS = {
     baseTarget: { x: 0.4, y: 1.05, z: -18.0 } as Vec3Tuple,
   },
   sunHorizon: { x: 4.8, y: 6.2, z: -56.0 } as Vec3Tuple,
-  groundLaunch: { x: -8.8, y: -4.25, z: -11.4 } as Vec3Tuple,
+  groundLaunch: { x: -4.4, y: -3.85, z: -11.4 } as Vec3Tuple,
   pavilionCenter: { x: 12.2, y: 0.25, z: -19.2 } as Vec3Tuple,
   pavilionRoof: { x: 12.05, y: 1.95, z: -18.8 } as Vec3Tuple,
   pavilionRoofWidthWorld: 5.4,

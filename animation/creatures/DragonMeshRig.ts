@@ -75,6 +75,22 @@ export function dragonRootPose(
   };
 }
 
+export interface DragonEntranceOverride {
+  /** Blend factor 0 = pure ambient DRAGON-03, 1 = full entrance trajectory control. */
+  blendWeight: number;
+  /** Stage-space pixel offset override from neutral dragon center during ground-corridor climb. */
+  rootOffsetX?: number;
+  rootOffsetY?: number;
+  /** Monotonic perspective scale multiplier (e.g. 0.22 at lower-left ground launch -> 1.0 in sky). */
+  scaleMultiplier?: number;
+  /** Restrained climb heading/bank offset in radians during ascent. */
+  bankOffsetRad?: number;
+  /** Body wave amplitude multiplier during climb. */
+  warpAmplitudeMultiplier?: number;
+  /** Soft emergence opacity [0..1] over the first ~0.55s out of low auspicious clouds. */
+  opacityMultiplier?: number;
+}
+
 export interface DragonMotionFrame {
   /** True unless the dragon layer toggle itself is explicitly turned off. */
   isLayerVisible: boolean;
@@ -87,10 +103,14 @@ export interface DragonMotionFrame {
   /** Root flight translation in CSS px (clamped separately to safe layout bounds). */
   rootX: number;
   rootY: number;
-  /** Root tilt in radians (|deg| <= 1.2). */
+  /** Root tilt in radians (|deg| <= 1.2 ambient, wider during one-shot entrance climb). */
   rootRotationRad: number;
-  /** User/editor dragon scale multiplier [0.65..1.35]. */
+  /** User/editor dragon scale multiplier [0.65..1.35] * optional entrance perspective scale. */
   scale: number;
+  /** Master emergence opacity [0..1] (always 1.0 in ambient & static). */
+  opacity: number;
+  /** Active entrance blend [0..1] (0 in ambient). */
+  entranceBlend: number;
   /** Optional subtle masked light sweep intensity [0..0.28], active ONLY during reunion/blessing. */
   lightSweepIntensity: number;
   /** Traveling head->tail normalized sweep center. */
@@ -117,7 +137,10 @@ const QUALITY_ROOT_SCALE: Record<QualityLevel, number> = {
  * Evaluates dragon visibility, motion amplitude, root flight path, and masked scale light sweep
  * from the canonical SeasonalExperienceEngine frame context (single timeline, zero extra clock).
  */
-export function evaluateDragonMotionFrame(ctx: EngineFrameContext): DragonMotionFrame {
+export function evaluateDragonMotionFrame(
+  ctx: EngineFrameContext,
+  entranceOverride?: DragonEntranceOverride | null,
+): DragonMotionFrame {
   const { timeline, config, pointer, viewport, isReducedMotion } = ctx;
 
   // Separate art layer visibility from animation enable so dragon NEVER vanishes in static/reduced mode.
@@ -129,7 +152,7 @@ export function evaluateDragonMotionFrame(ctx: EngineFrameContext): DragonMotion
     config.dragon.enabled &&
     config.quality !== 'static';
 
-  const scale = clamp(config.dragon.scale, 0.65, 1.35);
+  const baseScale = clamp(config.dragon.scale, 0.65, 1.35);
 
   if (!isAnimationActive) {
     return {
@@ -140,7 +163,9 @@ export function evaluateDragonMotionFrame(ctx: EngineFrameContext): DragonMotion
       rootX: 0,
       rootY: 0,
       rootRotationRad: 0,
-      scale,
+      scale: baseScale,
+      opacity: 1,
+      entranceBlend: 0,
       lightSweepIntensity: 0,
       lightSweepPos: -0.25,
       targetHeadPitchRad: 0,
@@ -158,7 +183,7 @@ export function evaluateDragonMotionFrame(ctx: EngineFrameContext): DragonMotion
   const phaseWaveGain = 1.0 + 0.06 * riseEmphasis + 0.1 * reunion + 0.06 * blessing;
 
   // Keep warpAmplitude strictly within [0, 1] so kernel bounds (dx<=0.8%, dy<=5.2%) are never exceeded
-  const warpAmplitude = clamp01(userAmp * QUALITY_WARP_SCALE[config.quality] * phaseWaveGain);
+  let warpAmplitude = clamp01(userAmp * QUALITY_WARP_SCALE[config.quality] * phaseWaveGain);
 
   // Root flight path scaled to viewport & quality, preserving exact neutral pose at t=0 and t=30s
   const vpRootFactor = viewport.isMobile ? 0.35 : viewport.width < 1180 ? 0.72 : 1.0;
@@ -167,9 +192,37 @@ export function evaluateDragonMotionFrame(ctx: EngineFrameContext): DragonMotion
 
   // Subtle rise/reunion lift clamped strictly within |rootX|<=12px, rootY in [-18px, 4px], |rot|<=1.2deg
   const phaseLiftY = (-2.4 * riseEmphasis - 2.2 * reunion - 1.5 * blessing) * rootAmp;
-  const rootX = clamp(baseRoot.x, -12, 12);
-  const rootY = clamp(baseRoot.y + phaseLiftY, -18, 4);
-  const rootRotationRad = clamp(baseRoot.rotationDeg, -1.2, 1.2) * DEG_TO_RAD;
+  let rootX = clamp(baseRoot.x, -12, 12);
+  let rootY = clamp(baseRoot.y + phaseLiftY, -18, 4);
+  let rootRotationRad = clamp(baseRoot.rotationDeg, -1.2, 1.2) * DEG_TO_RAD;
+  let scale = baseScale;
+  let opacity = 1;
+  let entranceBlend = 0;
+
+  if (entranceOverride && entranceOverride.blendWeight > 0.001) {
+    const bw = clamp01(entranceOverride.blendWeight);
+    entranceBlend = bw;
+    if (typeof entranceOverride.rootOffsetX === 'number') {
+      rootX = rootX * (1 - bw) + entranceOverride.rootOffsetX * bw;
+    }
+    if (typeof entranceOverride.rootOffsetY === 'number') {
+      rootY = rootY * (1 - bw) + entranceOverride.rootOffsetY * bw;
+    }
+    if (typeof entranceOverride.scaleMultiplier === 'number') {
+      scale = baseScale * (1 + (clamp(entranceOverride.scaleMultiplier, 0.14, 1.35) - 1) * bw);
+    }
+    if (typeof entranceOverride.bankOffsetRad === 'number') {
+      rootRotationRad += entranceOverride.bankOffsetRad * bw;
+    }
+    if (typeof entranceOverride.warpAmplitudeMultiplier === 'number') {
+      warpAmplitude = clamp01(
+        warpAmplitude * (1 + (clamp(entranceOverride.warpAmplitudeMultiplier, 0.4, 1.3) - 1) * bw),
+      );
+    }
+    if (typeof entranceOverride.opacityMultiplier === 'number') {
+      opacity = 1 + (clamp01(entranceOverride.opacityMultiplier) - 1) * bw;
+    }
+  }
 
   // Optional subtle head awareness when pointer is inside Hero decorative zone (<= +-1.4 deg)
   let targetHeadPitchRad = (-0.8 * reunion - 0.5 * blessing) * rootAmp * DEG_TO_RAD;
@@ -198,6 +251,8 @@ export function evaluateDragonMotionFrame(ctx: EngineFrameContext): DragonMotion
     rootY,
     rootRotationRad,
     scale,
+    opacity,
+    entranceBlend,
     lightSweepIntensity: sweepStrength,
     lightSweepPos: sweepPos,
     targetHeadPitchRad,

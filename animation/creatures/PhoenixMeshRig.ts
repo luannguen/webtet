@@ -57,6 +57,8 @@ export interface PhoenixEntranceOverride {
   flapAmplitudeMultiplier?: number;
   /** Explicit normalized flap phase [0..1) if entrance controller drives synchronized takeoff stroke. */
   customFlapPhase?: number;
+  /** Soft emergence opacity [0..1] during initial frame settle. */
+  opacityMultiplier?: number;
 }
 
 export interface PhoenixMotionFrame {
@@ -81,6 +83,10 @@ export interface PhoenixMotionFrame {
   rootRotationRad: number;
   /** Effective phoenix scale multiplier. */
   scale: number;
+  /** Master emergence opacity [0..1] (always 1.0 in ambient & static). */
+  opacity: number;
+  /** Active entrance blend [0..1] (0 in ambient). */
+  entranceBlend: number;
   /** Restrained golden feather sheen intensity [0..0.28] during phoenix-dance/reunion/blessing. */
   lightSweepIntensity: number;
   /** Traveling diagonal feather highlight sweep position. */
@@ -183,6 +189,8 @@ export function evaluatePhoenixMotionFrame(
       rootY: 0,
       rootRotationRad: 0,
       scale: baseScale,
+      opacity: 1,
+      entranceBlend: 0,
       lightSweepIntensity: 0,
       lightSweepPos: -0.25,
       headNodRad: 0,
@@ -217,10 +225,13 @@ export function evaluatePhoenixMotionFrame(
   let rootY = clamp(baseRoot.y + phaseLiftY, -16, 6);
   let rootRotationRad = clamp(baseRoot.bankDeg, -2.5, 2.5) * DEG_TO_RAD;
   let scale = baseScale;
+  let opacity = 1;
+  let entranceBlend = 0;
 
   // Apply optional ENTRANCE-01 takeoff override cleanly when provided
   if (entranceOverride && entranceOverride.blendWeight > 0.001) {
     const bw = clamp01(entranceOverride.blendWeight);
+    entranceBlend = bw;
     if (typeof entranceOverride.customFlapPhase === 'number') {
       flapPhase = ((entranceOverride.customFlapPhase % 1) + 1) % 1;
     } else if (typeof entranceOverride.flapFrequencyMultiplier === 'number') {
@@ -229,7 +240,7 @@ export function evaluatePhoenixMotionFrame(
     }
     if (typeof entranceOverride.flapAmplitudeMultiplier === 'number') {
       wingAmplitude = clamp(
-        wingAmplitude * (1 + (clamp(entranceOverride.flapAmplitudeMultiplier, 0.5, 1.5) - 1) * bw),
+        wingAmplitude * (1 + (clamp(entranceOverride.flapAmplitudeMultiplier, 0.35, 1.5) - 1) * bw),
         0,
         1.25,
       );
@@ -245,6 +256,9 @@ export function evaluatePhoenixMotionFrame(
     }
     if (typeof entranceOverride.bankOffsetRad === 'number') {
       rootRotationRad += entranceOverride.bankOffsetRad * bw;
+    }
+    if (typeof entranceOverride.opacityMultiplier === 'number') {
+      opacity = 1 + (clamp01(entranceOverride.opacityMultiplier) - 1) * bw;
     }
   }
 
@@ -274,6 +288,8 @@ export function evaluatePhoenixMotionFrame(
     rootY,
     rootRotationRad,
     scale,
+    opacity,
+    entranceBlend,
     lightSweepIntensity,
     lightSweepPos,
     headNodRad,
