@@ -2,33 +2,37 @@ import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import {
+  evaluateUnboxingChoreography,
+  getQualityRenderScale,
+  seasonalEngine,
+  UNBOXING_MAX_LID_RAD,
+  type UnboxingVisualListener,
+} from '@animation/index';
 import { ASSET_REGISTRY } from '@asset/assetRegistry';
 import type { EditionSlug } from '@/services/types';
 
 interface GiftBox3DCanvasProps {
   editionId: EditionSlug;
-  openProgress: number; // 0..1
-  tiltXDeg: number;
-  tiltYDeg: number;
+  /** Controlled continuous progress (0..1) used when imperative subscribeVisualProgress is absent */
+  openProgress: number;
+  /** Optional 60fps imperative progress stream from GiftUnboxingStateMachine (zero React re-renders) */
+  subscribeVisualProgress?: (fn: UnboxingVisualListener) => () => void;
+  /** Optional imperative tilt ref (zero React re-renders) */
+  tiltRef?: React.MutableRefObject<{ x: number; y: number }>;
   isMotionActive: boolean;
-  selectedSpecialtyId?: string | null;
+  selectedSpecialtyId: string | null;
   onSelectSpecialty?: (specialtyId: string) => void;
   onReady?: () => void;
   onError?: () => void;
+  className?: string;
 }
 
-const EDITION_OPEN_RAD: Record<EditionSlug, number> = {
-  'son-son': -1.71,
-  'ngoc-bich': -1.71,
-  'hoang-kim': -1.71,
-  'tram-huong': -1.71,
-};
-
-const EDITION_SCALE: Record<EditionSlug, number> = {
-  'son-son': 0.92,
-  'ngoc-bich': 0.88,
-  'hoang-kim': 0.84,
-  'tram-huong': 0.80,
+const EDITION_DIST_SCALE: Record<EditionSlug, number> = {
+  'son-son': 1.0,
+  'ngoc-bich': 38 / 36,
+  'hoang-kim': 40 / 36,
+  'tram-huong': 44 / 36,
 };
 
 function disposeObjectTree(root: THREE.Object3D): void {
@@ -38,13 +42,11 @@ function disposeObjectTree(root: THREE.Object3D): void {
       const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
       for (const m of mats) {
         if (!m) continue;
-        const std = m as THREE.MeshStandardMaterial;
-        std.map?.dispose();
-        std.normalMap?.dispose();
-        std.roughnessMap?.dispose();
-        std.metalnessMap?.dispose();
-        std.aoMap?.dispose();
-        std.emissiveMap?.dispose();
+        for (const val of Object.values(m)) {
+          if (val && typeof val === 'object' && 'isTexture' in val && typeof (val as THREE.Texture).dispose === 'function') {
+            (val as THREE.Texture).dispose();
+          }
+        }
         m.dispose();
       }
     }
@@ -52,134 +54,70 @@ function disposeObjectTree(root: THREE.Object3D): void {
 }
 
 /**
- * LX-V2-06A Production Three.js Interactive 3D Gift Hamper Renderer.
- * - Loads canonical per-edition Blender 5.3 GLB (6 / 8 / 10 / 12 fitted specialties inside hollow box & velvet tray).
- * - Calibrated PMREM RoomEnvironment + museum 3-point key/fill/rim + ACESFilmic tone mapping (zero harsh lid glare!).
- * - Real hinged opening around BoxLidHinge with gravity-compensated JadeConicalCharm pendulum.
- * - Two-way specialty inspection by catalog ID (click/hover 3D vessels <-> HTML specialty list).
- * - Offscreen & hidden-tab pause, stale async load guard, context-lost fallback, full GPU resource disposal.
+ * LX-V2-UNBOX-01 + PRODUCT-01 Interactive 3D Gift Hamper Viewer.
+ * - ZERO separate requestAnimationFrame loop: renders exclusively via the single
+ *   `seasonalEngine.subscribeFrame(...)` clock + immediate on-demand render on prop/load changes.
+ * - ZERO double GLB load on initial mount (single edition-load effect with stale-token disposal).
+ * - ZERO competing double damping on `openProgress`: consumes authoritative continuous 0..1 progress
+ *   directly via `evaluateUnboxingChoreography(p)` driving `BrassClaspLatch`, `BoxLidHinge`,
+ *   gravity-plumb `JadeConicalCharm` with pendulum velocity inertia, warm seam light & matched camera arc.
+ * - Uses quality-aware `getQualityRenderScale` from `renderBudget.ts` and clean WebGL context-loss recovery.
  */
 export const GiftBox3DCanvas: React.FC<GiftBox3DCanvasProps> = ({
   editionId,
   openProgress,
-  tiltXDeg,
-  tiltYDeg,
+  subscribeVisualProgress,
+  tiltRef: externalTiltRef,
   isMotionActive,
-  selectedSpecialtyId = null,
+  selectedSpecialtyId,
   onSelectSpecialty,
   onReady,
   onError,
+  className = '',
 }) => {
   const hostRef = useRef<HTMLDivElement>(null);
-  const [hasWebGLError, setHasWebGLError] = useState(false);
-  const [loadedEdition, setLoadedEdition] = useState<EditionSlug | 'loading'>('loading');
+  const [viewerState, setViewerState] = useState<'loading' | 'ready' | 'error'>('loading');
+  const [loadedEdition, setLoadedEdition] = useState<string>('loading');
 
-  const openTargetRef = useRef(openProgress);
-  const tiltRef = useRef({ x: tiltXDeg, y: tiltYDeg });
+  const progressRef = useRef(openProgress);
+  const lidAngVelRef = useRef(0);
   const motionRef = useRef(isMotionActive);
-  const selectedIdRef = useRef<string | null>(selectedSpecialtyId);
+  const selectedIdRef = useRef(selectedSpecialtyId);
   const onSelectRef = useRef(onSelectSpecialty);
   const onReadyRef = useRef(onReady);
   const onErrorRef = useRef(onError);
 
-  openTargetRef.current = openProgress;
-  tiltRef.current = { x: tiltXDeg, y: tiltYDeg };
+  if (!subscribeVisualProgress) {
+    progressRef.current = openProgress;
+  }
   motionRef.current = isMotionActive;
   selectedIdRef.current = selectedSpecialtyId;
   onSelectRef.current = onSelectSpecialty;
   onReadyRef.current = onReady;
   onErrorRef.current = onError;
 
-  const editionSceneRef = useRef<{
+  const sceneCtlRef = useRef<{
+    renderer: THREE.WebGLRenderer;
+    scene: THREE.Scene;
+    camera: THREE.PerspectiveCamera;
     rootGroup: THREE.Group;
+    innerTrayLight: THREE.PointLight;
     currentModel: THREE.Object3D | null;
     lidHinge: THREE.Object3D | null;
+    claspLatch: THREE.Object3D | null;
     charmPivot: THREE.Object3D | null;
     specialtyNodes: Map<string, { node: THREE.Object3D; baseY: number; meshes: THREE.Mesh[] }>;
     loadToken: number;
     loader: GLTFLoader;
     editionId: EditionSlug;
-    renderNow: () => void;
+    isInView: boolean;
+    pendulumAngle: number;
+    pendulumVel: number;
+    elapsed: number;
+    applyAndRender: (dtSec: number) => void;
   } | null>(null);
 
-  // Swap per-edition Blender GLB cleanly when editionId changes (guarded against stale completions)
-  useEffect(() => {
-    const state = editionSceneRef.current;
-    if (!state) return;
-    state.editionId = editionId;
-    const token = ++state.loadToken;
-    const url = ASSET_REGISTRY.models3D.giftBoxEditions[editionId] ?? ASSET_REGISTRY.models3D.giftBox;
-    setLoadedEdition('loading');
-
-    state.loader.load(
-      url,
-      (gltf) => {
-        if (!editionSceneRef.current || editionSceneRef.current.loadToken !== token) {
-          disposeObjectTree(gltf.scene);
-          return;
-        }
-        if (state.currentModel) {
-          state.rootGroup.remove(state.currentModel);
-          disposeObjectTree(state.currentModel);
-        }
-
-        const model = gltf.scene;
-        const sc = EDITION_SCALE[editionId] ?? 0.9;
-        model.scale.setScalar(sc);
-        model.position.set(0, -0.44, 0);
-
-        let lidHinge: THREE.Object3D | null = null;
-        let charmPivot: THREE.Object3D | null = null;
-        const specialtyNodes = new Map<string, { node: THREE.Object3D; baseY: number; meshes: THREE.Mesh[] }>();
-
-        model.traverse((obj) => {
-          if (obj.name === 'BoxLidHinge') lidHinge = obj;
-          if (obj.name === 'JadeConicalCharm') charmPivot = obj;
-          if (obj.name.startsWith('Specialty__')) {
-            const specId = obj.name.slice('Specialty__'.length);
-            const meshes: THREE.Mesh[] = [];
-            obj.traverse((child) => {
-              if (child instanceof THREE.Mesh) {
-                child.userData.specialtyId = specId;
-                // Clone material per specialty so highlight emissive never bleeds across vessels
-                if (Array.isArray(child.material)) {
-                  child.material = child.material.map((m) => m.clone());
-                } else if (child.material) {
-                  child.material = child.material.clone();
-                }
-                meshes.push(child);
-              }
-            });
-            specialtyNodes.set(specId, { node: obj, baseY: obj.position.y, meshes });
-          }
-          if (obj instanceof THREE.Mesh && obj.material instanceof THREE.MeshStandardMaterial) {
-            obj.material.envMapIntensity = obj.material.metalness > 0.5 ? 1.02 : 0.42;
-          }
-        });
-
-        const initLidRad = openTargetRef.current * (EDITION_OPEN_RAD[editionId] ?? -1.71);
-        if (lidHinge) (lidHinge as THREE.Object3D).rotation.x = initLidRad;
-        if (charmPivot) (charmPivot as THREE.Object3D).rotation.x = -initLidRad;
-
-        state.currentModel = model;
-        state.lidHinge = lidHinge;
-        state.charmPivot = charmPivot;
-        state.specialtyNodes = specialtyNodes;
-        state.rootGroup.add(model);
-        state.renderNow();
-        setLoadedEdition(editionId);
-        onReadyRef.current?.();
-      },
-      undefined,
-      () => {
-        if (editionSceneRef.current?.loadToken === token) {
-          setHasWebGLError(true);
-          onErrorRef.current?.();
-        }
-      },
-    );
-  }, [editionId]);
-
+  // 1. Mount WebGL renderer & subscribe strictly to single seasonalEngine clock (ZERO separate rAF!)
   useEffect(() => {
     const host = hostRef.current;
     if (!host) return;
@@ -192,16 +130,22 @@ export const GiftBox3DCanvas: React.FC<GiftBox3DCanvasProps> = ({
         powerPreference: 'high-performance',
       });
     } catch {
-      setHasWebGLError(true);
+      setViewerState('error');
       onErrorRef.current?.();
       return;
     }
 
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    const initW = host.clientWidth || 400;
-    const initH = host.clientHeight || 400;
-    renderer.setPixelRatio(dpr);
-    renderer.setSize(initW, initH);
+    const computeScale = () => {
+      const q = seasonalEngine.getConfig().quality;
+      const scale = getQualityRenderScale(q, window.devicePixelRatio || 1);
+      return scale > 0 ? scale : Math.min(1.25, window.devicePixelRatio || 1);
+    };
+
+    let appliedScale = computeScale();
+    let stageW = Math.max(200, host.clientWidth || 400);
+    let stageH = Math.max(200, host.clientHeight || 400);
+    renderer.setPixelRatio(appliedScale);
+    renderer.setSize(stageW, stageH);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 0.86;
@@ -209,134 +153,161 @@ export const GiftBox3DCanvas: React.FC<GiftBox3DCanvasProps> = ({
 
     const onContextLost = (e: Event) => {
       e.preventDefault();
-      setHasWebGLError(true);
+      setViewerState('error');
       onErrorRef.current?.();
     };
     renderer.domElement.addEventListener('webglcontextlost', onContextLost, false);
 
     const scene = new THREE.Scene();
-
-    // Calibrated PMREM soft studio environment for realistic brushed brass & lacquer speculars
     const pmrem = new THREE.PMREMGenerator(renderer);
     const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     scene.environment = envTex;
 
-    const camera = new THREE.PerspectiveCamera(34, initW / initH, 0.1, 40);
-    camera.position.set(1.25, 2.28, 5.15);
-    camera.lookAt(0, 0.34, 0.04);
+    const camera = new THREE.PerspectiveCamera(32, stageW / stageH, 0.1, 40);
 
-    // Restrained studio 3-point lighting (deep rich crimson lacquer & velvety champagne silk, zero glare!)
-    const hemi = new THREE.HemisphereLight(0xfff2da, 0x2f0507, 0.52);
+    // Matched warm dawn luxury 3-point studio lighting (deep rich crimson lacquer & dark velvet matching Cycles!)
+    const hemi = new THREE.HemisphereLight(0xffe6bd, 0x240305, 0.34);
     scene.add(hemi);
 
-    const keyLight = new THREE.DirectionalLight(0xfff0d4, 1.32);
-    keyLight.position.set(2.8, 4.6, 3.8);
+    const keyLight = new THREE.DirectionalLight(0xffefd2, 1.65);
+    keyLight.position.set(3.2, 4.6, 3.1);
     scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight(0xffdaa8, 0.64);
-    fillLight.position.set(-3.4, 2.8, 2.4);
+    const fillLight = new THREE.DirectionalLight(0xffd092, 0.56);
+    fillLight.position.set(-3.5, 2.3, 2.9);
     scene.add(fillLight);
 
-    const rimLight = new THREE.DirectionalLight(0xe9b84d, 0.84);
-    rimLight.position.set(0.2, 3.4, -3.2);
+    const rimLight = new THREE.DirectionalLight(0xe9b84d, 0.98);
+    rimLight.position.set(0.2, 3.4, -3.8);
     scene.add(rimLight);
 
-    // Subtle warm tray illumination that gently opens inside the box without burning out silk lining
-    const innerTrayLight = new THREE.PointLight(0xffd98c, 0, 4.2, 1.8);
-    innerTrayLight.position.set(0, 0.85, 0.35);
+    const innerTrayLight = new THREE.PointLight(0xffd888, 0, 4.4, 1.7);
+    innerTrayLight.position.set(0, 1.12, 0.25);
     scene.add(innerTrayLight);
 
     const rootGroup = new THREE.Group();
     scene.add(rootGroup);
 
-    const loader = new GLTFLoader();
-    const state = {
+    let disposed = false;
+
+    const ctl = {
+      renderer,
+      scene,
+      camera,
       rootGroup,
+      innerTrayLight,
       currentModel: null as THREE.Object3D | null,
       lidHinge: null as THREE.Object3D | null,
+      claspLatch: null as THREE.Object3D | null,
       charmPivot: null as THREE.Object3D | null,
       specialtyNodes: new Map<string, { node: THREE.Object3D; baseY: number; meshes: THREE.Mesh[] }>(),
       loadToken: 0,
-      loader,
+      loader: new GLTFLoader(),
       editionId,
-      renderNow: () => {
-        if (!disposed && renderer) renderer.render(scene, camera);
+      isInView: true,
+      pendulumAngle: 0,
+      pendulumVel: 0,
+      elapsed: 0,
+      applyAndRender: (dtSec: number) => {
+        if (disposed || !renderer) return;
+        const dt = Math.min(0.05, Math.max(0, dtSec));
+        const motion = motionRef.current;
+        if (motion) ctl.elapsed += dt;
+
+        // Authoritative continuous progress (ZERO competing double damping!)
+        const p = Math.max(0, Math.min(1, progressRef.current));
+        const pose = evaluateUnboxingChoreography(p, UNBOXING_MAX_LID_RAD);
+
+        // 1. Articulated brass clasp unlatches smoothly (0.00 -> 0.18)
+        if (ctl.claspLatch) {
+          ctl.claspLatch.rotation.x = pose.claspRad;
+        }
+
+        // 2. True rear-hinge lid opening (0.10 -> 0.90) with stationary base at Y=0
+        if (ctl.lidHinge) {
+          ctl.lidHinge.rotation.x = pose.lidRad;
+        }
+
+        // 3. Gravity-compensated artisan medallion + damped pendulum inertia responding to lid speed
+        if (ctl.charmPivot) {
+          ctl.charmPivot.rotation.x = -pose.lidRad;
+          if (motion && dt > 0) {
+            const driveTorque = -lidAngVelRef.current * 0.28 + Math.sin(ctl.elapsed * 2.0) * 0.14;
+            const springK = 22.0;
+            const damping = 5.4;
+            const acc = driveTorque - springK * ctl.pendulumAngle - damping * ctl.pendulumVel;
+            ctl.pendulumVel += acc * dt;
+            ctl.pendulumAngle = Math.max(-0.26, Math.min(0.26, ctl.pendulumAngle + ctl.pendulumVel * dt));
+            ctl.charmPivot.rotation.z = ctl.pendulumAngle;
+          } else {
+            ctl.pendulumAngle = 0;
+            ctl.pendulumVel = 0;
+            ctl.charmPivot.rotation.z = Math.sin(pose.lidOpenNorm * Math.PI) * 0.11;
+          }
+        }
+
+        // 4. Warm interior seam & velvet tray illumination
+        innerTrayLight.intensity = pose.seamWarmGlow * 1.35;
+
+        // 5. Restrained selection highlight on active specialty vessel (no floating tray!)
+        const activeSpec = selectedIdRef.current;
+        for (const [specId, entry] of ctl.specialtyNodes.entries()) {
+          const isSel = Boolean(activeSpec && specId === activeSpec && p > 0.26);
+          const targetY = entry.baseY + (isSel ? 0.048 : 0);
+          entry.node.position.y = dt > 0 ? entry.node.position.y + (targetY - entry.node.position.y) * Math.min(1, dt * 14) : targetY;
+          const emIntensity = isSel ? 0.20 + (motion ? Math.sin(ctl.elapsed * 3.8) * 0.05 : 0) : 0;
+          for (const m of entry.meshes) {
+            const mats = Array.isArray(m.material) ? m.material : [m.material];
+            for (const mat of mats) {
+              if (mat instanceof THREE.MeshStandardMaterial) {
+                mat.emissive.setHex(0xe9b84d);
+                mat.emissiveIntensity = emIntensity;
+              }
+            }
+          }
+        }
+
+        // 6. Matched Blender Cycles camera arc (base strictly stationary at world Y=0!)
+        const s = pose.cameraElevate;
+        const dScale = EDITION_DIST_SCALE[ctl.editionId] ?? 1.0;
+        // Map Blender Z-up (x, y, z) -> glTF/Three Y-up (x, z, -y)
+        camera.position.set(
+          (1.32 - s * 0.08) * dScale,
+          (2.15 + s * 1.48) * dScale,
+          (4.55 + s * 0.78) * dScale,
+        );
+        camera.lookAt(0, 0.44 + s * 0.54, 0.06 - s * 0.14);
+
+        // 7. Gentle restrained pointer tilt (damped toward 0 when open so tray inspection stays crisp)
+        const tilt = externalTiltRef?.current;
+        const tX = tilt ? ((tilt.x * Math.PI) / 180) * (1 - p * 0.75) : 0;
+        const tY = (tilt ? ((tilt.y * Math.PI) / 180) * (1 - p * 0.55) : 0) + (motion ? Math.sin(ctl.elapsed * 0.5) * 0.045 : 0);
+        rootGroup.rotation.x = tX;
+        rootGroup.rotation.y = tY;
+
+        renderer.render(scene, camera);
       },
     };
-    editionSceneRef.current = state;
 
-    // Trigger initial load for current edition
-    const initToken = ++state.loadToken;
-    const initUrl = ASSET_REGISTRY.models3D.giftBoxEditions[editionId] ?? ASSET_REGISTRY.models3D.giftBox;
-    loader.load(
-      initUrl,
-      (gltf) => {
-        if (disposed || state.loadToken !== initToken) {
-          disposeObjectTree(gltf.scene);
-          return;
-        }
-        const model = gltf.scene;
-        model.scale.setScalar(EDITION_SCALE[editionId] ?? 0.9);
-        model.position.set(0, -0.44, 0);
-        model.traverse((obj) => {
-          if (obj.name === 'BoxLidHinge') state.lidHinge = obj;
-          if (obj.name === 'JadeConicalCharm') state.charmPivot = obj;
-          if (obj.name.startsWith('Specialty__')) {
-            const specId = obj.name.slice('Specialty__'.length);
-            const meshes: THREE.Mesh[] = [];
-            obj.traverse((child) => {
-              if (child instanceof THREE.Mesh) {
-                child.userData.specialtyId = specId;
-                if (Array.isArray(child.material)) {
-                  child.material = child.material.map((m) => m.clone());
-                } else if (child.material) {
-                  child.material = child.material.clone();
-                }
-                meshes.push(child);
-              }
-            });
-            state.specialtyNodes.set(specId, { node: obj, baseY: obj.position.y, meshes });
-          }
-          if (obj instanceof THREE.Mesh && obj.material instanceof THREE.MeshStandardMaterial) {
-            obj.material.envMapIntensity = obj.material.metalness > 0.5 ? 1.02 : 0.42;
-          }
-        });
-        const initLidRad = openTargetRef.current * (EDITION_OPEN_RAD[editionId] ?? -1.71);
-        if (state.lidHinge) state.lidHinge.rotation.x = initLidRad;
-        if (state.charmPivot) state.charmPivot.rotation.x = -initLidRad;
-        state.currentModel = model;
-        rootGroup.add(model);
-        renderer?.render(scene, camera);
-        setLoadedEdition(editionId);
-        onReadyRef.current?.();
-      },
-      undefined,
-      () => {
-        if (!disposed) {
-          setHasWebGLError(true);
-          onErrorRef.current?.();
-        }
-      },
-    );
+    sceneCtlRef.current = ctl;
 
-    // Interactive 3D raycast picking for specialty vessels (two-way sync with HTML catalog list!)
+    // Interactive 3D raycast picking for specialty vessels (two-way sync with HTML list!)
     const raycaster = new THREE.Raycaster();
     const ndc = new THREE.Vector2();
     const pickSpecialty = (clientX: number, clientY: number): string | null => {
-      if (openTargetRef.current < 0.28 || state.specialtyNodes.size === 0) return null;
+      if (progressRef.current < 0.28 || ctl.specialtyNodes.size === 0) return null;
       const rect = renderer!.domElement.getBoundingClientRect();
       if (rect.width <= 0 || rect.height <= 0) return null;
       ndc.x = ((clientX - rect.left) / rect.width) * 2 - 1;
       ndc.y = -((clientY - rect.top) / rect.height) * 2 + 1;
       raycaster.setFromCamera(ndc, camera);
       const targets: THREE.Object3D[] = [];
-      for (const entry of state.specialtyNodes.values()) {
+      for (const entry of ctl.specialtyNodes.values()) {
         targets.push(...entry.meshes);
       }
       const hits = raycaster.intersectObjects(targets, false);
       if (hits.length > 0) {
-        const hitId = hits[0].object.userData.specialtyId as string | undefined;
-        return hitId ?? null;
+        return (hits[0].object.userData.specialtyId as string | undefined) ?? null;
       }
       return null;
     };
@@ -346,6 +317,7 @@ export const GiftBox3DCanvas: React.FC<GiftBox3DCanvasProps> = ({
       if (id) {
         e.stopPropagation();
         onSelectRef.current?.(id);
+        ctl.applyAndRender(0);
       }
     };
     const handleCanvasMove = (e: PointerEvent) => {
@@ -355,116 +327,58 @@ export const GiftBox3DCanvas: React.FC<GiftBox3DCanvasProps> = ({
     renderer.domElement.addEventListener('click', handleCanvasClick);
     renderer.domElement.addEventListener('pointermove', handleCanvasMove, { passive: true });
 
-    // ResizeObserver avoids window-resize misses inside responsive grids
     const ro = new ResizeObserver((entries) => {
       const entry = entries[0];
-      if (!entry || !renderer) return;
-      const w = Math.max(180, Math.round(entry.contentRect.width));
-      const h = Math.max(180, Math.round(entry.contentRect.height));
-      camera.aspect = w / h;
+      if (!entry || !renderer || disposed) return;
+      stageW = Math.max(180, Math.round(entry.contentRect.width));
+      stageH = Math.max(180, Math.round(entry.contentRect.height));
+      camera.aspect = stageW / stageH;
       camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
+      renderer.setSize(stageW, stageH);
+      ctl.applyAndRender(0);
     });
     ro.observe(host);
 
-    // Pause rendering automatically when scrolled out of viewport or tab is hidden!
-    let isInView = true;
     const io = new IntersectionObserver(
       (entries) => {
-        isInView = Boolean(entries[0]?.isIntersecting);
+        ctl.isInView = Boolean(entries[0]?.isIntersecting);
+        if (ctl.isInView) ctl.applyAndRender(0);
       },
       { rootMargin: '120px' },
     );
     io.observe(host);
 
-    let disposed = false;
-    let rafId = 0;
-    let currentOpen = openTargetRef.current;
-    let lastMs = performance.now();
-    let elapsed = 0;
-
-    const animate = (nowMs: number) => {
+    // Subscribe to quality changes so render scale tracks renderBudget cleanly
+    const unsubCfg = seasonalEngine.subscribeConfig(() => {
       if (disposed || !renderer) return;
-      rafId = window.requestAnimationFrame(animate);
-      if (document.hidden || !isInView) {
-        lastMs = nowMs;
-        return;
+      const nextScale = computeScale();
+      if (Math.abs(nextScale - appliedScale) > 0.01) {
+        appliedScale = nextScale;
+        renderer.setPixelRatio(appliedScale);
+        renderer.setSize(stageW, stageH, false);
+        ctl.applyAndRender(0);
       }
+    });
 
-      const dt = Math.min(1 / 30, Math.max(0.001, (nowMs - lastMs) / 1000));
-      lastMs = nowMs;
-      if (motionRef.current) elapsed += dt;
-
-      const alpha = 1 - Math.exp(-dt * 8.5);
-      currentOpen += (openTargetRef.current - currentOpen) * alpha;
-      const maxOpenRad = EDITION_OPEN_RAD[state.editionId] ?? -1.71;
-      const lidRad = currentOpen * maxOpenRad;
-
-      // True hinge opening (zero floating tray!)
-      if (state.lidHinge) {
-        state.lidHinge.rotation.x = lidRad;
-      }
-
-      // Gravity-compensated medallion charm pendulum hanging naturally from open/closed lid
-      if (state.charmPivot) {
-        state.charmPivot.rotation.x = -lidRad;
-        state.charmPivot.rotation.z = motionRef.current ? Math.sin(elapsed * 2.0) * 0.055 : 0;
-      }
-
-      // Subtle, realistic inspection highlight ONLY on the actively selected specialty vessel
-      const activeSpec = selectedIdRef.current;
-      for (const [specId, entry] of state.specialtyNodes.entries()) {
-        const isSel = Boolean(activeSpec && specId === activeSpec && currentOpen > 0.3);
-        const targetY = entry.baseY + (isSel ? 0.055 : 0);
-        entry.node.position.y += (targetY - entry.node.position.y) * alpha;
-        const emIntensity = isSel ? 0.22 + (motionRef.current ? Math.sin(elapsed * 4.2) * 0.06 : 0) : 0;
-        for (const m of entry.meshes) {
-          const mats = Array.isArray(m.material) ? m.material : [m.material];
-          for (const mat of mats) {
-            if (mat instanceof THREE.MeshStandardMaterial) {
-              mat.emissive.setHex(0xe9b84d);
-              mat.emissiveIntensity = emIntensity;
-            }
-          }
-        }
-      }
-
-      innerTrayLight.intensity = currentOpen * 1.15;
-
-      // Smooth three-quarter closed -> elevated open tray camera transition (handle & full interior always inside viewport!)
-      const targetCamX = 1.25 - currentOpen * 0.15;
-      const targetCamY = 1.65 + currentOpen * 1.38;
-      const targetCamZ = 4.35 + currentOpen * 0.48;
-      camera.position.x += (targetCamX - camera.position.x) * alpha;
-      camera.position.y += (targetCamY - camera.position.y) * alpha;
-      camera.position.z += (targetCamZ - camera.position.z) * alpha;
-      camera.lookAt(0, 0.18 + currentOpen * 0.42, 0);
-
-      // Gentle restrained presentation orbit + pointer tilt
-      const targetRotX = (tiltRef.current.x * Math.PI) / 180 * (1 - currentOpen * 0.65);
-      const targetRotY =
-        -0.22 +
-        (motionRef.current ? Math.sin(elapsed * 0.55) * 0.08 : 0) +
-        ((tiltRef.current.y * Math.PI) / 180) * (1 - currentOpen * 0.45);
-      rootGroup.rotation.x += (targetRotX - rootGroup.rotation.x) * alpha;
-      rootGroup.rotation.y += (targetRotY - rootGroup.rotation.y) * alpha;
-
-      renderer.render(scene, camera);
-    };
-
-    rafId = window.requestAnimationFrame(animate);
+    // SINGLE-ENGINE CLOCK SUBSCRIPTION (ZERO separate requestAnimationFrame!)
+    const unsubFrame = seasonalEngine.subscribeFrame((ctx) => {
+      if (disposed || !ctl.isInView || document.hidden || !ctl.currentModel) return;
+      ctl.applyAndRender(ctx.dtSec);
+    });
 
     return () => {
       disposed = true;
-      editionSceneRef.current = null;
-      window.cancelAnimationFrame(rafId);
+      sceneCtlRef.current = null;
+      unsubFrame();
+      unsubCfg();
       ro.disconnect();
       io.disconnect();
       renderer?.domElement.removeEventListener('click', handleCanvasClick);
       renderer?.domElement.removeEventListener('pointermove', handleCanvasMove);
       renderer?.domElement.removeEventListener('webglcontextlost', onContextLost);
-      if (state.currentModel) {
-        disposeObjectTree(state.currentModel);
+      if (ctl.currentModel) {
+        disposeObjectTree(ctl.currentModel);
+        ctl.currentModel = null;
       }
       envTex.dispose();
       pmrem.dispose();
@@ -475,7 +389,101 @@ export const GiftBox3DCanvas: React.FC<GiftBox3DCanvasProps> = ({
     };
   }, []);
 
-  if (hasWebGLError) {
+  // 2. Single unified GLB edition loader (ZERO initial double-load, safe stale-token disposal!)
+  useEffect(() => {
+    const ctl = sceneCtlRef.current;
+    if (!ctl) return;
+
+    const token = ++ctl.loadToken;
+    ctl.editionId = editionId;
+    setViewerState('loading');
+    setLoadedEdition('loading');
+
+    const url = ASSET_REGISTRY.models3D.giftBoxEditions[editionId] ?? ASSET_REGISTRY.models3D.giftBox;
+    ctl.loader.load(
+      url,
+      (gltf) => {
+        const activeCtl = sceneCtlRef.current;
+        if (!activeCtl || activeCtl.loadToken !== token) {
+          disposeObjectTree(gltf.scene);
+          return;
+        }
+        if (activeCtl.currentModel) {
+          activeCtl.rootGroup.remove(activeCtl.currentModel);
+          disposeObjectTree(activeCtl.currentModel);
+          activeCtl.currentModel = null;
+        }
+
+        const model = gltf.scene;
+        let lidHinge: THREE.Object3D | null = null;
+        let claspLatch: THREE.Object3D | null = null;
+        let charmPivot: THREE.Object3D | null = null;
+        const specialtyNodes = new Map<string, { node: THREE.Object3D; baseY: number; meshes: THREE.Mesh[] }>();
+
+        model.traverse((obj) => {
+          if (obj.name === 'BoxLidHinge') lidHinge = obj;
+          if (obj.name === 'BrassClaspLatch') claspLatch = obj;
+          if (obj.name === 'JadeConicalCharm') charmPivot = obj;
+          if (obj.name.startsWith('Specialty__')) {
+            const specId = obj.name.slice('Specialty__'.length);
+            const meshes: THREE.Mesh[] = [];
+            obj.traverse((child) => {
+              if (child instanceof THREE.Mesh) {
+                child.userData.specialtyId = specId;
+                meshes.push(child);
+              }
+            });
+            specialtyNodes.set(specId, { node: obj, baseY: obj.position.y, meshes });
+          }
+          if (obj instanceof THREE.Mesh) {
+            const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+            for (const mat of mats) {
+              if (mat instanceof THREE.MeshStandardMaterial) {
+                mat.envMapIntensity = mat.metalness > 0.5 ? 1.12 : 0.18;
+              }
+            }
+          }
+        });
+
+        activeCtl.currentModel = model;
+        activeCtl.lidHinge = lidHinge;
+        activeCtl.claspLatch = claspLatch;
+        activeCtl.charmPivot = charmPivot;
+        activeCtl.specialtyNodes = specialtyNodes;
+        activeCtl.rootGroup.add(model);
+        activeCtl.applyAndRender(0);
+
+        setLoadedEdition(editionId);
+        setViewerState('ready');
+        onReadyRef.current?.();
+      },
+      undefined,
+      () => {
+        if (sceneCtlRef.current?.loadToken === token) {
+          setViewerState('error');
+          onErrorRef.current?.();
+        }
+      },
+    );
+  }, [editionId]);
+
+  // 3. Subscribe to imperative 60fps progress stream (Hero) OR trigger immediate render on controlled prop update (Ch. 04)
+  useEffect(() => {
+    if (!subscribeVisualProgress) return;
+    return subscribeVisualProgress((p, _pose, angVel) => {
+      progressRef.current = p;
+      lidAngVelRef.current = angVel;
+      sceneCtlRef.current?.applyAndRender(0);
+    });
+  }, [subscribeVisualProgress]);
+
+  useEffect(() => {
+    if (subscribeVisualProgress) return;
+    progressRef.current = openProgress;
+    sceneCtlRef.current?.applyAndRender(0);
+  }, [openProgress, selectedSpecialtyId, subscribeVisualProgress]);
+
+  if (viewerState === 'error') {
     return null;
   }
 
@@ -483,12 +491,14 @@ export const GiftBox3DCanvas: React.FC<GiftBox3DCanvasProps> = ({
     <div
       ref={hostRef}
       data-loaded-edition={loadedEdition}
-      className="relative h-full w-full"
+      data-viewer-state={viewerState}
+      data-product-webgl="true"
+      className={`relative h-full w-full ${className}`}
       aria-label="Mô hình 3D minh họa thiết kế hộp quà Tết Lộc Xuân"
     >
-      {loadedEdition === 'loading' && (
+      {viewerState === 'loading' && (
         <div className="pointer-events-none absolute inset-x-0 bottom-3 flex justify-center">
-          <span className="rounded-full border border-[#E9B84D]/45 bg-[#250305]/90 px-3 py-1 text-[11px] font-medium text-[#FFE4A0]">
+          <span className="rounded-full border border-[#E9B84D]/55 bg-[#250305]/92 px-3 py-1 text-[11px] font-medium text-[#FFE4A0]">
             Đang tải mô hình 3D...
           </span>
         </div>

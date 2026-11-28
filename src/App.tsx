@@ -32,6 +32,7 @@ export const App: React.FC = () => {
   const unboxing = useUnboxingExperience(
     config.unboxing.hoverEnabled && isMotionActive,
     config.unboxing.hoverDwellMs,
+    isMotionActive,
   );
   const orderFlow = useOrderFlow();
   const closingPricing = useMemo(
@@ -74,6 +75,7 @@ export const App: React.FC = () => {
           isOpen={unboxing.isOpen}
           isMotionActive={isMotionActive}
           quality={config.quality}
+          subscribeVisualProgress={unboxing.subscribeVisualProgress}
           onChangeQuality={setQuality}
           onPointerEnterBox={unboxing.handlePointerEnter}
           onPointerLeaveBox={unboxing.handlePointerLeave}

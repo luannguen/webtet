@@ -1,10 +1,28 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { GiftUnboxingStateMachine, type UnboxingSnapshot } from '@animation/index';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  GiftUnboxingStateMachine,
+  seasonalEngine,
+  type UnboxingSnapshot,
+  type UnboxingVisualListener,
+} from '@animation/index';
 
-export function useUnboxingExperience(hoverEnabled: boolean, dwellMs = 280) {
+const ENABLE_QA_HOOKS = Boolean(import.meta.env.DEV || import.meta.env.VITE_LX_QA === '1');
+
+/**
+ * Hero Gift Box Continuous Reversible Unboxing Hook (LX-V2-UNBOX-01).
+ * - Steps `GiftUnboxingStateMachine` strictly inside `seasonalEngine.subscribeFrame(...)`
+ *   (ZERO extra requestAnimationFrame loops, ZERO 60fps React re-renders!).
+ * - Respects modal Escape precedence: never closes underlying Gift Box while `<dialog open>`
+ *   (e.g., `OrderLetterDialog`) is the topmost overlay!
+ */
+export function useUnboxingExperience(
+  hoverEnabled: boolean,
+  hoverDwellMs: number,
+  isMotionActive: boolean,
+) {
   const machineRef = useRef<GiftUnboxingStateMachine | null>(null);
   if (!machineRef.current) {
-    machineRef.current = new GiftUnboxingStateMachine(dwellMs);
+    machineRef.current = new GiftUnboxingStateMachine(hoverEnabled, hoverDwellMs);
   }
 
   const [snapshot, setSnapshot] = useState<UnboxingSnapshot>(() =>
@@ -13,62 +31,96 @@ export function useUnboxingExperience(hoverEnabled: boolean, dwellMs = 280) {
 
   useEffect(() => {
     const machine = machineRef.current!;
-    const unsub = machine.subscribe(setSnapshot);
+    const unsubSemantic = machine.subscribe(setSnapshot);
+
+    // Step continuous reversible 0..1 unboxing strictly inside the single SeasonalExperienceEngine loop!
+    const unsubFrame = seasonalEngine.subscribeFrame((ctx) => {
+      const reduced = ctx.isReducedMotion || !ctx.config.enabled || ctx.config.quality === 'static';
+      machine.step(ctx.dtSec, reduced);
+    });
+
+    // Capture-phase listener guarantees we see `<dialog open>` BEFORE native dialog cancels itself on Escape!
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && machine.getSnapshot().state !== 'Idle') {
+      if (e.key !== 'Escape') return;
+      if (typeof document !== 'undefined' && document.querySelector('dialog[open]')) {
+        return;
+      }
+      const cur = machine.getSnapshot();
+      if (cur.state !== 'Closed' || cur.openProgress > 0) {
         machine.forceClose();
       }
     };
-    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('keydown', onKeyDown, true);
+
+    // Scoped QA unboxing harness strictly gated behind DEV / VITE_LX_QA=1 (absent in clean prod dist!)
+    if (ENABLE_QA_HOOKS) {
+      (window as unknown as Record<string, unknown>).__LX_UNBOX_DEBUG__ = {
+        getSnapshot: () => machine.getSnapshot(),
+        getVisualProgress: () => machine.getVisualProgress(),
+        seekProgress: (p: number) => machine.seekProgress(p),
+        step: (dtSec: number, reduced = false) => machine.step(dtSec, reduced),
+        toggleClickOpen: () => machine.toggleClickOpen(),
+        forceClose: () => machine.forceClose(),
+        pointerEnter: () => machine.onPointerEnter(),
+        pointerLeave: () => machine.onPointerLeave(),
+      };
+    }
+
     return () => {
-      unsub();
-      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('keydown', onKeyDown, true);
+      unsubFrame();
+      unsubSemantic();
+      if (ENABLE_QA_HOOKS) {
+        delete (window as unknown as Record<string, unknown>).__LX_UNBOX_DEBUG__;
+      }
+      machine.destroy();
     };
   }, []);
 
   useEffect(() => {
-    const machine = machineRef.current;
-    return () => {
-      machine?.destroy();
-    };
-  }, []);
+    const cfg = seasonalEngine.getConfig();
+    const reduced = !isMotionActive || !cfg.enabled || cfg.quality === 'static';
+    machineRef.current?.configure(hoverEnabled, hoverDwellMs, reduced);
+  }, [hoverEnabled, hoverDwellMs, isMotionActive]);
 
   const handlePointerEnter = useCallback(() => {
-    machineRef.current?.pointerEnter(hoverEnabled);
-  }, [hoverEnabled]);
+    machineRef.current?.onPointerEnter();
+  }, []);
 
   const handlePointerLeave = useCallback(() => {
-    machineRef.current?.pointerLeave();
+    machineRef.current?.onPointerLeave();
   }, []);
 
   const handleToggleOpen = useCallback(() => {
     machineRef.current?.toggleClickOpen();
   }, []);
 
-  const handleOpenLocked = useCallback(() => {
-    machineRef.current?.openLocked();
-  }, []);
-
   const handleClose = useCallback(() => {
     machineRef.current?.forceClose();
   }, []);
 
-  const handleInspectItem = useCallback((itemId: string | null) => {
-    machineRef.current?.inspectItem(itemId);
+  const handleInspectItem = useCallback((id: string | null) => {
+    machineRef.current?.inspectItem(id);
   }, []);
 
   const handleFocusChange = useCallback((focused: boolean) => {
-    machineRef.current?.setInteriorFocus(focused);
+    machineRef.current?.setFocusWithin(focused);
   }, []);
 
-  const isOpen = useMemo(
-    () =>
-      snapshot.state === 'Opening' ||
-      snapshot.state === 'Opened' ||
-      snapshot.state === 'RevealingProducts' ||
-      snapshot.state === 'ProductInspecting',
-    [snapshot.state],
+  const getVisualProgress = useCallback(
+    () => machineRef.current?.getVisualProgress() ?? 0,
+    [],
   );
+
+  const subscribeVisualProgress = useCallback((fn: UnboxingVisualListener) => {
+    if (!machineRef.current) return () => undefined;
+    return machineRef.current.subscribeVisualProgress(fn);
+  }, []);
+
+  const isOpen =
+    snapshot.state === 'Opening' ||
+    snapshot.state === 'Opened' ||
+    snapshot.targetOpen === 1;
 
   return {
     snapshot,
@@ -76,9 +128,10 @@ export function useUnboxingExperience(hoverEnabled: boolean, dwellMs = 280) {
     handlePointerEnter,
     handlePointerLeave,
     handleToggleOpen,
-    handleOpenLocked,
     handleClose,
     handleInspectItem,
     handleFocusChange,
+    getVisualProgress,
+    subscribeVisualProgress,
   };
 }

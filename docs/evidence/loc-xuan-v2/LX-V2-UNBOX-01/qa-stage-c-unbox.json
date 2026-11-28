@@ -1,0 +1,97 @@
+{
+  "status": "UNBOX_01_CDP_PASS",
+  "initialLoadHygiene": {
+    "initialGlbCount": 0,
+    "initialStripCount": 0,
+    "productWebGLCount": 0,
+    "canvasCount": 1,
+    "unboxingState": "Closed"
+  },
+  "interactionAndPrecedence": {
+    "hoverMidState": {
+      "state": "Opening",
+      "targetOpen": 1,
+      "openProgress": 0.1798,
+      "isLockedOpen": false,
+      "isHovered": true,
+      "hasInteriorFocus": false,
+      "inspectedItemId": null,
+      "suppressHoverUntilLeave": false
+    },
+    "afterHoverClickLocksOpen": true,
+    "staysOpenAfterPointerLeave": true,
+    "dialogOpenedFromTray": true,
+    "firstEscapeClosesOnlyDialog": true,
+    "secondEscapeClosesGiftBox": true
+  },
+  "heroLayoutInvariants": {
+    "h1DeltaY": 0,
+    "ctaDeltaY": 0,
+    "stageBottomDeltaY": 0,
+    "trayVisible": true,
+    "trayCoversStagePct": 0,
+    "trayRightEdge": 1279,
+    "overflowX": -15
+  },
+  "hero3DViewer": {
+    "hero3dReady": true,
+    "hero3dCount": 1,
+    "afterProductContextLoss": {
+      "productWebGLCount": 0,
+      "stripFallbackVisible": true
+    }
+  },
+  "chapter04": {
+    "manualPreservedAcrossScrollAndDialog": {
+      "controlMode": "manual",
+      "progressPct": "78%"
+    },
+    "editionCounts": {
+      "son-son": 6,
+      "ngoc-bich": 8,
+      "hoang-kim": 10,
+      "tram-huong": 12
+    },
+    "ch4TramReady": true,
+    "ch4NgocReady": true,
+    "finalProductWebGLCount": 1
+  },
+  "viewports": {
+    "1920x1080": {
+      "overflowX": -15,
+      "trayCoversStagePct": 0,
+      "trayRightWithinViewport": true
+    },
+    "1440x900": {
+      "overflowX": -15,
+      "trayCoversStagePct": 0,
+      "trayRightWithinViewport": true
+    },
+    "1280x800": {
+      "overflowX": -15,
+      "trayCoversStagePct": 0,
+      "trayRightWithinViewport": true
+    },
+    "1024x768": {
+      "overflowX": -15,
+      "trayCoversStagePct": 0,
+      "trayRightWithinViewport": true
+    },
+    "390x844": {
+      "overflowX": 0,
+      "trayCoversStagePct": 0,
+      "trayRightWithinViewport": true
+    },
+    "430x932": {
+      "overflowX": 0,
+      "trayCoversStagePct": 0,
+      "trayRightWithinViewport": true
+    }
+  },
+  "evidenceFiles": {
+    "board1KB": 236,
+    "board2KB": 160,
+    "gifKB": 1093
+  },
+  "errors": []
+}

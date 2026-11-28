@@ -14,7 +14,7 @@ import {
   type ResolvedHeroAnchors,
 } from '@animation/index';
 import type { GiftEditionDTO, RegionalSpecialtyDTO } from '@/services/types';
-import type { UnboxingSnapshot } from '@animation/index';
+import type { UnboxingSnapshot, UnboxingVisualListener } from '@animation/index';
 import { BronzeDrumArtifact } from './BronzeDrumArtifact';
 import { BirdsAndPetalsLayer, type EntranceVfxFrameState } from './BirdsAndPetalsLayer';
 import { InteractiveGiftShowcase } from './InteractiveGiftShowcase';
@@ -36,6 +36,7 @@ interface HeroSceneProps {
   isOpen: boolean;
   isMotionActive: boolean;
   quality: QualityLevel;
+  subscribeVisualProgress?: (fn: UnboxingVisualListener) => () => void;
   onChangeQuality: (q: QualityLevel) => void;
   onPointerEnterBox: () => void;
   onPointerLeaveBox: () => void;
@@ -75,6 +76,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
   isOpen,
   isMotionActive,
   quality,
+  subscribeVisualProgress,
   onChangeQuality,
   onPointerEnterBox,
   onPointerLeaveBox,
@@ -862,7 +864,8 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
               unboxing={unboxing}
               isOpen={isOpen}
               isMotionActive={isMotionActive}
-              enable3DModel={quality !== 'static'}
+              enable3DModel={true}
+              subscribeVisualProgress={subscribeVisualProgress}
               pedestal={
                 <div className="relative w-full">
                   <BronzeDrumArtifact unboxingIntensity={unboxing.openProgress} className="w-full" />

@@ -99,8 +99,21 @@ export type { EnvironmentalRigPose } from './environment/BotanicalAndLanternMoti
 export { sampleWindField, sampleFrameWind } from './environment/WindField';
 export type { WindSample, WindSampleOptions } from './environment/WindField';
 
-export { GiftUnboxingStateMachine } from './product/GiftUnboxingStateMachine';
-export type { UnboxingSnapshot } from './product/GiftUnboxingStateMachine';
-
+export {
+  GiftUnboxingStateMachine,
+  evaluateUnboxingChoreography,
+  easeUnboxingProgress,
+  inverseEaseUnboxingProgress,
+  UNBOXING_MAX_LID_RAD,
+  UNBOXING_MAX_CLASP_RAD,
+} from './product/GiftUnboxingStateMachine';
+export type {
+  UnboxingState,
+  UnboxingSnapshot,
+  UnboxingChoreographyPose,
+  UnboxingListener,
+  UnboxingVisualListener,
+  UnboxingTimingConfig,
+} from './product/GiftUnboxingStateMachine';
 export { ProductTiltController } from './product/ProductTiltController';
 export type { TiltPose } from './product/ProductTiltController';

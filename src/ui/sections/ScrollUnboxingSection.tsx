@@ -2,6 +2,8 @@ import React, { lazy, Suspense, useCallback, useEffect, useRef, useState } from 
 import { seasonalEngine } from '@animation/index';
 import { HeritageIcon } from '@asset/icons/icons';
 import type { EditionSlug, GiftEditionDTO, RegionalSpecialtyDTO } from '@/services/types';
+import { ContinuousUnboxStripView } from '../scene/ContinuousUnboxStripView';
+import { productViewerCoordinator } from '../scene/productViewerCoordinator';
 
 const GiftBox3DCanvas = lazy(() =>
   import('../scene/GiftBox3DCanvas').then((m) => ({ default: m.GiftBox3DCanvas })),
@@ -18,18 +20,20 @@ interface ScrollUnboxingSectionProps {
 
 const UNBOXING_MILESTONES = [
   { threshold: 0.12, step: '01', label: 'Hộp đan mây đóng kín', desc: 'Quai đồng đúc, khóa gài và nơ lụa gấm giữ trọn hương vị.' },
-  { threshold: 0.36, step: '02', label: 'Mở bản lề 98 độ', desc: 'Lộ lớp lót gấm vàng kim cùng mặt dây treo chuyển động tự nhiên.' },
+  { threshold: 0.36, step: '02', label: 'Mở chốt & bản lề 96 độ', desc: 'Chốt đồng nhả nhẹ, nắp mở liên tục lộ lót gấm vàng kim & mặt dây treo.' },
   { threshold: 0.62, step: '03', label: 'Khay nhung chia ngăn', desc: 'Từng hộp thiếc, lọ thủy tinh, hộp gỗ trầm đặt vừa khít theo phiên bản.' },
   { threshold: 0.84, step: '04', label: 'Thưởng vị và trao lộc', desc: 'Chọn từng món trên mô hình 3D hoặc danh sách để xem nguồn gốc.' },
 ] as const;
 
 /**
- * LX-V2-06A + LX-V2-06 Chapter 04 — Mở Lộc · Scroll-Driven & Interactive 3D Unboxing (#ben-trong-hop).
- * - Explicit controlMode ownership ('scroll' | 'manual'): dragging slider or clicking "Mở hộp ngay"
- *   locks manual control cleanly without fighting scroll updates, with a clear return-to-scroll toggle.
- * - Loads edition-specific Blender 5.3 GLB (6 / 8 / 10 / 12 items) with 2-way 3D vessel <-> list sync!
- * - Honest visual labeling ("Mô hình minh họa thiết kế" / "Xem hình minh họa"), zero text truncation,
- *   and guaranteed non-blank fallback when WebGL is disabled or errors.
+ * LX-V2-UNBOX-01 Chapter 04 — Mở Lộc · Scroll-Driven & Interactive Unboxing (#ben-trong-hop).
+ * - ZERO initial Hero GLB download or offscreen WebGL context leak: strictly gated behind
+ *   `IntersectionObserver` (`rootMargin: '220px'`) AND `productViewerCoordinator` (at most 1
+ *   active product WebGL viewer across the entire app!).
+ * - Zero hard 0.45 image swap: non-3D / static / offscreen stage uses `ContinuousUnboxStripView`
+ *   (same-model 12-frame Cycles sequence 0%..100%) synced seamlessly to native scroll & manual slider!
+ * - Explicit controlMode ownership ('scroll' | 'manual'): manual slider or "Mở hộp ngay lập tức"
+ *   remains locked even across scrolling and opening/closing `OrderLetterDialog`.
  */
 export const ScrollUnboxingSection: React.FC<ScrollUnboxingSectionProps> = ({
   editions,
@@ -40,9 +44,12 @@ export const ScrollUnboxingSection: React.FC<ScrollUnboxingSectionProps> = ({
   onOrderEdition,
 }) => {
   const sectionRef = useRef<HTMLElement>(null);
-  const [scrollOpen, setScrollOpen] = useState(0.18);
+  const [isNearViewport, setIsNearViewport] = useState(false);
+  const [scrollOpen, setScrollOpen] = useState(0);
   const [manualOpen, setManualOpen] = useState<number | null>(null);
-  const [use3DStage, setUse3DStage] = useState(true);
+  // Default cleanly to smooth same-model 12-frame strip until user enters viewport on capable WebGL tier OR clicks 3D!
+  const [wants3D, setWants3D] = useState(false);
+  const [hasUserChosenMode, setHasUserChosenMode] = useState(false);
   const [webglFailed, setWebglFailed] = useState(false);
   const [selectedItemId, setSelectedItemId] = useState<string>(specialties[0]?.id ?? '');
 
@@ -52,6 +59,54 @@ export const ScrollUnboxingSection: React.FC<ScrollUnboxingSectionProps> = ({
     }
   }, [specialties, selectedItemId]);
 
+  // Strict lazy viewport observer: NEVER download GLB or create WebGL context while user is on Hero!
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        const near = Boolean(entries[0]?.isIntersecting);
+        setIsNearViewport(near);
+        if (!near) {
+          productViewerCoordinator.release('chapter-04');
+        }
+      },
+      { rootMargin: '220px' },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      productViewerCoordinator.release('chapter-04');
+    };
+  }, []);
+
+  // Auto-upgrade to live interactive 3D GLB ONLY when scrolled into Chapter 04 on capable hardware WebGL (never SwiftShader/static!)
+  useEffect(() => {
+    if (!isNearViewport || hasUserChosenMode || webglFailed) return;
+    const cfg = seasonalEngine.getConfig();
+    const isSoftware = seasonalEngine.isSoftwareRendererDetected();
+    if (
+      isMotionActive &&
+      cfg.enabled &&
+      (cfg.quality === 'high' || cfg.quality === 'balanced') &&
+      !isSoftware &&
+      productViewerCoordinator.getActiveSlot() !== 'hero'
+    ) {
+      productViewerCoordinator.claim('chapter-04');
+      setWants3D(true);
+    }
+  }, [isNearViewport, hasUserChosenMode, webglFailed, isMotionActive]);
+
+  // Respect single active product WebGL coordinator
+  useEffect(() => {
+    return productViewerCoordinator.subscribe((slot) => {
+      if (slot !== 'chapter-04') {
+        setWants3D((prev) => (prev ? false : prev));
+      }
+    });
+  }, []);
+
+  // Reversible native scroll progress
   useEffect(() => {
     const el = sectionRef.current;
     if (!el) return;
@@ -67,11 +122,24 @@ export const ScrollUnboxingSection: React.FC<ScrollUnboxingSectionProps> = ({
   const isManual = manualOpen !== null;
   const effectiveProgress = isManual ? manualOpen : isMotionActive ? scrollOpen : 1;
   const activeItem = specialties.find((s) => s.id === selectedItemId) ?? specialties[0];
-  const show3D = use3DStage && !webglFailed;
+  const show3D = isNearViewport && wants3D && !webglFailed;
 
   const handleWebGLError = useCallback(() => {
+    productViewerCoordinator.release('chapter-04');
     setWebglFailed(true);
-    setUse3DStage(false);
+    setWants3D(false);
+  }, []);
+
+  const handleToggle3D = useCallback(() => {
+    setHasUserChosenMode(true);
+    setWants3D((prev) => {
+      if (prev) {
+        productViewerCoordinator.release('chapter-04');
+        return false;
+      }
+      productViewerCoordinator.claim('chapter-04');
+      return true;
+    });
   }, []);
 
   const handleToggleQuickOpen = () => {
@@ -86,6 +154,8 @@ export const ScrollUnboxingSection: React.FC<ScrollUnboxingSectionProps> = ({
     <section
       id="ben-trong-hop"
       ref={sectionRef}
+      data-unbox-control-mode={isManual ? 'manual' : 'scroll'}
+      data-unbox-viewer-mode={show3D ? '3d-glb' : 'strip-continuous'}
       className="relative overflow-hidden bg-[#240305] py-20 sm:py-28"
       aria-labelledby="heading-ben-trong-hop"
     >
@@ -110,6 +180,7 @@ export const ScrollUnboxingSection: React.FC<ScrollUnboxingSectionProps> = ({
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
+              data-ch4-quick-open="true"
               onClick={handleToggleQuickOpen}
               className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#E9B84D]/55 bg-[#46070B] px-4 py-2 text-xs font-semibold text-[#FFE4A0] transition hover:border-[#FFE4A0]"
             >
@@ -119,11 +190,17 @@ export const ScrollUnboxingSection: React.FC<ScrollUnboxingSectionProps> = ({
             {!webglFailed && (
               <button
                 type="button"
-                onClick={() => setUse3DStage((v) => !v)}
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#E9B84D]/35 bg-[#350507] px-4 py-2 text-xs font-medium text-[#FFF1D6]/85 hover:border-[#E9B84D]"
+                data-ch4-3d-toggle="true"
+                onClick={handleToggle3D}
+                aria-pressed={show3D}
+                className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-medium transition ${
+                  show3D
+                    ? 'border-[#FFE4A0] bg-[#E9B84D] text-[#350507]'
+                    : 'border-[#E9B84D]/35 bg-[#350507] text-[#FFF1D6]/85 hover:border-[#E9B84D]'
+                }`}
               >
                 <HeritageIcon.Cube3D size={15} />
-                <span>{show3D ? 'Xem hình minh họa' : 'Xem mô hình 3D'}</span>
+                <span>{show3D ? 'Xem chuỗi mở mượt' : 'Xem mô hình 3D tương tác'}</span>
               </button>
             )}
           </div>
@@ -138,6 +215,7 @@ export const ScrollUnboxingSection: React.FC<ScrollUnboxingSectionProps> = ({
                 key={ed.id}
                 type="button"
                 role="tab"
+                data-ch4-edition-tab={ed.id}
                 aria-selected={active}
                 onClick={() => onSelectEdition(ed.id)}
                 className={`inline-flex min-h-[44px] items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold ${
@@ -157,7 +235,7 @@ export const ScrollUnboxingSection: React.FC<ScrollUnboxingSectionProps> = ({
 
         {/* Main Scroll-Driven & Manual Unboxing Stage */}
         <div className="mt-8 grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
-          {/* Left: Live 3D GLB / Edition-Specific Render Unboxing Stage */}
+          {/* Left: Same-Model Continuous 12-Frame Strip or Live Interactive 3D GLB Stage */}
           <div className="mat-lacquer-surface relative flex flex-col items-center rounded-3xl border border-[#E9B84D]/32 p-5 sm:p-7 lg:col-span-6">
             <div className="mb-2.5 flex w-full items-center justify-between text-xs text-[#FFE4A0]/88">
               <span>
@@ -166,16 +244,18 @@ export const ScrollUnboxingSection: React.FC<ScrollUnboxingSectionProps> = ({
                   ({isManual ? 'đang chỉnh tay' : 'theo cuộn trang'})
                 </span>
               </span>
-              <span className="font-semibold">{Math.round(effectiveProgress * 100)}%</span>
+              <span className="font-semibold" data-ch4-progress-pct="true">
+                {Math.round(effectiveProgress * 100)}%
+              </span>
             </div>
             <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#1D0305]">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-[#B8893B] to-[#FFE4A0] transition-all duration-150"
+                className="h-full rounded-full bg-gradient-to-r from-[#B8893B] to-[#FFE4A0] transition-all duration-100"
                 style={{ width: `${Math.round(effectiveProgress * 100)}%` }}
               />
             </div>
 
-            <div className="relative mt-4 aspect-[1.06/1] w-full max-w-[460px]">
+            <div className="relative mt-4 aspect-square w-full max-w-[440px]">
               {/* Subtle restrained warm tray glow */}
               <div
                 className="pointer-events-none absolute inset-6 rounded-full"
@@ -189,18 +269,19 @@ export const ScrollUnboxingSection: React.FC<ScrollUnboxingSectionProps> = ({
               {show3D ? (
                 <Suspense
                   fallback={
-                    <img
-                      src={effectiveProgress > 0.45 ? edition.imageOpened : edition.imageClosed}
-                      alt={`Hình minh họa hộp quà ${edition.name}`}
-                      className="h-full w-full object-contain"
+                    <ContinuousUnboxStripView
+                      closedSrc={edition.imageStudioClosed}
+                      openedSrc={edition.imageOpened}
+                      stripSrc={edition.unboxStrip}
+                      alt={`Mô hình minh họa thiết kế hộp quà ${edition.name}`}
+                      progress={effectiveProgress}
+                      shouldLoadStrip={isNearViewport}
                     />
                   }
                 >
                   <GiftBox3DCanvas
                     editionId={edition.id}
                     openProgress={effectiveProgress}
-                    tiltXDeg={0}
-                    tiltYDeg={0}
                     isMotionActive={isMotionActive}
                     selectedSpecialtyId={activeItem?.id ?? null}
                     onSelectSpecialty={(id) => setSelectedItemId(id)}
@@ -208,30 +289,24 @@ export const ScrollUnboxingSection: React.FC<ScrollUnboxingSectionProps> = ({
                   />
                 </Suspense>
               ) : (
-                <div className="relative h-full w-full">
-                  <img
-                    src={edition.imageClosed}
-                    alt={`Hình minh họa hộp quà ${edition.name} khi đóng`}
-                    className="absolute inset-0 h-full w-full object-contain transition-opacity duration-500"
-                    style={{ opacity: effectiveProgress < 0.45 ? 1 : 0 }}
-                  />
-                  <img
-                    src={edition.imageOpened}
-                    alt={`Hình minh họa thiết kế hộp quà ${edition.name} mở nắp (${edition.itemCount} món)`}
-                    className="absolute inset-0 h-full w-full object-contain transition-opacity duration-500"
-                    style={{ opacity: effectiveProgress >= 0.45 ? 1 : 0 }}
-                  />
-                </div>
+                <ContinuousUnboxStripView
+                  closedSrc={edition.imageStudioClosed}
+                  openedSrc={edition.imageOpened}
+                  stripSrc={edition.unboxStrip}
+                  alt={`Mô hình minh họa thiết kế hộp quà ${edition.name} (${edition.itemCount} đặc sản)`}
+                  progress={effectiveProgress}
+                  shouldLoadStrip={isNearViewport}
+                />
               )}
             </div>
 
             <p className="mt-2 text-center text-[11px] text-[#FFE4A0]/70">
               {show3D
                 ? 'Nhấn trực tiếp vào từng hũ/hộp đặc sản trong mô hình 3D hoặc kéo thanh trượt bên dưới.'
-                : `Hình minh họa thiết kế khay ${edition.itemCount} đặc sản phiên bản ${edition.name}.`}
+                : `Kéo thanh trượt hoặc cuộn trang để mở liên tục nắp bản lề hộp ${edition.name} (${edition.itemCount} món).`}
             </p>
 
-            {/* Manual Slider with explicit manual ownership (never overwritten by scroll!) */}
+            {/* Manual Slider with explicit manual ownership (never overwritten by scroll or dialog!) */}
             <label className="mt-4 flex w-full items-center gap-3 text-xs text-[#FFF1D6]/85">
               <span className="shrink-0 font-medium">Kéo mở nắp:</span>
               <input

@@ -140,6 +140,7 @@ export const OrderLetterDialog: React.FC<OrderLetterDialogProps> = ({
     (e: React.KeyboardEvent<HTMLDialogElement>) => {
       if (e.key === 'Escape') {
         e.preventDefault();
+        e.stopPropagation();
         onClose();
         return;
       }
