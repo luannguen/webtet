@@ -16,3 +16,11 @@ Giải nén vào thư mục gốc webtet; đường dẫn docs/art-references/lo
 
 ## Chất lượng
 Ảnh nguồn không chứng minh đã có model 3D, alpha, rig, chuyển động, hoặc production readiness. Không dùng nội suy/upscale để giả đạt độ phân giải. Kiểm tra chất lượng tại kích thước thật, giữ fallback cùng artwork; nếu nguồn không phù hợp thì báo chính xác đối tượng thiếu. Không dùng dịch vụ trả phí, không thêm engine, không làm lại rồng. Kiểm thử và push main theo chính sách hiện hành. Chưa có kiểm chứng trên trình duyệt đối với các ảnh mới.
+
+## Bổ sung 2.5.6 — `supplement-256/` (`LX-V2-ART-SUPPLEMENT-256` · 2026-11-28)
+- Thư mục con độc lập: [supplement-256/](supplement-256/) gồm đúng **10 ảnh PNG RGBA**, [supplement-256/manifest.json](supplement-256/manifest.json) và [supplement-256/README.md](supplement-256/README.md) (bảo toàn hoàn toàn độc lập `manifest.json` 19 ảnh gốc ở trên).
+- **Trạng thái nguồn**: Toàn bộ 10 tệp đã xác minh giải mã PNG, kích thước, `RGBA`, `alpha_min`/`alpha_max` và SHA-256; xem kiểm duyệt alpha 4 nền & phóng đại 200% tại [LX-V2-ART-SUPPLEMENT-256/report.md](../../evidence/loc-xuan-v2/LX-V2-ART-SUPPLEMENT-256/report.md).
+- **Phân tách vai trò bắt buộc**:
+  - **Ứng viên nguồn alpha thật (chưa phải production asset)**: `goat/01-standing-alpha-candidate.png` (`441×470`, không checkerboard, 0 cắt mép; chỉ dùng quy mô vừa/nhỏ không upscale), `atmosphere/01-cloud-large` (`389×164`), `02-cloud-wide` (`344×127`), `03-mist-low` (`413×118`), và `04-mist-drift` (`434×90`, **có lỗi cắt cạnh trái 23px tại `x=0`, cần fade-mask hoặc loại bỏ**).
+  - **Ảnh tham chiếu rigging / cấu trúc (Reference Only)**: `goat/02..04-head-*.png` (`171–181px` ngang, chưa căn khớp thân), `phoenix/01-wing-layer-reference.png` (`394×226`, `35.31%` tồn dư alpha nền, KHÔNG phải master `>=1200px` hay lớp mặt dưới cánh — giữ nguyên Phượng `c366e01d`), và `reference-sheet.png` (`1774×887`, có nhãn chữ).
+  - **Production asset đã chứng nhận**: `0 / 10` (không import trực tiếp vào runtime).

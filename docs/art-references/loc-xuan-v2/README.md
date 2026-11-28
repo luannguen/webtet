@@ -17,3 +17,7 @@ Generated conceptual references, not production GLB or verified photos. 01 and 0
   - Original local file: `Loc_Xuan_2027_Cinematic_Landscape_Concept.webp` (reconciled from review commit `cd79620054bd8d8b059d2b8f3acf078feb07e6d8`)
   - Canonical file: [14-cinematic-landscape-concept.webp](14-cinematic-landscape-concept.webp) (`1774 × 887`, WEBP RGB, `473,856` bytes, SHA-256 `972f2af3a2c63f8bb0e314198d4faf497c51fd995d9a090d793f49c8f53f1d88`)
   - Role: Retained solely as **historical / superseded** reference prior to owner's mandatory Đinh Mùi goat concept replacement (`16`).
+
+## Production source packs (`production-sources/`)
+- **Pack 2.5.4 (19 PNGs)**: [production-sources/README.md](production-sources/README.md) · [production-sources/manifest.json](production-sources/manifest.json) (imported in `LX-V2-SOURCE-INTAKE-01`, `a98f5058`; source sheets/crops only, not runtime assets).
+- **Supplement 2.5.6 (10 PNGs RGBA)**: [production-sources/supplement-256/README.md](production-sources/supplement-256/README.md) · [production-sources/supplement-256/manifest.json](production-sources/supplement-256/manifest.json) (imported & alpha-audited in `LX-V2-ART-SUPPLEMENT-256`; goat/cloud/mist native RGBA source candidates + unregistered goat head & phoenix wing structure references; `0/10` certified production assets; deployed Phoenix `c366e01d` retained unchanged).

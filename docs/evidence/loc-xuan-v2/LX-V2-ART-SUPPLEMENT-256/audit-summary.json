@@ -1,0 +1,387 @@
+{
+  "supplement": [
+    {
+      "path": "goat/01-standing-alpha-candidate.png",
+      "w": 441,
+      "h": 470,
+      "mode": "RGBA",
+      "bytes": 302259,
+      "sha256": "951d9820b6aa437632a6f2a3c66dfbc7b718a233e485ca2df62f3fe8381ece69",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "zero_pct": 44.66,
+      "low_res_1_15_px": 8684,
+      "low_res_1_15_pct": 4.19,
+      "low_bright_px": 8641,
+      "semi_1_249_pct": 20.23,
+      "opaque_250_255_pct": 35.11,
+      "pale_semi_edge_px": 40,
+      "edge_touch_a_gt15": {
+        "L": 0,
+        "R": 0,
+        "T": 0,
+        "B": 0
+      },
+      "bbox_a_gt0": [
+        17,
+        1,
+        436,
+        463
+      ],
+      "bbox_a_gt15": [
+        19,
+        2,
+        430,
+        462
+      ]
+    },
+    {
+      "path": "goat/02-head-neutral-reference.png",
+      "w": 171,
+      "h": 217,
+      "mode": "RGBA",
+      "bytes": 78398,
+      "sha256": "5e788967567987bf09a9ea8f26cefee53930de03049e81103c15c369a2dfb4f1",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "zero_pct": 20.31,
+      "low_res_1_15_px": 3991,
+      "low_res_1_15_pct": 10.76,
+      "low_bright_px": 3991,
+      "semi_1_249_pct": 34.83,
+      "opaque_250_255_pct": 44.85,
+      "pale_semi_edge_px": 12,
+      "edge_touch_a_gt15": {
+        "L": 0,
+        "R": 0,
+        "T": 0,
+        "B": 74
+      },
+      "bbox_a_gt0": [
+        0,
+        0,
+        171,
+        217
+      ],
+      "bbox_a_gt15": [
+        1,
+        3,
+        167,
+        217
+      ]
+    },
+    {
+      "path": "goat/03-head-up-reference.png",
+      "w": 171,
+      "h": 222,
+      "mode": "RGBA",
+      "bytes": 81354,
+      "sha256": "0503e30ca0f08c367a56835d7c62b516253d719bb0b54aca23976f01499fc0d1",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "zero_pct": 19.18,
+      "low_res_1_15_px": 4160,
+      "low_res_1_15_pct": 10.96,
+      "low_bright_px": 4160,
+      "semi_1_249_pct": 41.1,
+      "opaque_250_255_pct": 39.72,
+      "pale_semi_edge_px": 13,
+      "edge_touch_a_gt15": {
+        "L": 0,
+        "R": 0,
+        "T": 0,
+        "B": 51
+      },
+      "bbox_a_gt0": [
+        0,
+        1,
+        171,
+        222
+      ],
+      "bbox_a_gt15": [
+        1,
+        7,
+        169,
+        222
+      ]
+    },
+    {
+      "path": "goat/04-head-high-reference.png",
+      "w": 181,
+      "h": 230,
+      "mode": "RGBA",
+      "bytes": 81198,
+      "sha256": "51a77a8d877c013ca5cbef93a478d42d2beb7593429259101534eb8a4cdde0ca",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "zero_pct": 25.27,
+      "low_res_1_15_px": 4512,
+      "low_res_1_15_pct": 10.84,
+      "low_bright_px": 4512,
+      "semi_1_249_pct": 35.51,
+      "opaque_250_255_pct": 39.22,
+      "pale_semi_edge_px": 13,
+      "edge_touch_a_gt15": {
+        "L": 0,
+        "R": 0,
+        "T": 0,
+        "B": 50
+      },
+      "bbox_a_gt0": [
+        1,
+        0,
+        181,
+        230
+      ],
+      "bbox_a_gt15": [
+        6,
+        7,
+        175,
+        230
+      ]
+    },
+    {
+      "path": "atmosphere/01-cloud-large-alpha-candidate.png",
+      "w": 389,
+      "h": 164,
+      "mode": "RGBA",
+      "bytes": 76496,
+      "sha256": "6ce91448bd1a4827cfbf91c80534af9e5c8b3036b373d063613168475e129550",
+      "alpha_min": 0,
+      "alpha_max": 251,
+      "zero_pct": 44.89,
+      "low_res_1_15_px": 6452,
+      "low_res_1_15_pct": 10.11,
+      "low_bright_px": 6452,
+      "semi_1_249_pct": 41.94,
+      "opaque_250_255_pct": 13.17,
+      "pale_semi_edge_px": 1,
+      "edge_touch_a_gt15": {
+        "L": 0,
+        "R": 0,
+        "T": 19,
+        "B": 0
+      },
+      "bbox_a_gt0": [
+        0,
+        0,
+        387,
+        151
+      ],
+      "bbox_a_gt15": [
+        3,
+        0,
+        379,
+        144
+      ]
+    },
+    {
+      "path": "atmosphere/02-cloud-wide-alpha-candidate.png",
+      "w": 344,
+      "h": 127,
+      "mode": "RGBA",
+      "bytes": 56497,
+      "sha256": "2e30c00c67ff5ae7cb48499eef164a81214be3827db4008bb32b729c1ba1f0c9",
+      "alpha_min": 0,
+      "alpha_max": 252,
+      "zero_pct": 41.27,
+      "low_res_1_15_px": 4375,
+      "low_res_1_15_pct": 10.01,
+      "low_bright_px": 4375,
+      "semi_1_249_pct": 46.66,
+      "opaque_250_255_pct": 12.07,
+      "pale_semi_edge_px": 1,
+      "edge_touch_a_gt15": {
+        "L": 0,
+        "R": 0,
+        "T": 6,
+        "B": 0
+      },
+      "bbox_a_gt0": [
+        0,
+        0,
+        334,
+        122
+      ],
+      "bbox_a_gt15": [
+        2,
+        0,
+        332,
+        119
+      ]
+    },
+    {
+      "path": "atmosphere/03-mist-low-alpha-candidate.png",
+      "w": 413,
+      "h": 118,
+      "mode": "RGBA",
+      "bytes": 49835,
+      "sha256": "5b943763befad31d7061fe66a4586638de78a3d2b205d540f19fd21be5cf3019",
+      "alpha_min": 0,
+      "alpha_max": 251,
+      "zero_pct": 43.03,
+      "low_res_1_15_px": 7040,
+      "low_res_1_15_pct": 14.45,
+      "low_bright_px": 7040,
+      "semi_1_249_pct": 51.31,
+      "opaque_250_255_pct": 5.66,
+      "pale_semi_edge_px": 404,
+      "edge_touch_a_gt15": {
+        "L": 0,
+        "R": 0,
+        "T": 0,
+        "B": 0
+      },
+      "bbox_a_gt0": [
+        0,
+        0,
+        406,
+        104
+      ],
+      "bbox_a_gt15": [
+        5,
+        9,
+        398,
+        99
+      ]
+    },
+    {
+      "path": "atmosphere/04-mist-drift-alpha-candidate.png",
+      "w": 434,
+      "h": 90,
+      "mode": "RGBA",
+      "bytes": 48050,
+      "sha256": "a764e21a0a791d7e71f499eb9012ea8ccef36a87ada296f6d952ea2b2d5352aa",
+      "alpha_min": 0,
+      "alpha_max": 251,
+      "zero_pct": 36.39,
+      "low_res_1_15_px": 5652,
+      "low_res_1_15_pct": 14.47,
+      "low_bright_px": 5652,
+      "semi_1_249_pct": 60.13,
+      "opaque_250_255_pct": 3.48,
+      "pale_semi_edge_px": 35,
+      "edge_touch_a_gt15": {
+        "L": 23,
+        "R": 0,
+        "T": 0,
+        "B": 0
+      },
+      "bbox_a_gt0": [
+        0,
+        1,
+        432,
+        88
+      ],
+      "bbox_a_gt15": [
+        0,
+        6,
+        430,
+        86
+      ]
+    },
+    {
+      "path": "phoenix/01-wing-layer-reference.png",
+      "w": 394,
+      "h": 226,
+      "mode": "RGBA",
+      "bytes": 186882,
+      "sha256": "52a75c3c7343a94e865e75854d4dca4543eef1f8341488cee15d26d74b1106fb",
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "zero_pct": 9.84,
+      "low_res_1_15_px": 31445,
+      "low_res_1_15_pct": 35.31,
+      "low_bright_px": 31439,
+      "semi_1_249_pct": 77.3,
+      "opaque_250_255_pct": 12.86,
+      "pale_semi_edge_px": 0,
+      "edge_touch_a_gt15": {
+        "L": 0,
+        "R": 82,
+        "T": 0,
+        "B": 4
+      },
+      "bbox_a_gt0": [
+        0,
+        0,
+        394,
+        226
+      ],
+      "bbox_a_gt15": [
+        6,
+        7,
+        394,
+        226
+      ]
+    },
+    {
+      "path": "reference-sheet.png",
+      "w": 1774,
+      "h": 887,
+      "mode": "RGBA",
+      "bytes": 3148869,
+      "sha256": "267d1f5672613da9d3713b9f01b063112e2feb8580dcc88b7a064f4f751993eb",
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "zero_pct": 3.48,
+      "low_res_1_15_px": 725086,
+      "low_res_1_15_pct": 46.08,
+      "low_bright_px": 724726,
+      "semi_1_249_pct": 73.55,
+      "opaque_250_255_pct": 22.98,
+      "pale_semi_edge_px": 608,
+      "edge_touch_a_gt15": {
+        "L": 0,
+        "R": 0,
+        "T": 0,
+        "B": 0
+      },
+      "bbox_a_gt0": [
+        0,
+        0,
+        1774,
+        887
+      ],
+      "bbox_a_gt15": [
+        26,
+        2,
+        1765,
+        872
+      ]
+    }
+  ],
+  "prior19_ok": true,
+  "concepts16_ok": true,
+  "total_sup_files": 12,
+  "total_sup_pngs": 10,
+  "evidence_sheets": [
+    {
+      "file": "01-goat-alpha-4grounds-audit.webp",
+      "size": [
+        1436,
+        1194
+      ],
+      "bytes": 264944,
+      "sha256": "e0ccea3fc63654964011ffe8d15dbdaab358b31cda65326d584d6fcd7e8e834e"
+    },
+    {
+      "file": "02-atmosphere-and-phoenix-alpha-4grounds-audit.webp",
+      "size": [
+        1536,
+        1107
+      ],
+      "bytes": 171302,
+      "sha256": "31638f80a7103f2cd7025cb1b85b91567685ee84490f1c02af44075276c49622"
+    },
+    {
+      "file": "03-edge-200pct-audit.webp",
+      "size": [
+        1360,
+        620
+      ],
+      "bytes": 93812,
+      "sha256": "0a5e72bace7cc3921f278bf032121d57c82cdfa2e72a6490ad09675f96062a1d"
+    }
+  ]
+}

@@ -1,0 +1,459 @@
+{
+  "version": "2.5.6-supplement-01",
+  "status": "PARTIAL_SOURCE_CANDIDATES",
+  "files": [
+    {
+      "path": "goat/01-standing-alpha-candidate.png",
+      "width": 441,
+      "height": 470,
+      "mode": "RGBA",
+      "sha256": "951d9820b6aa437632a6f2a3c66dfbc7b718a233e485ca2df62f3fe8381ece69",
+      "bytes": 302259,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "source": "reference-sheet.png",
+      "crop_box": [
+        14,
+        406,
+        455,
+        876
+      ],
+      "polygon": [
+        [
+          18,
+          480
+        ],
+        [
+          178,
+          480
+        ],
+        [
+          200,
+          423
+        ],
+        [
+          285,
+          406
+        ],
+        [
+          355,
+          412
+        ],
+        [
+          430,
+          435
+        ],
+        [
+          454,
+          470
+        ],
+        [
+          445,
+          548
+        ],
+        [
+          450,
+          580
+        ],
+        [
+          449,
+          875
+        ],
+        [
+          14,
+          875
+        ]
+      ],
+      "note": "standing pose, right facing, native crop; head rig requires calibration",
+      "alpha_processing": "Original alpha, connected support mask and low-opacity residue suppression; native pixels, no upscale. Candidate only."
+    },
+    {
+      "path": "goat/02-head-neutral-reference.png",
+      "width": 171,
+      "height": 217,
+      "mode": "RGBA",
+      "sha256": "5e788967567987bf09a9ea8f26cefee53930de03049e81103c15c369a2dfb4f1",
+      "bytes": 78398,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "source": "reference-sheet.png",
+      "crop_box": [
+        460,
+        580,
+        631,
+        797
+      ],
+      "polygon": [
+        [
+          460,
+          580
+        ],
+        [
+          630,
+          580
+        ],
+        [
+          630,
+          796
+        ],
+        [
+          460,
+          796
+        ]
+      ],
+      "note": "head/neck visual reference; not registered to body",
+      "alpha_processing": "Original alpha, connected support mask and low-opacity residue suppression; native pixels, no upscale. Candidate only."
+    },
+    {
+      "path": "goat/03-head-up-reference.png",
+      "width": 171,
+      "height": 222,
+      "mode": "RGBA",
+      "sha256": "0503e30ca0f08c367a56835d7c62b516253d719bb0b54aca23976f01499fc0d1",
+      "bytes": 81354,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "source": "reference-sheet.png",
+      "crop_box": [
+        660,
+        575,
+        831,
+        797
+      ],
+      "polygon": [
+        [
+          660,
+          575
+        ],
+        [
+          830,
+          575
+        ],
+        [
+          830,
+          796
+        ],
+        [
+          660,
+          796
+        ]
+      ],
+      "note": "head/neck visual reference; not registered to body",
+      "alpha_processing": "Original alpha, connected support mask and low-opacity residue suppression; native pixels, no upscale. Candidate only."
+    },
+    {
+      "path": "goat/04-head-high-reference.png",
+      "width": 181,
+      "height": 230,
+      "mode": "RGBA",
+      "sha256": "51a77a8d877c013ca5cbef93a478d42d2beb7593429259101534eb8a4cdde0ca",
+      "bytes": 81198,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "source": "reference-sheet.png",
+      "crop_box": [
+        850,
+        567,
+        1031,
+        797
+      ],
+      "polygon": [
+        [
+          850,
+          567
+        ],
+        [
+          1030,
+          567
+        ],
+        [
+          1030,
+          796
+        ],
+        [
+          850,
+          796
+        ]
+      ],
+      "note": "head/neck visual reference; not registered to body",
+      "alpha_processing": "Original alpha, connected support mask and low-opacity residue suppression; native pixels, no upscale. Candidate only."
+    },
+    {
+      "path": "atmosphere/01-cloud-large-alpha-candidate.png",
+      "width": 389,
+      "height": 164,
+      "mode": "RGBA",
+      "sha256": "6ce91448bd1a4827cfbf91c80534af9e5c8b3036b373d063613168475e129550",
+      "bytes": 76496,
+      "alpha_min": 0,
+      "alpha_max": 251,
+      "source": "reference-sheet.png",
+      "crop_box": [
+        1045,
+        550,
+        1434,
+        714
+      ],
+      "polygon": [
+        [
+          1045,
+          550
+        ],
+        [
+          1305,
+          550
+        ],
+        [
+          1315,
+          606
+        ],
+        [
+          1433,
+          603
+        ],
+        [
+          1433,
+          713
+        ],
+        [
+          1045,
+          713
+        ]
+      ],
+      "note": "ornamental cloud; inspect matte and isolated edge",
+      "alpha_processing": "Original alpha, connected support mask and low-opacity residue suppression; native pixels, no upscale. Candidate only."
+    },
+    {
+      "path": "atmosphere/02-cloud-wide-alpha-candidate.png",
+      "width": 344,
+      "height": 127,
+      "mode": "RGBA",
+      "sha256": "2e30c00c67ff5ae7cb48499eef164a81214be3827db4008bb32b729c1ba1f0c9",
+      "bytes": 56497,
+      "alpha_min": 0,
+      "alpha_max": 252,
+      "source": "reference-sheet.png",
+      "crop_box": [
+        1425,
+        590,
+        1769,
+        717
+      ],
+      "polygon": [
+        [
+          1425,
+          598
+        ],
+        [
+          1550,
+          597
+        ],
+        [
+          1550,
+          590
+        ],
+        [
+          1768,
+          590
+        ],
+        [
+          1768,
+          716
+        ],
+        [
+          1425,
+          716
+        ]
+      ],
+      "note": "ornamental cloud; inspect matte and isolated edge",
+      "alpha_processing": "Original alpha, connected support mask and low-opacity residue suppression; native pixels, no upscale. Candidate only."
+    },
+    {
+      "path": "atmosphere/03-mist-low-alpha-candidate.png",
+      "width": 413,
+      "height": 118,
+      "mode": "RGBA",
+      "sha256": "5b943763befad31d7061fe66a4586638de78a3d2b205d540f19fd21be5cf3019",
+      "bytes": 49835,
+      "alpha_min": 0,
+      "alpha_max": 251,
+      "source": "reference-sheet.png",
+      "crop_box": [
+        1051,
+        766,
+        1464,
+        884
+      ],
+      "polygon": [
+        [
+          1051,
+          766
+        ],
+        [
+          1240,
+          766
+        ],
+        [
+          1282,
+          780
+        ],
+        [
+          1330,
+          806
+        ],
+        [
+          1463,
+          815
+        ],
+        [
+          1463,
+          883
+        ],
+        [
+          1051,
+          883
+        ]
+      ],
+      "note": "soft mist; inspect edge; source does not represent physical fog",
+      "alpha_processing": "Original alpha, connected support mask and low-opacity residue suppression; native pixels, no upscale. Candidate only."
+    },
+    {
+      "path": "atmosphere/04-mist-drift-alpha-candidate.png",
+      "width": 434,
+      "height": 90,
+      "mode": "RGBA",
+      "sha256": "a764e21a0a791d7e71f499eb9012ea8ccef36a87ada296f6d952ea2b2d5352aa",
+      "bytes": 48050,
+      "alpha_min": 0,
+      "alpha_max": 251,
+      "source": "reference-sheet.png",
+      "crop_box": [
+        1335,
+        728,
+        1769,
+        818
+      ],
+      "polygon": [
+        [
+          1335,
+          744
+        ],
+        [
+          1370,
+          740
+        ],
+        [
+          1415,
+          729
+        ],
+        [
+          1510,
+          728
+        ],
+        [
+          1550,
+          739
+        ],
+        [
+          1588,
+          760
+        ],
+        [
+          1623,
+          756
+        ],
+        [
+          1670,
+          730
+        ],
+        [
+          1720,
+          742
+        ],
+        [
+          1768,
+          765
+        ],
+        [
+          1768,
+          817
+        ],
+        [
+          1660,
+          817
+        ],
+        [
+          1580,
+          811
+        ],
+        [
+          1500,
+          815
+        ],
+        [
+          1420,
+          813
+        ],
+        [
+          1335,
+          798
+        ]
+      ],
+      "note": "soft mist; inspect edge and crop boundary",
+      "alpha_processing": "Original alpha, connected support mask and low-opacity residue suppression; native pixels, no upscale. Candidate only."
+    },
+    {
+      "path": "phoenix/01-wing-layer-reference.png",
+      "width": 394,
+      "height": 226,
+      "mode": "RGBA",
+      "sha256": "52a75c3c7343a94e865e75854d4dca4543eef1f8341488cee15d26d74b1106fb",
+      "bytes": 186882,
+      "alpha_min": 0,
+      "alpha_max": 254,
+      "source": "reference-sheet.png",
+      "crop_box": [
+        807,
+        20,
+        1201,
+        246
+      ],
+      "polygon": [
+        [
+          807,
+          20
+        ],
+        [
+          935,
+          20
+        ],
+        [
+          935,
+          53
+        ],
+        [
+          1200,
+          53
+        ],
+        [
+          1200,
+          245
+        ],
+        [
+          807,
+          245
+        ]
+      ],
+      "note": "wing/feather concept only, not matched to deployed phoenix or an actual underwing layer"
+    },
+    {
+      "path": "reference-sheet.png",
+      "width": 1774,
+      "height": 887,
+      "mode": "RGBA",
+      "bytes": 3148869,
+      "sha256": "267d1f5672613da9d3713b9f01b063112e2feb8580dcc88b7a064f4f751993eb",
+      "note": "Generated concept source, contains labels, not runtime asset."
+    }
+  ]
+}
