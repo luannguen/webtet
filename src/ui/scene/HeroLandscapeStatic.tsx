@@ -1,5 +1,5 @@
 import React from 'react';
-import { LANDSCAPE_ASSETS } from '@asset/landscapeAssets';
+import { ATMOSPHERE_ASSETS, LANDSCAPE_ASSETS } from '@asset/landscapeAssets';
 
 interface HeroLandscapeStaticProps {
   visible?: boolean;
@@ -42,11 +42,25 @@ export const HeroLandscapeStatic: React.FC<HeroLandscapeStaticProps> = React.mem
           decoding="async"
         />
 
-        {/* 3. Mid Forested Limestone Ridges */}
+        {/* 3. Mid Forested Limestone Ridges + Valley Haze */}
+        <img
+          src={ATMOSPHERE_ASSETS.mistValleyLow}
+          alt=""
+          className="absolute left-[32%] top-[33%] w-[44%] object-contain opacity-45"
+          draggable={false}
+          decoding="async"
+        />
         <img
           src={LANDSCAPE_ASSETS.midLimestoneHills}
           alt=""
           className="absolute left-[18%] top-[33%] w-[88%] max-w-none object-contain"
+          draggable={false}
+          decoding="async"
+        />
+        <img
+          src={ATMOSPHERE_ASSETS.mistValleyDrift}
+          alt=""
+          className="absolute left-[50%] top-[53%] w-[36%] object-contain opacity-38"
           draggable={false}
           decoding="async"
         />

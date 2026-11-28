@@ -12,6 +12,11 @@ import apricotTreeUrl from './seasonal/spring-2027/landscape/apricot-tree.webp';
 import riverReedsUrl from './seasonal/spring-2027/landscape/river-reeds.webp';
 import waterReflectionSampleUrl from './seasonal/spring-2027/landscape/water-reflection-sample.webp';
 
+import cloudAuspiciousLargeUrl from './seasonal/spring-2027/atmosphere/cloud-auspicious-large.webp';
+import cloudAuspiciousWideUrl from './seasonal/spring-2027/atmosphere/cloud-auspicious-wide.webp';
+import mistValleyLowUrl from './seasonal/spring-2027/atmosphere/mist-valley-low.webp';
+import mistValleyDriftUrl from './seasonal/spring-2027/atmosphere/mist-valley-drift.webp';
+
 /**
  * LX-V2-LANDSCAPE-01 (v2.5.6) — Clean Native RGBA Landscape Plates
  * Derived strictly from canonical `docs/art-references/loc-xuan-v2/production-sources/landscape/01-environment-source.png`
@@ -31,4 +36,16 @@ export const LANDSCAPE_ASSETS = {
   apricotTree: apricotTreeUrl,
   riverReeds: riverReedsUrl,
   waterReflectionSample: waterReflectionSampleUrl,
+} as const;
+
+/**
+ * LX-V2-ATMOSPHERE-01 (v2.5.6) — Clean Native RGBA Clouds & Mist
+ * Derived strictly from canonical `supplement-256/atmosphere/01..04` with edge-seam fade masks
+ * (`leftEdgeMaxAlpha === 0`, `topEdgeMaxAlpha === 0`, zero upscaling).
+ */
+export const ATMOSPHERE_ASSETS = {
+  cloudAuspiciousLarge: cloudAuspiciousLargeUrl,
+  cloudAuspiciousWide: cloudAuspiciousWideUrl,
+  mistValleyLow: mistValleyLowUrl,
+  mistValleyDrift: mistValleyDriftUrl,
 } as const;

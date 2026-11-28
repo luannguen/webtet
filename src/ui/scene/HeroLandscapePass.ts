@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { LANDSCAPE_ASSETS } from '@asset/landscapeAssets';
+import { ATMOSPHERE_ASSETS, LANDSCAPE_ASSETS } from '@asset/landscapeAssets';
 import {
   getCameraPoseForPreset,
   HERO_WORLD_ANCHORS,
@@ -8,6 +8,11 @@ import {
   type Vec3Tuple,
 } from '@animation/index';
 import { RIVER_WATER_FRAG, RIVER_WATER_VERT } from './shaders/riverWaterShader';
+import {
+  DAWN_SUN_SHAFTS_FRAG,
+  VALLEY_ATMOSPHERE_VERT,
+  VALLEY_FOG_BAND_FRAG,
+} from './shaders/valleyAtmosphereShader';
 
 const DAWN_SKY_VERT = /* glsl */ `
 varying vec2 vUv;
@@ -108,6 +113,19 @@ export class HeroLandscapePass {
   private readonly boatGroup = new THREE.Group();
   private readonly riverMesh: THREE.Mesh;
   private readonly riverMat: THREE.ShaderMaterial;
+  private readonly farFogMat: THREE.ShaderMaterial;
+  private readonly sunShaftsMat: THREE.ShaderMaterial;
+  private readonly atmosphereDriftItems: {
+    mesh: THREE.Mesh;
+    mat: THREE.ShaderMaterial;
+    baseX: number;
+    baseY: number;
+    driftAmpX: number;
+    periodSec: number;
+    phase: number;
+    baseOpacity: number;
+    isCloud: boolean;
+  }[] = [];
   private readonly projVec = new THREE.Vector3();
 
   private stageW: number;
@@ -361,6 +379,107 @@ export class HeroLandscapePass {
       renderOrder: 11,
     });
 
+    // 15. LX-V2-ATMOSPHERE-01: Wide-Valley Depth Fog Band (z = -42, between far ridges & mid limestone hills)
+    const farFogGeo = this.trackGeo(new THREE.PlaneGeometry(66, 11.5));
+    this.farFogMat = this.trackMat(
+      new THREE.ShaderMaterial({
+        vertexShader: VALLEY_ATMOSPHERE_VERT,
+        fragmentShader: VALLEY_FOG_BAND_FRAG,
+        uniforms: {
+          uTime: { value: 0 },
+          uOpacity: { value: 0.44 },
+          uColorWarm: { value: new THREE.Color(0xffdfa6) },
+          uColorCool: { value: new THREE.Color(0x9fb8b6) },
+        },
+        transparent: true,
+        depthWrite: false,
+        depthTest: true,
+        toneMapped: false,
+        premultipliedAlpha: true,
+      }),
+    );
+    const farFogMesh = new THREE.Mesh(farFogGeo, this.farFogMat);
+    farFogMesh.position.set(2.0, 2.55, -42.5);
+    farFogMesh.renderOrder = 2;
+    this.scene.add(farFogMesh);
+
+    // 16. LX-V2-ATMOSPHERE-01: Restrained Sun Shafts Through Valley Mist (z = -31, behind pavilion & gift box)
+    const shaftsGeo = this.trackGeo(new THREE.PlaneGeometry(52, 24));
+    this.sunShaftsMat = this.trackMat(
+      new THREE.ShaderMaterial({
+        vertexShader: VALLEY_ATMOSPHERE_VERT,
+        fragmentShader: DAWN_SUN_SHAFTS_FRAG,
+        uniforms: {
+          uTime: { value: 0 },
+          uIntensity: { value: 0.24 },
+          uSunUv: { value: new THREE.Vector2(0.56, 0.72) },
+        },
+        transparent: true,
+        depthWrite: false,
+        depthTest: true,
+        toneMapped: false,
+        blending: THREE.AdditiveBlending,
+      }),
+    );
+    const shaftsMesh = new THREE.Mesh(shaftsGeo, this.sunShaftsMat);
+    shaftsMesh.position.set(1.5, 2.2, -31.0);
+    shaftsMesh.renderOrder = 3;
+    this.scene.add(shaftsMesh);
+
+    // 17. LX-V2-ATMOSPHERE-01: Supplement-256 Clean Alpha Mist Wisps & Auspicious Clouds (slow 18–36s drift)
+    this.addDriftingAtmospherePlate(loader, maxAniso, ATMOSPHERE_ASSETS.mistValleyLow, {
+      width: 15.5,
+      height: 3.6,
+      x: 2.6,
+      y: -0.7,
+      z: -25.8,
+      driftAmpX: 1.35,
+      periodSec: 34,
+      phase: 0.2,
+      opacity: 0.34,
+      renderOrder: 4,
+      isCloud: false,
+    });
+    this.addDriftingAtmospherePlate(loader, maxAniso, ATMOSPHERE_ASSETS.mistValleyDrift, {
+      width: 14.2,
+      height: 2.9,
+      x: 6.4,
+      y: -1.65,
+      z: -15.4,
+      driftAmpX: 1.1,
+      periodSec: 28,
+      phase: 1.8,
+      opacity: 0.32,
+      renderOrder: 8,
+      isCloud: false,
+    });
+    this.addDriftingAtmospherePlate(loader, maxAniso, ATMOSPHERE_ASSETS.cloudAuspiciousWide, {
+      width: 8.6,
+      height: 3.15,
+      x: -3.2,
+      y: 2.9,
+      z: -29.0,
+      driftAmpX: 0.9,
+      periodSec: 36,
+      phase: 0.7,
+      opacity: 0.76,
+      renderOrder: 3,
+      isCloud: true,
+    });
+    this.addDriftingAtmospherePlate(loader, maxAniso, ATMOSPHERE_ASSETS.cloudAuspiciousLarge, {
+      width: 6.4,
+      height: 2.7,
+      x: HERO_WORLD_ANCHORS.groundLaunch.x + 1.2,
+      y: HERO_WORLD_ANCHORS.groundLaunch.y + 0.55,
+      z: -11.0,
+      driftAmpX: 0.55,
+      periodSec: 24,
+      phase: 2.6,
+      opacity: 0.84,
+      renderOrder: 11,
+      isCloud: true,
+    });
+
     this.ready = true;
   }
 
@@ -481,6 +600,69 @@ export class HeroLandscapePass {
     });
 
     return mesh;
+  }
+
+  private addDriftingAtmospherePlate(
+    loader: THREE.TextureLoader,
+    maxAniso: number,
+    url: string,
+    spec: {
+      width: number;
+      height: number;
+      x: number;
+      y: number;
+      z: number;
+      driftAmpX: number;
+      periodSec: number;
+      phase: number;
+      opacity: number;
+      renderOrder: number;
+      isCloud: boolean;
+    },
+  ): void {
+    const geo = this.trackGeo(new THREE.PlaneGeometry(spec.width, spec.height, 1, 1));
+    const mat = this.trackMat(
+      new THREE.ShaderMaterial({
+        vertexShader: UNLIT_ALPHA_VERT,
+        fragmentShader: UNLIT_ALPHA_FRAG,
+        uniforms: {
+          uMap: { value: null },
+          uOpacity: { value: spec.opacity },
+          uFogColor: { value: new THREE.Color(0xffe0aa) },
+          uFogStart: { value: 26.0 },
+          uFogEnd: { value: 85.0 },
+          uFogStrength: { value: 0.08 },
+        },
+        transparent: true,
+        depthWrite: false,
+        depthTest: true,
+        toneMapped: false,
+        premultipliedAlpha: true,
+        blending: THREE.NormalBlending,
+      }),
+    );
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set(spec.x, spec.y, spec.z);
+    mesh.renderOrder = spec.renderOrder;
+    mesh.visible = false;
+    this.scene.add(mesh);
+
+    this.atmosphereDriftItems.push({
+      mesh,
+      mat,
+      baseX: spec.x,
+      baseY: spec.y,
+      driftAmpX: spec.driftAmpX,
+      periodSec: spec.periodSec,
+      phase: spec.phase,
+      baseOpacity: spec.opacity,
+      isCloud: spec.isCloud,
+    });
+
+    this.loadPlateTexture(loader, maxAniso, url, (tex) => {
+      mat.uniforms.uMap.value = tex;
+      mesh.visible = true;
+    });
   }
 
   /**
@@ -622,6 +804,33 @@ export class HeroLandscapePass {
     this.riverMat.uniforms.uMotion.value = ctx.isReducedMotion ? 0.0 : 1.0;
     this.riverMat.uniforms.uQuality.value =
       ctx.config.quality === 'high' ? 2.0 : ctx.config.quality === 'balanced' ? 1.0 : 0.0;
+
+    // LX-V2-ATMOSPHERE-01: Depth fog, sun rays through mist & drifting clouds/wisps (18-36s gentle cycles)
+    const fogFactor = ctx.config.layers.landscape ? ctx.config.lighting.fogOpacity : 0;
+    this.farFogMat.uniforms.uTime.value = t;
+    this.farFogMat.uniforms.uOpacity.value = Math.min(0.52, fogFactor * 0.68);
+    this.sunShaftsMat.uniforms.uTime.value = t;
+    this.sunShaftsMat.uniforms.uIntensity.value =
+      ctx.config.lighting.enabled && ctx.config.quality !== 'low'
+        ? Math.min(0.28, ctx.config.lighting.skyRaysIntensity * 0.24)
+        : 0;
+
+    for (const item of this.atmosphereDriftItems) {
+      const layerOn = item.isCloud ? ctx.config.layers.clouds : ctx.config.layers.landscape;
+      const hasTex = Boolean(item.mat.uniforms.uMap.value);
+      item.mesh.visible = hasTex && layerOn;
+      if (!item.mesh.visible) continue;
+      if (!ctx.isReducedMotion) {
+        const ang = (t / item.periodSec) * Math.PI * 2 + item.phase;
+        item.mesh.position.x = item.baseX + Math.sin(ang) * item.driftAmpX;
+        item.mesh.position.y = item.baseY + Math.cos(ang * 0.7) * 0.08;
+        item.mat.uniforms.uOpacity.value = item.baseOpacity * (0.86 + 0.14 * Math.sin(ang * 0.5));
+      } else {
+        item.mesh.position.x = item.baseX;
+        item.mesh.position.y = item.baseY;
+        item.mat.uniforms.uOpacity.value = item.baseOpacity * 0.9;
+      }
+    }
 
     if (!ctx.isReducedMotion) {
       this.boatGroup.position.y = -2.02 + Math.sin(t * 1.15) * 0.045;

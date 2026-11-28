@@ -1,0 +1,22 @@
+{
+  "stage": "LX-V2-ATMOSPHERE-01",
+  "consoleErrors": [],
+  "pageExceptions": [],
+  "failedRequests": [],
+  "metrics": {
+    "landscapeMode": "webgl-3d",
+    "webglCanvases": 1,
+    "renderStats": {
+      "drawCalls": 22,
+      "triangles": 5776,
+      "geometries": 22,
+      "textures": 19,
+      "cameraPreset": "default",
+      "wireframe": false,
+      "landscapeReady": true,
+      "dragonReady": true,
+      "phoenixReady": true
+    }
+  },
+  "staticOk": true
+}

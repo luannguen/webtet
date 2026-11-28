@@ -1,5 +1,6 @@
 import React, { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { ASSET_REGISTRY } from '@asset/assetRegistry';
+import { ATMOSPHERE_ASSETS } from '@asset/landscapeAssets';
 import { HeritageIcon } from '@asset/icons/icons';
 import {
   evaluateBotanicalAndLanternPose,
@@ -750,18 +751,18 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
                   <BronzeDrumArtifact unboxingIntensity={unboxing.openProgress} className="w-full" />
                   <img
                     ref={cloudLeftRef}
-                    src={ASSET_REGISTRY.environment.auspiciousCloud}
+                    src={ATMOSPHERE_ASSETS.cloudAuspiciousLarge}
                     alt=""
                     aria-hidden="true"
-                    className="pointer-events-none absolute -bottom-3 -left-12 z-[14] w-[42%] max-w-[172px] opacity-90 drop-shadow-[0_12px_22px_rgba(20,2,4,0.48)] will-change-transform"
+                    className="pointer-events-none absolute -bottom-3 -left-14 z-[14] w-[46%] max-w-[186px] opacity-94 drop-shadow-[0_12px_22px_rgba(20,2,4,0.42)] will-change-transform"
                     draggable={false}
                   />
                   <img
                     ref={cloudRightRef}
-                    src={ASSET_REGISTRY.environment.auspiciousCloud}
+                    src={ATMOSPHERE_ASSETS.cloudAuspiciousWide}
                     alt=""
                     aria-hidden="true"
-                    className="pointer-events-none absolute -bottom-3 -right-12 z-[14] w-[40%] max-w-[164px] opacity-90 drop-shadow-[0_12px_22px_rgba(20,2,4,0.48)] will-change-transform"
+                    className="pointer-events-none absolute -bottom-2 -right-14 z-[14] w-[44%] max-w-[178px] opacity-94 drop-shadow-[0_12px_22px_rgba(20,2,4,0.42)] will-change-transform"
                     draggable={false}
                   />
                 </div>
