@@ -15,6 +15,7 @@ import drumFullUrl from './seasonal/spring-2027/bronze-drum/drum-full.webp';
 import drumCoreUrl from './seasonal/spring-2027/bronze-drum/drum-core.webp';
 import drumLacRingUrl from './seasonal/spring-2027/bronze-drum/drum-lac-ring.webp';
 import drumOuterRingUrl from './seasonal/spring-2027/bronze-drum/drum-outer-ring.webp';
+import drumPlinthUrl from './seasonal/spring-2027/bronze-drum/drum-plinth-v255.webp';
 
 import mountainFarUrl from './seasonal/spring-2027/mountains/layer-far.webp';
 import mountainMidPavilionUrl from './seasonal/spring-2027/mountains/layer-mid-pavilion.webp';
@@ -44,6 +45,7 @@ import giftBoxNgocBichUrl from './models/gift-box-ngoc-bich.glb?url';
 import giftBoxHoangKimUrl from './models/gift-box-hoang-kim.glb?url';
 import giftBoxTramHuongUrl from './models/gift-box-tram-huong.glb?url';
 import bronzeDrumModelUrl from './models/dong-son-bronze-drum.glb?url';
+import bronzePlinthModelUrl from './models/dong-son-bronze-plinth.glb?url';
 import palaceLanternModelUrl from './models/palace-lantern.glb?url';
 import dragonModelUrl from './models/vietnamese-dragon.glb?url';
 import phoenixModelUrl from './models/vietnamese-phoenix.glb?url';
@@ -77,6 +79,7 @@ export const ASSET_REGISTRY = {
     core: drumCoreUrl,
     lacRing: drumLacRingUrl,
     outerRing: drumOuterRingUrl,
+    plinth: drumPlinthUrl,
   },
   lanterns: {
     body: lanternBodyUrl,
@@ -125,6 +128,7 @@ export const ASSET_REGISTRY = {
       'tram-huong': giftBoxTramHuongUrl,
     },
     bronzeDrum: bronzeDrumModelUrl,
+    bronzePlinth: bronzePlinthModelUrl,
     palaceLantern: palaceLanternModelUrl,
     dragon: dragonModelUrl,
     phoenix: phoenixModelUrl,
@@ -142,6 +146,8 @@ export const ASSET_MANIFEST: AssetProvenance[] = [
   { id: 'model-swallow', url: swallowModelUrl, kind: 'glb', origin: 'blender-5.3-local', representation: 'decorative-heritage-art', license: 'Project-Original (Local Blender / Repo Asset)' },
   { id: 'swallow-atlas-v255', url: swallowAtlasUrl, kind: 'webp', origin: 'project-concept-art', representation: 'decorative-heritage-art', license: 'Project-Original (Supplied Native Crop / Alpha WebP)' },
   { id: 'model-bronze-drum', url: bronzeDrumModelUrl, kind: 'glb', origin: 'blender-5.3-local', representation: 'decorative-heritage-art', license: 'Project-Original (Local Blender / Repo Asset)' },
+  { id: 'model-bronze-plinth', url: bronzePlinthModelUrl, kind: 'glb', origin: 'blender-5.3-local', representation: 'decorative-heritage-art', license: 'Project-Original (Local Blender / Repo Asset)' },
+  { id: 'bronze-plinth-v255', url: drumPlinthUrl, kind: 'webp', origin: 'project-concept-art', representation: 'decorative-heritage-art', license: 'Project-Original (Supplied Native Crop / Alpha WebP)' },
   { id: 'model-palace-lantern', url: palaceLanternModelUrl, kind: 'glb', origin: 'blender-5.3-local', representation: 'decorative-heritage-art', license: 'Project-Original (Local Blender / Repo Asset)' },
   { id: 'model-gift-son-son', url: giftBoxSonSonUrl, kind: 'glb', origin: 'blender-5.3-local', representation: 'illustrative-design-render', license: 'Project-Original (Local Blender / Repo Asset)' },
   { id: 'model-gift-ngoc-bich', url: giftBoxNgocBichUrl, kind: 'glb', origin: 'blender-5.3-local', representation: 'illustrative-design-render', license: 'Project-Original (Local Blender / Repo Asset)' },

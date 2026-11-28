@@ -15,6 +15,7 @@ interface InteractiveGiftShowcaseProps {
   isOpen: boolean;
   isMotionActive: boolean;
   enable3DModel: boolean;
+  pedestal?: React.ReactNode;
   onPointerEnter: () => void;
   onPointerLeave: () => void;
   onToggleOpen: () => void;
@@ -38,6 +39,7 @@ export const InteractiveGiftShowcase: React.FC<InteractiveGiftShowcaseProps> = (
   isOpen,
   isMotionActive,
   enable3DModel,
+  pedestal,
   onPointerEnter,
   onPointerLeave,
   onToggleOpen,
@@ -114,7 +116,7 @@ export const InteractiveGiftShowcase: React.FC<InteractiveGiftShowcaseProps> = (
 
   return (
     <div
-      className="relative mx-auto flex w-full max-w-[430px] flex-col items-center"
+      className="relative mx-auto flex w-full flex-col items-center"
       onPointerEnter={onPointerEnter}
       onPointerLeave={handleBoxPointerLeave}
       onFocus={() => onFocusChange(true)}
@@ -124,96 +126,116 @@ export const InteractiveGiftShowcase: React.FC<InteractiveGiftShowcaseProps> = (
         }
       }}
     >
-      {/* Floating Wrapper (pauses automatically when opening/open) */}
-      <div className={`relative w-full ${isMotionActive && !isOpen ? 'lx-float-idle' : 'lx-float-paused'}`}>
-        {/* Warm Interior Reveal Halo when Opening/Opened (restrained, zero washout) */}
-        <div
-          className="pointer-events-none absolute -inset-6 rounded-full transition-opacity duration-500"
-          style={{
-            opacity: isOpen ? 0.72 : unboxing.isHovered ? 0.42 : 0.18,
-            background:
-              'radial-gradient(circle at 50% 48%, rgba(255, 224, 152, 0.46) 0%, rgba(233, 184, 77, 0.14) 46%, transparent 72%)',
-          }}
-        />
-
-        {/* Tilt Wrapper */}
-        <div
-          ref={tiltWrapperRef}
-          onPointerMove={handleBoxPointerMove}
-          className="relative aspect-[1.04/1] w-full cursor-pointer select-none will-change-transform"
-          onClick={handleToggleAndSync}
-          role="button"
-          tabIndex={0}
-          aria-expanded={isOpen}
-          aria-label={`Hộp quà ${edition.name} (${edition.itemCount} đặc sản). Nhấn để ${isOpen ? 'đóng' : 'khám phá bên trong'} hộp quà`}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              handleToggleAndSync();
-            }
-          }}
-        >
-          {show3D ? (
-            <div className="relative h-full w-full">
-              <Suspense
-                fallback={
-                  <img
-                    src={isOpen ? edition.imageOpened : edition.imageClosed}
-                    alt={`Hình minh họa hộp quà ${edition.name}`}
-                    className="h-full w-full object-contain"
-                  />
-                }
-              >
-                <GiftBox3DCanvas
-                  editionId={edition.id}
-                  openProgress={unboxing.openProgress}
-                  tiltXDeg={tiltState.x}
-                  tiltYDeg={tiltState.y}
-                  isMotionActive={isMotionActive}
-                  selectedSpecialtyId={inspectedItem?.id ?? null}
-                  onSelectSpecialty={(id) => onInspectItem(id)}
-                  onError={handleWebGLError}
-                />
-              </Suspense>
-            </div>
-          ) : (
-            <div className="relative h-full w-full">
-              <img
-                src={edition.imageClosed}
-                alt={`Hình minh họa hộp quà Tết ${edition.name} khi đóng`}
-                className="absolute inset-0 h-full w-full object-contain drop-shadow-[0_24px_38px_rgba(20,2,4,0.72)] transition-all duration-700"
-                style={{
-                  opacity: isOpen ? 0 : 1,
-                  transform: isOpen ? 'scale(0.96) translateY(8px)' : 'scale(1)',
-                  transitionTimingFunction: 'var(--lx-ease-out-expo)',
-                }}
-                draggable={false}
-              />
-              <img
-                src={edition.imageOpened}
-                alt={`Hình minh họa thiết kế hộp quà ${edition.name} khi mở nắp gồm ${edition.itemCount} đặc sản`}
-                className="absolute inset-0 h-full w-full object-contain drop-shadow-[0_28px_46px_rgba(233,184,77,0.30)] transition-all duration-700"
-                style={{
-                  opacity: isOpen ? 1 : 0,
-                  transform: isOpen ? 'scale(1.03) translateY(-4px)' : 'scale(0.94) translateY(10px)',
-                  transitionTimingFunction: 'var(--lx-ease-out-expo)',
-                }}
-                draggable={false}
-              />
+      {/* Gift Box + Grounded Bronze Drum Pedestal Stage (pedestal stays locked under box even when tray opens!) */}
+      <div className={`relative w-full ${pedestal ? 'max-w-[272px] sm:max-w-[318px] lg:max-w-[334px]' : 'max-w-[430px]'}`}>
+        <div className="relative w-full">
+          {pedestal && (
+            <div className="pointer-events-auto absolute left-1/2 top-[71%] z-[12] w-[128%] -translate-x-1/2">
+              {pedestal}
             </div>
           )}
 
-          {/* Subtle Metallic Cursor Spotlight */}
+          {/* Gift Box Wrapper (seated stationary on bronze pedestal when provided; pauses when open) */}
           <div
-            ref={spotlightRef}
-            className="pointer-events-none absolute inset-4 rounded-2xl mix-blend-screen transition-opacity duration-300"
-            style={{ opacity: 0 }}
-          />
+            className={`relative z-20 w-full ${
+              pedestal ? 'lx-float-paused' : isMotionActive && !isOpen ? 'lx-float-idle' : 'lx-float-paused'
+            }`}
+          >
+            {/* Warm Interior Reveal Halo when Opening/Opened (restrained, zero washout) */}
+            <div
+              className="pointer-events-none absolute -inset-6 rounded-full transition-opacity duration-500"
+              style={{
+                opacity: isOpen ? 0.72 : unboxing.isHovered ? 0.42 : 0.18,
+                background:
+                  'radial-gradient(circle at 50% 48%, rgba(255, 224, 152, 0.46) 0%, rgba(233, 184, 77, 0.14) 46%, transparent 72%)',
+              }}
+            />
+
+            {/* Tilt Wrapper */}
+            <div
+              ref={tiltWrapperRef}
+              onPointerMove={handleBoxPointerMove}
+              className="relative aspect-[1.04/1] w-full cursor-pointer select-none will-change-transform"
+              onClick={handleToggleAndSync}
+              role="button"
+              tabIndex={0}
+              aria-expanded={isOpen}
+              aria-label={`Hộp quà ${edition.name} (${edition.itemCount} đặc sản). Nhấn để ${isOpen ? 'đóng' : 'khám phá bên trong'} hộp quà`}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  handleToggleAndSync();
+                }
+              }}
+            >
+              {show3D ? (
+                <div className="relative h-full w-full">
+                  <Suspense
+                    fallback={
+                      <img
+                        src={isOpen ? edition.imageOpened : edition.imageClosed}
+                        alt={`Hình minh họa hộp quà ${edition.name}`}
+                        className="h-full w-full object-contain"
+                      />
+                    }
+                  >
+                    <GiftBox3DCanvas
+                      editionId={edition.id}
+                      openProgress={unboxing.openProgress}
+                      tiltXDeg={tiltState.x}
+                      tiltYDeg={tiltState.y}
+                      isMotionActive={isMotionActive}
+                      selectedSpecialtyId={inspectedItem?.id ?? null}
+                      onSelectSpecialty={(id) => onInspectItem(id)}
+                      onError={handleWebGLError}
+                    />
+                  </Suspense>
+                </div>
+              ) : (
+                <div className="relative h-full w-full">
+                  <img
+                    src={edition.imageClosed}
+                    alt={`Hình minh họa hộp quà Tết ${edition.name} khi đóng`}
+                    className="absolute inset-0 h-full w-full object-contain drop-shadow-[0_24px_38px_rgba(20,2,4,0.72)] transition-all duration-700"
+                    style={{
+                      opacity: isOpen ? 0 : 1,
+                      transform: isOpen ? 'scale(0.96) translateY(8px)' : 'scale(1)',
+                      transitionTimingFunction: 'var(--lx-ease-out-expo)',
+                    }}
+                    draggable={false}
+                  />
+                  <img
+                    src={edition.imageOpened}
+                    alt={`Hình minh họa thiết kế hộp quà ${edition.name} khi mở nắp gồm ${edition.itemCount} đặc sản`}
+                    className="absolute inset-0 h-full w-full object-contain drop-shadow-[0_28px_46px_rgba(233,184,77,0.30)] transition-all duration-700"
+                    style={{
+                      opacity: isOpen ? 1 : 0,
+                      transform: isOpen
+                        ? pedestal
+                          ? 'scale(1.03) translateY(8px)'
+                          : 'scale(1.03) translateY(-4px)'
+                        : 'scale(0.94) translateY(10px)',
+                      transitionTimingFunction: 'var(--lx-ease-out-expo)',
+                    }}
+                    draggable={false}
+                  />
+                </div>
+              )}
+
+              {/* Subtle Metallic Cursor Spotlight */}
+              <div
+                ref={spotlightRef}
+                className="pointer-events-none absolute inset-4 rounded-2xl mix-blend-screen transition-opacity duration-300"
+                style={{ opacity: 0 }}
+              />
+            </div>
+          </div>
         </div>
+        {pedestal && <div className="pointer-events-none w-full pt-[77%]" aria-hidden="true" />}
       </div>
 
-      {/* Action Controls below Gift Box & Clouds (Touch Target >= 44px) */}
-      <div className="relative z-30 mt-5 flex flex-wrap items-center justify-center gap-2.5">
+      {/* Action Controls cleanly BELOW Bronze Drum Pedestal (Touch Target >= 44px, zero relief overlap) */}
+      <div className="relative z-30 mt-3.5 flex flex-wrap items-center justify-center gap-2.5" data-gift-controls="true">
         <button
           type="button"
           onClick={handleToggleAndSync}

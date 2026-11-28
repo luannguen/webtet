@@ -1,0 +1,14 @@
+{
+  "object": "SM_DongSonBronzePlinth",
+  "vertices": 5744,
+  "triangles": 11472,
+  "nonManifoldEdges": 0,
+  "degenerateFaces": 0,
+  "groundZ": 0.0,
+  "heightM": 0.752,
+  "maxRadiusM": 1.044,
+  "uvLayers": 1,
+  "pass": true,
+  "glbPath": "f:\\code duan\\webtet-handoff-255\\asset\\models\\dong-son-bronze-plinth.glb",
+  "glbBytes": 557200
+}

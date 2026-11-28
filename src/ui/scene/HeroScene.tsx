@@ -498,15 +498,17 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
         aria-hidden="true"
       />
 
-      {/* LAYER 5–6 (DESKTOP CINEMATIC STAGE): Sculpted Bronze Drum + Artwork dragon + single-context 3D phoenix */}
+      {/* LAYER 5–6 (DESKTOP CINEMATIC STAGE): Reunion Glow + Single-Context 2.5D Dragon & Phoenix */}
       <div className="pointer-events-none absolute inset-0 z-[5] hidden lg:block" aria-hidden="true">
-        {/* Sculpted Blender Đông Sơn Bronze Drum behind Gift Box */}
+        {/* Soft Dawn Imperial Halo behind Gift Box & Creatures (drum plinth now grounded beneath Gift Box per Concept 16!) */}
         <div
           ref={drumWrapRef}
-          className="pointer-events-auto absolute left-[51%] top-[12%] aspect-square w-[40vw] max-w-[595px] will-change-transform"
-        >
-          <BronzeDrumArtifact unboxingIntensity={unboxing.openProgress} className="h-full w-full" />
-        </div>
+          className="pointer-events-none absolute left-[51%] top-[14%] aspect-square w-[38vw] max-w-[540px] rounded-full will-change-transform"
+          style={{
+            background:
+              'radial-gradient(circle at center, rgba(255, 224, 148, 0.22) 0%, rgba(233, 184, 77, 0.10) 42%, transparent 72%)',
+          }}
+        />
 
         {/* Reunion & Blessing Convergence Arc above Gift Box */}
         <div
@@ -719,18 +721,22 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
         </div>
 
         {/* Right Product Safe Zone (Desktop focal stage; Mobile dedicated artwork crest below copy!) */}
-        <div className="relative z-20 flex flex-col items-center lg:col-span-7 lg:pt-16">
-          {/* Mobile / Tablet Dedicated Heritage Crest (Full Sculpted Blender Drum + Dragon & Phoenix Posters) */}
-          <div className="relative -mb-5 flex w-full max-w-[360px] items-center justify-center lg:hidden">
-            <div className="aspect-square w-[70%] max-w-[240px] opacity-92">
-              <BronzeDrumArtifact unboxingIntensity={unboxing.openProgress} className="h-full w-full" />
-            </div>
+        <div className="relative z-20 flex flex-col items-center lg:col-span-7 lg:pt-8">
+          {/* Mobile / Tablet Dedicated Heritage Crest (Dragon & Phoenix flanking Dawn Glow above Gift Box & Bronze Plinth) */}
+          <div className="relative -mb-4 flex h-[138px] w-full max-w-[360px] items-center justify-center lg:hidden">
+            <div
+              className="pointer-events-none h-[128px] w-[220px] rounded-full opacity-75"
+              style={{
+                background:
+                  'radial-gradient(ellipse at center, rgba(255, 224, 148, 0.28) 0%, rgba(233, 184, 77, 0.10) 52%, transparent 75%)',
+              }}
+            />
             {!isDesktopStage && (
               <DragonMobileCanvas
                 isStaticFallback={isCreatureStaticFallback}
                 layerVisible={dragonLayerVisible}
                 scale={dragonScale}
-                className="absolute -left-2 -top-2 z-10 w-[50%]"
+                className="absolute -left-2 top-1 z-10 w-[52%]"
               />
             )}
             {!isDesktopStage && (
@@ -738,47 +744,49 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
                 isStaticFallback={isCreatureStaticFallback}
                 layerVisible={phoenixLayerVisible}
                 scale={phoenixScale}
-                className="absolute -right-2 -top-2 z-10 w-[45%]"
+                className="absolute -right-2 top-2 z-10 w-[46%]"
               />
             )}
           </div>
 
-          {/* Gift Box + Volumetric Auspicious Clouds Wrapper */}
-          <div ref={giftWrapRef} className="relative w-full max-w-[440px] will-change-transform lg:mt-16">
-            <img
-              ref={cloudLeftRef}
-              src={ASSET_REGISTRY.environment.auspiciousCloud}
-              alt=""
-              aria-hidden="true"
-              className="pointer-events-none absolute bottom-12 -left-14 z-10 w-[205px] opacity-95 drop-shadow-[0_14px_24px_rgba(20,2,4,0.48)] sm:w-[245px] will-change-transform"
-              draggable={false}
+          {/* Gift Box seated on Antique Đông Sơn Bronze Drum Plinth (Concept 16) + Grounded Volumetric Clouds */}
+          <div ref={giftWrapRef} className="relative w-full max-w-[476px] will-change-transform lg:mt-4">
+            <InteractiveGiftShowcase
+              edition={edition}
+              specialties={specialties}
+              unboxing={unboxing}
+              isOpen={isOpen}
+              isMotionActive={isMotionActive}
+              enable3DModel={quality !== 'static'}
+              pedestal={
+                <div className="relative w-full">
+                  <BronzeDrumArtifact unboxingIntensity={unboxing.openProgress} className="w-full" />
+                  <img
+                    ref={cloudLeftRef}
+                    src={ASSET_REGISTRY.environment.auspiciousCloud}
+                    alt=""
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -bottom-3 -left-14 z-[14] w-[44%] max-w-[195px] opacity-90 drop-shadow-[0_14px_24px_rgba(20,2,4,0.48)] will-change-transform"
+                    draggable={false}
+                  />
+                  <img
+                    ref={cloudRightRef}
+                    src={ASSET_REGISTRY.environment.auspiciousCloud}
+                    alt=""
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -bottom-3 -right-14 z-[14] w-[42%] max-w-[185px] opacity-90 drop-shadow-[0_14px_24px_rgba(20,2,4,0.48)] will-change-transform"
+                    draggable={false}
+                  />
+                </div>
+              }
+              onPointerEnter={onPointerEnterBox}
+              onPointerLeave={onPointerLeaveBox}
+              onToggleOpen={onToggleOpenBox}
+              onClose={onCloseBox}
+              onInspectItem={onInspectItem}
+              onFocusChange={onFocusChangeBox}
+              onOrderEdition={onOrderPersonal}
             />
-            <img
-              ref={cloudRightRef}
-              src={ASSET_REGISTRY.environment.auspiciousCloud}
-              alt=""
-              aria-hidden="true"
-              className="pointer-events-none absolute bottom-11 -right-14 z-10 w-[195px] opacity-95 drop-shadow-[0_14px_24px_rgba(20,2,4,0.48)] sm:w-[235px] will-change-transform"
-              draggable={false}
-            />
-
-            <div className="relative z-20">
-              <InteractiveGiftShowcase
-                edition={edition}
-                specialties={specialties}
-                unboxing={unboxing}
-                isOpen={isOpen}
-                isMotionActive={isMotionActive}
-                enable3DModel={quality !== 'static'}
-                onPointerEnter={onPointerEnterBox}
-                onPointerLeave={onPointerLeaveBox}
-                onToggleOpen={onToggleOpenBox}
-                onClose={onCloseBox}
-                onInspectItem={onInspectItem}
-                onFocusChange={onFocusChangeBox}
-                onOrderEdition={onOrderPersonal}
-              />
-            </div>
           </div>
         </div>
       </div>

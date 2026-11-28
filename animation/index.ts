@@ -43,8 +43,8 @@ export type { SwallowPose } from './creatures/SwallowFlock';
 export { LacBirdFormation } from './creatures/LacBirdFormation';
 export type { LacBirdPose } from './creatures/LacBirdFormation';
 
-export { BronzeDrumMotion } from './environment/BronzeDrumMotion';
-export type { BronzeDrumPose } from './environment/BronzeDrumMotion';
+export { BronzeDrumMotion, BRONZE_PLINTH_ANCHOR } from './environment/BronzeDrumMotion';
+export type { BronzeDrumPose, BronzePlinthAnchorContract } from './environment/BronzeDrumMotion';
 
 export { PetalParticleSystem } from './environment/PetalParticleSystem';
 export type { PetalParticle } from './environment/PetalParticleSystem';

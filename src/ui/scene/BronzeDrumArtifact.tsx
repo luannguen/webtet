@@ -8,12 +8,11 @@ interface BronzeDrumArtifactProps {
 }
 
 /**
- * LX-V2-01 + LX-V2-04 Sculpted 3D-Rendered Đông Sơn Bronze Drum Artifact.
- * Replaces flat V1 SVG lines with Blender 5.3 Cycles-sculpted multi-layer relief bronze plates:
- * - Grounded central 14-ray raised bronze sun star & pearl ring (core)
- * - Counter-drifting sculpted 16 Lạc Bird relief ring
- * - Slowly rotating (120s/rev + scroll exit turn) outer sawtooth & ceremonial frieze ring
- * - Pointer-responsive warm metallic specular sheen & Reunion/Unboxing illumination halo.
+ * LX-V2-BRONZE-01 (2.5.5) Grounded Antique Đông Sơn-Inspired Bronze Drum Gift Plinth.
+ * - Matches Concept 16 low monumental pedestal supporting the Gift Box (replaces old upright disc behind box).
+ * - Stationary grounded pedestal: ZERO whole-plinth rotation so the seated Gift Box never moves with the stand.
+ * - Subtle alpha-masked localized metallic specular sheen & warm illumination reacting to pointer / Reunion / Unboxing.
+ * - Companion watertight 3D GLB (asset/models/dong-son-bronze-plinth.glb) & BRONZE_PLINTH_ANCHOR ready for LANDSCAPE-01.
  */
 export const BronzeDrumArtifact: React.FC<BronzeDrumArtifactProps> = React.memo(
   ({ unboxingIntensity, className = '' }) => {
@@ -26,8 +25,6 @@ export const BronzeDrumArtifact: React.FC<BronzeDrumArtifactProps> = React.memo(
     if (!motionRef.current) motionRef.current = new BronzeDrumMotion();
 
     const containerRef = useRef<HTMLDivElement>(null);
-    const outerRingRef = useRef<HTMLImageElement>(null);
-    const lacRingRef = useRef<HTMLImageElement>(null);
     const sweepRef = useRef<HTMLDivElement>(null);
     const haloRef = useRef<HTMLDivElement>(null);
 
@@ -37,9 +34,19 @@ export const BronzeDrumArtifact: React.FC<BronzeDrumArtifactProps> = React.memo(
 
     useEffect(() => {
       const motion = motionRef.current!;
-      return seasonalEngine.subscribeFrame((ctx) => {
+      const applyVisibility = (visible: boolean) => {
+        if (containerRef.current) {
+          containerRef.current.style.opacity = visible ? '1' : '0';
+        }
+      };
+
+      const unsubCfg = seasonalEngine.subscribeConfig((cfg) => {
+        applyVisibility(cfg.layers.drum);
+      });
+
+      const unsub = seasonalEngine.subscribeFrame((ctx) => {
         if (!ctx.config.layers.drum) {
-          if (containerRef.current) containerRef.current.style.opacity = '0';
+          applyVisibility(false);
           return;
         }
         const pose = motion.evaluate(ctx, hoveredRef.current, unboxingRef.current);
@@ -48,88 +55,86 @@ export const BronzeDrumArtifact: React.FC<BronzeDrumArtifactProps> = React.memo(
           containerRef.current.style.opacity = String(pose.scrollOpacity);
           containerRef.current.style.transform = `scale3d(${pose.scrollScale}, ${pose.scrollScale}, 1)`;
         }
-        if (outerRingRef.current) {
-          outerRingRef.current.style.transform = `rotate(${pose.outerRingDeg.toFixed(2)}deg)`;
-        }
-        if (lacRingRef.current) {
-          lacRingRef.current.style.transform = `rotate(${pose.lacRingDeg.toFixed(2)}deg)`;
-        }
         if (sweepRef.current) {
-          sweepRef.current.style.transform = `rotate(${pose.metallicSweepDeg.toFixed(2)}deg)`;
-          sweepRef.current.style.opacity = String(
-            ctx.config.drum.lightSweepEnabled ? Math.min(0.75, 0.24 + pose.illumination * 0.42) : 0,
-          );
+          const sweepEnabled = ctx.config.drum.lightSweepEnabled && !ctx.isReducedMotion && ctx.config.enabled;
+          sweepRef.current.style.opacity = sweepEnabled
+            ? String(Math.min(0.55, 0.16 + pose.illumination * 0.34))
+            : '0';
+          sweepRef.current.style.transform = `translate3d(${pose.lightSweepOffsetPct.toFixed(1)}%, 0, 0) skewX(-22deg)`;
         }
         if (haloRef.current) {
           const bloomMult = ctx.config.lighting.bloomIntensity;
           haloRef.current.style.opacity = String(
-            Math.min(0.92, (0.45 + pose.illumination * 0.42) * pose.ambientPulse * (0.65 + bloomMult * 0.45)),
+            Math.min(0.72, (0.28 + pose.illumination * 0.35) * pose.ambientPulse * (0.65 + bloomMult * 0.45)),
           );
-          haloRef.current.style.background = `radial-gradient(circle at ${pose.pointerLightX.toFixed(1)}% ${pose.pointerLightY.toFixed(1)}%, rgba(255, 228, 160, 0.44) 0%, rgba(233, 184, 77, 0.22) 38%, rgba(184, 137, 59, 0.06) 62%, transparent 74%)`;
+          haloRef.current.style.background = `radial-gradient(ellipse 68% 44% at ${pose.pointerLightX.toFixed(1)}% ${pose.pointerLightY.toFixed(1)}%, rgba(255, 224, 148, 0.42) 0%, rgba(233, 184, 77, 0.18) 44%, transparent 74%)`;
         }
       });
+
+      return () => {
+        unsub();
+        unsubCfg();
+      };
     }, []);
+
+    const plinthUrl = ASSET_REGISTRY.bronzeDrum.plinth;
 
     return (
       <div
         ref={containerRef}
+        data-bronze-artifact="plinth-v255"
         className={`relative select-none will-change-transform ${className}`}
         onPointerEnter={() => setIsHovered(true)}
         onPointerLeave={() => setIsHovered(false)}
         aria-hidden="true"
       >
-        {/* Warm luminous bronze halo reacting to pointer, Reunion & Unboxing */}
+        {/* Grounded pedestal ambient base shadow & warm gold rim halo */}
+        <div
+          className="pointer-events-none absolute inset-x-[6%] -bottom-3 h-9 rounded-full blur-xl"
+          style={{ background: 'radial-gradient(ellipse at center, rgba(16, 2, 3, 0.85) 0%, transparent 72%)' }}
+        />
         <div
           ref={haloRef}
-          className="pointer-events-none absolute -inset-10 rounded-full transition-opacity duration-500"
+          className="pointer-events-none absolute -inset-x-6 -top-8 bottom-0 transition-opacity duration-500"
         />
 
-        {/* Sculpted Relief Drum Plates (Blender 5.3 Cycles renders) */}
-        <div className="relative h-full w-full overflow-hidden rounded-full drop-shadow-[0_18px_42px_rgba(16,2,3,0.72)]">
-          {/* Anchored Sculpted Bronze Core + 14-Ray Sun Star */}
+        {/* Stationary Antique Bronze Drum Pedestal (ZERO rotation; gift box rests stably on top face) */}
+        <div className="relative w-full drop-shadow-[0_18px_32px_rgba(14,2,3,0.72)]">
           <img
-            src={ASSET_REGISTRY.bronzeDrum.core}
+            src={plinthUrl}
             alt=""
-            className="pointer-events-none absolute inset-0 h-full w-full object-contain opacity-92"
-            style={{ filter: 'sepia(0.12) saturate(1.12) contrast(1.06)' }}
+            className="pointer-events-none block h-auto w-full select-none object-contain"
             draggable={false}
+            decoding="async"
           />
 
-          {/* Counter-Drifting Sculpted 16 Lạc Bird Relief Ring */}
-          <img
-            ref={lacRingRef}
-            src={ASSET_REGISTRY.bronzeDrum.lacRing}
-            alt=""
-            className="pointer-events-none absolute inset-0 h-full w-full object-contain opacity-95 will-change-transform"
-            draggable={false}
-          />
-
-          {/* Slowly Rotating Outer Sawtooth & Ceremonial Motif Ring (120s/rev + Scroll Exit Turn) */}
-          <img
-            ref={outerRingRef}
-            src={ASSET_REGISTRY.bronzeDrum.outerRing}
-            alt=""
-            className="pointer-events-none absolute inset-0 h-full w-full object-contain opacity-95 will-change-transform"
-            draggable={false}
-          />
-
-          {/* Masked Metallic Specular Reflection Sweep across Drum Relief */}
+          {/* Soft contact shadow cast directly onto top drum face under the seated Gift Box */}
           <div
-            ref={sweepRef}
-            className="pointer-events-none absolute inset-0 mix-blend-screen will-change-transform"
-            style={{
-              background:
-                'linear-gradient(105deg, transparent 36%, rgba(255, 246, 214, 0.36) 49%, rgba(233, 184, 77, 0.14) 55%, transparent 66%)',
-            }}
+            className="pointer-events-none absolute left-[16%] right-[16%] top-[10%] h-[22%] rounded-full blur-md"
+            style={{ background: 'radial-gradient(ellipse at center, rgba(24, 5, 4, 0.62) 0%, rgba(24, 5, 4, 0.18) 60%, transparent 82%)' }}
           />
 
-          {/* Subtle Golden Rim Depth Ring */}
+          {/* Alpha-masked subtle localized metallic specular sweep across engraved bronze relief */}
           <div
-            className="pointer-events-none absolute inset-[3.5%] rounded-full border border-[#FFE4A0]/35"
+            className="pointer-events-none absolute inset-0 overflow-hidden"
             style={{
-              boxShadow: 'inset 0 0 28px rgba(42, 6, 8, 0.55), 0 0 22px rgba(233, 184, 77, 0.25)',
+              WebkitMaskImage: `url(${plinthUrl})`,
+              maskImage: `url(${plinthUrl})`,
+              WebkitMaskSize: '100% 100%',
+              maskSize: '100% 100%',
+              WebkitMaskRepeat: 'no-repeat',
+              maskRepeat: 'no-repeat',
             }}
-          />
+          >
+            <div
+              ref={sweepRef}
+              className="pointer-events-none absolute -inset-y-4 left-0 w-[34%] mix-blend-screen will-change-transform"
+              style={{
+                background:
+                  'linear-gradient(90deg, transparent 0%, rgba(255, 240, 192, 0.58) 50%, rgba(233, 184, 77, 0.18) 72%, transparent 100%)',
+              }}
+            />
+          </div>
         </div>
       </div>
     );
