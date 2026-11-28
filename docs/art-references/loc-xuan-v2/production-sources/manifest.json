@@ -1,0 +1,274 @@
+{
+  "version": "2.5.4-source-pack-01",
+  "origin": "ChatGPT Image Generation; generated concept/source artwork, not photographs or documented archaeological copies",
+  "status": "SOURCE_SHEETS_READY; independent full-resolution masters, genuine alpha, calibrated pose atlas, PBR, rig and 3D not verified",
+  "files": [
+    {
+      "path": "phoenix/01-flight-pose-source.png",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "bytes": 2063936,
+      "sha256": "d5019a05beea8f2059b76eeb1d73b0b0e7f4ce9a18840c6c3fabef24f082370c",
+      "role": "AI_GENERATED_SOURCE_SHEET_NOT_RUNTIME",
+      "note": "Bốn tư thế phượng; ảnh nền trắng, không phải sprite liên tục."
+    },
+    {
+      "path": "swallow/01-flight-pose-source.png",
+      "width": 1774,
+      "height": 887,
+      "mode": "RGB",
+      "bytes": 1611654,
+      "sha256": "a8f785731a14c85f11e8a708a9117779449a452a52d753b2e5df36990c01df81",
+      "role": "AI_GENERATED_SOURCE_SHEET_NOT_RUNTIME",
+      "note": "Bốn tư thế chim én; nền trắng, cần tách alpha và kiểm tra đồng nhất."
+    },
+    {
+      "path": "bronze-drum/01-material-and-view-source.png",
+      "width": 1774,
+      "height": 887,
+      "mode": "RGB",
+      "bytes": 3427915,
+      "sha256": "170123d758696ce830663ccf8fcdd18ca5819ce425d75f1d83b5da5d419c769e",
+      "role": "AI_GENERATED_SOURCE_SHEET_NOT_RUNTIME",
+      "note": "Mặt, góc nghiêng, thân trống và macro; thiết kế lấy cảm hứng Đông Sơn, không phải hiện vật được xác thực hoặc bộ PBR."
+    },
+    {
+      "path": "landscape/01-environment-source.png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "bytes": 2952308,
+      "sha256": "898a36faaf51b60139acaba366b759322a51c8060417416739b22efb7b96e622",
+      "role": "AI_GENERATED_SOURCE_SHEET_NOT_RUNTIME",
+      "note": "Núi, làng, đình, cầu, sông, cây và đá. Cần tách, hiệu chỉnh và dựng chiều sâu 3D."
+    },
+    {
+      "path": "atmosphere/01-cloud-and-mist-source.png",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "bytes": 1823696,
+      "sha256": "ff87edcd9e27a886d32267d51b9b6855a5ee1a4d2d94b288b1e8ee1ba4adae1e",
+      "role": "AI_GENERATED_SOURCE_SHEET_NOT_RUNTIME",
+      "note": "Mây, sương, núi và phản chiếu; họa tiết ô vuông đã nằm trong RGB, không phải alpha."
+    },
+    {
+      "path": "goat/01-gaze-pose-source.png",
+      "width": 2172,
+      "height": 724,
+      "mode": "RGB",
+      "bytes": 1939763,
+      "sha256": "eaa158534a5fa5ada2ebddceedab453d2c5952cdd0b39d96b0db6c16a4c1d898",
+      "role": "AI_GENERATED_SOURCE_SHEET_NOT_RUNTIME",
+      "note": "Ba tư thế dê; họa tiết ô vuông trong RGB; các thân có góc nhìn khác nhau, không nội suy nguyên khung để ngẩng đầu."
+    },
+    {
+      "path": "overview/01-art-direction-board.png",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "bytes": 3415176,
+      "sha256": "c955b3888606e6c2f8c4c8151a18781ddad24a385197d9f65933c941c0182750",
+      "role": "AI_GENERATED_SOURCE_SHEET_NOT_RUNTIME",
+      "note": "Bảng tổng quan có chữ; chỉ tham chiếu, không dùng làm texture hoặc nền Hero."
+    },
+    {
+      "path": "overview/02-source-index-board.png",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "bytes": 3106115,
+      "sha256": "10cbcd5a4eb3a000bc583ef3c762395a50872ae3b814084446254b43cf30d2f2",
+      "role": "AI_GENERATED_SOURCE_SHEET_NOT_RUNTIME",
+      "note": "Bảng tổng hợp hoa, đèn, thư, vật liệu; chỉ tham chiếu. Không dùng font ghi trên ảnh thay cho font đã commit."
+    },
+    {
+      "path": "bronze-drum/02-drum-face-crop.png",
+      "width": 495,
+      "height": 492,
+      "mode": "RGB",
+      "bytes": 484681,
+      "sha256": "cdefc117f290ffe90088d3869542365b1b61b74238dcb95b4de1edcc3ceeae10",
+      "role": "NATIVE_REFERENCE_CROP_NOT_RUNTIME",
+      "source": "bronze-drum/01-material-and-view-source.png",
+      "cropPx": [
+        0,
+        0,
+        495,
+        492
+      ],
+      "note": "Mặt trống, native crop; không phải PBR/UV."
+    },
+    {
+      "path": "bronze-drum/03-drum-three-quarter-crop.png",
+      "width": 612,
+      "height": 492,
+      "mode": "RGB",
+      "bytes": 545396,
+      "sha256": "8d17d8827ed4a4b18d7b692583769ba286063bf8c47ca2eef2bb4002e2233f66",
+      "role": "NATIVE_REFERENCE_CROP_NOT_RUNTIME",
+      "source": "bronze-drum/01-material-and-view-source.png",
+      "cropPx": [
+        506,
+        0,
+        1118,
+        492
+      ],
+      "note": "Góc nhìn trống làm bệ, native crop."
+    },
+    {
+      "path": "bronze-drum/04-drum-relief-crop.png",
+      "width": 804,
+      "height": 384,
+      "mode": "RGB",
+      "bytes": 662432,
+      "sha256": "8dca2f1d09943b74ee54c0c425b89ab4938ea91206ebffb72e12a73c7ea44e3c",
+      "role": "NATIVE_REFERENCE_CROP_NOT_RUNTIME",
+      "source": "bronze-drum/01-material-and-view-source.png",
+      "cropPx": [
+        970,
+        503,
+        1774,
+        887
+      ],
+      "note": "Macro hoa văn, ánh sáng baked; không phải texture tileable."
+    },
+    {
+      "path": "phoenix/02-upstroke-crop.png",
+      "width": 682,
+      "height": 567,
+      "mode": "RGB",
+      "bytes": 436063,
+      "sha256": "a5b5113db842dc7e71808b6eb747062f3beb4790d10f9d734da41521bfe01d3d",
+      "role": "ISOLATED_WHITE_MATTE_CROP_NOT_RUNTIME",
+      "source": "phoenix/01-flight-pose-source.png",
+      "cropPx": [
+        0,
+        0,
+        682,
+        567
+      ],
+      "note": "Tách vùng chủ thể từ sheet bằng mask thành phần liên thông, nền trắng thật, chưa có alpha; kiểm tra lại lông trắng/mép trước khi dùng, không phải frame liên tục."
+    },
+    {
+      "path": "phoenix/03-downstroke-crop.png",
+      "width": 862,
+      "height": 473,
+      "mode": "RGB",
+      "bytes": 402736,
+      "sha256": "a4337544061d792a88636d757c3ef6bc60c8f3e8d2a2d79e9e6d16c00980dc03",
+      "role": "ISOLATED_WHITE_MATTE_CROP_NOT_RUNTIME",
+      "source": "phoenix/01-flight-pose-source.png",
+      "cropPx": [
+        672,
+        16,
+        1534,
+        489
+      ],
+      "note": "Tách vùng chủ thể từ sheet bằng mask thành phần liên thông, nền trắng thật, chưa có alpha; kiểm tra lại lông trắng/mép trước khi dùng, không phải frame liên tục."
+    },
+    {
+      "path": "phoenix/04-glide-crop.png",
+      "width": 949,
+      "height": 482,
+      "mode": "RGB",
+      "bytes": 340728,
+      "sha256": "2f4894acba32dc09232b7d8f633d26411c3eaf38fc371161d26db175610a95aa",
+      "role": "ISOLATED_WHITE_MATTE_CROP_NOT_RUNTIME",
+      "source": "phoenix/01-flight-pose-source.png",
+      "cropPx": [
+        1,
+        515,
+        950,
+        997
+      ],
+      "note": "Tách vùng chủ thể từ sheet bằng mask thành phần liên thông, nền trắng thật, chưa có alpha; kiểm tra lại lông trắng/mép trước khi dùng, không phải frame liên tục."
+    },
+    {
+      "path": "phoenix/05-turn-crop.png",
+      "width": 627,
+      "height": 573,
+      "mode": "RGB",
+      "bytes": 387846,
+      "sha256": "c99c244156878b4a3a13102e0998019ef25e26de20991bf098663c1c18b9eb28",
+      "role": "ISOLATED_WHITE_MATTE_CROP_NOT_RUNTIME",
+      "source": "phoenix/01-flight-pose-source.png",
+      "cropPx": [
+        829,
+        451,
+        1456,
+        1024
+      ],
+      "note": "Tách vùng chủ thể từ sheet bằng mask thành phần liên thông, nền trắng thật, chưa có alpha; kiểm tra lại lông trắng/mép trước khi dùng, không phải frame liên tục."
+    },
+    {
+      "path": "swallow/02-upstroke-crop.png",
+      "width": 594,
+      "height": 556,
+      "mode": "RGB",
+      "bytes": 227448,
+      "sha256": "ecf63522d1e4329928b19081e0ff706d0b6603ab116eda8c12e53a66f38bb862",
+      "role": "ISOLATED_WHITE_MATTE_CROP_NOT_RUNTIME",
+      "source": "swallow/01-flight-pose-source.png",
+      "cropPx": [
+        172,
+        0,
+        766,
+        556
+      ],
+      "note": "Tách vùng chủ thể từ sheet bằng mask thành phần liên thông, nền trắng thật, chưa có alpha; kiểm tra lại lông trắng/mép trước khi dùng, không phải frame liên tục."
+    },
+    {
+      "path": "swallow/03-downstroke-crop.png",
+      "width": 759,
+      "height": 426,
+      "mode": "RGB",
+      "bytes": 234608,
+      "sha256": "a2a918c0c8c78c2c6743c19b68ef536a418dcf614cd81ab2f8206cc8be90bff3",
+      "role": "ISOLATED_WHITE_MATTE_CROP_NOT_RUNTIME",
+      "source": "swallow/01-flight-pose-source.png",
+      "cropPx": [
+        846,
+        49,
+        1605,
+        475
+      ],
+      "note": "Tách vùng chủ thể từ sheet bằng mask thành phần liên thông, nền trắng thật, chưa có alpha; kiểm tra lại lông trắng/mép trước khi dùng, không phải frame liên tục."
+    },
+    {
+      "path": "swallow/04-glide-crop.png",
+      "width": 1018,
+      "height": 353,
+      "mode": "RGB",
+      "bytes": 191631,
+      "sha256": "530f0579922d84bd863bc7dd80845d53ec813d5f6f78621a1c7ee6a548eb674c",
+      "role": "ISOLATED_WHITE_MATTE_CROP_NOT_RUNTIME",
+      "source": "swallow/01-flight-pose-source.png",
+      "cropPx": [
+        24,
+        534,
+        1042,
+        887
+      ],
+      "note": "Tách vùng chủ thể từ sheet bằng mask thành phần liên thông, nền trắng thật, chưa có alpha; kiểm tra lại lông trắng/mép trước khi dùng, không phải frame liên tục."
+    },
+    {
+      "path": "swallow/05-bank-crop.png",
+      "width": 567,
+      "height": 553,
+      "mode": "RGB",
+      "bytes": 211926,
+      "sha256": "a83d344524ebaff609268a3f9e11c911e7f0d493cc76631e03300a82b3b1cf16",
+      "role": "ISOLATED_WHITE_MATTE_CROP_NOT_RUNTIME",
+      "source": "swallow/01-flight-pose-source.png",
+      "cropPx": [
+        1146,
+        323,
+        1713,
+        876
+      ],
+      "note": "Tách vùng chủ thể từ sheet bằng mask thành phần liên thông, nền trắng thật, chưa có alpha; kiểm tra lại lông trắng/mép trước khi dùng, không phải frame liên tục."
+    }
+  ]
+}
