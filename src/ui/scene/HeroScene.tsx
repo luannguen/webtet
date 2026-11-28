@@ -16,6 +16,7 @@ import { InteractiveGiftShowcase } from './InteractiveGiftShowcase';
 import { SwayingBlossomBranch } from './SwayingBlossomBranch';
 import { PalaceLanternRig } from './PalaceLanternRig';
 import { DragonMobileCanvas } from './DragonMobileCanvas';
+import { PhoenixMobileCanvas } from './PhoenixMobileCanvas';
 
 // Code-split Three.js WebGL creature stage so FCP paints immediately with Cycles posters
 const HeroCreatureStage = lazy(() =>
@@ -148,6 +149,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
     () => seasonalEngine.getConfig().phoenix.scale,
   );
   const [isDragonGpuActive, setIsDragonGpuActive] = useState<boolean>(false);
+  const [isPhoenixGpuActive, setIsPhoenixGpuActive] = useState<boolean>(false);
 
   const isCreatureStaticFallback = quality === 'static' || !isMotionActive;
 
@@ -157,7 +159,10 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
     const onChange = () => {
       const desktop = mq.matches;
       setIsDesktopStage(desktop);
-      if (!desktop) setIsDragonGpuActive(false);
+      if (!desktop) {
+        setIsDragonGpuActive(false);
+        setIsPhoenixGpuActive(false);
+      }
     };
     onChange();
     mq.addEventListener('change', onChange);
@@ -177,11 +182,16 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
   useEffect(() => {
     if (isCreatureStaticFallback) {
       setIsDragonGpuActive(false);
+      setIsPhoenixGpuActive(false);
     }
   }, [isCreatureStaticFallback]);
 
   const handleDragonGpuActiveChange = useCallback((active: boolean) => {
     setIsDragonGpuActive(active);
+  }, []);
+
+  const handlePhoenixGpuActiveChange = useCallback((active: boolean) => {
+    setIsPhoenixGpuActive(active);
   }, []);
 
   // Cache hero bounding rect via ResizeObserver + passive scroll (ZERO getBoundingClientRect per pointermove!)
@@ -508,11 +518,12 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
           }}
         />
 
-        {/* Shared single-context WebGL stage (Pass 1: Dragon 2.5D organic mesh, Pass 2: Phoenix 3D) + mutual-exclusive neutral fallback */}
+        {/* Shared single-context WebGL stage (Pass 1: Dragon 2.5D organic mesh, Pass 2: Phoenix 2.5D articulated wings) */}
         <div
           ref={creaturesWrapRef}
           className="absolute inset-0 z-[6] will-change-transform"
           data-dragon-mode={isDesktopStage && isDragonGpuActive && !isCreatureStaticFallback ? 'webgl-mesh' : 'static-poster'}
+          data-phoenix-mode={isDesktopStage && isPhoenixGpuActive && !isCreatureStaticFallback ? 'webgl-mesh' : 'static-poster'}
         >
           {isDesktopStage && dragonLayerVisible && (!isDragonGpuActive || isCreatureStaticFallback) && (
             <img
@@ -526,12 +537,12 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
               decoding="async"
             />
           )}
-          {isDesktopStage && phoenixLayerVisible && (
+          {isDesktopStage && phoenixLayerVisible && (!isPhoenixGpuActive || isCreatureStaticFallback) && (
             <img
               src={ASSET_REGISTRY.phoenix.poster}
               alt=""
               aria-hidden="true"
-              data-artwork="phoenix-01-supplied"
+              data-artwork="phoenix-02-fallback"
               className="pointer-events-none absolute right-[1.8%] top-[12.5%] w-[28.5vw] max-w-[425px] select-none object-contain"
               style={Math.abs(phoenixScale - 1) > 0.005 ? { transform: `scale(${phoenixScale})` } : undefined}
               draggable={false}
@@ -543,6 +554,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
               <HeroCreatureStage
                 isStaticFallback={isCreatureStaticFallback}
                 onDragonGpuActiveChange={handleDragonGpuActiveChange}
+                onPhoenixGpuActiveChange={handlePhoenixGpuActiveChange}
               />
             </Suspense>
           )}
@@ -721,16 +733,12 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
                 className="absolute -left-2 -top-2 z-10 w-[50%]"
               />
             )}
-            {!isDesktopStage && phoenixLayerVisible && (
-              <img
-                src={ASSET_REGISTRY.phoenix.mobile}
-                alt=""
-                aria-hidden="true"
-                data-artwork="phoenix-01-mobile"
-                className="pointer-events-none absolute -right-2 -top-2 z-10 w-[45%] select-none object-contain"
-                style={Math.abs(phoenixScale - 1) > 0.005 ? { transform: `scale(${phoenixScale})` } : undefined}
-                draggable={false}
-                decoding="async"
+            {!isDesktopStage && (
+              <PhoenixMobileCanvas
+                isStaticFallback={isCreatureStaticFallback}
+                layerVisible={phoenixLayerVisible}
+                scale={phoenixScale}
+                className="absolute -right-2 -top-2 z-10 w-[45%]"
               />
             )}
           </div>

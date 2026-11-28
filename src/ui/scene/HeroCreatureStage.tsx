@@ -2,25 +2,29 @@ import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { seasonalEngine, type EngineFrameContext } from '@animation/index';
 import { DragonWebGLOverlay } from './DragonWebGLOverlay';
+import { PhoenixWebGLOverlay } from './PhoenixWebGLOverlay';
 
 interface HeroCreatureStageProps {
   className?: string;
   isStaticFallback: boolean;
   onDragonGpuActiveChange?: (active: boolean) => void;
+  onPhoenixGpuActiveChange?: (active: boolean) => void;
 }
 
 /**
- * Single shared WebGL stage for Hero 2.5D creatures (LX-V2-PHOENIX-01 / 2.5.5):
+ * Single shared WebGL stage for Hero 2.5D creatures (LX-V2-PHOENIX-02 / 2.5.5):
  * - Pass 1: Unlit sRGB orthographic 2.5D organic mesh for approved DRAGON-02/03 artwork.
- * - Obsolete procedural Phoenix GLB (vietnamese-phoenix.glb) is no longer loaded in default Hero;
- *   supplied PHOENIX-01 artwork renders cleanly in HeroScene and will share this renderer in PHOENIX-02.
- * - Tears down cleanly in static / reduced-motion / WebGL error fallback.
+ * - clearDepth()
+ * - Pass 2: Unlit sRGB orthographic 2.5D articulated wing/tail mesh for supplied PHOENIX-01/02 artwork.
+ * - ZERO second WebGL context, ZERO obsolete dragon/phoenix GLB loading, clean static/reduced-motion teardown.
  */
 export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
-  ({ className = '', isStaticFallback, onDragonGpuActiveChange }) => {
+  ({ className = '', isStaticFallback, onDragonGpuActiveChange, onPhoenixGpuActiveChange }) => {
     const hostRef = useRef<HTMLDivElement>(null);
     const onDragonGpuActiveRef = useRef(onDragonGpuActiveChange);
+    const onPhoenixGpuActiveRef = useRef(onPhoenixGpuActiveChange);
     onDragonGpuActiveRef.current = onDragonGpuActiveChange;
+    onPhoenixGpuActiveRef.current = onPhoenixGpuActiveChange;
 
     const [canvasVisible, setCanvasVisible] = useState(false);
     const [glError, setGlError] = useState(false);
@@ -29,6 +33,7 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
       if (isStaticFallback) {
         setCanvasVisible(false);
         onDragonGpuActiveRef.current?.(false);
+        onPhoenixGpuActiveRef.current?.(false);
         return;
       }
 
@@ -47,6 +52,7 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
       } catch {
         setGlError(true);
         onDragonGpuActiveRef.current?.(false);
+        onPhoenixGpuActiveRef.current?.(false);
         return;
       }
 
@@ -68,6 +74,7 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
         setGlError(true);
         setCanvasVisible(false);
         onDragonGpuActiveRef.current?.(false);
+        onPhoenixGpuActiveRef.current?.(false);
       };
       renderer.domElement.addEventListener('webglcontextlost', onContextLost, false);
 
@@ -76,6 +83,10 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
         renderer.clear(true, true, true);
         if (dragonOverlay.isVisible()) {
           renderer.render(dragonOverlay.scene, dragonOverlay.camera);
+        }
+        if (phoenixOverlay.isVisible()) {
+          renderer.clearDepth();
+          renderer.render(phoenixOverlay.scene, phoenixOverlay.camera);
         }
       };
 
@@ -124,8 +135,25 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
         },
         () => {
           if (disposed) return;
-          setGlError(true);
           onDragonGpuActiveRef.current?.(false);
+        },
+      );
+
+      const phoenixOverlay = new PhoenixWebGLOverlay(
+        renderer,
+        initW,
+        initH,
+        () => {
+          if (disposed) return;
+          const ctx = lastFrameCtx ?? buildFallbackCtx();
+          phoenixOverlay.update(ctx);
+          renderComposite();
+          setCanvasVisible(true);
+          onPhoenixGpuActiveRef.current?.(true);
+        },
+        () => {
+          if (disposed) return;
+          onPhoenixGpuActiveRef.current?.(false);
         },
       );
 
@@ -136,8 +164,10 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
         const h = Math.max(320, Math.round(entry.contentRect.height));
         renderer.setSize(w, h);
         dragonOverlay.setSize(w, h);
+        phoenixOverlay.setSize(w, h);
         if (lastFrameCtx) {
           dragonOverlay.update(lastFrameCtx);
+          phoenixOverlay.update(lastFrameCtx);
           renderComposite();
         }
       });
@@ -154,10 +184,12 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
       const unsubCfg = seasonalEngine.subscribeConfig((cfg) => {
         if (disposed || !renderer) return;
         dragonOverlay.setVisibleFromConfig(cfg.layers.dragon);
+        phoenixOverlay.setVisibleFromConfig(cfg.layers.phoenix);
         if (lastFrameCtx) {
           const updatedCtx: EngineFrameContext = { ...lastFrameCtx, config: cfg };
           lastFrameCtx = updatedCtx;
           dragonOverlay.update(updatedCtx);
+          phoenixOverlay.update(updatedCtx);
           renderComposite();
         }
       });
@@ -166,18 +198,21 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
         if (disposed || !renderer || !isInView || document.hidden) return;
         lastFrameCtx = ctx;
         dragonOverlay.update(ctx);
+        phoenixOverlay.update(ctx);
         renderComposite();
       });
 
       return () => {
         disposed = true;
         onDragonGpuActiveRef.current?.(false);
+        onPhoenixGpuActiveRef.current?.(false);
         unsub();
         unsubCfg();
         ro.disconnect();
         io.disconnect();
         renderer?.domElement.removeEventListener('webglcontextlost', onContextLost);
         dragonOverlay.dispose();
+        phoenixOverlay.dispose();
         renderer?.dispose();
         if (renderer?.domElement.parentNode === host) {
           host.removeChild(renderer.domElement);

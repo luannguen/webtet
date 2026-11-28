@@ -1,0 +1,54 @@
+{
+  "bestIsolatedPair": [
+    0,
+    13
+  ],
+  "headAlignShiftPx": [
+    -6,
+    8
+  ],
+  "headAlignedRmse": 41.06,
+  "rootCompensatedFullRmse": 50.05,
+  "files": {
+    "01-keyframes-wingbeat-sheet.webp": {
+      "size": [
+        1292,
+        586
+      ],
+      "bytes": 216678,
+      "sha256": "599a17bac5712eabbcf97bc833d39a563d33e18d03087cb6c78fa7992d5dd2d4"
+    },
+    "02-root-compensated-wing-proof.webp": {
+      "size": [
+        1622,
+        374
+      ],
+      "bytes": 125840,
+      "sha256": "6dfad78dccfd515ca848800641acb48f2b54eba071565e789381eda0c896194d"
+    },
+    "03-phoenix-wing-dance-loop.gif": {
+      "size": [
+        480,
+        290
+      ],
+      "bytes": 2149591,
+      "sha256": "3570654302bbb989302a33e57cfef0906b70f186f5d936697075c3ed94246816"
+    },
+    "04-desktop-mobile-and-static-fallback.webp": {
+      "size": [
+        1604,
+        473
+      ],
+      "bytes": 159636,
+      "sha256": "526181defe609d9cc2d559b4b872dce57194c95a0fc813aad30a146ebef7bf90"
+    },
+    "05-rig-calibration-overlay.webp": {
+      "size": [
+        887,
+        498
+      ],
+      "bytes": 143084,
+      "sha256": "9c87607410cc178dba3b6dc05581d6cfa8bbc24d7970ca1320a1391196963dfb"
+    }
+  }
+}

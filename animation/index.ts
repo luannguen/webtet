@@ -24,6 +24,18 @@ export type { DragonMotionFrame } from './creatures/DragonMeshRig';
 
 export { PhoenixChoreography } from './creatures/PhoenixChoreography';
 export type { PhoenixFramePose, TailPlumePose } from './creatures/PhoenixChoreography';
+export {
+  PhoenixMeshDeformer,
+  evaluatePhoenixWingCurve,
+  phoenixRootPose,
+  evaluatePhoenixMotionFrame,
+  clampPhoenixRootOffset,
+  PHOENIX_RIG_META,
+  PHOENIX_RIG_JOINTS,
+  PHOENIX_MESH_PACKED_VERTS,
+  PHOENIX_MESH_INDICES,
+} from './creatures/PhoenixMeshRig';
+export type { PhoenixEntranceOverride, PhoenixMotionFrame } from './creatures/PhoenixMeshRig';
 
 export { SwallowFlock } from './creatures/SwallowFlock';
 export type { SwallowPose } from './creatures/SwallowFlock';
