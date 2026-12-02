@@ -1,0 +1,86 @@
+{
+  "status": "FITTED_2D_REFERENCE_ONLY",
+  "baseline": "873b21ed2ddac541f5259f88c1ff616ff81e8660",
+  "restErrorPx": 1.6077746776921858e-13,
+  "actualMeshVertices": 570,
+  "actualTriangles": 914,
+  "sampleResults": [
+    {
+      "amplitudeRad": 0.04,
+      "steps": 181,
+      "minRatio": 0.8028253827565948,
+      "maxRatio": 1.201421855887723,
+      "flips": 0,
+      "maxDisplacementPx": 9.631100179052797,
+      "maxBoneError": 7.105427357601002e-14
+    },
+    {
+      "amplitudeRad": 0.08,
+      "steps": 181,
+      "minRatio": 0.6101663302715619,
+      "maxRatio": 1.4068203207442684,
+      "flips": 0,
+      "maxDisplacementPx": 19.363695727649784,
+      "maxBoneError": 7.105427357601002e-14
+    },
+    {
+      "amplitudeRad": 0.12,
+      "steps": 181,
+      "minRatio": 0.4222836276961433,
+      "maxRatio": 1.6159739894252036,
+      "flips": 0,
+      "maxDisplacementPx": 29.194230152764668,
+      "maxBoneError": 7.105427357601002e-14
+    },
+    {
+      "amplitudeRad": 0.16,
+      "steps": 181,
+      "minRatio": 0.23943021364241615,
+      "maxRatio": 1.8285823684469509,
+      "flips": 0,
+      "maxDisplacementPx": 39.123661711984425,
+      "maxBoneError": 8.526512829121202e-14
+    },
+    {
+      "amplitudeRad": 0.2,
+      "steps": 181,
+      "minRatio": 0.061850885255400175,
+      "maxRatio": 2.04435705618706,
+      "flips": 0,
+      "maxDisplacementPx": 49.14722261742203,
+      "maxBoneError": 7.105427357601002e-14
+    },
+    {
+      "amplitudeRad": 0.26,
+      "steps": 181,
+      "minRatio": -0.1941145046633768,
+      "maxRatio": 2.3733110028658135,
+      "flips": 121,
+      "maxDisplacementPx": 64.34936050965811,
+      "maxBoneError": 7.105427357601002e-14
+    },
+    {
+      "amplitudeRad": 0.34,
+      "steps": 181,
+      "minRatio": -0.5148099122913022,
+      "maxRatio": 2.820208831578849,
+      "flips": 390,
+      "maxDisplacementPx": 84.91032643861027,
+      "maxBoneError": 7.105427357601002e-14
+    }
+  ],
+  "largestTestedSafeCandidate": {
+    "amplitudeRad": 0.16,
+    "steps": 181,
+    "minRatio": 0.23943021364241615,
+    "maxRatio": 1.8285823684469509,
+    "flips": 0,
+    "maxDisplacementPx": 39.123661711984425,
+    "maxBoneError": 8.526512829121202e-14
+  },
+  "limitations": [
+    "No actual textured render or browser playback yet.",
+    "Not integrated into entrance path or runtime.",
+    "Triangle area test cannot prove absence of self-intersections or visually realistic motion."
+  ]
+}

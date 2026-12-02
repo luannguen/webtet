@@ -127,7 +127,9 @@
       "degenerate": 0,
       "pos": 0,
       "neg": 914,
-      "indicesValid": true
+      "indicesValid": true,
+      "storedWeightSumDeviationNote": "Packed wSpine is not final weight; current DragonMeshRig derives residual from special weights. Not proof of a runtime bug.",
+      "effectiveWeightSumMaxError": 0
     },
     "source": "docs/evidence/loc-xuan-v2/LX-V2-DRAGON-03/rig/calibrate_dragon_rig.py"
   },
