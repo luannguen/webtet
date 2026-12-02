@@ -1,0 +1,83 @@
+{
+  "status": "SINGLE_VIEW_LAYERED_CANDIDATE_HOLD",
+  "sourceGitBlob": "89b0253bbec9347d205c4b0f4d9cb0065d596062",
+  "sourceSHA256": "d5019a05beea8f2059b76eeb1d73b0b0e7f4ce9a18840c6c3fabef24f082370c",
+  "crop": [
+    0,
+    520,
+    949,
+    1002
+  ],
+  "flipX": true,
+  "nativeSize": [
+    949,
+    482
+  ],
+  "pivotsPx": {
+    "far-wing": [
+      348,
+      198
+    ],
+    "near-wing": [
+      422,
+      214
+    ],
+    "tail": [
+      480,
+      271
+    ]
+  },
+  "drawOrder": [
+    "far-wing",
+    "tail",
+    "body",
+    "near-wing"
+  ],
+  "amplitudeRad": 0.28,
+  "jacobianTests": [
+    {
+      "amp": 0.18,
+      "minDet": 0.9812800751023287,
+      "maxDet": 1.0187200751019811,
+      "phaseSamples": 121
+    },
+    {
+      "amp": 0.28,
+      "minDet": 0.970880181728666,
+      "maxDet": 1.0291201817280997,
+      "phaseSamples": 121
+    },
+    {
+      "amp": 0.38,
+      "minDet": 0.9604803347145958,
+      "maxDet": 1.0395203347132314,
+      "phaseSamples": 121
+    },
+    {
+      "amp": 0.48,
+      "minDet": 0.95008053405885,
+      "maxDet": 1.049920534057124,
+      "phaseSamples": 121
+    }
+  ],
+  "maxInverseResidualPx": 6.164456206820802e-11,
+  "atlasLayout": [
+    8,
+    4
+  ],
+  "cellPx": [
+    384,
+    384
+  ],
+  "uniqueDecodedFrames": 32,
+  "maxCellBorderAlpha": 0,
+  "bodyAnchorPx": [
+    171.4909090909091,
+    207.92929292929293
+  ],
+  "limitations": [
+    "Visible layers only; no independent folded perch, underside, or back artwork.",
+    "Root overlap and hidden feather/torso gaps require visual acceptance; geometry determinant test is not global overlap proof.",
+    "Offline candidate, not runtime."
+  ]
+}

@@ -61,10 +61,11 @@
       ],
       "missing": [
         "isolated native >=1200px left-facing folded perch with feet",
-        "matching body, near/far wing upper and underside, tail",
-        "matched 3/4 and back view or textured 3D rig for full turn"
+        "matching hidden body and wing underside surfaces, full stroke and seamless wing-root junction",
+        "matched 3/4 and back view or textured 3D rig for full turn",
+        "visual QA of candidate and actual launch integration"
       ],
-      "status": "FOUR_LEFT_FACING_ALPHA_REFERENCES_PREPARED_INDEPENDENT_MASTER_STILL_MISSING",
+      "status": "SINGLE_VIEW_LAYERED_GLIDE_CANDIDATE_PARTIAL_MASTER_STILL_MISSING",
       "referencePreparation": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-pose-prep/pose-reference-manifest.json",
       "overlapAudit": {
         "status": "SAMPLED_GEOMETRY_TESTED",
@@ -104,6 +105,64 @@
         "largestTestedNoOverlap": 0.16,
         "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-overlap-refinement.json",
         "usage": "offline preview only, not final flap"
+      },
+      "layeredCandidate": {
+        "manifest": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-layered-265/phoenix-layer-manifest.json",
+        "generator": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-layered-265/build_phoenix_layers.py",
+        "status": "OFFLINE_RASTER_CANDIDATE",
+        "sourceBlob": "89b0253bbec9347d205c4b0f4d9cb0065d596062",
+        "atlas": [
+          3072,
+          1536
+        ],
+        "distinctFrames": 32,
+        "maxBorderAlpha": 0,
+        "amplitudeRad": 0.28,
+        "minSampledJacobian": 0.970880181728666,
+        "scope": "Separate visible body, wings, tail; candidate only; no full wing stroke or independent hidden surface. New algorithm is not the monolithic rig .16 rad overlap result.",
+        "visual": "Eight contact frames inspected; first draft detached feather tips fixed by mask edits. Root seam/occlusion and browser playback still unverified.",
+        "files": [
+          {
+            "name": "build_phoenix_layers.py",
+            "gitBlob": "51a3f6d2c196b2240b61b88a445f85c4601968e0"
+          },
+          {
+            "name": "phoenix-body.webp",
+            "gitBlob": "1921b6e8587b54c4ca11a0f4ea11f8f6d029de94"
+          },
+          {
+            "name": "phoenix-far-wing.webp",
+            "gitBlob": "ea725638a6f9ad01efe2537536a9515b1cb080bf"
+          },
+          {
+            "name": "phoenix-glide-alpha.webp",
+            "gitBlob": "a2dd0bc9f902050a6858df16c09d32816931b1b6"
+          },
+          {
+            "name": "phoenix-glide-contact.webp",
+            "gitBlob": "ad9677622be3b87632c2fb05c964d8050060f3fe"
+          },
+          {
+            "name": "phoenix-glide-cycle-32.webp",
+            "gitBlob": "a4dc062472fcd2a9b73ea7f6b363d184bb765cf5"
+          },
+          {
+            "name": "phoenix-glide-motion.gif",
+            "gitBlob": "149d9ba67fc1651f31593bd1c72e3fa4e5275628"
+          },
+          {
+            "name": "phoenix-layer-manifest.json",
+            "gitBlob": "93e822a3efcdfad9c8a3bcdfb5dc8ee659a7b81f"
+          },
+          {
+            "name": "phoenix-near-wing.webp",
+            "gitBlob": "52785f6975dc8f123066b6ac6e5dcbb91715b1b4"
+          },
+          {
+            "name": "phoenix-tail.webp",
+            "gitBlob": "d7d0fdb27f7cace8446b98012e8e59c6569d119d"
+          }
+        ]
       }
     },
     {
