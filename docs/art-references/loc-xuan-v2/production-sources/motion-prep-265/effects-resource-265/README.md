@@ -1,0 +1,5 @@
+# PREP-FX1 — actual effects resources (candidate)
+
+Five transparent indexed PNG files, generated independently from existing landscape/creature pixels. Native-size bank 1920x320 and 1024x192 mist, shadow, mote, wake. The cloud bank is natural atmospheric art, not a Vietnamese ornamental cloud replacement. All images have transparent boundaries (except periodic X tiles) and stable seeds. PNGs use stored DEFLATE blocks for reproducibility; optimize with a lossless encoder for production and update the runtime manifest separately.
+
+Run `node build.mjs` for pinned Git-blob verification, `node test.mjs` for pure timeline checks. Serve repository root with local HTTP server and open `preview.html` from this directory. Preview is isolated, uses one local RAF only, no production edits. Integrate later in existing scene clock with world anchors, river mask and existing layer visibility. Do not use a full-screen FX blanket or cover product/CTA. Actual browser appearance, compositing, performance, and art direction are still unverified. Existing foreground ornamental artwork remains in repository.

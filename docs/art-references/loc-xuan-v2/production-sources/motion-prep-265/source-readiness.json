@@ -338,7 +338,18 @@
         "independent full-width high-res cloud master",
         "projected water/foreground masks and actual render edge audit"
       ],
-      "status": "COMPOSITE_CANDIDATE_ONLY_RIVER_MASK_REFERENCE_TESTED"
+      "status": "COMPOSITE_CANDIDATE_ONLY_RIVER_MASK_REFERENCE_TESTED",
+      "proceduralResource": {
+        "status": "GENERATED_RESOURCE_CANDIDATE_VISUAL_HOLD",
+        "manifest": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/effects-resource-265/manifest.json",
+        "preview": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/effects-resource-265/preview.html",
+        "resourceCount": 5,
+        "remaining": [
+          "browser decode and visual inspection",
+          "projected river and actual foreground coverage",
+          "art approval and runtime integration"
+        ]
+      }
     },
     {
       "id": "landscape",
@@ -372,5 +383,33 @@
         "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/INTEGRATION-CONTRACT-PREP.md"
       }
     }
-  ]
+  ],
+  "effectsResource": {
+    "status": "GENERATED_RESOURCE_CANDIDATE_VISUAL_HOLD",
+    "manifest": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/effects-resource-265/manifest.json",
+    "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/effects-resource-265/effect-motion.mjs",
+    "resources": [
+      {
+        "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/effects-resource-265/foreground-cloud-1920x320.png",
+        "gitBlob": "a23d34b651edcb45a45711249460f9a524649a39"
+      },
+      {
+        "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/effects-resource-265/valley-mist-1024x192.png",
+        "gitBlob": "cdf314decb8265a8ed145b0a28bb0cc55920b0cc"
+      },
+      {
+        "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/effects-resource-265/contact-shadow-256.png",
+        "gitBlob": "71ddf6ae0e385a50bdd801f92cd4eb4afea1890c"
+      },
+      {
+        "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/effects-resource-265/golden-mote-128.png",
+        "gitBlob": "1d9e6718f1a9d073acb31e771c8fc484bf2842ac"
+      },
+      {
+        "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/effects-resource-265/wing-wake-512x128.png",
+        "gitBlob": "688dfb688847be40d2e31100976e619cb9a949d5"
+      }
+    ],
+    "sourceComplete": false
+  }
 }

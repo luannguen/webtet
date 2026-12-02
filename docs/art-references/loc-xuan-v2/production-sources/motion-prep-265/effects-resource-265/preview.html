@@ -1,0 +1,26 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lộc Xuân — FX resource lab</title><style>
+*{box-sizing:border-box}body{margin:0;background:#162322;color:#e8d8b3;font:15px system-ui;padding:24px}main{max-width:1100px;margin:auto}h1{font-family:Georgia,serif;font-weight:400}p{color:#c3c7b6}canvas{width:100%;display:block;background:#213c38;border:1px solid #74674a;border-radius:8px}label{display:inline-flex;align-items:center;gap:8px;margin:12px 14px 12px 0}button{background:#e8d8b3;color:#263330;padding:8px 14px;border:0;border-radius:5px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}figure{margin:0;padding:12px;background:#273d37;border-radius:5px}figure img{width:100%;height:100px;object-fit:contain;background:repeating-conic-gradient(#344340 0% 25%,#182b28 0% 50%) 0 0/20px 20px}figcaption{font-size:12px;margin-top:8px}
+</style><main><h1>Lộc Xuân · Effect Resource Lab</h1><p>Preview isolated candidate textures and motion. This is not the final website or a rendered art approval.</p><canvas id="c" width="960" height="420"></canvas><label>Time <input id="t" type="range" min="0" max="8" step=".01" value="0"><output id="read">0.00</output></label><button id="play">Play</button><label><input id="reduce" type="checkbox">Reduced motion</label><label><input id="mobile" type="checkbox">Mobile budget</label><section id="swatches"></section><p id="status">Loading assets…</p></main><script type="module">
+import {atmosphereAt,contactShadow,wakeAt,moteAt} from './effect-motion.mjs';
+const files=['foreground-cloud-1920x320.png','valley-mist-1024x192.png','contact-shadow-256.png','golden-mote-128.png','wing-wake-512x128.png'];
+const $=id=>document.getElementById(id),cv=$('c'),ctx=cv.getContext('2d');let imgs=[];
+function load(src){return new Promise((ok,fail)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>fail(Error(src));i.src=src;});}
+try{imgs=await Promise.all(files.map(load));for(let j=0;j<files.length;j++){const fig=document.createElement('figure'),cap=document.createElement('figcaption');cap.textContent=files[j];fig.append(imgs[j].cloneNode(),cap);$('swatches').append(fig);} $('status').textContent='Assets decoded in this browser; visual acceptance is manual.';}catch(e){$('status').textContent='Asset load failed: '+e.message;throw e;}
+let playing=false,last=0,clock=0,raf=0;
+$('reduce').checked=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function draw(t){
+ const reducedMotion=$('reduce').checked,mobile=$('mobile').checked,a=atmosphereAt(t,{reducedMotion});ctx.clearRect(0,0,960,420);
+ const sky=ctx.createLinearGradient(0,0,0,420);sky.addColorStop(0,'#9c9873');sky.addColorStop(.45,'#d7c49a');sky.addColorStop(1,'#263e35');ctx.fillStyle=sky;ctx.fillRect(0,0,960,420);
+ function layer(i,y,w,h,offset,alpha){ctx.globalAlpha=alpha;const x=-offset*w;ctx.drawImage(imgs[i],x,y,w,h);ctx.drawImage(imgs[i],x+w,y,w,h);ctx.globalAlpha=1;}
+ layer(1,128,960,180,a.mistOffset,a.mistOpacity);
+ // Deliberately abstract support surface for isolated texture review.
+ ctx.fillStyle='#53624a';ctx.fillRect(400,260,160,12);
+ const h=t<1.45?0:Math.min(.8,(t-1.45)*.7),s=contactShadow(h);ctx.globalAlpha=s.opacity;ctx.drawImage(imgs[2],480-48*s.scale,250-9*s.scale,96*s.scale,18*s.scale);ctx.globalAlpha=1;
+ if(!reducedMotion){const age=t-1.45,w=wakeAt(age);ctx.globalAlpha=w.opacity;ctx.drawImage(imgs[4],480,245-age*30,150*w.scale,40*w.scale);ctx.globalAlpha=1;for(let i=0;i<(mobile?8:24);i++){const m=moteAt(i,age,{mobile});if(m.visible){ctx.globalAlpha=m.opacity;ctx.drawImage(imgs[3],480+m.x*220-6,252-m.y*220-6,12,12);}}ctx.globalAlpha=1;}
+ layer(0,275,960,145,a.cloudOffset,a.cloudOpacity);ctx.fillStyle='#fff0d1';ctx.font='13px system-ui';ctx.fillText('Valley mist / soft support shadow / wing wake / motes / foreground cloud',20,24);$('read').value=t.toFixed(2);
+}
+function stop(){playing=false;cancelAnimationFrame(raf);$('play').textContent='Play';}
+function step(now){if(!playing)return;if(last)clock=Math.min(8,clock+(now-last)/1000);last=now;$('t').value=clock;draw(clock);if(clock>=8){stop();return;}raf=requestAnimationFrame(step);}
+$('play').onclick=()=>{if(playing){stop();return;}if(clock>=8)clock=0;last=0;playing=true;$('play').textContent='Pause';raf=requestAnimationFrame(step);};
+$('t').oninput=()=>{stop();clock=Number($('t').value);draw(clock);};$('reduce').onchange=()=>draw(clock);$('mobile').onchange=()=>draw(clock);document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});draw(0);
+</script></html>

@@ -1,0 +1,146 @@
+{
+  "version": "2.6.5-prep-fx1",
+  "status": "GENERATED_RESOURCE_CANDIDATE_VISUAL_HOLD",
+  "resources": [
+    {
+      "name": "foreground-cloud-1920x320.png",
+      "width": 1920,
+      "height": 320,
+      "kind": "cloud",
+      "rgb": [
+        244,
+        226,
+        184
+      ],
+      "maxAlpha": 230,
+      "tileX": true,
+      "bytes": 615881,
+      "gitBlob": "a23d34b651edcb45a45711249460f9a524649a39",
+      "metrics": {
+        "minIndex": 0,
+        "maxIndex": 247,
+        "nonzeroPixels": 455944,
+        "coverage": 0.7420963541666666,
+        "meanAlpha": 80.22980813419117,
+        "edgeAlpha": 0,
+        "tileSeamIndexError": 0
+      }
+    },
+    {
+      "name": "valley-mist-1024x192.png",
+      "width": 1024,
+      "height": 192,
+      "kind": "mist",
+      "rgb": [
+        220,
+        230,
+        213
+      ],
+      "maxAlpha": 180,
+      "tileX": true,
+      "bytes": 197931,
+      "gitBlob": "cdf314decb8265a8ed145b0a28bb0cc55920b0cc",
+      "metrics": {
+        "minIndex": 0,
+        "maxIndex": 217,
+        "nonzeroPixels": 165194,
+        "coverage": 0.8402201334635416,
+        "meanAlpha": 26.695492015165442,
+        "edgeAlpha": 0,
+        "tileSeamIndexError": 0
+      }
+    },
+    {
+      "name": "contact-shadow-256.png",
+      "width": 256,
+      "height": 256,
+      "kind": "shadow",
+      "rgb": [
+        35,
+        25,
+        18
+      ],
+      "maxAlpha": 175,
+      "tileX": false,
+      "bytes": 66913,
+      "gitBlob": "71ddf6ae0e385a50bdd801f92cd4eb4afea1890c",
+      "metrics": {
+        "minIndex": 0,
+        "maxIndex": 255,
+        "nonzeroPixels": 46208,
+        "coverage": 0.705078125,
+        "meanAlpha": 28.80987429151348,
+        "edgeAlpha": 0,
+        "tileSeamIndexError": null
+      }
+    },
+    {
+      "name": "golden-mote-128.png",
+      "width": 128,
+      "height": 128,
+      "kind": "mote",
+      "rgb": [
+        255,
+        220,
+        140
+      ],
+      "maxAlpha": 245,
+      "tileX": false,
+      "bytes": 17628,
+      "gitBlob": "1d9e6718f1a9d073acb31e771c8fc484bf2842ac",
+      "metrics": {
+        "minIndex": 0,
+        "maxIndex": 254,
+        "nonzeroPixels": 5680,
+        "coverage": 0.3466796875,
+        "meanAlpha": 10.285271139705882,
+        "edgeAlpha": 0,
+        "tileSeamIndexError": null
+      }
+    },
+    {
+      "name": "wing-wake-512x128.png",
+      "width": 512,
+      "height": 128,
+      "kind": "wake",
+      "rgb": [
+        247,
+        235,
+        203
+      ],
+      "maxAlpha": 130,
+      "tileX": false,
+      "bytes": 66785,
+      "gitBlob": "688dfb688847be40d2e31100976e619cb9a949d5",
+      "metrics": {
+        "minIndex": 0,
+        "maxIndex": 201,
+        "nonzeroPixels": 33012,
+        "coverage": 0.50372314453125,
+        "meanAlpha": 12.91230744006587,
+        "edgeAlpha": 0,
+        "tileSeamIndexError": null
+      }
+    }
+  ],
+  "execution": "Raster generator and timeline checks executed in JS isolate. Node file writer and browser playback not executed.",
+  "visualAcceptance": "NOT_VERIFIED",
+  "runtimeIntegration": "NOT_IMPLEMENTED",
+  "sourceComplete": false,
+  "usage": {
+    "cloud": "Naturalistic atmospheric foreground bank; not a replacement for ornamental auspicious cloud artwork; explicitly mask river.",
+    "mist": "Valley layer behind pavilion, not water overlay.",
+    "shadow": "Multiply/normal alpha on actual support surface only.",
+    "mote": "Small low-opacity additive or normal emissive accents; no constant particle storm.",
+    "wake": "Short directional low-opacity wing wake; no flame or opaque ribbon."
+  },
+  "numericChecks": {
+    "timelineSamples": 801,
+    "waterMask": true,
+    "foregroundOcclusion": true,
+    "reducedMotion": true,
+    "wakeEndpoints": true,
+    "mobileParticleCap": true,
+    "shadowEnd": true
+  }
+}
