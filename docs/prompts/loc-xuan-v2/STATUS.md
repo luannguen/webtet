@@ -428,3 +428,6 @@ Actual offline textured 32-frame cycle generated from immutable glide crop; 213/
 
 ## PREP-07 publication and PREP-05/06 reference cleanup — HOLD
 Actual swallow ZIP verified, 15 archive members. Binary upload BLOCKED by container DNS and connector requires byte Base64; safe isolated-worktree publication script and trusted manifest committed. Local bare remote test PASS, actual GitHub binary push NOT done. Existing phoenix 4 native crops now left-facing alpha reference candidates, no upscale, 4 background QA and landmarks. Independent perch, underside and back still missing. Exact tested scripts committed; binary outputs local only. No runtime or Antigravity authorization. HANDOFF-07 deferred.
+
+## PREP-08/10 — landscape candidate rejected, actual river UV/mask math tested (HOLD)
+Offline 1648x928 layered composite had opaque coverage/zero mountain haze-water overlap but visually failed (white cutout edges/flat terrain/baked sun), not a production asset. Read LANDSCAPE-PREP-REVIEW.md. Existing actual river geometry UV direction and reversed smoothstep findings documented. CPU reference and test passed 29403 ray scenarios, no browser validation. New independent landscape and phoenix sources still missing. No runtime changes or release.

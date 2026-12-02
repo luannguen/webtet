@@ -65,7 +65,7 @@
         "independent full-width high-res cloud master",
         "projected water/foreground masks and actual render edge audit"
       ],
-      "status": "COMPOSITE_CANDIDATE_ONLY"
+      "status": "COMPOSITE_CANDIDATE_ONLY_RIVER_MASK_REFERENCE_TESTED"
     },
     {
       "id": "landscape",
@@ -76,7 +76,17 @@
         "unobstructed wide valley, no creatures/text/product, uninterrupted sky/banks/river",
         "separate far/mid/near layers and depth registration"
       ],
-      "status": "WAITING_FOR_ART_SOURCE"
+      "status": "EXISTING_CROP_COMPOSITION_REJECTED_NEW_ART_REQUIRED",
+      "latestExperiment": {
+        "status": "REJECTED_VISUALLY",
+        "size": [
+          1648,
+          928
+        ],
+        "opaqueFinal": true,
+        "mountainHazeWaterOverlapPixels": 0,
+        "reason": "Visible matte edges, discontinuous banks and double/baked sun artifacts; source lacks coherent terrain textures and clean continuous valley. Not approved for runtime."
+      }
     },
     {
       "id": "integration",

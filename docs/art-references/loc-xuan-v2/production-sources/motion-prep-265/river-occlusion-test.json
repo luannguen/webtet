@@ -1,0 +1,7 @@
+{
+  "status": "NUMERIC_RIVER_MASK_PASS",
+  "uvChecks": 9801,
+  "maskChecks": 9801,
+  "rays": 29403,
+  "limitations": "analytic plane and actual grid row geometry only; no browser pixels, alpha-occlusion or actual camera matrix validation"
+}
