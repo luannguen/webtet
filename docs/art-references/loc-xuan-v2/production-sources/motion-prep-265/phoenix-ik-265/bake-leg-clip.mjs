@@ -31,15 +31,15 @@ export function pose(rig,t){
   expected.push({hip,knee,foot,fq,margin:A+B-r});
  }return {q,expected};
 }
-export function bake(bytes,rest){
+export function bake(bytes,rest,options={}){
  const {g,bin}=readGLB(bytes),rig=setup(g,rest),fps=120,frames=INTRO_END*fps+1,times=Float32Array.from({length:frames},(_,i)=>i/fps),tracks=new Map();
  let minimumReachMargin=Infinity;
- for(const t of times){const p=pose(rig,t);for(const e of p.expected)minimumReachMargin=Math.min(minimumReachMargin,e.margin);
+ for(const t of times){const p=pose(rig,t);if(options.extra)options.extra(g,rig,t,p.q);for(const e of p.expected)minimumReachMargin=Math.min(minimumReachMargin,e.margin);
   for(const [node,props] of p.q)for(const [path,value] of Object.entries(props)){const key=node+':'+path;if(!tracks.has(key))tracks.set(key,{node,path,data:[]});const tr=tracks.get(key);let v=value;if(path==='rotation'&&tr.data.length&&dot(tr.data.slice(-4),v)<0)v=mul(v,-1);tr.data.push(...v);}
  }
  const chunks=[bin];let offset=bin.length;
  function acc(data,type,extra={}){const pad=(-offset)&3;if(pad){chunks.push(new Uint8Array(pad));offset+=pad;}const raw=new Uint8Array(data.buffer,data.byteOffset,data.byteLength),view=g.bufferViews.push({buffer:0,byteOffset:offset,byteLength:raw.length})-1;chunks.push(raw);offset+=raw.length;return g.accessors.push({bufferView:view,componentType:5126,count:data.length/({SCALAR:1,VEC3:3,VEC4:4}[type]),type,...extra})-1;}
- const input=acc(times,'SCALAR',{min:[0],max:[INTRO_END]}),clip={name:'Phoenix_Takeoff_Legs_Candidate',samplers:[],channels:[]};
+ const input=acc(times,'SCALAR',{min:[0],max:[INTRO_END]}),clip={name:options.name||'Phoenix_Takeoff_Legs_Candidate',samplers:[],channels:[]};
  for(const tr of tracks.values()){const output=acc(Float32Array.from(tr.data),tr.path==='rotation'?'VEC4':'VEC3'),sampler=clip.samplers.push({input,output,interpolation:'LINEAR'})-1;clip.channels.push({sampler,target:{node:tr.node,path:tr.path}});}
  g.animations.push(clip);const full=new Uint8Array(offset);let o=0;for(const c of chunks){full.set(c,o);o+=c.length;}g.buffers[0].byteLength=full.length;
  return {bytes:writeGLB(g,full),stats:{fps,frames,channels:clip.channels.length,minimumReachMargin}};

@@ -198,6 +198,20 @@
           "roof geometry and collision",
           "rendered art QA"
         ]
+      },
+      "fullMotion": {
+        "status": "UNIFIED_TAKEOFF_CLIP_CANDIDATE_HOLD",
+        "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-full-motion-265/phoenix-full-takeoff.glb",
+        "gitBlob": "b66f98bcaeef0edeeff0651b0025c1ccd1b3e4da",
+        "test": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-full-motion-265/full-motion-test.json",
+        "proxyRoof": "PROXY_ROOF_COLLISION_OPEN",
+        "roofHitSamples": 11,
+        "remaining": [
+          "real roof projection and collision",
+          "self collision and feather seams",
+          "rendered visual approval and continuous ambient transition",
+          "approved matching art"
+        ]
       }
     },
     {

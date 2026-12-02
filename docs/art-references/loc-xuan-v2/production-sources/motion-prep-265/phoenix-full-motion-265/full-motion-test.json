@@ -1,0 +1,187 @@
+{
+  "fk": {
+    "status": "DECODED_TRACK_FK_PASS",
+    "samples": 1921,
+    "keyframes": 961,
+    "channels": 34,
+    "maxContactDrift": 0.000027384033335033265,
+    "maxFootError": 0.00007893987555819933,
+    "maxKneeError": 0.00015234475670343115,
+    "maxHipError": 0.00001461481090921619,
+    "maxQuaternionNormError": 4.1286040364241217e-8,
+    "maxFootOrientationError": 1.4482328669629396e-9,
+    "originalAnimationPreserved": true,
+    "scope": "Decoded keys and interpolated midpoints; ankle contact only, no roof/tail collision or rendering proof."
+  },
+  "surface": {
+    "status": "PROXY_ROOF_COLLISION_OPEN",
+    "clip": "Phoenix_Takeoff_Full_Candidate",
+    "channels": 34,
+    "keyframes": 961,
+    "maxQuatNormError": 4.1286040364241217e-8,
+    "maxAngleStep": 0.055081432425470186,
+    "roofProxy": {
+      "planeY": -0.8247179482933464,
+      "x": [
+        -0.45,
+        0.85
+      ],
+      "z": [
+        -0.45,
+        0.45
+      ],
+      "tolerance": 0.003
+    },
+    "surfaceSamples": 241,
+    "roofHitSamples": 11,
+    "fullPlaneHitSamples": 30,
+    "maxBelow": 0.12381167555785011,
+    "byGroup": {
+      "PhoenixMesh:0": {
+        "minY": -1.1371017961585699,
+        "maxRoofVerticesBelow": 0
+      },
+      "PhoenixMesh:1": {
+        "minY": -0.9485296238511965,
+        "maxRoofVerticesBelow": 8
+      },
+      "PhoenixMesh:2": {
+        "minY": -0.6464141949356573,
+        "maxRoofVerticesBelow": 0
+      },
+      "PhoenixMesh:3": {
+        "minY": 0.7058250113208959,
+        "maxRoofVerticesBelow": 0
+      },
+      "PhoenixMesh:4": {
+        "minY": -0.40315357488573333,
+        "maxRoofVerticesBelow": 0
+      },
+      "PhoenixMesh:5": {
+        "minY": 0.7903304622388923,
+        "maxRoofVerticesBelow": 0
+      },
+      "Phoenix_ProceduralLegs_Candidate:0": {
+        "minY": -0.8008681697988543,
+        "maxRoofVerticesBelow": 0
+      },
+      "Phoenix_ProceduralLegs_Candidate:1": {
+        "minY": -0.8247179707523203,
+        "maxRoofVerticesBelow": 0
+      }
+    },
+    "samples": [
+      {
+        "t": 0,
+        "hits": 0,
+        "planeHits": 78,
+        "minY": -1.0697938045574107
+      },
+      {
+        "t": 0.5,
+        "hits": 0,
+        "planeHits": 52,
+        "minY": -0.9807462477970996
+      },
+      {
+        "t": 1,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.8247179485950016
+      },
+      {
+        "t": 1.5,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.8137581797496449
+      },
+      {
+        "t": 2,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.3469065182072306
+      },
+      {
+        "t": 2.5,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.7165125898917012
+      },
+      {
+        "t": 3,
+        "hits": 3,
+        "planeHits": 3,
+        "minY": -0.869128557189335
+      },
+      {
+        "t": 3.5,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.467402085250974
+      },
+      {
+        "t": 4,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.3201370908611415
+      },
+      {
+        "t": 4.5,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.022539081240894154
+      },
+      {
+        "t": 5,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.03228194057539919
+      },
+      {
+        "t": 5.5,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.02927884417145773
+      },
+      {
+        "t": 6,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": 0.043444619148877255
+      },
+      {
+        "t": 6.5,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.09840537850336543
+      },
+      {
+        "t": 7,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.1964229304569314
+      },
+      {
+        "t": 7.5,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.14400164393647757
+      },
+      {
+        "t": 8,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.13110561786684222
+      }
+    ],
+    "scope": "Actual indexed skin vertices, rigid quaternion FK and normalized weights, tiny node scale ignored; sampled keys 30 Hz. Proxy only, not actual pavilion, triangle intersection, self collision or visual approval."
+  },
+  "fps": 120,
+  "frames": 961,
+  "channels": 34,
+  "minimumReachMargin": 0.02059270673466207,
+  "outputBytes": 1840160,
+  "inputBlob": "22d6a03d5a4ddd5a9b0ef09180fe1ef8ffda4f9b",
+  "outputBlob": "b66f98bcaeef0edeeff0651b0025c1ccd1b3e4da",
+  "execution": "JS isolate module bodies; Node CLI not invoked"
+}
