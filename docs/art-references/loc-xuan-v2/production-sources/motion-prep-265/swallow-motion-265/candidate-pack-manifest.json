@@ -1,0 +1,76 @@
+{
+  "stage": "PREP-07",
+  "status": "CANDIDATE_HOLD",
+  "files": [
+    {
+      "path": "prepare_alpha.py",
+      "bytes": 1381,
+      "sha256": "6ec5c654860d872122f508afc383598f69e7d1ae667a0aef301e87a6ab4bdc4c"
+    },
+    {
+      "path": "build_swallow_layers.py",
+      "bytes": 6960,
+      "sha256": "1dc079d179d715f85b92b6ee07acf2c094d6d239d9b3710155a8bdf26da2fe32"
+    },
+    {
+      "path": "swallow-glide-alpha.png",
+      "bytes": 198003,
+      "sha256": "28e6bee5e52d885e2968e776e1d5ee2d3f399a91ddece8bb16adbf4f10a1d8e5"
+    },
+    {
+      "path": "swallow-layer-body.png",
+      "bytes": 77282,
+      "sha256": "b53f44a628bb7cd740bc90a4e5dda2ddc15f7dab906f17b3c44b4b83bc8c4104"
+    },
+    {
+      "path": "swallow-layer-far-wing.png",
+      "bytes": 60439,
+      "sha256": "1093996056aae677b3a409aa7b72199ca71be422e2c760606dd347ca30333a4d"
+    },
+    {
+      "path": "swallow-layer-near-wing.png",
+      "bytes": 97409,
+      "sha256": "c999ab33b112c9a95217af00db517693507bddf74418d14dd4448e350460b969"
+    },
+    {
+      "path": "swallow-layered-mesh.json",
+      "bytes": 11721,
+      "sha256": "e4513500c7cad85bedc7bedb61191adac8df90324f4b42241707e733cbc8aa96"
+    },
+    {
+      "path": "swallow-layered-cycle-32.webp",
+      "bytes": 398244,
+      "sha256": "237e1265ee2fb54074ae91be34f650b1a920b20f246d0c3ba5abd5b55664c074"
+    },
+    {
+      "path": "swallow-layered-contact.webp",
+      "bytes": 36484,
+      "sha256": "32965fc243e738c2fa40269bdb1aea6f91af6acf1e9a9cdb895ba30f330ab664"
+    },
+    {
+      "path": "swallow-layered-motion.gif",
+      "bytes": 477972,
+      "sha256": "137527ee0fbf5d40dafd70312bf9d47d238a087d6e7292b8db894b01edfb6295"
+    },
+    {
+      "path": "swallow-layered-manifest.json",
+      "bytes": 1970,
+      "sha256": "9cb7b939ca5dbe110248c2d6484e256053876c3a15528f1b0e68034b54ccded4"
+    },
+    {
+      "path": "swallow-raster-qa.json",
+      "bytes": 387,
+      "sha256": "c36c10c28b177b88d4fd3594dbcb97fdb5a26a16987da107b69ac9973c00f27c"
+    },
+    {
+      "path": "swallow-alpha-qa.webp",
+      "bytes": 46548,
+      "sha256": "78f49363949c3e7ea0f9ad8f6809e9eb75bee07e669e0aae1224e8c7ed7c6e8d"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1181,
+      "sha256": "944af1edd13fc7025b68e4efbda21aabe0fffca21370978c9fcfc34b94e09e6"
+    }
+  ]
+}

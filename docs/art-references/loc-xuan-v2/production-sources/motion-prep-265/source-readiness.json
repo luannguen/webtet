@@ -31,7 +31,8 @@
         "matching body, near/far wing upper and underside, tail",
         "matched 3/4 and back view or textured 3D rig for full turn"
       ],
-      "status": "LIMITED_VIEW_REFERENCE_NUMERIC_PASS_ART_MISSING"
+      "status": "FOUR_LEFT_FACING_ALPHA_REFERENCES_PREPARED_INDEPENDENT_MASTER_STILL_MISSING",
+      "referencePreparation": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-pose-prep/pose-reference-manifest.json"
     },
     {
       "id": "swallow",
@@ -45,7 +46,15 @@
         "integrate continuous phase and trajectory, actual browser QA",
         "no full 3D roll with one texture view"
       ],
-      "status": "LAYERED_TEXTURED_CANDIDATE_LOCAL_RENDER_PASS_VISUAL_PARTIAL"
+      "status": "LAYERED_TEXTURED_CANDIDATE_LOCAL_RENDER_PASS_VISUAL_PARTIAL",
+      "publication": {
+        "status": "BINARY_UPLOAD_BLOCKED",
+        "expectedArchiveSHA256": "43289b9a71a8b24b90a4e924d8f5388e5beb6e3eec46ece1bb1f36ce8e87df9a",
+        "manifest": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/swallow-motion-265/candidate-pack-manifest.json",
+        "importScript": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/swallow-motion-265/import_candidate.py",
+        "publishScript": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/swallow-motion-265/publish_candidate.py",
+        "tests": "PASS actual ZIP verification, tamper/overwrite rejection, idempotent import; local bare repo push; real remote NOT executed"
+      }
     },
     {
       "id": "cloud",

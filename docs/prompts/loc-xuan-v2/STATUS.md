@@ -425,3 +425,6 @@ Dragon actual mesh fitted candidate .16 rad, 181 poses, no sampled triangle flip
 
 ## PREP-07 layered swallow candidate (HOLD)
 Actual offline textured 32-frame cycle generated from immutable glide crop; 213/143 wing vertices and 338/216 triangles, no sampled flips at 1 rad parameter; 32 distinct decoded cells and zero border alpha, 4 background audit. Root collar seam remains, limited single perspective. Exact tested generators and result metadata committed; generated binaries only in local downloadable pack (bridge unavailable). No runtime/agent authorization, other source gates open.
+
+## PREP-07 publication and PREP-05/06 reference cleanup — HOLD
+Actual swallow ZIP verified, 15 archive members. Binary upload BLOCKED by container DNS and connector requires byte Base64; safe isolated-worktree publication script and trusted manifest committed. Local bare remote test PASS, actual GitHub binary push NOT done. Existing phoenix 4 native crops now left-facing alpha reference candidates, no upscale, 4 background QA and landmarks. Independent perch, underside and back still missing. Exact tested scripts committed; binary outputs local only. No runtime or Antigravity authorization. HANDOFF-07 deferred.

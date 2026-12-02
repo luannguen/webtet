@@ -1,0 +1,200 @@
+{
+  "status": "REFERENCE_ONLY_PARTIAL",
+  "pose_count": 4,
+  "all_left_facing": true,
+  "no_upscale": true,
+  "poses": [
+    {
+      "source": "02-upstroke-crop.png",
+      "source_sha256": "a5b5113db842dc7e71808b6eb747062f3beb4790d10f9d734da41521bfe01d3d",
+      "output": "02-upstroke-left-alpha.png",
+      "output_sha256": "74576ea6cbd215850158bf4656cb184ac3a5caaccbec99604a41fa88b05a854c",
+      "native_size": [
+        682,
+        567
+      ],
+      "flip_x": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "nonzero_edge_pixels": 0,
+      "visible_bbox": [
+        12,
+        5,
+        671,
+        556
+      ],
+      "landmarks_px": {
+        "eye": [
+          284,
+          74
+        ],
+        "torso": [
+          300,
+          220
+        ],
+        "beak": [
+          251,
+          67
+        ]
+      },
+      "eye_torso_length_px": 146.87409574189726,
+      "background_rgb": [
+        255,
+        255,
+        255
+      ],
+      "usage": "REFERENCE_ONLY",
+      "inspection_scale": 0.7204610951008645
+    },
+    {
+      "source": "03-downstroke-crop.png",
+      "source_sha256": "a4337544061d792a88636d757c3ef6bc60c8f3e8d2a2d79e9e6d16c00980dc03",
+      "output": "03-downstroke-left-alpha.png",
+      "output_sha256": "0a1c4fb526844299474a3b8f6a9e5b72db8858cd3d94ee291af202e900e96a16",
+      "native_size": [
+        862,
+        473
+      ],
+      "flip_x": false,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "nonzero_edge_pixels": 0,
+      "visible_bbox": [
+        12,
+        11,
+        851,
+        461
+      ],
+      "landmarks_px": {
+        "eye": [
+          242,
+          132
+        ],
+        "torso": [
+          380,
+          176
+        ],
+        "beak": [
+          228,
+          171
+        ]
+      },
+      "eye_torso_length_px": 144.84474446799925,
+      "background_rgb": [
+        255,
+        255,
+        255
+      ],
+      "usage": "REFERENCE_ONLY",
+      "inspection_scale": 0.7219917012448133
+    },
+    {
+      "source": "04-glide-crop.png",
+      "source_sha256": "2f4894acba32dc09232b7d8f633d26411c3eaf38fc371161d26db175610a95aa",
+      "output": "04-glide-left-alpha.png",
+      "output_sha256": "80bbcdf2f6fd6d28003c152bfda739e1e763e41fe7a00f40f581662d4e10423f",
+      "native_size": [
+        949,
+        482
+      ],
+      "flip_x": true,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "nonzero_edge_pixels": 0,
+      "visible_bbox": [
+        11,
+        12,
+        938,
+        471
+      ],
+      "landmarks_px": {
+        "eye": [
+          333,
+          127
+        ],
+        "torso": [
+          405,
+          230
+        ],
+        "beak": [
+          296,
+          130
+        ]
+      },
+      "eye_torso_length_px": 125.67020331009256,
+      "background_rgb": [
+        255,
+        255,
+        255
+      ],
+      "usage": "REFERENCE_ONLY",
+      "inspection_scale": 0.6397058823529411
+    },
+    {
+      "source": "05-turn-crop.png",
+      "source_sha256": "c99c244156878b4a3a13102e0998019ef25e26de20991bf098663c1c18b9eb28",
+      "output": "05-turn-left-alpha.png",
+      "output_sha256": "c66d013c661973a2f287a1b4b8c812bed9d3c6e31a411c610c6a2254b4d0b9a0",
+      "native_size": [
+        627,
+        573
+      ],
+      "flip_x": false,
+      "alpha_range": [
+        0,
+        255
+      ],
+      "nonzero_edge_pixels": 0,
+      "visible_bbox": [
+        12,
+        11,
+        616,
+        565
+      ],
+      "landmarks_px": {
+        "eye": [
+          271,
+          145
+        ],
+        "torso": [
+          387,
+          246
+        ],
+        "beak": [
+          255,
+          180
+        ]
+      },
+      "eye_torso_length_px": 153.8083222715858,
+      "background_rgb": [
+        255,
+        255,
+        255
+      ],
+      "usage": "REFERENCE_ONLY",
+      "inspection_scale": 0.764525993883792
+    }
+  ],
+  "limitations": [
+    "Four independently painted views, not registered temporal animation frames. Body landmarks are manual estimates.",
+    "No folded perch, separate underside or back master. No hidden surfaces reconstructed.",
+    "Only source preparation; existing live art/rig unchanged."
+  ],
+  "localProof": [
+    {
+      "path": "phoenix-alpha-audit.webp",
+      "sha256": "7f1cc1cf8d4a7d68eede57860bba472b0b27084b508c19fd16526de74f10693e"
+    },
+    {
+      "path": "phoenix-pose-registration.webp",
+      "sha256": "39467d07f360a984f84396b0da444ab03597b95867ef5c1958492dde26a21b56"
+    }
+  ],
+  "binaryPublication": "LOCAL_ONLY; reproduce from immutable existing Git source; no new independent master claimed"
+}
