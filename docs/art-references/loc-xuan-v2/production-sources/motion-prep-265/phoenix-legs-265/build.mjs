@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+import {createHash} from 'node:crypto';
+import {extendPhoenix} from './extend-phoenix-legs.mjs';
+import {verify} from './verify-phoenix-legs.mjs';
+const [input,output]=process.argv.slice(2);
+if(!input||!output||input===output)throw Error('Usage: node build.mjs <original.glb> <new-candidate.glb>');
+const bytes=fs.readFileSync(input);
+const hash=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+if(hash!=='1648a14a352d078eec421b7b5c1fd00b22d98f6e')throw Error('original blob mismatch');
+const result=extendPhoenix(bytes);const report=verify(bytes,result.bytes);
+fs.writeFileSync(output,result.bytes,{flag:'wx'});console.log(JSON.stringify(report,null,2));

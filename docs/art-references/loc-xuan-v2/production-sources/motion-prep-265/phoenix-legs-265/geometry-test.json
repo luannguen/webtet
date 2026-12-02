@@ -1,0 +1,17 @@
+{
+  "status": "STRUCTURAL_NUMERICAL_PASS",
+  "vertices": 892,
+  "triangles": 1712,
+  "legJoints": 14,
+  "maxWeightError": 0,
+  "maxNormalError": 3.5308503565367744e-8,
+  "maxBindError": 6.472572677829191e-8,
+  "minArea": 0.0000011755550258574678,
+  "originalBinPreserved": true,
+  "originalAnimationsPreserved": true,
+  "scope": "Rest geometry and skin only; no animated leg, render, art acceptance, collision or runtime QA.",
+  "originalBlob": "1648a14a352d078eec421b7b5c1fd00b22d98f6e",
+  "candidateBlob": "469db8d9040989b38b25ba01b53dd3077fe57d83",
+  "outputBytes": 1051796,
+  "execution": "JS isolate; module bodies executed together"
+}
