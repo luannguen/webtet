@@ -1,0 +1,357 @@
+{
+  "status": "CLAW_CONTACT_DIAGNOSTICS_PHYSICAL_SUPPORT_OPEN",
+  "samples": 505,
+  "plantedSamples": 349,
+  "postReleaseSamples": 156,
+  "sampleHz": 240,
+  "claws": {
+    "Toe1.R": {
+      "vertices": 42,
+      "plantedSamples": 349,
+      "maxPlantedDriftModel": 5.034603074190065e-8,
+      "minRidgeDistanceWorld": 0.09279847329344726,
+      "maxPlantedRidgeDistanceWorld": 0.09279849928444167,
+      "plantedNearTraceSamples": 0,
+      "views": {
+        "center": {
+          "maxPlantedNearestRidgePx": 2.7629665442494713,
+          "plantedNearTraceSamples": 0,
+          "postReleaseOverlapSamples": 0,
+          "maxPostReleaseOverlapPx": 0,
+          "firstPostReleaseOverlapSec": null,
+          "lastPostReleaseOverlapSec": null
+        },
+        "left": {
+          "maxPlantedNearestRidgePx": 2.858283509093448,
+          "plantedNearTraceSamples": 0,
+          "postReleaseOverlapSamples": 0,
+          "maxPostReleaseOverlapPx": 0,
+          "firstPostReleaseOverlapSec": null,
+          "lastPostReleaseOverlapSec": null
+        },
+        "right": {
+          "maxPlantedNearestRidgePx": 2.6798527047660112,
+          "plantedNearTraceSamples": 0,
+          "postReleaseOverlapSamples": 0,
+          "maxPostReleaseOverlapPx": 0,
+          "firstPostReleaseOverlapSec": null,
+          "lastPostReleaseOverlapSec": null
+        },
+        "elevated": {
+          "maxPlantedNearestRidgePx": 2.821477765955548,
+          "plantedNearTraceSamples": 0,
+          "postReleaseOverlapSamples": 0,
+          "maxPostReleaseOverlapPx": 0,
+          "firstPostReleaseOverlapSec": null,
+          "lastPostReleaseOverlapSec": null
+        }
+      }
+    },
+    "Toe2.R": {
+      "vertices": 42,
+      "plantedSamples": 349,
+      "maxPlantedDriftModel": 4.883339541968458e-8,
+      "minRidgeDistanceWorld": 0.12204251670170448,
+      "maxPlantedRidgeDistanceWorld": 0.12204253972057172,
+      "plantedNearTraceSamples": 0,
+      "views": {
+        "center": {
+          "maxPlantedNearestRidgePx": 2.673882930225775,
+          "plantedNearTraceSamples": 0,
+          "postReleaseOverlapSamples": 0,
+          "maxPostReleaseOverlapPx": 0,
+          "firstPostReleaseOverlapSec": null,
+          "lastPostReleaseOverlapSec": null
+        },
+        "left": {
+          "maxPlantedNearestRidgePx": 2.8223171612892233,
+          "plantedNearTraceSamples": 0,
+          "postReleaseOverlapSamples": 0,
+          "maxPostReleaseOverlapPx": 0,
+          "firstPostReleaseOverlapSec": null,
+          "lastPostReleaseOverlapSec": null
+        },
+        "right": {
+          "maxPlantedNearestRidgePx": 2.5449525821300254,
+          "plantedNearTraceSamples": 0,
+          "postReleaseOverlapSamples": 0,
+          "maxPostReleaseOverlapPx": 0,
+          "firstPostReleaseOverlapSec": null,
+          "lastPostReleaseOverlapSec": null
+        },
+        "elevated": {
+          "maxPlantedNearestRidgePx": 2.838654649541842,
+          "plantedNearTraceSamples": 0,
+          "postReleaseOverlapSamples": 0,
+          "maxPostReleaseOverlapPx": 0,
+          "firstPostReleaseOverlapSec": null,
+          "lastPostReleaseOverlapSec": null
+        }
+      }
+    },
+    "Toe3.R": {
+      "vertices": 42,
+      "plantedSamples": 349,
+      "maxPlantedDriftModel": 5.0324176666077505e-8,
+      "minRidgeDistanceWorld": 0.059987679377142486,
+      "maxPlantedRidgeDistanceWorld": 0.05998770763846332,
+      "plantedNearTraceSamples": 0,
+      "views": {
+        "center": {
+          "maxPlantedNearestRidgePx": 2.208989888281573,
+          "plantedNearTraceSamples": 0,
+          "postReleaseOverlapSamples": 0,
+          "maxPostReleaseOverlapPx": 0,
+          "firstPostReleaseOverlapSec": null,
+          "lastPostReleaseOverlapSec": null
+        },
+        "left": {
+          "maxPlantedNearestRidgePx": 2.2522660844170552,
+          "plantedNearTraceSamples": 0,
+          "postReleaseOverlapSamples": 0,
+          "maxPostReleaseOverlapPx": 0,
+          "firstPostReleaseOverlapSec": null,
+          "lastPostReleaseOverlapSec": null
+        },
+        "right": {
+          "maxPlantedNearestRidgePx": 2.170961080709014,
+          "plantedNearTraceSamples": 0,
+          "postReleaseOverlapSamples": 0,
+          "maxPostReleaseOverlapPx": 0,
+          "firstPostReleaseOverlapSec": null,
+          "lastPostReleaseOverlapSec": null
+        },
+        "elevated": {
+          "maxPlantedNearestRidgePx": 2.1893033534128468,
+          "plantedNearTraceSamples": 0,
+          "postReleaseOverlapSamples": 0,
+          "maxPostReleaseOverlapPx": 0,
+          "firstPostReleaseOverlapSec": null,
+          "lastPostReleaseOverlapSec": null
+        }
+      }
+    },
+    "Toe4.R": {
+      "vertices": 42,
+      "plantedSamples": 349,
+      "maxPlantedDriftModel": 5.0322694199491534e-8,
+      "minRidgeDistanceWorld": 0.05802691755575964,
+      "maxPlantedRidgeDistanceWorld": 0.05802693955501245,
+      "plantedNearTraceSamples": 0,
+      "views": {
+        "center": {
+          "maxPlantedNearestRidgePx": 0.009816980758208116,
+          "plantedNearTraceSamples": 349,
+          "postReleaseOverlapSamples": 12,
+          "maxPostReleaseOverlapPx": 4.495311579751274,
+          "firstPostReleaseOverlapSec": 1.4541666507720947,
+          "lastPostReleaseOverlapSec": 1.5
+        },
+        "left": {
+          "maxPlantedNearestRidgePx": 0.004815088756343616,
+          "plantedNearTraceSamples": 349,
+          "postReleaseOverlapSamples": 12,
+          "maxPostReleaseOverlapPx": 4.344834862210291,
+          "firstPostReleaseOverlapSec": 1.4541666507720947,
+          "lastPostReleaseOverlapSec": 1.5
+        },
+        "right": {
+          "maxPlantedNearestRidgePx": 0.010131200036324076,
+          "plantedNearTraceSamples": 349,
+          "postReleaseOverlapSamples": 12,
+          "maxPostReleaseOverlapPx": 4.627349580469058,
+          "firstPostReleaseOverlapSec": 1.4541666507720947,
+          "lastPostReleaseOverlapSec": 1.5
+        },
+        "elevated": {
+          "maxPlantedNearestRidgePx": 0.006762581266271878,
+          "plantedNearTraceSamples": 349,
+          "postReleaseOverlapSamples": 11,
+          "maxPostReleaseOverlapPx": 4.04689820972402,
+          "firstPostReleaseOverlapSec": 1.4541666507720947,
+          "lastPostReleaseOverlapSec": 1.4958332777023315
+        }
+      }
+    },
+    "Toe1.L": {
+      "vertices": 42,
+      "plantedSamples": 349,
+      "maxPlantedDriftModel": 5.034603107422172e-8,
+      "minRidgeDistanceWorld": 0.09207296842966771,
+      "maxPlantedRidgeDistanceWorld": 0.09207299755272842,
+      "plantedNearTraceSamples": 0,
+      "views": {
+        "center": {
+          "maxPlantedNearestRidgePx": 1.8794056835976216,
+          "plantedNearTraceSamples": 349,
+          "postReleaseOverlapSamples": 0,
+          "maxPostReleaseOverlapPx": 0,
+          "firstPostReleaseOverlapSec": null,
+          "lastPostReleaseOverlapSec": null
+        },
+        "left": {
+          "maxPlantedNearestRidgePx": 1.774567099389218,
+          "plantedNearTraceSamples": 349,
+          "postReleaseOverlapSamples": 0,
+          "maxPostReleaseOverlapPx": 0,
+          "firstPostReleaseOverlapSec": null,
+          "lastPostReleaseOverlapSec": null
+        },
+        "right": {
+          "maxPlantedNearestRidgePx": 1.9693124863585614,
+          "plantedNearTraceSamples": 349,
+          "postReleaseOverlapSamples": 0,
+          "maxPostReleaseOverlapPx": 0,
+          "firstPostReleaseOverlapSec": null,
+          "lastPostReleaseOverlapSec": null
+        },
+        "elevated": {
+          "maxPlantedNearestRidgePx": 1.5928227155581138,
+          "plantedNearTraceSamples": 349,
+          "postReleaseOverlapSamples": 0,
+          "maxPostReleaseOverlapPx": 0,
+          "firstPostReleaseOverlapSec": null,
+          "lastPostReleaseOverlapSec": null
+        }
+      }
+    },
+    "Toe2.L": {
+      "vertices": 42,
+      "plantedSamples": 349,
+      "maxPlantedDriftModel": 4.883339542665197e-8,
+      "minRidgeDistanceWorld": 0.05960362334332542,
+      "maxPlantedRidgeDistanceWorld": 0.05960365394576388,
+      "plantedNearTraceSamples": 0,
+      "views": {
+        "center": {
+          "maxPlantedNearestRidgePx": 1.7909112302791685,
+          "plantedNearTraceSamples": 349,
+          "postReleaseOverlapSamples": 0,
+          "maxPostReleaseOverlapPx": 0,
+          "firstPostReleaseOverlapSec": null,
+          "lastPostReleaseOverlapSec": null
+        },
+        "left": {
+          "maxPlantedNearestRidgePx": 1.7396203075442263,
+          "plantedNearTraceSamples": 349,
+          "postReleaseOverlapSamples": 0,
+          "maxPostReleaseOverlapPx": 0,
+          "firstPostReleaseOverlapSec": null,
+          "lastPostReleaseOverlapSec": null
+        },
+        "right": {
+          "maxPlantedNearestRidgePx": 1.834629347322307,
+          "plantedNearTraceSamples": 349,
+          "postReleaseOverlapSamples": 0,
+          "maxPostReleaseOverlapPx": 0,
+          "firstPostReleaseOverlapSec": null,
+          "lastPostReleaseOverlapSec": null
+        },
+        "elevated": {
+          "maxPlantedNearestRidgePx": 1.6113199643589773,
+          "plantedNearTraceSamples": 349,
+          "postReleaseOverlapSamples": 0,
+          "maxPostReleaseOverlapPx": 0,
+          "firstPostReleaseOverlapSec": null,
+          "lastPostReleaseOverlapSec": null
+        }
+      }
+    },
+    "Toe3.L": {
+      "vertices": 42,
+      "plantedSamples": 349,
+      "maxPlantedDriftModel": 5.0324176683266285e-8,
+      "minRidgeDistanceWorld": 0.12134387708976777,
+      "maxPlantedRidgeDistanceWorld": 0.121343902094559,
+      "plantedNearTraceSamples": 0,
+      "views": {
+        "center": {
+          "maxPlantedNearestRidgePx": 1.3222299349447793,
+          "plantedNearTraceSamples": 349,
+          "postReleaseOverlapSamples": 0,
+          "maxPostReleaseOverlapPx": 0.29851391177226105,
+          "firstPostReleaseOverlapSec": null,
+          "lastPostReleaseOverlapSec": null
+        },
+        "left": {
+          "maxPlantedNearestRidgePx": 1.1649276349959956,
+          "plantedNearTraceSamples": 349,
+          "postReleaseOverlapSamples": 0,
+          "maxPostReleaseOverlapPx": 0.553360687010013,
+          "firstPostReleaseOverlapSec": null,
+          "lastPostReleaseOverlapSec": null
+        },
+        "right": {
+          "maxPlantedNearestRidgePx": 1.4575882959058788,
+          "plantedNearTraceSamples": 349,
+          "postReleaseOverlapSamples": 0,
+          "maxPostReleaseOverlapPx": 0.06770232316000602,
+          "firstPostReleaseOverlapSec": null,
+          "lastPostReleaseOverlapSec": null
+        },
+        "elevated": {
+          "maxPlantedNearestRidgePx": 0.9567873569063526,
+          "plantedNearTraceSamples": 349,
+          "postReleaseOverlapSamples": 0,
+          "maxPostReleaseOverlapPx": 0.5944703562169025,
+          "firstPostReleaseOverlapSec": null,
+          "lastPostReleaseOverlapSec": null
+        }
+      }
+    },
+    "Toe4.L": {
+      "vertices": 42,
+      "plantedSamples": 349,
+      "maxPlantedDriftModel": 5.0322694073076095e-8,
+      "minRidgeDistanceWorld": 0.07902883847579995,
+      "maxPlantedRidgeDistanceWorld": 0.07902886047331963,
+      "plantedNearTraceSamples": 0,
+      "views": {
+        "center": {
+          "maxPlantedNearestRidgePx": 0.8299448928067887,
+          "plantedNearTraceSamples": 349,
+          "postReleaseOverlapSamples": 15,
+          "maxPostReleaseOverlapPx": 6.018308081871737,
+          "firstPostReleaseOverlapSec": 1.4541666507720947,
+          "lastPostReleaseOverlapSec": 1.5125000476837158
+        },
+        "left": {
+          "maxPlantedNearestRidgePx": 0.9433827784955541,
+          "plantedNearTraceSamples": 349,
+          "postReleaseOverlapSamples": 16,
+          "maxPostReleaseOverlapPx": 6.186625703245852,
+          "firstPostReleaseOverlapSec": 1.4541666507720947,
+          "lastPostReleaseOverlapSec": 1.5166666507720947
+        },
+        "right": {
+          "maxPlantedNearestRidgePx": 0.7317860811940297,
+          "plantedNearTraceSamples": 349,
+          "postReleaseOverlapSamples": 15,
+          "maxPostReleaseOverlapPx": 5.86057270441205,
+          "firstPostReleaseOverlapSec": 1.4541666507720947,
+          "lastPostReleaseOverlapSec": 1.5125000476837158
+        },
+        "elevated": {
+          "maxPlantedNearestRidgePx": 1.0104345789277749,
+          "plantedNearTraceSamples": 349,
+          "postReleaseOverlapSamples": 16,
+          "maxPostReleaseOverlapPx": 5.871926077021897,
+          "firstPostReleaseOverlapSec": 1.4541666507720947,
+          "lastPostReleaseOverlapSec": 1.5166666507720947
+        }
+      }
+    }
+  },
+  "maxPlantedDriftModel": 5.034603107422172e-8,
+  "proxyRoofHitSamples": 0,
+  "thresholds": {
+    "traceWorld": 0.01,
+    "tracePx": 2,
+    "postReleaseOverlapPx": 2,
+    "postReleaseGraceSec": 0
+  },
+  "physicalSupport": "UNVERIFIED_NO_CLOSED_ROOF_SURFACE",
+  "scope": "Decoded indexed rigid talon vertices; nearest point to manually traced relief ridge; all four camera views at 1440x900; no grace after release. Distance is unsigned, vertex sampling is not triangle intersection, and projected silhouette is not a physical roof. Counts are diagnostics, not contact acceptance.",
+  "inputBlob": "56eadf52a1a483c60228e7705afc9168bb46221a",
+  "execution": "Fetched pinned GLB and exact module bodies executed in JS isolate (not Node CLI)."
+}

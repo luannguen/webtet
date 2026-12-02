@@ -277,6 +277,22 @@
           "alpha occlusion and self collision",
           "rendered visual QA and ambient continuation"
         ]
+      },
+      "clawContact": {
+        "status": "CLAW_CONTACT_DIAGNOSTICS_PHYSICAL_SUPPORT_OPEN",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-claw-contact-265/claw-contact.mjs",
+        "test": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-claw-contact-265/contact-test.json",
+        "inputBlob": "56eadf52a1a483c60228e7705afc9168bb46221a",
+        "claws": 8,
+        "sampleHz": 240,
+        "samples": 505,
+        "maxPlantedDriftModel": 5.034603107422172e-8,
+        "physicalSupport": "UNVERIFIED_NO_CLOSED_ROOF_SURFACE",
+        "remaining": [
+          "author depth-bearing ridge or approve 2.5D contact illusion",
+          "fit individual claw grip and release against chosen support",
+          "rendered verification and self collision"
+        ]
       }
     },
     {
