@@ -1,0 +1,152 @@
+{
+  "baseline": "d9771dc5266ad42d715d59b1344bbcb51c54aa2a",
+  "dragon": {
+    "art": "asset/seasonal/spring-2027/dragon/dragon-artwork-v243-hero.webp",
+    "dimensions": [
+      1200,
+      645
+    ],
+    "spinePx": [
+      [
+        1022,
+        198
+      ],
+      [
+        920,
+        232
+      ],
+      [
+        906,
+        286
+      ],
+      [
+        950,
+        354
+      ],
+      [
+        958,
+        418
+      ],
+      [
+        916,
+        456
+      ],
+      [
+        846,
+        456
+      ],
+      [
+        774,
+        408
+      ],
+      [
+        706,
+        326
+      ],
+      [
+        644,
+        272
+      ],
+      [
+        580,
+        266
+      ],
+      [
+        520,
+        304
+      ],
+      [
+        484,
+        362
+      ],
+      [
+        434,
+        408
+      ],
+      [
+        380,
+        418
+      ],
+      [
+        334,
+        386
+      ],
+      [
+        308,
+        326
+      ],
+      [
+        282,
+        264
+      ],
+      [
+        236,
+        214
+      ],
+      [
+        188,
+        206
+      ],
+      [
+        136,
+        224
+      ],
+      [
+        64,
+        242
+      ]
+    ],
+    "restLengthsPx": [
+      107.5174404457249,
+      55.78530272392541,
+      80.99382692526635,
+      64.4980619863884,
+      56.63920903402518,
+      70,
+      86.53323061113575,
+      106.5269918846862,
+      82.21921916437788,
+      64.28063471995279,
+      71.02112361825883,
+      68.26419266350405,
+      67.94115100585212,
+      54.91812087098393,
+      56.0357029044876,
+      65.39113089708727,
+      67.23094525588645,
+      67.94115100585212,
+      48.66210024238575,
+      55.02726596879042,
+      74.21590126111789
+    ],
+    "weightLayout": "nx,ny,u,uSpine,wSpine,wHead,wMane,wFL,wFR,wHL,wHR,bodyMask",
+    "meshAudit": {
+      "vertexCount": 570,
+      "triangleCount": 914,
+      "maxWeightSumError": 0.5302,
+      "degenerate": 0,
+      "pos": 0,
+      "neg": 914,
+      "indicesValid": true
+    },
+    "source": "docs/evidence/loc-xuan-v2/LX-V2-DRAGON-03/rig/calibrate_dragon_rig.py"
+  },
+  "phoenix": {
+    "art": "asset/seasonal/spring-2027/phoenix/phoenix-artwork-v255-hero.webp",
+    "dimensions": [
+      887,
+      498
+    ],
+    "weightLayout": "nx,ny,wHead,wCrest,wTorso,wFar,wNear,wTail,uFar,uNear,uTail,uCrest,shimmer,sweepU",
+    "meshAudit": {
+      "vertexCount": 515,
+      "triangleCount": 888,
+      "maxWeightSumError": 0.00010000000000021103,
+      "degenerate": 0,
+      "pos": 0,
+      "neg": 888,
+      "indicesValid": true
+    },
+    "source": "animation/creatures/phoenixRigData.ts"
+  }
+}
