@@ -359,6 +359,17 @@
           "projected river and actual foreground coverage",
           "art approval and runtime integration"
         ]
+      },
+      "ornamentalMaster": {
+        "status": "NATIVE_ORNAMENTAL_ART_CANDIDATE",
+        "manifest": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/ornamental-cloud-265/manifest.json",
+        "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/ornamental-cloud-265/auspicious-cloud-master-1920x360.png",
+        "gitBlob": "11c7783ad55be1e60ad2d1fdc24896e2b81a565c",
+        "remaining": [
+          "visual review against existing hero and concept",
+          "live mask and responsive layout",
+          "optimize losslessly"
+        ]
       }
     },
     {
@@ -421,5 +432,15 @@
       }
     ],
     "sourceComplete": false
+  },
+  "visualResourceLab": {
+    "status": "SOURCE_COMMITTED_BROWSER_NOT_RUN",
+    "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/index.html",
+    "remaining": [
+      "local browser startup and render",
+      "motion and artwork approval",
+      "actual dragon/swallow combined preview",
+      "new landscape master"
+    ]
   }
 }

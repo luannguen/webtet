@@ -1,0 +1,16 @@
+{
+  "status": "NATIVE_ORNAMENTAL_ART_CANDIDATE",
+  "name": "auspicious-cloud-master-1920x360.png",
+  "width": 1920,
+  "height": 360,
+  "bytes": 2765438,
+  "gitBlob": "11c7783ad55be1e60ad2d1fdc24896e2b81a565c",
+  "metrics": {
+    "edgeAlpha": 0,
+    "nonzeroPixels": 377880,
+    "opaquePixels": 346296
+  },
+  "style": "Warm sculpted relief, curled Vietnamese/East Asian auspicious-cloud motif; independent nonrepeating composition",
+  "usage": "Foreground frame only, no X tile; do not stretch or cover exposed river, content or CTA. Fade or move as one decorative strip. Not a photographic volumetric cloud.",
+  "visual": "Small standalone raster preview inspected; final hero compositing not verified."
+}
