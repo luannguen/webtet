@@ -228,6 +228,17 @@
           "approved matching artwork",
           "rendered visual and ambient continuation"
         ]
+      },
+      "roofRegistration": {
+        "status": "REAL_RELIEF_REGISTERED_PROJECTED_CLEARANCE_OPEN",
+        "config": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-roof-registration-265/registration.json",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-roof-registration-265/roof-registration.mjs",
+        "test": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-roof-registration-265/roof-registration-test.json",
+        "remaining": [
+          "fit projected motion to silhouette without hiding creature",
+          "physical ridge depth support or approved 2.5D illusion",
+          "alpha segmentation and actual browser rendering"
+        ]
       }
     },
     {

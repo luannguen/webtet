@@ -1,0 +1,380 @@
+{
+  "status": "REAL_RELIEF_REGISTERED_PROJECTED_CLEARANCE_OPEN",
+  "registration": {
+    "world": [
+      11.220289855072462,
+      2.612857142857143,
+      -18.36182065217391
+    ],
+    "legacyUV": [
+      335.048076923077,
+      83.67058823529412
+    ],
+    "views": [
+      {
+        "w": 1440,
+        "h": 900,
+        "preset": "center",
+        "perch": [
+          1150.8393199768327,
+          387.10241612577045
+        ],
+        "legacy": [
+          1177.8664150050868,
+          413.3233876471639
+        ],
+        "deltaPx": 37.6563834321885,
+        "visible": true
+      },
+      {
+        "w": 1440,
+        "h": 900,
+        "preset": "left",
+        "perch": [
+          1246.0716283695922,
+          387.05994465861704
+        ],
+        "legacy": [
+          1271.857456504991,
+          413.2145244716202
+        ],
+        "deltaPx": 36.728340254129066,
+        "visible": true
+      },
+      {
+        "w": 1440,
+        "h": 900,
+        "preset": "right",
+        "perch": [
+          1055.4860418145045,
+          387.0507092967332
+        ],
+        "legacy": [
+          1083.7153102724442,
+          413.24216741583456
+        ],
+        "deltaPx": 38.508233873745375,
+        "visible": true
+      },
+      {
+        "w": 1440,
+        "h": 900,
+        "preset": "elevated",
+        "perch": [
+          1134.9998630880043,
+          362.4474910334091
+        ],
+        "legacy": [
+          1160.8657876210198,
+          386.045711778474
+        ],
+        "deltaPx": 35.013170011875,
+        "visible": true
+      },
+      {
+        "w": 1920,
+        "h": 1080,
+        "preset": "center",
+        "perch": [
+          1477.0071839721993,
+          464.52289935092455
+        ],
+        "legacy": [
+          1509.4396980061042,
+          495.9880651765967
+        ],
+        "deltaPx": 45.187660118626255,
+        "visible": true
+      },
+      {
+        "w": 1920,
+        "h": 1080,
+        "preset": "left",
+        "perch": [
+          1591.2859540435104,
+          464.4719335903405
+        ],
+        "legacy": [
+          1622.2289478059893,
+          495.8574293659443
+        ],
+        "deltaPx": 44.07400830495511,
+        "visible": true
+      },
+      {
+        "w": 1920,
+        "h": 1080,
+        "preset": "right",
+        "perch": [
+          1362.5832501774053,
+          464.46085115607985
+        ],
+        "legacy": [
+          1396.458372326933,
+          495.89060089900147
+        ],
+        "deltaPx": 46.20988064849444,
+        "visible": true
+      },
+      {
+        "w": 1920,
+        "h": 1080,
+        "preset": "elevated",
+        "perch": [
+          1457.9998357056054,
+          434.9369892400909
+        ],
+        "legacy": [
+          1489.0389451452238,
+          463.25485413416885
+        ],
+        "deltaPx": 42.015804014249944,
+        "visible": true
+      },
+      {
+        "w": 1280,
+        "h": 720,
+        "preset": "center",
+        "perch": [
+          984.6714559814661,
+          309.68193290061635
+        ],
+        "legacy": [
+          1006.2931320040694,
+          330.6587101177311
+        ],
+        "deltaPx": 30.125106745750866,
+        "visible": true
+      },
+      {
+        "w": 1280,
+        "h": 720,
+        "preset": "left",
+        "perch": [
+          1060.8573026956738,
+          309.64795572689366
+        ],
+        "legacy": [
+          1081.4859652039927,
+          330.5716195772962
+        ],
+        "deltaPx": 29.38267220330318,
+        "visible": true
+      },
+      {
+        "w": 1280,
+        "h": 720,
+        "preset": "right",
+        "perch": [
+          908.3888334516035,
+          309.64056743738655
+        ],
+        "legacy": [
+          930.9722482179553,
+          330.59373393266765
+        ],
+        "deltaPx": 30.80658709899631,
+        "visible": true
+      },
+      {
+        "w": 1280,
+        "h": 720,
+        "preset": "elevated",
+        "perch": [
+          971.9998904704037,
+          289.95799282672726
+        ],
+        "legacy": [
+          992.692630096816,
+          308.83656942277923
+        ],
+        "deltaPx": 28.010536009499965,
+        "visible": true
+      }
+    ]
+  },
+  "proxy": {
+    "roofHitSamples": 0,
+    "surfaceSamples": 241
+  },
+  "silhouette": [
+    {
+      "preset": "center",
+      "w": 1440,
+      "h": 900,
+      "samples": 241,
+      "nonLegOverlapSamples": 62,
+      "legOverlapAfterReleaseSamples": 7,
+      "maxNonLegOverlapPx": 20.037392147973094,
+      "firstNonLegOverlapSec": 0,
+      "byGroup": {
+        "PhoenixMesh:0": {
+          "maxBelowPx": 20.037392147973094,
+          "overlapSamples": 38
+        },
+        "PhoenixMesh:1": {
+          "maxBelowPx": 8.730857695736802,
+          "overlapSamples": 55
+        },
+        "PhoenixMesh:2": {
+          "maxBelowPx": 4.9788126634525725,
+          "overlapSamples": 43
+        },
+        "PhoenixMesh:3": {
+          "maxBelowPx": 0,
+          "overlapSamples": 0
+        },
+        "PhoenixMesh:4": {
+          "maxBelowPx": 0,
+          "overlapSamples": 0
+        },
+        "PhoenixMesh:5": {
+          "maxBelowPx": 0,
+          "overlapSamples": 0
+        },
+        "Phoenix_ProceduralLegs_Candidate:0": {
+          "maxBelowPx": 9.445170220459033,
+          "overlapSamples": 52
+        },
+        "Phoenix_ProceduralLegs_Candidate:1": {
+          "maxBelowPx": 10.114654820839803,
+          "overlapSamples": 53
+        }
+      }
+    },
+    {
+      "preset": "left",
+      "w": 1440,
+      "h": 900,
+      "samples": 241,
+      "nonLegOverlapSamples": 64,
+      "legOverlapAfterReleaseSamples": 7,
+      "maxNonLegOverlapPx": 20.219363356032943,
+      "firstNonLegOverlapSec": 0,
+      "byGroup": {
+        "PhoenixMesh:0": {
+          "maxBelowPx": 20.219363356032943,
+          "overlapSamples": 38
+        },
+        "PhoenixMesh:1": {
+          "maxBelowPx": 8.829046416617757,
+          "overlapSamples": 58
+        },
+        "PhoenixMesh:2": {
+          "maxBelowPx": 5.115655497631906,
+          "overlapSamples": 43
+        },
+        "PhoenixMesh:3": {
+          "maxBelowPx": 0,
+          "overlapSamples": 0
+        },
+        "PhoenixMesh:4": {
+          "maxBelowPx": 0,
+          "overlapSamples": 0
+        },
+        "PhoenixMesh:5": {
+          "maxBelowPx": 0,
+          "overlapSamples": 0
+        },
+        "Phoenix_ProceduralLegs_Candidate:0": {
+          "maxBelowPx": 9.4686528414166,
+          "overlapSamples": 52
+        },
+        "Phoenix_ProceduralLegs_Candidate:1": {
+          "maxBelowPx": 10.137258217191857,
+          "overlapSamples": 53
+        }
+      }
+    },
+    {
+      "preset": "right",
+      "w": 1440,
+      "h": 900,
+      "samples": 241,
+      "nonLegOverlapSamples": 62,
+      "legOverlapAfterReleaseSamples": 7,
+      "maxNonLegOverlapPx": 19.89713695311241,
+      "firstNonLegOverlapSec": 0,
+      "byGroup": {
+        "PhoenixMesh:0": {
+          "maxBelowPx": 19.89713695311241,
+          "overlapSamples": 38
+        },
+        "PhoenixMesh:1": {
+          "maxBelowPx": 8.514453825085582,
+          "overlapSamples": 55
+        },
+        "PhoenixMesh:2": {
+          "maxBelowPx": 4.837870113307702,
+          "overlapSamples": 41
+        },
+        "PhoenixMesh:3": {
+          "maxBelowPx": 0,
+          "overlapSamples": 0
+        },
+        "PhoenixMesh:4": {
+          "maxBelowPx": 0,
+          "overlapSamples": 0
+        },
+        "PhoenixMesh:5": {
+          "maxBelowPx": 0,
+          "overlapSamples": 0
+        },
+        "Phoenix_ProceduralLegs_Candidate:0": {
+          "maxBelowPx": 9.438994509153815,
+          "overlapSamples": 52
+        },
+        "Phoenix_ProceduralLegs_Candidate:1": {
+          "maxBelowPx": 10.109190437004543,
+          "overlapSamples": 53
+        }
+      }
+    },
+    {
+      "preset": "elevated",
+      "w": 1440,
+      "h": 900,
+      "samples": 241,
+      "nonLegOverlapSamples": 60,
+      "legOverlapAfterReleaseSamples": 7,
+      "maxNonLegOverlapPx": 19.815302421094202,
+      "firstNonLegOverlapSec": 0,
+      "byGroup": {
+        "PhoenixMesh:0": {
+          "maxBelowPx": 19.815302421094202,
+          "overlapSamples": 39
+        },
+        "PhoenixMesh:1": {
+          "maxBelowPx": 8.12415972722357,
+          "overlapSamples": 52
+        },
+        "PhoenixMesh:2": {
+          "maxBelowPx": 4.670386707432499,
+          "overlapSamples": 39
+        },
+        "PhoenixMesh:3": {
+          "maxBelowPx": 0,
+          "overlapSamples": 0
+        },
+        "PhoenixMesh:4": {
+          "maxBelowPx": 0,
+          "overlapSamples": 0
+        },
+        "PhoenixMesh:5": {
+          "maxBelowPx": 0,
+          "overlapSamples": 0
+        },
+        "Phoenix_ProceduralLegs_Candidate:0": {
+          "maxBelowPx": 9.33373993191094,
+          "overlapSamples": 53
+        },
+        "Phoenix_ProceduralLegs_Candidate:1": {
+          "maxBelowPx": 9.973663156837517,
+          "overlapSamples": 53
+        }
+      }
+    }
+  ],
+  "scope": "Actual current relief grid and manually traced upper silhouette, projected skinned vertices at 30Hz. Conservative screen-space overlap only, not collision against a physical roof or alpha-aware occlusion. No visual render. Scale 0.60 and perch pixel [280,40] are offline candidate choices.",
+  "execution": "JS module bodies executed in isolate; Node CLI not invoked"
+}

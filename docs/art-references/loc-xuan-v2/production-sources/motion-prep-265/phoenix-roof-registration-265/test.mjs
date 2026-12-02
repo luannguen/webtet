@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import {createHash} from 'node:crypto';
+import {registration,makeSilhouetteAudit} from './roof-registration.mjs';
+import {audit} from '../phoenix-full-motion-265/full-motion.mjs';
+const c=JSON.parse(fs.readFileSync(new URL('./registration.json',import.meta.url),'utf8')),rest=JSON.parse(fs.readFileSync(new URL('../phoenix-legs-265/rest-joints.json',import.meta.url),'utf8')),clip=fs.readFileSync(new URL('../phoenix-tail-clearance-265/phoenix-takeoff-tail-clearance.glb',import.meta.url));
+if(createHash('sha1').update('blob '+clip.length+'\0').update(clip).digest('hex')!==c.source.clip)throw Error('clip drift');
+const views=['center','left','right','elevated'].map(p=>makeSilhouetteAudit(c,1440,900,p));
+const proxy=audit(clip,rest,{onPose:(t,g)=>views.forEach(v=>v.visit(t,g))});
+if(proxy.roofHitSamples!==0||views.some(v=>v.stats.samples!==241))throw Error('sample regression');
+console.log(JSON.stringify({registration:registration(c),silhouette:views.map(v=>v.stats)},null,2));
