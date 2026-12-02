@@ -1,0 +1,63 @@
+{
+  "baseline": "eee653d610846cc4395b3b8778b1001cb804cc47",
+  "method": "SAT positive-area triangle overlap, native pixel tolerance 1e-7, all triangles including shared vertices; touching excluded",
+  "dragon": {
+    "restOverlapPairs": 0,
+    "samples": [
+      {
+        "amplitude": 0.08,
+        "poses": 181,
+        "maxPairs": 0,
+        "maxNewPairs": 0,
+        "posesWithNewOverlap": 0,
+        "uniqueNewPairs": 0
+      },
+      {
+        "amplitude": 0.12,
+        "poses": 181,
+        "maxPairs": 0,
+        "maxNewPairs": 0,
+        "posesWithNewOverlap": 0,
+        "uniqueNewPairs": 0
+      },
+      {
+        "amplitude": 0.16,
+        "poses": 181,
+        "maxPairs": 0,
+        "maxNewPairs": 0,
+        "posesWithNewOverlap": 0,
+        "uniqueNewPairs": 0
+      }
+    ]
+  },
+  "phoenix": {
+    "restOverlapPairs": 0,
+    "samples": [
+      {
+        "amplitude": 0.12,
+        "poses": 181,
+        "maxPairs": 0,
+        "maxNewPairs": 0,
+        "posesWithNewOverlap": 0,
+        "uniqueNewPairs": 0
+      },
+      {
+        "amplitude": 0.24,
+        "poses": 181,
+        "maxPairs": 3,
+        "maxNewPairs": 3,
+        "posesWithNewOverlap": 70,
+        "uniqueNewPairs": 3
+      },
+      {
+        "amplitude": 0.3,
+        "poses": 181,
+        "maxPairs": 5,
+        "maxNewPairs": 5,
+        "posesWithNewOverlap": 90,
+        "uniqueNewPairs": 5
+      }
+    ]
+  },
+  "limitations": "Samples only, transparent regions also counted; cannot prove natural animation, between-sample safety or 3D collision."
+}

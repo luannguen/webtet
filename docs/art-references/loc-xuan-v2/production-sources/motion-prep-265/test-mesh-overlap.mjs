@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {overlappingPairs,overlapStress} from './mesh-overlap-reference.mjs';
+import {parseDragonRig,deformDragon} from './dragon-fitted-reference.mjs';
+import {parsePhoenixRig,deformPhoenix} from './phoenix-fitted-reference.mjs';
+const audit=JSON.parse(fs.readFileSync(new URL('./existing-rig-audit.json',import.meta.url),'utf8'));
+const expected=JSON.parse(fs.readFileSync(new URL('./mesh-overlap-test.json',import.meta.url),'utf8'));
+assert.equal(overlappingPairs([[0,0],[2,0],[0,2],[2,2]],[0,1,2,1,3,2]).length,0);
+assert.equal(overlappingPairs([[0,0],[2,0],[0,2],[.2,.2],[.8,.2],[.2,.8]],[0,1,2,3,4,5]).length,1);
+const dragon=parseDragonRig(fs.readFileSync('animation/creatures/dragonRigData.ts','utf8'));
+const phoenix=parsePhoenixRig(fs.readFileSync('animation/creatures/phoenixRigData.ts','utf8'));
+assert.deepEqual(overlapStress(dragon,(p,a)=>deformDragon(dragon,audit.dragon.spinePx,p,a),[.08,.12,.16]),expected.dragon);
+assert.deepEqual(overlapStress(phoenix,(p,a)=>deformPhoenix(phoenix,p,a),[.12,.24,.30]),expected.phoenix);
+console.log('Recorded sampled overlap results reproduced; not visual acceptance.');

@@ -13,11 +13,44 @@
         "animation/creatures/dragonRigData.ts"
       ],
       "missing": [
-        "textured visual proof and nonadjacent collision check",
         "entrance/ambient coupling and projected anchor validation",
-        "separate mane/claws/tail if needed"
+        "separate mane/claws/tail if needed",
+        "textured visual proof, between-sample and alpha-aware collision validation"
       ],
-      "status": "FITTED_REFERENCE_NUMERIC_PASS_VISUAL_PENDING"
+      "status": "FITTED_REFERENCE_NUMERIC_PASS_VISUAL_PENDING",
+      "overlapAudit": {
+        "status": "SAMPLED_GEOMETRY_TESTED",
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/mesh-overlap-test.json",
+        "results": {
+          "restOverlapPairs": 0,
+          "samples": [
+            {
+              "amplitude": 0.08,
+              "poses": 181,
+              "maxPairs": 0,
+              "maxNewPairs": 0,
+              "posesWithNewOverlap": 0,
+              "uniqueNewPairs": 0
+            },
+            {
+              "amplitude": 0.12,
+              "poses": 181,
+              "maxPairs": 0,
+              "maxNewPairs": 0,
+              "posesWithNewOverlap": 0,
+              "uniqueNewPairs": 0
+            },
+            {
+              "amplitude": 0.16,
+              "poses": 181,
+              "maxPairs": 0,
+              "maxNewPairs": 0,
+              "posesWithNewOverlap": 0,
+              "uniqueNewPairs": 0
+            }
+          ]
+        }
+      }
     },
     {
       "id": "phoenix",
@@ -32,7 +65,40 @@
         "matched 3/4 and back view or textured 3D rig for full turn"
       ],
       "status": "FOUR_LEFT_FACING_ALPHA_REFERENCES_PREPARED_INDEPENDENT_MASTER_STILL_MISSING",
-      "referencePreparation": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-pose-prep/pose-reference-manifest.json"
+      "referencePreparation": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-pose-prep/pose-reference-manifest.json",
+      "overlapAudit": {
+        "status": "SAMPLED_GEOMETRY_TESTED",
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/mesh-overlap-test.json",
+        "results": {
+          "restOverlapPairs": 0,
+          "samples": [
+            {
+              "amplitude": 0.12,
+              "poses": 181,
+              "maxPairs": 0,
+              "maxNewPairs": 0,
+              "posesWithNewOverlap": 0,
+              "uniqueNewPairs": 0
+            },
+            {
+              "amplitude": 0.24,
+              "poses": 181,
+              "maxPairs": 3,
+              "maxNewPairs": 3,
+              "posesWithNewOverlap": 70,
+              "uniqueNewPairs": 3
+            },
+            {
+              "amplitude": 0.3,
+              "poses": 181,
+              "maxPairs": 5,
+              "maxNewPairs": 5,
+              "posesWithNewOverlap": 90,
+              "uniqueNewPairs": 5
+            }
+          ]
+        }
+      }
     },
     {
       "id": "swallow",
