@@ -1,0 +1,77 @@
+{
+  "version": "2.6.5-prep",
+  "execution": "HOLD",
+  "sourceComplete": false,
+  "algorithmReference": "MATH_REFERENCE_PASS",
+  "integratedRig": "NOT_IMPLEMENTED",
+  "visualProof": "NOT_VERIFIED",
+  "requirements": [
+    {
+      "id": "dragon",
+      "existing": [
+        "asset/seasonal/spring-2027/dragon/dragon-artwork-v243-hero.webp",
+        "animation/creatures/dragonRigData.ts"
+      ],
+      "missing": [
+        "actual rest-length skin mapping and weighted spine validation against final alpha",
+        "separate mane/claws/tail if current mesh cannot support motion"
+      ],
+      "status": "FIT_REQUIRED"
+    },
+    {
+      "id": "phoenix",
+      "existing": [
+        "docs/art-references/loc-xuan-v2/production-sources/phoenix/01-flight-pose-source.png",
+        "asset/seasonal/spring-2027/phoenix/phoenix-artwork-v255-hero.webp",
+        "animation/creatures/phoenixRigData.ts"
+      ],
+      "missing": [
+        "isolated native >=1200px left-facing folded perch with feet",
+        "matching body, near/far wing upper and underside, tail",
+        "matched 3/4 and back view or textured 3D rig for full turn"
+      ],
+      "status": "WAITING_FOR_ART_SOURCE"
+    },
+    {
+      "id": "swallow",
+      "existing": [
+        "docs/art-references/loc-xuan-v2/production-sources/swallow/01-flight-pose-source.png",
+        "asset/seasonal/spring-2027/swallows/swallow-atlas-v255.webp"
+      ],
+      "missing": [
+        "consistent torso/wing articulation or same-rig rendered phase sequence",
+        "registered wing/torso/feet anchors, alpha audit"
+      ],
+      "status": "WAITING_FOR_ART_SOURCE_OR_RIG"
+    },
+    {
+      "id": "cloud",
+      "existing": [
+        "docs/art-references/loc-xuan-v2/production-sources/motion-art-264/atmosphere/foreground-cloud-band-1920x320.webp"
+      ],
+      "missing": [
+        "independent full-width high-res cloud master",
+        "projected water/foreground masks and actual render edge audit"
+      ],
+      "status": "COMPOSITE_CANDIDATE_ONLY"
+    },
+    {
+      "id": "landscape",
+      "existing": [
+        "docs/art-references/loc-xuan-v2/production-sources/landscape/01-environment-source.png"
+      ],
+      "missing": [
+        "unobstructed wide valley, no creatures/text/product, uninterrupted sky/banks/river",
+        "separate far/mid/near layers and depth registration"
+      ],
+      "status": "WAITING_FOR_ART_SOURCE"
+    },
+    {
+      "id": "integration",
+      "missing": [
+        "fitted rigs, browser fresh-load and ambient motion proof, no clipped masks, source verification and visual acceptance"
+      ],
+      "status": "NOT_IMPLEMENTED"
+    }
+  ]
+}

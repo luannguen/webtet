@@ -416,3 +416,6 @@ Owner rejects rigid dragon/phoenix launch/ambient, stiff/jittery swallows, ornam
 
 ## OWNER HOLD — source and algorithm readiness gate (2026-12-02)
 Owner has NOT sent any 2.6.4 execution prompt to Antigravity. All runtime execution is on HOLD until ChatGPT verifies complete sources, tested motion reference, and integration contracts, then explicitly releases a new execution entry. Prior RUN-LIVING-HERO-264.md command is revoked for now. Do not treat existing partial motion-art-264 pack or numerical test pass as source-complete. Do not generate missing art in Antigravity, do not start HANDOFF-07. No runtime work authorized by this preparation commit.
+
+## 2.6.5 preparation (HOLD)
+Numerical motion reference and tests added under docs/art-references/loc-xuan-v2/production-sources/motion-prep-265. JS numeric test PASS, art/integration NOT_READY. Source-readiness.json is explicit gate. No runtime or execution prompt. No new valid isolated art from image generator; infographic is rejected. Owner requested complete before release. HANDOFF-07 deferred.
