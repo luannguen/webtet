@@ -1,0 +1,208 @@
+{
+  "status": "PBR_TEXTURE_CANDIDATE_RENDER_HOLD",
+  "sourceGLB": "56eadf52a1a483c60228e7705afc9168bb46221a",
+  "maps": [
+    {
+      "part": "wing",
+      "kind": "albedo",
+      "size": 768,
+      "name": "wing-albedo.png",
+      "bytes": 1770443,
+      "gitBlob": "a7472c975a29853508e60734d35bbff1ff8d2b4b",
+      "metrics": {
+        "min": [
+          72,
+          13,
+          10
+        ],
+        "max": [
+          255,
+          218,
+          116
+        ]
+      }
+    },
+    {
+      "part": "wing",
+      "kind": "normal",
+      "size": 384,
+      "name": "wing-normal.png",
+      "bytes": 442850,
+      "gitBlob": "7d693c34e9f956e42133dbc0df82a07e8f3c5da7",
+      "metrics": {
+        "min": [
+          112,
+          116,
+          254
+        ],
+        "max": [
+          143,
+          139,
+          255
+        ]
+      }
+    },
+    {
+      "part": "wing",
+      "kind": "orm",
+      "size": 384,
+      "name": "wing-orm.png",
+      "bytes": 442850,
+      "gitBlob": "71873fc49e765bbaf7eb5f6c87f01ee6a42e4ac3",
+      "metrics": {
+        "min": [
+          255,
+          125,
+          34
+        ],
+        "max": [
+          255,
+          188,
+          34
+        ]
+      }
+    },
+    {
+      "part": "tail",
+      "kind": "albedo",
+      "size": 768,
+      "name": "tail-albedo.png",
+      "bytes": 1770443,
+      "gitBlob": "42e96f594691e3982800cc3dcb3182fe6cd674be",
+      "metrics": {
+        "min": [
+          14,
+          13,
+          10
+        ],
+        "max": [
+          255,
+          209,
+          150
+        ]
+      }
+    },
+    {
+      "part": "tail",
+      "kind": "normal",
+      "size": 384,
+      "name": "tail-normal.png",
+      "bytes": 442850,
+      "gitBlob": "7d693c34e9f956e42133dbc0df82a07e8f3c5da7",
+      "metrics": {
+        "min": [
+          112,
+          116,
+          254
+        ],
+        "max": [
+          143,
+          139,
+          255
+        ]
+      }
+    },
+    {
+      "part": "tail",
+      "kind": "orm",
+      "size": 384,
+      "name": "tail-orm.png",
+      "bytes": 442850,
+      "gitBlob": "71873fc49e765bbaf7eb5f6c87f01ee6a42e4ac3",
+      "metrics": {
+        "min": [
+          255,
+          125,
+          34
+        ],
+        "max": [
+          255,
+          188,
+          34
+        ]
+      }
+    },
+    {
+      "part": "body",
+      "kind": "albedo",
+      "size": 768,
+      "name": "body-albedo.png",
+      "bytes": 1770443,
+      "gitBlob": "e024152f68dfaee642efd5981749800f4c873419",
+      "metrics": {
+        "min": [
+          52,
+          10,
+          10
+        ],
+        "max": [
+          255,
+          168,
+          56
+        ]
+      }
+    },
+    {
+      "part": "body",
+      "kind": "normal",
+      "size": 384,
+      "name": "body-normal.png",
+      "bytes": 442850,
+      "gitBlob": "5205ba9287df153166cbfdcfb9295b7a156cecd2",
+      "metrics": {
+        "min": [
+          97,
+          89,
+          247
+        ],
+        "max": [
+          156,
+          158,
+          255
+        ]
+      }
+    },
+    {
+      "part": "body",
+      "kind": "orm",
+      "size": 384,
+      "name": "body-orm.png",
+      "bytes": 442850,
+      "gitBlob": "8ead63433ac0e585d09b5a8bfe1b5fb5e7904441",
+      "metrics": {
+        "min": [
+          255,
+          148,
+          26
+        ],
+        "max": [
+          255,
+          189,
+          26
+        ]
+      }
+    }
+  ],
+  "materialMap": {
+    "M_PhoenixWingFeather": "wing",
+    "M_PhoenixTailPlume": "tail",
+    "M_PhoenixBodyPlumage": "body"
+  },
+  "colorSpaces": {
+    "albedo": "sRGB",
+    "normal": "linear",
+    "orm": "linear"
+  },
+  "ormChannels": {
+    "r": "occlusion=1",
+    "g": "roughness",
+    "b": "metalness"
+  },
+  "limitations": [
+    "Procedural lookdev, not painted matching hidden surfaces or new silhouette.",
+    "Existing geometry, UVs and rig unchanged.",
+    "Normal direction and UV orientation require GLB render inspection; no runtime promotion.",
+    "Raw PNGs are reproducible, optimize before runtime distribution."
+  ],
+  "execution": "Generated all nine textures and checked channel ranges in JS isolate; browser not executed."
+}

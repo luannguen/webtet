@@ -293,6 +293,16 @@
           "fit individual claw grip and release against chosen support",
           "rendered verification and self collision"
         ]
+      },
+      "lookdev": {
+        "status": "PBR_TEXTURE_CANDIDATE_RENDER_HOLD",
+        "manifest": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-lookdev-265/manifest.json",
+        "maps": 9,
+        "remaining": [
+          "actual GLB A/B visual proof",
+          "high-detail geometry and matching hidden surface art",
+          "final release motion and integration"
+        ]
       }
     },
     {
