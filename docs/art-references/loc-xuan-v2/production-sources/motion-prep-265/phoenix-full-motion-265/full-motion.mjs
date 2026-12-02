@@ -31,17 +31,20 @@ export function prepare(bytes,rest){
  return {g,bin,read,rig,bind,parents,wings,tails,head};
 }
 export function addUpper(ctx,t,q,options={}){
- const {rig,bind,wings,tails,head}=ctx,fold=1-smoother((t-.32)/.67),power=smoother((t-.32)/.85),phase=phaseIntegral([[0,.30],[.65,.45],[1.15,1.45],[2.3,1.25],[4.5,.72],[8,.52]],t,.07);
+ const {rig,bind,wings,tails,head}=ctx;
+ const delay=options.wingDelay??0,foldRaise=options.foldRaise??0,perchTail=options.perchTail??0;
+ if(![[delay,.65],[foldRaise,.7],[perchTail,.9]].every(([v,max])=>Number.isFinite(v)&&v>=0&&v<=max))throw Error('perch pose range');
+ const fold=1-smoother((t-.32-delay)/.67),power=smoother((t-.32-delay)/.85),phase=phaseIntegral([[0,.30],[.65,.45],[1.15,1.45],[2.3,1.25],[4.5,.72],[8,.52]],t,.07);
  const lift=1-smoother((t-RELEASE)/1.7);
  // PREP-19: smooth temporary tail pitch correction, not a scene collision solver.
  const bias=options.tailClearanceRad??0;
  if(!Number.isFinite(bias)||bias<0||bias>.5)throw Error('tail clearance range');
- const clearance=bias*smoother((t-1.8)/.65)*(1-smoother((t-3.35)/.95));
+ const clearance=perchTail*(1-smoother((t-RELEASE)/1.3))+bias*smoother((t-1.8)/.65)*(1-smoother((t-3.35)/.95));
  function chain(ids,desired){let parentQ=rig.bodyQ;ids.forEach((id,i)=>{const global=desired(id,i);q.set(id,{rotation:norm(qm(inv(parentQ),global))});parentQ=global;});}
  wings.forEach((ids,j)=>{const side=j===0?1:-1;chain(ids,(id,i)=>{
   const b=bind.get(id),d=rot(b.q,[0,1,0]),p=phase-i*.075-j*.035,stroke=wingStroke(p);
   const flight=rot(qm(X(-side*(.42+.10*i)*power*stroke),Y(side*(.13+.13*i)*power*Math.sin(2*Math.PI*(p-.65)))),d);
-  const folded=norm([[.80,-.30,side*.28],[.89,-.33,side*.13],[.91,-.30,side*.08]][i]);
+  const folded=norm([[.80,-.30+foldRaise,side*.28],[.89,-.33+foldRaise,side*.13],[.91,-.30+foldRaise,side*.08]][i]);
   const target=norm(mix(flight,folded,fold));return norm(qm(fromTo(d,target),b.q));
  });});
  tails.forEach((ids,j)=>chain(ids,(id,i)=>{const b=bind.get(id),angle=(1.12+.08*i)*lift+clearance+power*(1-lift)*(.10+.045*i)*Math.sin(2*Math.PI*(phase-.14*i-.11*j));return norm(qm(Z(angle),qm(Y((j-1)*.045*power*Math.sin(2*Math.PI*(phase-.12*i))),b.q)));}));
@@ -50,7 +53,7 @@ export function addUpper(ctx,t,q,options={}){
 }
 export function fullBake(bytes,rest,options={}){
  const ctx=prepare(bytes,rest);
- return bake(bytes,rest,{name:'Phoenix_Takeoff_Full_Candidate',extra:(_g,_rig,t,q)=>addUpper(ctx,t,q,options)});
+ return bake(bytes,rest,{departureLift:options.departureLift,name:'Phoenix_Takeoff_Full_Candidate',extra:(_g,_rig,t,q)=>addUpper(ctx,t,q,options)});
 }
 // Actual skin vertices against a synthetic horizontal roof plane. No triangle-triangle or real scene collision claim.
 export function audit(bytes,rest,{keyStride=4,substeps=1,onPose=null}={}){

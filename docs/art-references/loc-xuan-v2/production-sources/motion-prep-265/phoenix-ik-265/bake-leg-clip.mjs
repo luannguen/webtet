@@ -15,8 +15,12 @@ export function setup(g,rest){
  return {body,root,bodyQ,bodyP,legs};
 }
 function rootModel(t){const r=rootAt(t);return {p:[-r.p[0],r.p[1]-.655,-r.p[2]],v:[-r.v[0],r.v[1],-r.v[2]]};}
-export function pose(rig,t){
+export function pose(rig,t,options={}){
  const root=rootModel(t),rel=rootModel(RELEASE),q=new Map(),expected=[];
+ // PREP-20B: post-release lift only; zero offset and derivative at foot release.
+ const departureLift=options.departureLift??0;
+ if(!Number.isFinite(departureLift)||departureLift<0||departureLift>.85)throw Error('departureLift range');
+ root.p[1]+=departureLift*smoother((t-RELEASE)/.65)*(1-smoother((t-3.4)/1.1));
  q.set(rig.root,{translation:root.p});q.set(rig.body,{rotation:rig.bodyQ,translation:rig.bodyP});
  for(const l of rig.legs){
   const {h,k,f,a,b,A,B,toes}=l,hip=add(h.p,root.p),end=add(h.p,[.18,-.26,0]);
@@ -34,7 +38,7 @@ export function pose(rig,t){
 export function bake(bytes,rest,options={}){
  const {g,bin}=readGLB(bytes),rig=setup(g,rest),fps=120,frames=INTRO_END*fps+1,times=Float32Array.from({length:frames},(_,i)=>i/fps),tracks=new Map();
  let minimumReachMargin=Infinity;
- for(const t of times){const p=pose(rig,t);if(options.extra)options.extra(g,rig,t,p.q);for(const e of p.expected)minimumReachMargin=Math.min(minimumReachMargin,e.margin);
+ for(const t of times){const p=pose(rig,t,options);if(options.extra)options.extra(g,rig,t,p.q);for(const e of p.expected)minimumReachMargin=Math.min(minimumReachMargin,e.margin);
   for(const [node,props] of p.q)for(const [path,value] of Object.entries(props)){const key=node+':'+path;if(!tracks.has(key))tracks.set(key,{node,path,data:[]});const tr=tracks.get(key);let v=value;if(path==='rotation'&&tr.data.length&&dot(tr.data.slice(-4),v)<0)v=mul(v,-1);tr.data.push(...v);}
  }
  const chunks=[bin];let offset=bin.length;
@@ -44,7 +48,7 @@ export function bake(bytes,rest,options={}){
  g.animations.push(clip);const full=new Uint8Array(offset);let o=0;for(const c of chunks){full.set(c,o);o+=c.length;}g.buffers[0].byteLength=full.length;
  return {bytes:writeGLB(g,full),stats:{fps,frames,channels:clip.channels.length,minimumReachMargin}};
 }
-export function verify(original,output,rest){
+export function verify(original,output,rest,options={}){
  const a=readGLB(original),b=readGLB(output),g=b.g,rig=setup(g,rest),clip=g.animations.at(-1),ok=(v,s)=>{if(!v)throw Error(s);};
  ok(a.bin.every((v,i)=>v===b.bin[i]),'original binary changed');for(const k of ['nodes','meshes','skins','materials','images','textures'])ok(JSON.stringify(a.g[k])===JSON.stringify(g[k]),k+' changed');ok(JSON.stringify(a.g.animations)===JSON.stringify(g.animations.slice(0,-1)),'original clip changed');
  const dv=new DataView(b.bin.buffer,b.bin.byteOffset,b.bin.byteLength),rows=i=>{const x=g.accessors[i],v=g.bufferViews[x.bufferView],n={SCALAR:1,VEC3:3,VEC4:4}[x.type],o=(v.byteOffset||0)+(x.byteOffset||0);ok(x.componentType===5126&&o+x.count*n*4<=b.bin.length,'accessor');return Array.from({length:x.count},(_,j)=>Array.from({length:n},(_,k)=>dv.getFloat32(o+(j*n+k)*4,true)));};
@@ -54,7 +58,7 @@ export function verify(original,output,rest){
  let maxContactDrift=0,maxFootError=0,maxKneeError=0,maxHipError=0,maxQuaternionNormError=0,maxFootOrientationError=0,samples=0;
  for(const [key,data] of tracks)if(key.endsWith(':rotation'))for(const q of data)maxQuaternionNormError=Math.max(maxQuaternionNormError,Math.abs(len(q)-1));
  for(let i=0;i<timeline.length;i++)for(const u of (i===timeline.length-1?[0]:[0,.5])){
-  const t=timeline[i]+(u?(timeline[i+1]-timeline[i])*u:0),expected=pose(rig,t).expected;
+  const t=timeline[i]+(u?(timeline[i+1]-timeline[i])*u:0),expected=pose(rig,t,options).expected;
   function value(id,path,fallback){const a=tracks.get(id+':'+path);if(!a)return fallback;if(!u)return a[i];return path==='rotation'?slerp(a[i],a[i+1],u):add(a[i],mul(sub(a[i+1],a[i]),u));}
   function fk(id,parent){const n=g.nodes[id],p=value(id,'translation',n.translation||[0,0,0]),q=norm(value(id,'rotation',n.rotation||[0,0,0,1]));return {p:add(parent.p,rot(parent.q,p)),q:qm(parent.q,q)};}
   const root=fk(rig.root,{p:[0,0,0],q:[0,0,0,1]}),body=fk(rig.body,root);

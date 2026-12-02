@@ -239,6 +239,18 @@
           "physical ridge depth support or approved 2.5D illusion",
           "alpha segmentation and actual browser rendering"
         ]
+      },
+      "perchFit": {
+        "status": "PERCH_FIT_CANDIDATE_VISUAL_HOLD",
+        "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-perch-fit-265/phoenix-perch-fit.glb",
+        "gitBlob": "8d7d76dd3e5dd546248c5dab1398559d74de74cb",
+        "config": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-perch-fit-265/fit.json",
+        "test": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-perch-fit-265/fit-test.json",
+        "remaining": [
+          "verify ridge physical support and contact of both feet",
+          "remaining projected leg overlap and exact texture occlusion",
+          "self collision, visual matching and ambient handoff"
+        ]
       }
     },
     {
