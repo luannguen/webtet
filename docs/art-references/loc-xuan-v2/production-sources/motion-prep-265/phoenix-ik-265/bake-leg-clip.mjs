@@ -20,16 +20,20 @@ export function pose(rig,t,options={}){
  // PREP-20B: post-release lift only; zero offset and derivative at foot release.
  const departureLift=options.departureLift??0;
  if(!Number.isFinite(departureLift)||departureLift<0||departureLift>.85)throw Error('departureLift range');
- root.p[1]+=departureLift*smoother((t-RELEASE)/.65)*(1-smoother((t-3.4)/1.1));
+ const liftRamp=options.liftRamp??.65;
+ if(!Number.isFinite(liftRamp)||liftRamp<.20||liftRamp>.8)throw Error('liftRamp range');
+ root.p[1]+=departureLift*smoother((t-RELEASE)/liftRamp)*(1-smoother((t-3.4)/1.1));
  q.set(rig.root,{translation:root.p});q.set(rig.body,{rotation:rig.bodyQ,translation:rig.bodyP});
  for(const l of rig.legs){
   const {h,k,f,a,b,A,B,toes}=l,hip=add(h.p,root.p),end=add(h.p,[.18,-.26,0]);
-  const local=t<=RELEASE?sub(f.p,root.p):t<TUCK_END?hermite(sub(f.p,rel.p),end,mul(rel.v,-1),[0,0,0],TUCK_END-RELEASE,t-RELEASE).p:end;
+  const tuckEnd=options.tuckEnd??TUCK_END;
+  if(!Number.isFinite(tuckEnd)||tuckEnd<RELEASE+.25||tuckEnd>TUCK_END)throw Error('tuckEnd range');
+  const local=t<=RELEASE?sub(f.p,root.p):t<tuckEnd?hermite(sub(f.p,rel.p),end,mul(rel.v,-1),[0,0,0],tuckEnd-RELEASE,t-RELEASE).p:end;
   const foot=add(root.p,local),delta=sub(foot,hip),r=len(delta),u=norm(delta);
   if(r>=A+B||r<=Math.abs(A-B))throw Error('unreachable '+t+' '+r);
   const pole=[-1,0,0],bend=norm(sub(pole,mul(u,dot(pole,u)))),along=(A*A-B*B+r*r)/(2*r);
   const knee=add(hip,add(mul(u,along),mul(bend,Math.sqrt(A*A-along*along))));
-  const hq=fromTo(a,sub(knee,hip)),kq=fromTo(b,sub(foot,knee)),fold=smoother((t-RELEASE)/(TUCK_END-RELEASE)),fq=zq(.65*fold);
+  const hq=fromTo(a,sub(knee,hip)),kq=fromTo(b,sub(foot,knee)),fold=smoother((t-RELEASE)/(tuckEnd-RELEASE)),fq=zq(.65*fold);
   q.set(h.node,{rotation:qm(inv(rig.bodyQ),hq)});q.set(k.node,{rotation:qm(inv(hq),kq)});q.set(f.node,{rotation:qm(inv(kq),fq)});
   toes.forEach((toe,i)=>q.set(toe.node,{rotation:zq((i===3?-1:1)*.46*fold)}));
   expected.push({hip,knee,foot,fq,margin:A+B-r});

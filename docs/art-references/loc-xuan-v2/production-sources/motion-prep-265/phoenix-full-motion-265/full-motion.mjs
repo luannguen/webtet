@@ -53,7 +53,7 @@ export function addUpper(ctx,t,q,options={}){
 }
 export function fullBake(bytes,rest,options={}){
  const ctx=prepare(bytes,rest);
- return bake(bytes,rest,{departureLift:options.departureLift,name:'Phoenix_Takeoff_Full_Candidate',extra:(_g,_rig,t,q)=>addUpper(ctx,t,q,options)});
+ return bake(bytes,rest,{departureLift:options.departureLift,liftRamp:options.liftRamp,tuckEnd:options.tuckEnd,name:'Phoenix_Takeoff_Full_Candidate',extra:(_g,_rig,t,q)=>addUpper(ctx,t,q,options)});
 }
 // Actual skin vertices against a synthetic horizontal roof plane. No triangle-triangle or real scene collision claim.
 export function audit(bytes,rest,{keyStride=4,substeps=1,onPose=null}={}){

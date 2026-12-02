@@ -1,0 +1,244 @@
+{
+  "source": {
+    "anchors": "02e44b35e8a929294fea247d75578cfc1e0cb4ef",
+    "landscape": "39dea9c726c3a8e10ee5619661d204b3957d4375",
+    "art": "22f919e671f8ef432c731492ff4d7377c3d44dd8",
+    "clip": "afa2984f6870fb509cd97f60098065896202f243",
+    "priorClip": "8d7d76dd3e5dd546248c5dab1398559d74de74cb",
+    "input": "22d6a03d5a4ddd5a9b0ef09180fe1ef8ffda4f9b"
+  },
+  "image": {
+    "width": 690,
+    "height": 336
+  },
+  "mesh": {
+    "width": 10.4,
+    "height": 5.1,
+    "segX": 16,
+    "segY": 10,
+    "center": [
+      12.2,
+      0.67,
+      -19.2
+    ]
+  },
+  "legacyRoof": [
+    12.05,
+    1.95,
+    -18.8
+  ],
+  "camera": {
+    "pos": [
+      0,
+      2.35,
+      18.5
+    ],
+    "target": [
+      0.4,
+      1.05,
+      -18
+    ],
+    "fov": 34
+  },
+  "ridge": [
+    [
+      201,
+      48
+    ],
+    [
+      220,
+      49
+    ],
+    [
+      250,
+      45
+    ],
+    [
+      280,
+      40
+    ],
+    [
+      310,
+      35
+    ],
+    [
+      340,
+      27
+    ],
+    [
+      365,
+      17
+    ],
+    [
+      385,
+      6
+    ]
+  ],
+  "upperRoofSilhouette": [
+    [
+      10,
+      133
+    ],
+    [
+      16,
+      145
+    ],
+    [
+      45,
+      151
+    ],
+    [
+      70,
+      151
+    ],
+    [
+      72,
+      81
+    ],
+    [
+      81,
+      87
+    ],
+    [
+      105,
+      93
+    ],
+    [
+      132,
+      87
+    ],
+    [
+      160,
+      76
+    ],
+    [
+      181,
+      61
+    ],
+    [
+      201,
+      48
+    ],
+    [
+      201.5,
+      26
+    ],
+    [
+      210,
+      25
+    ],
+    [
+      215,
+      42
+    ],
+    [
+      250,
+      38
+    ],
+    [
+      275,
+      35
+    ],
+    [
+      281,
+      24
+    ],
+    [
+      290,
+      23
+    ],
+    [
+      300,
+      32
+    ],
+    [
+      340,
+      23
+    ],
+    [
+      366,
+      15
+    ],
+    [
+      385,
+      0
+    ],
+    [
+      395,
+      0
+    ],
+    [
+      396,
+      39
+    ],
+    [
+      410,
+      53
+    ],
+    [
+      432,
+      66
+    ],
+    [
+      455,
+      76
+    ],
+    [
+      478,
+      81
+    ],
+    [
+      504,
+      81
+    ],
+    [
+      520,
+      70
+    ],
+    [
+      524,
+      89
+    ],
+    [
+      524.5,
+      132
+    ],
+    [
+      548,
+      135
+    ],
+    [
+      568,
+      133
+    ],
+    [
+      583,
+      125
+    ],
+    [
+      584,
+      150
+    ]
+  ],
+  "perchPixel": [
+    375,
+    11.5
+  ],
+  "scale": 0.6,
+  "modelContact": [
+    0.25,
+    -0.8247179482933464,
+    0
+  ],
+  "traceScope": "Manual visual trace of actual pinned 690x336 artwork; ridge top candidate; silhouette includes conservative vertical spans and is not alpha segmentation or a physical closed roof.",
+  "motionOptions": {
+    "tailClearanceRad": 0.18,
+    "perchTail": 0.35,
+    "foldRaise": 0.5,
+    "wingDelay": 0.45,
+    "departureLift": 0.4,
+    "liftRamp": 0.35,
+    "tuckEnd": 1.85
+  },
+  "selection": "PREP-20C: same ridge registration; faster smooth lift and leg tuck, candidate only. Physical support and alpha occlusion remain unverified."
+}

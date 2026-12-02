@@ -251,6 +251,19 @@
           "remaining projected leg overlap and exact texture occlusion",
           "self collision, visual matching and ambient handoff"
         ]
+      },
+      "releaseFit": {
+        "status": "RELEASE_PROJECTED_CLEARANCE_IMPROVED_STILL_OPEN",
+        "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-release-fit-265/phoenix-release-fit.glb",
+        "gitBlob": "afa2984f6870fb509cd97f60098065896202f243",
+        "config": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-release-fit-265/fit.json",
+        "test": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-release-fit-265/fit-test.json",
+        "maxLegOverlapSamples": 1,
+        "remaining": [
+          "physical support and individual claw contact",
+          "between-sample clearance, alpha occlusion, self collision and visual QA",
+          "ambient clip continuation"
+        ]
       }
     },
     {
