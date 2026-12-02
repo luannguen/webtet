@@ -26,6 +26,163 @@ export interface ProtectedRect {
   height: number;
 }
 
+/**
+ * Normalized visible bounds box inside full Concept 16 composition (1672x941, x right [0..1], y down [0..1],
+ * including the fixed top navigation header so desktop `#top` stage maps 1:1 without hidden offsets).
+ */
+export interface ConceptNormBox {
+  readonly x0: number;
+  readonly y0: number;
+  readonly x1: number;
+  readonly y1: number;
+}
+
+/**
+ * Measured non-transparent alpha bounding box within an artwork/sprite image [0..1].
+ * Used to compare TRUE visible silhouettes rather than transparent DOM/canvas wrappers.
+ */
+export interface SpriteAlphaNormBounds {
+  readonly widthPx: number;
+  readonly heightPx: number;
+  readonly x0: number;
+  readonly y0: number;
+  readonly x1: number;
+  readonly y1: number;
+  readonly visWFrac: number;
+  readonly visHFrac: number;
+}
+
+export interface ConceptStageSlot {
+  readonly left: number;
+  readonly top: number;
+  readonly width: number;
+  readonly height: number;
+  readonly centerX: number;
+  readonly centerY: number;
+  readonly visibleBox: ProtectedRect;
+}
+
+/**
+ * Single authoritative Art Direction Coordinate Contract calibrated directly against canonical
+ * `docs/art-references/loc-xuan-v2/16-zodiac-hero-concept.png` (1672x941 RGB, SHA-256 4cb911e9...).
+ *
+ * All Hero desktop stages, WebGL creature overlays, static fallbacks, and Entrance choreography
+ * MUST consume this contract and `BRONZE_PLINTH_ANCHOR` rather than per-component hardcoded offsets.
+ */
+export const CONCEPT16_ART_DIRECTION_CONTRACT = {
+  referenceWidth: 1672,
+  referenceHeight: 941,
+  referenceAspect: 1672 / 941,
+  /** Approximate normalized visible bounds in full 16:9 composition (including fixed navbar header). */
+  targets: {
+    header: { x0: 0.0, y0: 0.015, x1: 1.0, y1: 0.065 } as ConceptNormBox,
+    logo: { x0: 0.125, y0: 0.015, x1: 0.245, y1: 0.065 } as ConceptNormBox,
+    navOrderCta: { x0: 0.81, y0: 0.015, x1: 0.91, y1: 0.065 } as ConceptNormBox,
+    title: { x0: 0.105, y0: 0.235, x1: 0.38, y1: 0.47 } as ConceptNormBox,
+    leftCopyColumn: { x0: 0.095, y0: 0.19, x1: 0.425, y1: 0.83 } as ConceptNormBox,
+    dragonFinal: { x0: 0.23, y0: 0.06, x1: 0.56, y1: 0.35 } as ConceptNormBox,
+    phoenixFinal: { x0: 0.68, y0: 0.07, x1: 0.96, y1: 0.35 } as ConceptNormBox,
+    sunDisc: {
+      centerX: 0.638,
+      centerY: 0.31,
+      diameterNormW: 0.032,
+      measuredConceptCenterX: 0.6594,
+      measuredConceptCenterY: 0.3215,
+    },
+    pavilion: { x0: 0.79, y0: 0.35, x1: 0.96, y1: 0.55 } as ConceptNormBox,
+    pavilionRoofCrest: { x: 0.88, y: 0.36 },
+    stoneBridge: { x0: 0.72, y0: 0.49, x1: 0.82, y1: 0.58 } as ConceptNormBox,
+    giftClosed: { x0: 0.53, y0: 0.41, x1: 0.72, y1: 0.73 } as ConceptNormBox,
+    giftHoverFocus: {
+      restScaleOfTarget: 0.9,
+      hoverScaleOfTarget: 1.03,
+      relativeHoverGain: 1.03 / 0.9,
+      transitionMs: 260,
+      maxContactDriftPx: 2.0,
+    },
+    bronzeDrum: { x0: 0.475, y0: 0.69, x1: 0.765, y1: 0.88, topSurfaceY: 0.72 } as ConceptNormBox & {
+      readonly topSurfaceY: number;
+    },
+    goat: { x0: 0.8, y0: 0.53, x1: 1.0, y1: 0.89 } as ConceptNormBox,
+    lanternLeft: { x0: 0.016, y0: 0.09, x1: 0.086, y1: 0.23 } as ConceptNormBox,
+    lanternRight: { x0: 0.94, y0: 0.09, x1: 0.995, y1: 0.22 } as ConceptNormBox,
+    foregroundCloudsBand: { x0: 0.0, y0: 0.78, x1: 1.0, y1: 1.0 } as ConceptNormBox,
+  },
+  /** Measured visible alpha bounds of active runtime sprites (Stage A audit `calibration-audit.json`). */
+  spriteAlphaBounds: {
+    dragonHero: {
+      widthPx: 1200,
+      heightPx: 645,
+      x0: 0.0325,
+      y0: 0.0605,
+      x1: 0.9675,
+      y1: 0.9395,
+      visWFrac: 0.935,
+      visHFrac: 0.8791,
+    } as SpriteAlphaNormBounds,
+    phoenixHero: {
+      widthPx: 887,
+      heightPx: 498,
+      x0: 0.0271,
+      y0: 0.0482,
+      x1: 0.9729,
+      y1: 0.9518,
+      visWFrac: 0.9459,
+      visHFrac: 0.9036,
+    } as SpriteAlphaNormBounds,
+    goatLeft: {
+      widthPx: 441,
+      heightPx: 470,
+      x0: 0.0249,
+      y0: 0.0043,
+      x1: 0.9569,
+      y1: 0.983,
+      visWFrac: 0.932,
+      visHFrac: 0.9787,
+    } as SpriteAlphaNormBounds,
+    drumPlinth: {
+      widthPx: 593,
+      heightPx: 475,
+      x0: 0.0202,
+      y0: 0.0253,
+      x1: 0.9798,
+      y1: 0.9747,
+      visWFrac: 0.9595,
+      visHFrac: 0.9495,
+    } as SpriteAlphaNormBounds,
+    editionSonSonUpright: {
+      widthPx: 740,
+      heightPx: 660,
+      x0: 0.0095,
+      y0: 0.0106,
+      x1: 0.9905,
+      y1: 0.9894,
+      visWFrac: 0.9811,
+      visHFrac: 0.9788,
+    } as SpriteAlphaNormBounds,
+    studioClosedSonSonBaseline: {
+      widthPx: 840,
+      heightPx: 840,
+      x0: 0.0274,
+      y0: 0.2881,
+      x1: 0.8917,
+      y1: 0.8,
+      visWFrac: 0.8643,
+      visHFrac: 0.5119,
+    } as SpriteAlphaNormBounds,
+    lanternBody: {
+      widthPx: 244,
+      heightPx: 444,
+      x0: 0.0246,
+      y0: 0.0135,
+      x1: 0.9754,
+      y1: 0.9865,
+      visWFrac: 0.9508,
+      visHFrac: 0.973,
+    } as SpriteAlphaNormBounds,
+  },
+} as const;
+
 export type HeroAnchorKey =
   | 'sunHorizon'
   | 'groundLaunch'
@@ -111,19 +268,200 @@ export const GOAT_LEFT_CALIBRATION = {
 } as const;
 
 export const HERO_NORMALIZED_DEFAULTS = {
-  // Neutral sky compositions aligned to Concept 16 & existing Dragon/Phoenix WebGL overlays
-  dragonSkyNeutral: { x: 0.425, y: 0.185 },
-  phoenixSkyNeutral: { x: 0.805, y: 0.185 },
-  // Bronze plinth & gift seat reuse BRONZE_PLINTH_ANCHOR directly!
+  // Neutral sky compositions derived directly from CONCEPT16_ART_DIRECTION_CONTRACT
+  dragonSkyNeutral: {
+    x: (CONCEPT16_ART_DIRECTION_CONTRACT.targets.dragonFinal.x0 + CONCEPT16_ART_DIRECTION_CONTRACT.targets.dragonFinal.x1) * 0.5,
+    y: (CONCEPT16_ART_DIRECTION_CONTRACT.targets.dragonFinal.y0 + CONCEPT16_ART_DIRECTION_CONTRACT.targets.dragonFinal.y1) * 0.5,
+  },
+  phoenixSkyNeutral: {
+    x: (CONCEPT16_ART_DIRECTION_CONTRACT.targets.phoenixFinal.x0 + CONCEPT16_ART_DIRECTION_CONTRACT.targets.phoenixFinal.x1) * 0.5,
+    y: (CONCEPT16_ART_DIRECTION_CONTRACT.targets.phoenixFinal.y0 + CONCEPT16_ART_DIRECTION_CONTRACT.targets.phoenixFinal.y1) * 0.5,
+  },
+  // Bronze plinth & gift seat consume BRONZE_PLINTH_ANCHOR directly (ZERO hardcoded -0.05/+0.04 drift!)
   bronzePlinth: {
-    x: BRONZE_PLINTH_ANCHOR.stageNormalizedCenter.x - 0.05, // ~0.62 center-right matching Concept 16 valley balance
-    y: BRONZE_PLINTH_ANCHOR.stageNormalizedCenter.y + 0.04, // ~0.76 low wide drum seated into foreground clouds
+    x: BRONZE_PLINTH_ANCHOR.stageNormalizedCenter.x,
+    y: BRONZE_PLINTH_ANCHOR.stageNormalizedCenter.y,
   },
   giftBox: {
-    x: BRONZE_PLINTH_ANCHOR.stageNormalizedCenter.x - 0.05,
-    y: BRONZE_PLINTH_ANCHOR.stageNormalizedCenter.y - 0.115, // ~0.605 seated flush atop low bronze tympanum
+    x: BRONZE_PLINTH_ANCHOR.stageNormalizedCenter.x,
+    y: (CONCEPT16_ART_DIRECTION_CONTRACT.targets.giftClosed.y0 + CONCEPT16_ART_DIRECTION_CONTRACT.targets.giftClosed.y1) * 0.5,
   },
 } as const;
+
+/**
+ * Maps a full-composition Concept 16 normalized coordinate [0..1] into concrete Hero stage CSS pixels.
+ * When the Hero section includes the fixed top navbar (`headerInsetPx = 0`), mapping is direct `norm * dim`.
+ * When mapping into a sub-stage positioned below a header (`headerInsetPx > 0`), Y is explicitly offset
+ * against the full viewport height `(stageH + headerInsetPx)` so vertical hierarchy stays locked.
+ */
+export function mapConceptNormToStage(
+  normX: number,
+  normY: number,
+  stageWidth: number,
+  stageHeight: number,
+  headerInsetPx = 0,
+): { cssX: number; cssY: number; stageNormX: number; stageNormY: number } {
+  const w = Math.max(320, stageWidth);
+  const h = Math.max(320, stageHeight);
+  const fullH = h + Math.max(0, headerInsetPx);
+  const cssX = normX * w;
+  const cssY = normY * fullH - Math.max(0, headerInsetPx);
+  return {
+    cssX: Number(cssX.toFixed(2)),
+    cssY: Number(cssY.toFixed(2)),
+    stageNormX: Number((cssX / w).toFixed(4)),
+    stageNormY: Number((cssY / h).toFixed(4)),
+  };
+}
+
+/**
+ * Maps a Concept 16 normalized bounding box into concrete stage CSS pixel coordinates.
+ */
+export function mapConceptBoxToStage(
+  box: ConceptNormBox,
+  stageWidth: number,
+  stageHeight: number,
+  headerInsetPx = 0,
+): ProtectedRect {
+  const tl = mapConceptNormToStage(box.x0, box.y0, stageWidth, stageHeight, headerInsetPx);
+  const br = mapConceptNormToStage(box.x1, box.y1, stageWidth, stageHeight, headerInsetPx);
+  return {
+    x: Number(tl.cssX.toFixed(2)),
+    y: Number(tl.cssY.toFixed(2)),
+    width: Number(Math.max(0, br.cssX - tl.cssX).toFixed(2)),
+    height: Number(Math.max(0, br.cssY - tl.cssY).toFixed(2)),
+  };
+}
+
+/**
+ * Converts a wrapper rect + sprite alpha bounds into TRUE visible pixel bounds.
+ */
+export function computeVisibleAlphaRect(
+  wrapper: ProtectedRect,
+  alpha: SpriteAlphaNormBounds,
+): ProtectedRect {
+  return {
+    x: Number((wrapper.x + wrapper.width * alpha.x0).toFixed(2)),
+    y: Number((wrapper.y + wrapper.height * alpha.y0).toFixed(2)),
+    width: Number((wrapper.width * alpha.visWFrac).toFixed(2)),
+    height: Number((wrapper.height * alpha.visHFrac).toFixed(2)),
+  };
+}
+
+/**
+ * Computes intersection area (CSS px^2) between two rectangles (0 means strictly non-overlapping).
+ */
+export function rectsOverlapAreaPx(a: ProtectedRect, b: ProtectedRect): number {
+  const ox = Math.max(0, Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x));
+  const oy = Math.max(0, Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y));
+  return Number((ox * oy).toFixed(2));
+}
+
+/**
+ * Computes the single authoritative Concept 16 desktop Dragon neutral sky slot
+ * (visible alpha bounds aligned to `dragonFinal: x .23-.56, y .06-.35`, zero 575px cap!).
+ */
+export function computeDragonConceptSlot(stageWidth: number, stageHeight: number): ConceptStageSlot {
+  const w = Math.max(320, stageWidth);
+  const h = Math.max(320, stageHeight);
+  const target = CONCEPT16_ART_DIRECTION_CONTRACT.targets.dragonFinal;
+  const alpha = CONCEPT16_ART_DIRECTION_CONTRACT.spriteAlphaBounds.dragonHero;
+  const aspect = alpha.heightPx / alpha.widthPx;
+
+  const targetVisW = (target.x1 - target.x0) * w;
+  const targetVisH = (target.y1 - target.y0) * h;
+  const fitByW = targetVisW / alpha.visWFrac;
+  const fitByH = targetVisH / (aspect * alpha.visHFrac);
+  // Fit generously inside target band without collapsing on ultrawide or short viewports
+  const width = Math.max(300, Math.min(fitByW, fitByH * 1.12));
+  const height = width * aspect;
+
+  const targetCenterX = ((target.x0 + target.x1) * 0.5) * w;
+  const targetCenterY = ((target.y0 + target.y1) * 0.5) * h;
+  const alphaCenterOffsetX = ((alpha.x0 + alpha.x1) * 0.5 - 0.5) * width;
+  const alphaCenterOffsetY = ((alpha.y0 + alpha.y1) * 0.5 - 0.5) * height;
+
+  const left = Math.max(w * 0.21, targetCenterX - width * 0.5 - alphaCenterOffsetX);
+  const top = Math.max(h * 0.052, targetCenterY - height * 0.5 - alphaCenterOffsetY);
+  const wrapper: ProtectedRect = { x: left, y: top, width, height };
+  return {
+    left: Number(left.toFixed(2)),
+    top: Number(top.toFixed(2)),
+    width: Number(width.toFixed(2)),
+    height: Number(height.toFixed(2)),
+    centerX: Number((left + width * 0.5).toFixed(2)),
+    centerY: Number((top + height * 0.5).toFixed(2)),
+    visibleBox: computeVisibleAlphaRect(wrapper, alpha),
+  };
+}
+
+/**
+ * Computes the single authoritative Concept 16 desktop Phoenix neutral sky slot
+ * (visible alpha bounds aligned to `phoenixFinal: x .68-.96, y .07-.35`, zero 455px cap!).
+ */
+export function computePhoenixConceptSlot(stageWidth: number, stageHeight: number): ConceptStageSlot {
+  const w = Math.max(320, stageWidth);
+  const h = Math.max(320, stageHeight);
+  const target = CONCEPT16_ART_DIRECTION_CONTRACT.targets.phoenixFinal;
+  const alpha = CONCEPT16_ART_DIRECTION_CONTRACT.spriteAlphaBounds.phoenixHero;
+  const aspect = alpha.heightPx / alpha.widthPx;
+
+  const targetVisW = (target.x1 - target.x0) * w;
+  const targetVisH = (target.y1 - target.y0) * h;
+  const fitByW = targetVisW / alpha.visWFrac;
+  const fitByH = targetVisH / (aspect * alpha.visHFrac);
+  const width = Math.max(260, Math.min(fitByW, fitByH * 1.12));
+  const height = width * aspect;
+
+  const rightMargin = Math.max(12, w * (1 - target.x1));
+  const left = Math.min(w - width - rightMargin, Math.max(w * 0.64, target.x0 * w - width * alpha.x0));
+  const targetCenterY = ((target.y0 + target.y1) * 0.5) * h;
+  const top = Math.max(h * 0.062, targetCenterY - height * 0.5);
+  const wrapper: ProtectedRect = { x: left, y: top, width, height };
+  return {
+    left: Number(left.toFixed(2)),
+    top: Number(top.toFixed(2)),
+    width: Number(width.toFixed(2)),
+    height: Number(height.toFixed(2)),
+    centerX: Number((left + width * 0.5).toFixed(2)),
+    centerY: Number((top + height * 0.5).toFixed(2)),
+    visibleBox: computeVisibleAlphaRect(wrapper, alpha),
+  };
+}
+
+/**
+ * Computes the grounded desktop Goat bounding rect anchored to projected `goatGround`
+ * while matching Concept 16 lower-right presence (`x .80-1.0, y .53-.89`, no 248px cap!).
+ */
+export function computeGoatConceptSlot(
+  stageWidth: number,
+  stageHeight: number,
+  goatGroundCss: { cssX: number; cssY: number },
+): ConceptStageSlot {
+  const w = Math.max(320, stageWidth);
+  const h = Math.max(320, stageHeight);
+  const target = CONCEPT16_ART_DIRECTION_CONTRACT.targets.goat;
+  const alpha = CONCEPT16_ART_DIRECTION_CONTRACT.spriteAlphaBounds.goatLeft;
+  const aspect = GOAT_LEFT_CALIBRATION.nativeHeight / GOAT_LEFT_CALIBRATION.nativeWidth;
+
+  const targetVisW = (target.x1 - target.x0) * w;
+  const targetVisH = (target.y1 - target.y0) * h;
+  const width = Math.max(156, Math.min(targetVisW / alpha.visWFrac, targetVisH / (aspect * alpha.visHFrac)));
+  const height = width * aspect;
+
+  const left = Math.min(w - width * 0.92, Math.max(w * 0.77, goatGroundCss.cssX - width * GOAT_LEFT_CALIBRATION.stanceCenterNormX));
+  const top = Math.min(h - height * 0.97, Math.max(h * 0.48, goatGroundCss.cssY - height * GOAT_LEFT_CALIBRATION.groundLineNormY));
+  const wrapper: ProtectedRect = { x: left, y: top, width, height };
+  return {
+    left: Number(left.toFixed(2)),
+    top: Number(top.toFixed(2)),
+    width: Number(width.toFixed(2)),
+    height: Number(height.toFixed(2)),
+    centerX: Number((left + width * 0.5).toFixed(2)),
+    centerY: Number((top + height * 0.5).toFixed(2)),
+    visibleBox: computeVisibleAlphaRect(wrapper, alpha),
+  };
+}
 
 export interface CameraProjectionFn {
   (world: Vec3Tuple): { normX: number; normY: number };

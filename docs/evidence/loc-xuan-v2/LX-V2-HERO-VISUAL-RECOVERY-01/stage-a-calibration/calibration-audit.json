@@ -1,0 +1,2350 @@
+{
+  "canonicalConcept16": {
+    "path": "docs/art-references/loc-xuan-v2/16-zodiac-hero-concept.png",
+    "bytes": 2976601,
+    "sha256": "4cb911e96c3f3a60488563bd2b9ccce6734a7769a00fff079c9074eff84f83be",
+    "size": [
+      1672,
+      941
+    ],
+    "mode": "RGB"
+  },
+  "ownerLocalFileComparison": {
+    "localOwnerFilePresent": true,
+    "localOwnerPath": "docs/art-references/loc-xuan-v2/L\u1ed9c Xu\u00e2n \u0110inh M\u00f9i 2027.png",
+    "localOwnerBytes": 2976601,
+    "localOwnerSha256": "4cb911e96c3f3a60488563bd2b9ccce6734a7769a00fff079c9074eff84f83be",
+    "localOwnerSize": [
+      1672,
+      941
+    ],
+    "localOwnerMode": "RGB",
+    "pixelsCompared": 1573352,
+    "rgbMae": 0.0,
+    "rgbMaxDiff": 0,
+    "exactIdenticalPct": 100.0,
+    "within3LevelsPct": 100.0,
+    "verdict": "PIXEL_IDENTICAL_RGB"
+  },
+  "concept16SunMeasured": {
+    "centerNormX": 0.6594,
+    "centerNormY": 0.3215,
+    "diameterNormW": 0.0718,
+    "diameterNormH": 0.0723,
+    "brightPixelCount": 1607
+  },
+  "concept16Targets": {
+    "header": {
+      "x0": 0.0,
+      "y0": 0.015,
+      "x1": 1.0,
+      "y1": 0.065
+    },
+    "title": {
+      "x0": 0.105,
+      "y0": 0.235,
+      "x1": 0.38,
+      "y1": 0.47
+    },
+    "dragon": {
+      "x0": 0.23,
+      "y0": 0.06,
+      "x1": 0.56,
+      "y1": 0.35
+    },
+    "phoenix": {
+      "x0": 0.68,
+      "y0": 0.07,
+      "x1": 0.96,
+      "y1": 0.35
+    },
+    "sun": {
+      "x0": 0.623,
+      "y0": 0.283,
+      "x1": 0.653,
+      "y1": 0.337
+    },
+    "pavilion": {
+      "x0": 0.79,
+      "y0": 0.35,
+      "x1": 0.96,
+      "y1": 0.55
+    },
+    "bridge": {
+      "x0": 0.72,
+      "y0": 0.49,
+      "x1": 0.82,
+      "y1": 0.58
+    },
+    "gift": {
+      "x0": 0.53,
+      "y0": 0.41,
+      "x1": 0.72,
+      "y1": 0.73
+    },
+    "drum": {
+      "x0": 0.475,
+      "y0": 0.69,
+      "x1": 0.765,
+      "y1": 0.88
+    },
+    "goat": {
+      "x0": 0.8,
+      "y0": 0.53,
+      "x1": 1.0,
+      "y1": 0.89
+    },
+    "lanternL": {
+      "x0": 0.016,
+      "y0": 0.09,
+      "x1": 0.086,
+      "y1": 0.23
+    },
+    "lanternR": {
+      "x0": 0.94,
+      "y0": 0.09,
+      "x1": 0.995,
+      "y1": 0.22
+    }
+  },
+  "spriteAlphaBounds": {
+    "dragonHero": {
+      "file": "asset/seasonal/spring-2027/dragon/dragon-artwork-v243-hero.webp",
+      "size": [
+        1200,
+        645
+      ],
+      "alphaNorm": {
+        "x0": 0.0325,
+        "y0": 0.0605,
+        "x1": 0.9675,
+        "y1": 0.9395,
+        "visWFrac": 0.935,
+        "visHFrac": 0.8791
+      }
+    },
+    "phoenixHero": {
+      "file": "asset/seasonal/spring-2027/phoenix/phoenix-artwork-v255-hero.webp",
+      "size": [
+        887,
+        498
+      ],
+      "alphaNorm": {
+        "x0": 0.0271,
+        "y0": 0.0482,
+        "x1": 0.9729,
+        "y1": 0.9518,
+        "visWFrac": 0.9459,
+        "visHFrac": 0.9036
+      }
+    },
+    "goatLeft": {
+      "file": "asset/seasonal/spring-2027/zodiac/goat-dinh-mui-left.webp",
+      "size": [
+        441,
+        470
+      ],
+      "alphaNorm": {
+        "x0": 0.0249,
+        "y0": 0.0043,
+        "x1": 0.9569,
+        "y1": 0.983,
+        "visWFrac": 0.932,
+        "visHFrac": 0.9787
+      }
+    },
+    "drumPlinth": {
+      "file": "asset/seasonal/spring-2027/bronze-drum/drum-plinth-v255.webp",
+      "size": [
+        593,
+        475
+      ],
+      "alphaNorm": {
+        "x0": 0.0202,
+        "y0": 0.0253,
+        "x1": 0.9798,
+        "y1": 0.9747,
+        "visWFrac": 0.9595,
+        "visHFrac": 0.9495
+      }
+    },
+    "editionSonSonUpright": {
+      "file": "asset/seasonal/spring-2027/product/edition-son-son.webp",
+      "size": [
+        740,
+        660
+      ],
+      "alphaNorm": {
+        "x0": 0.0095,
+        "y0": 0.0106,
+        "x1": 0.9905,
+        "y1": 0.9894,
+        "visWFrac": 0.9811,
+        "visHFrac": 0.9788
+      }
+    },
+    "studioClosedSonSonCurrent": {
+      "file": "asset/seasonal/spring-2027/product/studio-closed-son-son.webp",
+      "size": [
+        840,
+        840
+      ],
+      "alphaNorm": {
+        "x0": 0.0274,
+        "y0": 0.2881,
+        "x1": 0.8917,
+        "y1": 0.8,
+        "visWFrac": 0.8643,
+        "visHFrac": 0.5119
+      }
+    },
+    "lanternBody": {
+      "file": "asset/seasonal/spring-2027/lanterns/palace-lantern-body.webp",
+      "size": [
+        244,
+        444
+      ],
+      "alphaNorm": {
+        "x0": 0.0246,
+        "y0": 0.0135,
+        "x1": 0.9754,
+        "y1": 0.9865,
+        "visWFrac": 0.9508,
+        "visHFrac": 0.973
+      }
+    }
+  },
+  "currentRuntimeMeasurements": {
+    "1920x1080": {
+      "viewport": {
+        "W": 1920,
+        "H": 1080
+      },
+      "overflowX": -15,
+      "heroSection": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 0.9922,
+        "y1": 0.8333,
+        "cx": 0.4961,
+        "cy": 0.4167,
+        "w": 0.9922,
+        "h": 0.8333,
+        "px": {
+          "left": 0,
+          "top": 0,
+          "width": 1905,
+          "height": 900
+        }
+      },
+      "header": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 0.9922,
+        "y1": 0.0667,
+        "cx": 0.4961,
+        "cy": 0.0333,
+        "w": 0.9922,
+        "h": 0.0667,
+        "px": {
+          "left": 0,
+          "top": 0,
+          "width": 1905,
+          "height": 72
+        }
+      },
+      "logo": {
+        "x0": 0.1628,
+        "y0": 0.013,
+        "x1": 0.2345,
+        "y1": 0.0537,
+        "cx": 0.1986,
+        "cy": 0.0333,
+        "w": 0.0717,
+        "h": 0.0407,
+        "px": {
+          "left": 313,
+          "top": 14,
+          "width": 138,
+          "height": 44
+        }
+      },
+      "navOrderCta": {
+        "x0": 0.7624,
+        "y0": 0.013,
+        "x1": 0.8294,
+        "y1": 0.0537,
+        "cx": 0.7959,
+        "cy": 0.0333,
+        "w": 0.0671,
+        "h": 0.0407,
+        "px": {
+          "left": 1464,
+          "top": 14,
+          "width": 129,
+          "height": 44
+        }
+      },
+      "h1Title": {
+        "x0": 0.1992,
+        "y0": 0.1109,
+        "x1": 0.369,
+        "y1": 0.2799,
+        "cx": 0.2841,
+        "cy": 0.1954,
+        "w": 0.1698,
+        "h": 0.169,
+        "px": {
+          "left": 383,
+          "top": 120,
+          "width": 326,
+          "height": 183
+        }
+      },
+      "ctaGroup": {
+        "x0": 0.1992,
+        "y0": 0.401,
+        "x1": 0.4264,
+        "y1": 0.4436,
+        "cx": 0.3128,
+        "cy": 0.4223,
+        "w": 0.2272,
+        "h": 0.0426,
+        "px": {
+          "left": 383,
+          "top": 433,
+          "width": 436,
+          "height": 46
+        }
+      },
+      "giftStage": {
+        "x0": 0.4779,
+        "y0": 0.2815,
+        "x1": 0.6633,
+        "y1": 0.6111,
+        "cx": 0.5706,
+        "cy": 0.4463,
+        "w": 0.1854,
+        "h": 0.3296,
+        "px": {
+          "left": 917,
+          "top": 304,
+          "width": 356,
+          "height": 356
+        }
+      },
+      "bronzeDrum": {
+        "x0": 0.4612,
+        "y0": 0.4628,
+        "x1": 0.68,
+        "y1": 0.7743,
+        "cx": 0.5706,
+        "cy": 0.6186,
+        "w": 0.2188,
+        "h": 0.3116,
+        "px": {
+          "left": 885,
+          "top": 500,
+          "width": 420,
+          "height": 336
+        }
+      },
+      "lanternLeft": {
+        "x0": 0.0083,
+        "y0": 0.0667,
+        "x1": 0.051,
+        "y1": 0.3309,
+        "cx": 0.0297,
+        "cy": 0.1988,
+        "w": 0.0427,
+        "h": 0.2642,
+        "px": {
+          "left": 16,
+          "top": 72,
+          "width": 82,
+          "height": 285
+        }
+      },
+      "lanternRight": {
+        "x0": 0.9401,
+        "y0": 0.0593,
+        "x1": 0.9818,
+        "y1": 0.2498,
+        "cx": 0.9609,
+        "cy": 0.1545,
+        "w": 0.0417,
+        "h": 0.1905,
+        "px": {
+          "left": 1805,
+          "top": 64,
+          "width": 80,
+          "height": 206
+        }
+      },
+      "goatFallback": null,
+      "dragonFallback": null,
+      "phoenixFallback": null,
+      "engineConfig": {
+        "schemaVersion": "2.3.0",
+        "enabled": true,
+        "quality": "balanced",
+        "masterCycleSeconds": 30,
+        "dragon": {
+          "enabled": true,
+          "flightDuration": 30,
+          "bodyWaveAmplitude": 0.85,
+          "segmentCount": 16,
+          "interactive": true,
+          "scale": 1
+        },
+        "phoenix": {
+          "enabled": true,
+          "flightDuration": 30,
+          "wingFlapDuration": 2.3,
+          "tailMotionEnabled": true,
+          "scale": 1
+        },
+        "birds": {
+          "enabled": true,
+          "maxSwallows": 3,
+          "maxLacBirds": 4
+        },
+        "petals": {
+          "enabled": true,
+          "maxParticles": 14,
+          "interactiveWind": true,
+          "sparkleEnabled": true
+        },
+        "drum": {
+          "enabled": true,
+          "rotationDuration": 135,
+          "lightSweepEnabled": true
+        },
+        "unboxing": {
+          "enabled": true,
+          "hoverEnabled": true,
+          "clickEnabled": true,
+          "scrollEnabled": true,
+          "hoverDwellMs": 300
+        },
+        "parallax": {
+          "mouseEnabled": true,
+          "scrollEnabled": true,
+          "intensity": 0.78,
+          "dampingK": 6.8
+        },
+        "lighting": {
+          "enabled": true,
+          "lanternSpillIntensity": 0.85,
+          "lanternSpillRadiusPx": 260,
+          "skyRaysIntensity": 0.72,
+          "bloomIntensity": 0.55,
+          "fogOpacity": 0.52,
+          "windMultiplier": 0.9
+        },
+        "layers": {
+          "landscape": true,
+          "clouds": true,
+          "drum": true,
+          "dragon": true,
+          "phoenix": true,
+          "swallows": true,
+          "lanterns": true,
+          "blossoms": true,
+          "vfx": true
+        }
+      },
+      "heroDebug": {
+        "anchors": {
+          "stageWidth": 1905,
+          "stageHeight": 900,
+          "cameraPreset": "default",
+          "pavilionRoofWidthPx": 211.7,
+          "points": {
+            "sunHorizon": {
+              "normX": 0.5414,
+              "normY": 0.357,
+              "cssX": 1031.3,
+              "cssY": 321.3,
+              "world": {
+                "x": 4.8,
+                "y": 6.2,
+                "z": -56
+              }
+            },
+            "groundLaunch": {
+              "normX": 0.3785,
+              "normY": 0.7794,
+              "cssX": 721,
+              "cssY": 701.4,
+              "world": {
+                "x": -4.4,
+                "y": -3.85,
+                "z": -11.4
+              }
+            },
+            "pavilionRoof": {
+              "normX": 0.7403,
+              "normY": 0.4592,
+              "cssX": 1410.4,
+              "cssY": 413.3,
+              "world": {
+                "x": 12.05,
+                "y": 1.95,
+                "z": -18.8
+              }
+            },
+            "stoneBridge": {
+              "normX": 0.6642,
+              "normY": 0.5884,
+              "cssX": 1265.3,
+              "cssY": 529.6,
+              "world": {
+                "x": 8.15,
+                "y": -0.92,
+                "z": -17.8
+              }
+            },
+            "dragonSkyNeutral": {
+              "normX": 0.425,
+              "normY": 0.185,
+              "cssX": 809.6,
+              "cssY": 166.5
+            },
+            "phoenixSkyNeutral": {
+              "normX": 0.805,
+              "normY": 0.185,
+              "cssX": 1533.5,
+              "cssY": 166.5
+            },
+            "goatGround": {
+              "normX": 0.7569,
+              "normY": 0.8512,
+              "cssX": 1441.8,
+              "cssY": 766.1,
+              "world": {
+                "x": 10.25,
+                "y": -5.12,
+                "z": -11
+              }
+            },
+            "goatNeckPivot": {
+              "normX": 0.7199,
+              "normY": 0.6262,
+              "cssX": 1371.3,
+              "cssY": 563.6
+            },
+            "goatEye": {
+              "normX": 0.7151,
+              "normY": 0.6,
+              "cssX": 1362.3,
+              "cssY": 540
+            },
+            "bronzePlinth": {
+              "normX": 0.62,
+              "normY": 0.76,
+              "cssX": 1181.1,
+              "cssY": 684
+            },
+            "giftBox": {
+              "normX": 0.62,
+              "normY": 0.605,
+              "cssX": 1181.1,
+              "cssY": 544.5
+            }
+          },
+          "protectedRects": {
+            "navbar": {
+              "x": 0,
+              "y": 0,
+              "width": 1905,
+              "height": 68
+            },
+            "headline": {
+              "x": 133.35000000000002,
+              "y": 162,
+              "width": 647.7,
+              "height": 324
+            },
+            "ctaGroup": {
+              "x": 133.35000000000002,
+              "y": 504.00000000000006,
+              "width": 647.7,
+              "height": 110
+            },
+            "giftBox": {
+              "x": 1046.1,
+              "y": 404.5,
+              "width": 270,
+              "height": 310
+            }
+          }
+        },
+        "entrance": {
+          "state": "AMBIENT",
+          "introActiveSec": 8,
+          "playCount": 0,
+          "skipReason": "late-readiness-cutoff",
+          "targets": {
+            "dragonHeadNorm": {
+              "x": 0.5523228346456693,
+              "y": 0.17102083333333332
+            },
+            "phoenixTorsoNorm": {
+              "x": 0.8321391076115485,
+              "y": 0.19421307779030442
+            },
+            "dragonScale": 1,
+            "phoenixScale": 1
+          },
+          "dragonEmergenceVfxWeight": 0,
+          "phoenixTakeoffVfxWeight": 0
+        }
+      }
+    },
+    "1440x810": {
+      "viewport": {
+        "W": 1440,
+        "H": 810
+      },
+      "overflowX": -15,
+      "heroSection": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 0.9896,
+        "y1": 1,
+        "cx": 0.4948,
+        "cy": 0.5,
+        "w": 0.9896,
+        "h": 1,
+        "px": {
+          "left": 0,
+          "top": 0,
+          "width": 1425,
+          "height": 810
+        }
+      },
+      "header": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 0.9896,
+        "y1": 0.0889,
+        "cx": 0.4948,
+        "cy": 0.0444,
+        "w": 0.9896,
+        "h": 0.0889,
+        "px": {
+          "left": 0,
+          "top": 0,
+          "width": 1425,
+          "height": 72
+        }
+      },
+      "logo": {
+        "x0": 0.0503,
+        "y0": 0.0173,
+        "x1": 0.146,
+        "y1": 0.0716,
+        "cx": 0.0982,
+        "cy": 0.0444,
+        "w": 0.0956,
+        "h": 0.0543,
+        "px": {
+          "left": 73,
+          "top": 14,
+          "width": 138,
+          "height": 44
+        }
+      },
+      "navOrderCta": {
+        "x0": 0.8498,
+        "y0": 0.0173,
+        "x1": 0.9392,
+        "y1": 0.0716,
+        "cx": 0.8945,
+        "cy": 0.0444,
+        "w": 0.0894,
+        "h": 0.0543,
+        "px": {
+          "left": 1224,
+          "top": 14,
+          "width": 129,
+          "height": 44
+        }
+      },
+      "h1Title": {
+        "x0": 0.099,
+        "y0": 0.1405,
+        "x1": 0.3202,
+        "y1": 0.3603,
+        "cx": 0.2096,
+        "cy": 0.2504,
+        "w": 0.2212,
+        "h": 0.2198,
+        "px": {
+          "left": 143,
+          "top": 114,
+          "width": 319,
+          "height": 178
+        }
+      },
+      "ctaGroup": {
+        "x0": 0.099,
+        "y0": 0.5218,
+        "x1": 0.4019,
+        "y1": 0.5786,
+        "cx": 0.2504,
+        "cy": 0.5502,
+        "w": 0.3029,
+        "h": 0.0568,
+        "px": {
+          "left": 143,
+          "top": 423,
+          "width": 436,
+          "height": 46
+        }
+      },
+      "giftStage": {
+        "x0": 0.4705,
+        "y0": 0.3288,
+        "x1": 0.7177,
+        "y1": 0.7683,
+        "cx": 0.5941,
+        "cy": 0.5486,
+        "w": 0.2472,
+        "h": 0.4395,
+        "px": {
+          "left": 677,
+          "top": 266,
+          "width": 356,
+          "height": 356
+        }
+      },
+      "bronzeDrum": {
+        "x0": 0.4482,
+        "y0": 0.5705,
+        "x1": 0.7399,
+        "y1": 0.986,
+        "cx": 0.5941,
+        "cy": 0.7783,
+        "w": 0.2917,
+        "h": 0.4154,
+        "px": {
+          "left": 645,
+          "top": 462,
+          "width": 420,
+          "height": 336
+        }
+      },
+      "lanternLeft": {
+        "x0": 0.0111,
+        "y0": 0.0889,
+        "x1": 0.0681,
+        "y1": 0.4411,
+        "cx": 0.0396,
+        "cy": 0.265,
+        "w": 0.0569,
+        "h": 0.3523,
+        "px": {
+          "left": 16,
+          "top": 72,
+          "width": 82,
+          "height": 285
+        }
+      },
+      "lanternRight": {
+        "x0": 0.9201,
+        "y0": 0.079,
+        "x1": 0.9757,
+        "y1": 0.333,
+        "cx": 0.9479,
+        "cy": 0.206,
+        "w": 0.0556,
+        "h": 0.254,
+        "px": {
+          "left": 1325,
+          "top": 64,
+          "width": 80,
+          "height": 206
+        }
+      },
+      "goatFallback": null,
+      "dragonFallback": null,
+      "phoenixFallback": null,
+      "engineConfig": {
+        "schemaVersion": "2.3.0",
+        "enabled": true,
+        "quality": "high",
+        "masterCycleSeconds": 30,
+        "dragon": {
+          "enabled": true,
+          "flightDuration": 30,
+          "bodyWaveAmplitude": 1,
+          "segmentCount": 20,
+          "interactive": true,
+          "scale": 1
+        },
+        "phoenix": {
+          "enabled": true,
+          "flightDuration": 30,
+          "wingFlapDuration": 2.1,
+          "tailMotionEnabled": true,
+          "scale": 1
+        },
+        "birds": {
+          "enabled": true,
+          "maxSwallows": 4,
+          "maxLacBirds": 6
+        },
+        "petals": {
+          "enabled": true,
+          "maxParticles": 24,
+          "interactiveWind": true,
+          "sparkleEnabled": true
+        },
+        "drum": {
+          "enabled": true,
+          "rotationDuration": 120,
+          "lightSweepEnabled": true
+        },
+        "unboxing": {
+          "enabled": true,
+          "hoverEnabled": true,
+          "clickEnabled": true,
+          "scrollEnabled": true,
+          "hoverDwellMs": 280
+        },
+        "parallax": {
+          "mouseEnabled": true,
+          "scrollEnabled": true,
+          "intensity": 1,
+          "dampingK": 7.2
+        },
+        "lighting": {
+          "enabled": true,
+          "lanternSpillIntensity": 1,
+          "lanternSpillRadiusPx": 300,
+          "skyRaysIntensity": 1,
+          "bloomIntensity": 0.75,
+          "fogOpacity": 0.65,
+          "windMultiplier": 1
+        },
+        "layers": {
+          "landscape": true,
+          "clouds": true,
+          "drum": true,
+          "dragon": true,
+          "phoenix": true,
+          "swallows": true,
+          "lanterns": true,
+          "blossoms": true,
+          "vfx": true
+        }
+      },
+      "heroDebug": {
+        "anchors": {
+          "stageWidth": 1425,
+          "stageHeight": 810,
+          "cameraPreset": "default",
+          "pavilionRoofWidthPx": 190.5,
+          "points": {
+            "sunHorizon": {
+              "normX": 0.5498,
+              "normY": 0.357,
+              "cssX": 783.5,
+              "cssY": 289.2,
+              "world": {
+                "x": 4.8,
+                "y": 6.2,
+                "z": -56
+              }
+            },
+            "groundLaunch": {
+              "normX": 0.3538,
+              "normY": 0.7794,
+              "cssX": 504.1,
+              "cssY": 631.3,
+              "world": {
+                "x": -4.4,
+                "y": -3.85,
+                "z": -11.4
+              }
+            },
+            "pavilionRoof": {
+              "normX": 0.7892,
+              "normY": 0.4592,
+              "cssX": 1124.6,
+              "cssY": 372,
+              "world": {
+                "x": 12.05,
+                "y": 1.95,
+                "z": -18.8
+              }
+            },
+            "stoneBridge": {
+              "normX": 0.6975,
+              "normY": 0.5884,
+              "cssX": 994,
+              "cssY": 476.6,
+              "world": {
+                "x": 8.15,
+                "y": -0.92,
+                "z": -17.8
+              }
+            },
+            "dragonSkyNeutral": {
+              "normX": 0.425,
+              "normY": 0.185,
+              "cssX": 605.6,
+              "cssY": 149.8
+            },
+            "phoenixSkyNeutral": {
+              "normX": 0.805,
+              "normY": 0.185,
+              "cssX": 1147.1,
+              "cssY": 149.8
+            },
+            "goatGround": {
+              "normX": 0.809,
+              "normY": 0.8512,
+              "cssX": 1152.9,
+              "cssY": 689.5,
+              "world": {
+                "x": 10.25,
+                "y": -5.12,
+                "z": -11
+              }
+            },
+            "goatNeckPivot": {
+              "normX": 0.763,
+              "normY": 0.6185,
+              "cssX": 1087.3,
+              "cssY": 501
+            },
+            "goatEye": {
+              "normX": 0.7571,
+              "normY": 0.5914,
+              "cssX": 1078.9,
+              "cssY": 479
+            },
+            "bronzePlinth": {
+              "normX": 0.62,
+              "normY": 0.76,
+              "cssX": 883.5,
+              "cssY": 615.6
+            },
+            "giftBox": {
+              "normX": 0.62,
+              "normY": 0.605,
+              "cssX": 883.5,
+              "cssY": 490.1
+            }
+          },
+          "protectedRects": {
+            "navbar": {
+              "x": 0,
+              "y": 0,
+              "width": 1425,
+              "height": 68
+            },
+            "headline": {
+              "x": 99.75000000000001,
+              "y": 145.79999999999998,
+              "width": 484.50000000000006,
+              "height": 291.59999999999997
+            },
+            "ctaGroup": {
+              "x": 99.75000000000001,
+              "y": 453.6,
+              "width": 484.50000000000006,
+              "height": 110
+            },
+            "giftBox": {
+              "x": 748.5,
+              "y": 350.1,
+              "width": 270,
+              "height": 310
+            }
+          }
+        },
+        "entrance": {
+          "state": "AMBIENT",
+          "introActiveSec": 8,
+          "playCount": 0,
+          "skipReason": "late-readiness-cutoff",
+          "targets": {
+            "dragonHeadNorm": {
+              "x": 0.5932905263157895,
+              "y": 0.16976666666666665
+            },
+            "phoenixTorsoNorm": {
+              "x": 0.7877452631578947,
+              "y": 0.20285930101465616
+            },
+            "dragonScale": 1,
+            "phoenixScale": 1
+          },
+          "dragonEmergenceVfxWeight": 0,
+          "phoenixTakeoffVfxWeight": 0
+        }
+      }
+    },
+    "1440x900": {
+      "viewport": {
+        "W": 1440,
+        "H": 900
+      },
+      "overflowX": -15,
+      "heroSection": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 0.9896,
+        "y1": 1,
+        "cx": 0.4948,
+        "cy": 0.5,
+        "w": 0.9896,
+        "h": 1,
+        "px": {
+          "left": 0,
+          "top": 0,
+          "width": 1425,
+          "height": 900
+        }
+      },
+      "header": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 0.9896,
+        "y1": 0.08,
+        "cx": 0.4948,
+        "cy": 0.04,
+        "w": 0.9896,
+        "h": 0.08,
+        "px": {
+          "left": 0,
+          "top": 0,
+          "width": 1425,
+          "height": 72
+        }
+      },
+      "logo": {
+        "x0": 0.0503,
+        "y0": 0.0156,
+        "x1": 0.146,
+        "y1": 0.0644,
+        "cx": 0.0982,
+        "cy": 0.04,
+        "w": 0.0956,
+        "h": 0.0489,
+        "px": {
+          "left": 73,
+          "top": 14,
+          "width": 138,
+          "height": 44
+        }
+      },
+      "navOrderCta": {
+        "x0": 0.8498,
+        "y0": 0.0156,
+        "x1": 0.9392,
+        "y1": 0.0644,
+        "cx": 0.8945,
+        "cy": 0.04,
+        "w": 0.0894,
+        "h": 0.0489,
+        "px": {
+          "left": 1224,
+          "top": 14,
+          "width": 129,
+          "height": 44
+        }
+      },
+      "h1Title": {
+        "x0": 0.099,
+        "y0": 0.1287,
+        "x1": 0.3202,
+        "y1": 0.3265,
+        "cx": 0.2096,
+        "cy": 0.2276,
+        "w": 0.2212,
+        "h": 0.1978,
+        "px": {
+          "left": 143,
+          "top": 116,
+          "width": 319,
+          "height": 178
+        }
+      },
+      "ctaGroup": {
+        "x0": 0.099,
+        "y0": 0.4718,
+        "x1": 0.4019,
+        "y1": 0.5229,
+        "cx": 0.2504,
+        "cy": 0.4974,
+        "w": 0.3029,
+        "h": 0.0511,
+        "px": {
+          "left": 143,
+          "top": 425,
+          "width": 436,
+          "height": 46
+        }
+      },
+      "giftStage": {
+        "x0": 0.4705,
+        "y0": 0.3194,
+        "x1": 0.7177,
+        "y1": 0.715,
+        "cx": 0.5941,
+        "cy": 0.5172,
+        "w": 0.2472,
+        "h": 0.3956,
+        "px": {
+          "left": 677,
+          "top": 288,
+          "width": 356,
+          "height": 356
+        }
+      },
+      "bronzeDrum": {
+        "x0": 0.4482,
+        "y0": 0.537,
+        "x1": 0.7399,
+        "y1": 0.9109,
+        "cx": 0.5941,
+        "cy": 0.7239,
+        "w": 0.2917,
+        "h": 0.3739,
+        "px": {
+          "left": 645,
+          "top": 483,
+          "width": 420,
+          "height": 336
+        }
+      },
+      "lanternLeft": {
+        "x0": 0.0111,
+        "y0": 0.08,
+        "x1": 0.0681,
+        "y1": 0.397,
+        "cx": 0.0396,
+        "cy": 0.2385,
+        "w": 0.0569,
+        "h": 0.317,
+        "px": {
+          "left": 16,
+          "top": 72,
+          "width": 82,
+          "height": 285
+        }
+      },
+      "lanternRight": {
+        "x0": 0.9201,
+        "y0": 0.0711,
+        "x1": 0.9757,
+        "y1": 0.2997,
+        "cx": 0.9479,
+        "cy": 0.1854,
+        "w": 0.0556,
+        "h": 0.2286,
+        "px": {
+          "left": 1325,
+          "top": 64,
+          "width": 80,
+          "height": 206
+        }
+      },
+      "goatFallback": null,
+      "dragonFallback": null,
+      "phoenixFallback": null,
+      "engineConfig": {
+        "schemaVersion": "2.3.0",
+        "enabled": true,
+        "quality": "high",
+        "masterCycleSeconds": 30,
+        "dragon": {
+          "enabled": true,
+          "flightDuration": 30,
+          "bodyWaveAmplitude": 1,
+          "segmentCount": 20,
+          "interactive": true,
+          "scale": 1
+        },
+        "phoenix": {
+          "enabled": true,
+          "flightDuration": 30,
+          "wingFlapDuration": 2.1,
+          "tailMotionEnabled": true,
+          "scale": 1
+        },
+        "birds": {
+          "enabled": true,
+          "maxSwallows": 4,
+          "maxLacBirds": 6
+        },
+        "petals": {
+          "enabled": true,
+          "maxParticles": 24,
+          "interactiveWind": true,
+          "sparkleEnabled": true
+        },
+        "drum": {
+          "enabled": true,
+          "rotationDuration": 120,
+          "lightSweepEnabled": true
+        },
+        "unboxing": {
+          "enabled": true,
+          "hoverEnabled": true,
+          "clickEnabled": true,
+          "scrollEnabled": true,
+          "hoverDwellMs": 280
+        },
+        "parallax": {
+          "mouseEnabled": true,
+          "scrollEnabled": true,
+          "intensity": 1,
+          "dampingK": 7.2
+        },
+        "lighting": {
+          "enabled": true,
+          "lanternSpillIntensity": 1,
+          "lanternSpillRadiusPx": 300,
+          "skyRaysIntensity": 1,
+          "bloomIntensity": 0.75,
+          "fogOpacity": 0.65,
+          "windMultiplier": 1
+        },
+        "layers": {
+          "landscape": true,
+          "clouds": true,
+          "drum": true,
+          "dragon": true,
+          "phoenix": true,
+          "swallows": true,
+          "lanterns": true,
+          "blossoms": true,
+          "vfx": true
+        }
+      },
+      "heroDebug": {
+        "anchors": {
+          "stageWidth": 1425,
+          "stageHeight": 900,
+          "cameraPreset": "default",
+          "pavilionRoofWidthPx": 211.7,
+          "points": {
+            "sunHorizon": {
+              "normX": 0.5553,
+              "normY": 0.357,
+              "cssX": 791.3,
+              "cssY": 321.3,
+              "world": {
+                "x": 4.8,
+                "y": 6.2,
+                "z": -56
+              }
+            },
+            "groundLaunch": {
+              "normX": 0.3375,
+              "normY": 0.7794,
+              "cssX": 481,
+              "cssY": 701.4,
+              "world": {
+                "x": -4.4,
+                "y": -3.85,
+                "z": -11.4
+              }
+            },
+            "pavilionRoof": {
+              "normX": 0.8213,
+              "normY": 0.4592,
+              "cssX": 1170.4,
+              "cssY": 413.3,
+              "world": {
+                "x": 12.05,
+                "y": 1.95,
+                "z": -18.8
+              }
+            },
+            "stoneBridge": {
+              "normX": 0.7195,
+              "normY": 0.5884,
+              "cssX": 1025.3,
+              "cssY": 529.6,
+              "world": {
+                "x": 8.15,
+                "y": -0.92,
+                "z": -17.8
+              }
+            },
+            "dragonSkyNeutral": {
+              "normX": 0.425,
+              "normY": 0.185,
+              "cssX": 605.6,
+              "cssY": 166.5
+            },
+            "phoenixSkyNeutral": {
+              "normX": 0.805,
+              "normY": 0.185,
+              "cssX": 1147.1,
+              "cssY": 166.5
+            },
+            "goatGround": {
+              "normX": 0.8434,
+              "normY": 0.8512,
+              "cssX": 1201.8,
+              "cssY": 766.1,
+              "world": {
+                "x": 10.25,
+                "y": -5.12,
+                "z": -11
+              }
+            },
+            "goatNeckPivot": {
+              "normX": 0.7973,
+              "normY": 0.6417,
+              "cssX": 1136.2,
+              "cssY": 577.6
+            },
+            "goatEye": {
+              "normX": 0.7914,
+              "normY": 0.6173,
+              "cssX": 1127.8,
+              "cssY": 555.6
+            },
+            "bronzePlinth": {
+              "normX": 0.62,
+              "normY": 0.76,
+              "cssX": 883.5,
+              "cssY": 684
+            },
+            "giftBox": {
+              "normX": 0.62,
+              "normY": 0.605,
+              "cssX": 883.5,
+              "cssY": 544.5
+            }
+          },
+          "protectedRects": {
+            "navbar": {
+              "x": 0,
+              "y": 0,
+              "width": 1425,
+              "height": 68
+            },
+            "headline": {
+              "x": 99.75000000000001,
+              "y": 162,
+              "width": 484.50000000000006,
+              "height": 324
+            },
+            "ctaGroup": {
+              "x": 99.75000000000001,
+              "y": 504.00000000000006,
+              "width": 484.50000000000006,
+              "height": 110
+            },
+            "giftBox": {
+              "x": 748.5,
+              "y": 404.5,
+              "width": 270,
+              "height": 310
+            }
+          }
+        },
+        "entrance": {
+          "state": "AMBIENT",
+          "introActiveSec": 8,
+          "playCount": 0,
+          "skipReason": "late-readiness-cutoff",
+          "targets": {
+            "dragonHeadNorm": {
+              "x": 0.5932905263157895,
+              "y": 0.15959
+            },
+            "phoenixTorsoNorm": {
+              "x": 0.7877452631578947,
+              "y": 0.19007337091319054
+            },
+            "dragonScale": 1,
+            "phoenixScale": 1
+          },
+          "dragonEmergenceVfxWeight": 0,
+          "phoenixTakeoffVfxWeight": 0
+        }
+      }
+    },
+    "1280x800": {
+      "viewport": {
+        "W": 1280,
+        "H": 800
+      },
+      "overflowX": -15,
+      "heroSection": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 0.9883,
+        "y1": 1,
+        "cx": 0.4941,
+        "cy": 0.5,
+        "w": 0.9883,
+        "h": 1,
+        "px": {
+          "left": 0,
+          "top": 0,
+          "width": 1265,
+          "height": 800
+        }
+      },
+      "header": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 0.9883,
+        "y1": 0.09,
+        "cx": 0.4941,
+        "cy": 0.045,
+        "w": 0.9883,
+        "h": 0.09,
+        "px": {
+          "left": 0,
+          "top": 0,
+          "width": 1265,
+          "height": 72
+        }
+      },
+      "logo": {
+        "x0": 0.0313,
+        "y0": 0.0175,
+        "x1": 0.1388,
+        "y1": 0.0725,
+        "cx": 0.085,
+        "cy": 0.045,
+        "w": 0.1076,
+        "h": 0.055,
+        "px": {
+          "left": 40,
+          "top": 14,
+          "width": 138,
+          "height": 44
+        }
+      },
+      "navOrderCta": {
+        "x0": 0.8564,
+        "y0": 0.0175,
+        "x1": 0.957,
+        "y1": 0.0725,
+        "cx": 0.9067,
+        "cy": 0.045,
+        "w": 0.1006,
+        "h": 0.055,
+        "px": {
+          "left": 1096,
+          "top": 14,
+          "width": 129,
+          "height": 44
+        }
+      },
+      "h1Title": {
+        "x0": 0.0938,
+        "y0": 0.142,
+        "x1": 0.3181,
+        "y1": 0.3409,
+        "cx": 0.2059,
+        "cy": 0.2414,
+        "w": 0.2243,
+        "h": 0.1989,
+        "px": {
+          "left": 120,
+          "top": 114,
+          "width": 287,
+          "height": 159
+        }
+      },
+      "ctaGroup": {
+        "x0": 0.0938,
+        "y0": 0.5044,
+        "x1": 0.4118,
+        "y1": 0.5694,
+        "cx": 0.2528,
+        "cy": 0.5369,
+        "w": 0.318,
+        "h": 0.065,
+        "px": {
+          "left": 120,
+          "top": 404,
+          "width": 407,
+          "height": 52
+        }
+      },
+      "giftStage": {
+        "x0": 0.4727,
+        "y0": 0.33,
+        "x1": 0.7508,
+        "y1": 0.775,
+        "cx": 0.6118,
+        "cy": 0.5525,
+        "w": 0.2781,
+        "h": 0.445,
+        "px": {
+          "left": 605,
+          "top": 264,
+          "width": 356,
+          "height": 356
+        }
+      },
+      "bronzeDrum": {
+        "x0": 0.4477,
+        "y0": 0.5747,
+        "x1": 0.7758,
+        "y1": 0.9954,
+        "cx": 0.6118,
+        "cy": 0.785,
+        "w": 0.3282,
+        "h": 0.4206,
+        "px": {
+          "left": 573,
+          "top": 460,
+          "width": 420,
+          "height": 336
+        }
+      },
+      "lanternLeft": {
+        "x0": 0.0125,
+        "y0": 0.09,
+        "x1": 0.0766,
+        "y1": 0.4467,
+        "cx": 0.0445,
+        "cy": 0.2683,
+        "w": 0.0641,
+        "h": 0.3567,
+        "px": {
+          "left": 16,
+          "top": 72,
+          "width": 82,
+          "height": 285
+        }
+      },
+      "lanternRight": {
+        "x0": 0.9102,
+        "y0": 0.08,
+        "x1": 0.9727,
+        "y1": 0.3372,
+        "cx": 0.9414,
+        "cy": 0.2086,
+        "w": 0.0625,
+        "h": 0.2572,
+        "px": {
+          "left": 1165,
+          "top": 64,
+          "width": 80,
+          "height": 206
+        }
+      },
+      "goatFallback": null,
+      "dragonFallback": null,
+      "phoenixFallback": null,
+      "engineConfig": {
+        "schemaVersion": "2.3.0",
+        "enabled": true,
+        "quality": "high",
+        "masterCycleSeconds": 30,
+        "dragon": {
+          "enabled": true,
+          "flightDuration": 30,
+          "bodyWaveAmplitude": 1,
+          "segmentCount": 20,
+          "interactive": true,
+          "scale": 1
+        },
+        "phoenix": {
+          "enabled": true,
+          "flightDuration": 30,
+          "wingFlapDuration": 2.1,
+          "tailMotionEnabled": true,
+          "scale": 1
+        },
+        "birds": {
+          "enabled": true,
+          "maxSwallows": 4,
+          "maxLacBirds": 6
+        },
+        "petals": {
+          "enabled": true,
+          "maxParticles": 24,
+          "interactiveWind": true,
+          "sparkleEnabled": true
+        },
+        "drum": {
+          "enabled": true,
+          "rotationDuration": 120,
+          "lightSweepEnabled": true
+        },
+        "unboxing": {
+          "enabled": true,
+          "hoverEnabled": true,
+          "clickEnabled": true,
+          "scrollEnabled": true,
+          "hoverDwellMs": 280
+        },
+        "parallax": {
+          "mouseEnabled": true,
+          "scrollEnabled": true,
+          "intensity": 1,
+          "dampingK": 7.2
+        },
+        "lighting": {
+          "enabled": true,
+          "lanternSpillIntensity": 1,
+          "lanternSpillRadiusPx": 300,
+          "skyRaysIntensity": 1,
+          "bloomIntensity": 0.75,
+          "fogOpacity": 0.65,
+          "windMultiplier": 1
+        },
+        "layers": {
+          "landscape": true,
+          "clouds": true,
+          "drum": true,
+          "dragon": true,
+          "phoenix": true,
+          "swallows": true,
+          "lanterns": true,
+          "blossoms": true,
+          "vfx": true
+        }
+      },
+      "heroDebug": {
+        "anchors": {
+          "stageWidth": 1265,
+          "stageHeight": 800,
+          "cameraPreset": "default",
+          "pavilionRoofWidthPx": 188.1,
+          "points": {
+            "sunHorizon": {
+              "normX": 0.5554,
+              "normY": 0.357,
+              "cssX": 702.6,
+              "cssY": 285.6,
+              "world": {
+                "x": 4.8,
+                "y": 6.2,
+                "z": -56
+              }
+            },
+            "groundLaunch": {
+              "normX": 0.3373,
+              "normY": 0.7794,
+              "cssX": 426.7,
+              "cssY": 623.5,
+              "world": {
+                "x": -4.4,
+                "y": -3.85,
+                "z": -11.4
+              }
+            },
+            "pavilionRoof": {
+              "normX": 0.8217,
+              "normY": 0.4592,
+              "cssX": 1039.5,
+              "cssY": 367.4,
+              "world": {
+                "x": 12.05,
+                "y": 1.95,
+                "z": -18.8
+              }
+            },
+            "stoneBridge": {
+              "normX": 0.7198,
+              "normY": 0.5884,
+              "cssX": 910.5,
+              "cssY": 470.8,
+              "world": {
+                "x": 8.15,
+                "y": -0.92,
+                "z": -17.8
+              }
+            },
+            "dragonSkyNeutral": {
+              "normX": 0.425,
+              "normY": 0.185,
+              "cssX": 537.6,
+              "cssY": 148
+            },
+            "phoenixSkyNeutral": {
+              "normX": 0.805,
+              "normY": 0.185,
+              "cssX": 1018.3,
+              "cssY": 148
+            },
+            "goatGround": {
+              "normX": 0.8438,
+              "normY": 0.8512,
+              "cssX": 1067.5,
+              "cssY": 680.9,
+              "world": {
+                "x": 10.25,
+                "y": -5.12,
+                "z": -11
+              }
+            },
+            "goatNeckPivot": {
+              "normX": 0.7978,
+              "normY": 0.6419,
+              "cssX": 1009.3,
+              "cssY": 513.5
+            },
+            "goatEye": {
+              "normX": 0.792,
+              "normY": 0.6175,
+              "cssX": 1001.8,
+              "cssY": 494
+            },
+            "bronzePlinth": {
+              "normX": 0.62,
+              "normY": 0.76,
+              "cssX": 784.3,
+              "cssY": 608
+            },
+            "giftBox": {
+              "normX": 0.62,
+              "normY": 0.605,
+              "cssX": 784.3,
+              "cssY": 484
+            }
+          },
+          "protectedRects": {
+            "navbar": {
+              "x": 0,
+              "y": 0,
+              "width": 1265,
+              "height": 68
+            },
+            "headline": {
+              "x": 88.55000000000001,
+              "y": 144,
+              "width": 430.1,
+              "height": 288
+            },
+            "ctaGroup": {
+              "x": 88.55000000000001,
+              "y": 448.00000000000006,
+              "width": 430.1,
+              "height": 110
+            },
+            "giftBox": {
+              "x": 649.3,
+              "y": 344,
+              "width": 270,
+              "height": 310
+            }
+          }
+        },
+        "entrance": {
+          "state": "AMBIENT",
+          "introActiveSec": 8,
+          "playCount": 0,
+          "skipReason": "late-readiness-cutoff",
+          "targets": {
+            "dragonHeadNorm": {
+              "x": 0.5936308300395257,
+              "y": 0.15959
+            },
+            "phoenixTorsoNorm": {
+              "x": 0.7874853754940713,
+              "y": 0.19007337091319051
+            },
+            "dragonScale": 1,
+            "phoenixScale": 1
+          },
+          "dragonEmergenceVfxWeight": 0,
+          "phoenixTakeoffVfxWeight": 0
+        }
+      }
+    },
+    "1024x768": {
+      "viewport": {
+        "W": 1024,
+        "H": 768
+      },
+      "overflowX": -15,
+      "heroSection": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 0.9854,
+        "y1": 1,
+        "cx": 0.4927,
+        "cy": 0.5,
+        "w": 0.9854,
+        "h": 1,
+        "px": {
+          "left": 0,
+          "top": 0,
+          "width": 1009,
+          "height": 768
+        }
+      },
+      "header": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 0.9854,
+        "y1": 0.0938,
+        "cx": 0.4927,
+        "cy": 0.0469,
+        "w": 0.9854,
+        "h": 0.0938,
+        "px": {
+          "left": 0,
+          "top": 0,
+          "width": 1009,
+          "height": 72
+        }
+      },
+      "logo": {
+        "x0": 0.0391,
+        "y0": 0.0182,
+        "x1": 0.1735,
+        "y1": 0.0755,
+        "cx": 0.1063,
+        "cy": 0.0469,
+        "w": 0.1345,
+        "h": 0.0573,
+        "px": {
+          "left": 40,
+          "top": 14,
+          "width": 138,
+          "height": 44
+        }
+      },
+      "navOrderCta": {
+        "x0": 0.8206,
+        "y0": 0.0182,
+        "x1": 0.9463,
+        "y1": 0.0755,
+        "cx": 0.8834,
+        "cy": 0.0469,
+        "w": 0.1257,
+        "h": 0.0573,
+        "px": {
+          "left": 840,
+          "top": 14,
+          "width": 129,
+          "height": 44
+        }
+      },
+      "h1Title": {
+        "x0": 0.0781,
+        "y0": 0.1678,
+        "x1": 0.3095,
+        "y1": 0.3357,
+        "cx": 0.1938,
+        "cy": 0.2517,
+        "w": 0.2313,
+        "h": 0.1678,
+        "px": {
+          "left": 80,
+          "top": 129,
+          "width": 237,
+          "height": 129
+        }
+      },
+      "ctaGroup": {
+        "x0": 0.0781,
+        "y0": 0.5362,
+        "x1": 0.4106,
+        "y1": 0.6247,
+        "cx": 0.2443,
+        "cy": 0.5805,
+        "w": 0.3324,
+        "h": 0.0885,
+        "px": {
+          "left": 80,
+          "top": 412,
+          "width": 340,
+          "height": 68
+        }
+      },
+      "giftStage": {
+        "x0": 0.5018,
+        "y0": 0.3339,
+        "x1": 0.8104,
+        "y1": 0.7454,
+        "cx": 0.6561,
+        "cy": 0.5397,
+        "w": 0.3086,
+        "h": 0.4115,
+        "px": {
+          "left": 514,
+          "top": 256,
+          "width": 316,
+          "height": 316
+        }
+      },
+      "bronzeDrum": {
+        "x0": 0.4741,
+        "y0": 0.5602,
+        "x1": 0.8382,
+        "y1": 0.9491,
+        "cx": 0.6561,
+        "cy": 0.7547,
+        "w": 0.3641,
+        "h": 0.3889,
+        "px": {
+          "left": 485,
+          "top": 430,
+          "width": 373,
+          "height": 299
+        }
+      },
+      "lanternLeft": null,
+      "lanternRight": null,
+      "goatFallback": null,
+      "dragonFallback": null,
+      "phoenixFallback": null,
+      "engineConfig": {
+        "schemaVersion": "2.3.0",
+        "enabled": true,
+        "quality": "high",
+        "masterCycleSeconds": 30,
+        "dragon": {
+          "enabled": true,
+          "flightDuration": 30,
+          "bodyWaveAmplitude": 1,
+          "segmentCount": 20,
+          "interactive": true,
+          "scale": 1
+        },
+        "phoenix": {
+          "enabled": true,
+          "flightDuration": 30,
+          "wingFlapDuration": 2.1,
+          "tailMotionEnabled": true,
+          "scale": 1
+        },
+        "birds": {
+          "enabled": true,
+          "maxSwallows": 4,
+          "maxLacBirds": 6
+        },
+        "petals": {
+          "enabled": true,
+          "maxParticles": 24,
+          "interactiveWind": true,
+          "sparkleEnabled": true
+        },
+        "drum": {
+          "enabled": true,
+          "rotationDuration": 120,
+          "lightSweepEnabled": true
+        },
+        "unboxing": {
+          "enabled": true,
+          "hoverEnabled": true,
+          "clickEnabled": true,
+          "scrollEnabled": true,
+          "hoverDwellMs": 280
+        },
+        "parallax": {
+          "mouseEnabled": true,
+          "scrollEnabled": true,
+          "intensity": 1,
+          "dampingK": 7.2
+        },
+        "lighting": {
+          "enabled": true,
+          "lanternSpillIntensity": 1,
+          "lanternSpillRadiusPx": 300,
+          "skyRaysIntensity": 1,
+          "bloomIntensity": 0.75,
+          "fogOpacity": 0.65,
+          "windMultiplier": 1
+        },
+        "layers": {
+          "landscape": true,
+          "clouds": true,
+          "drum": true,
+          "dragon": true,
+          "phoenix": true,
+          "swallows": true,
+          "lanterns": true,
+          "blossoms": true,
+          "vfx": true
+        }
+      },
+      "heroDebug": {
+        "anchors": {
+          "stageWidth": 1009,
+          "stageHeight": 768,
+          "cameraPreset": "default",
+          "pavilionRoofWidthPx": 180.6,
+          "points": {
+            "sunHorizon": {
+              "normX": 0.5667,
+              "normY": 0.357,
+              "cssX": 571.8,
+              "cssY": 274.2,
+              "world": {
+                "x": 4.8,
+                "y": 6.2,
+                "z": -56
+              }
+            },
+            "groundLaunch": {
+              "normX": 0.3042,
+              "normY": 0.7794,
+              "cssX": 306.9,
+              "cssY": 598.6,
+              "world": {
+                "x": -4.4,
+                "y": -3.85,
+                "z": -11.4
+              }
+            },
+            "pavilionRoof": {
+              "normX": 0.8872,
+              "normY": 0.4592,
+              "cssX": 895.2,
+              "cssY": 352.7,
+              "world": {
+                "x": 12.05,
+                "y": 1.95,
+                "z": -18.8
+              }
+            },
+            "stoneBridge": {
+              "normX": 0.7645,
+              "normY": 0.5884,
+              "cssX": 771.4,
+              "cssY": 451.9,
+              "world": {
+                "x": 8.15,
+                "y": -0.92,
+                "z": -17.8
+              }
+            },
+            "dragonSkyNeutral": {
+              "normX": 0.425,
+              "normY": 0.185,
+              "cssX": 428.8,
+              "cssY": 142.1
+            },
+            "phoenixSkyNeutral": {
+              "normX": 0.805,
+              "normY": 0.185,
+              "cssX": 812.2,
+              "cssY": 142.1
+            },
+            "goatGround": {
+              "normX": 0.9138,
+              "normY": 0.8512,
+              "cssX": 922.1,
+              "cssY": 653.7,
+              "world": {
+                "x": 10.25,
+                "y": -5.12,
+                "z": -11
+              }
+            },
+            "goatNeckPivot": {
+              "normX": 0.8678,
+              "normY": 0.6774,
+              "cssX": 875.6,
+              "cssY": 520.2
+            },
+            "goatEye": {
+              "normX": 0.862,
+              "normY": 0.6571,
+              "cssX": 869.7,
+              "cssY": 504.6
+            },
+            "bronzePlinth": {
+              "normX": 0.62,
+              "normY": 0.76,
+              "cssX": 625.6,
+              "cssY": 583.7
+            },
+            "giftBox": {
+              "normX": 0.62,
+              "normY": 0.605,
+              "cssX": 625.6,
+              "cssY": 464.6
+            }
+          },
+          "protectedRects": {
+            "navbar": {
+              "x": 0,
+              "y": 0,
+              "width": 1009,
+              "height": 68
+            },
+            "headline": {
+              "x": 70.63000000000001,
+              "y": 138.24,
+              "width": 343.06,
+              "height": 276.48
+            },
+            "ctaGroup": {
+              "x": 70.63000000000001,
+              "y": 430.08000000000004,
+              "width": 343.06,
+              "height": 110
+            },
+            "giftBox": {
+              "x": 490.6,
+              "y": 324.6,
+              "width": 270,
+              "height": 310
+            }
+          }
+        },
+        "entrance": {
+          "state": "AMBIENT",
+          "introActiveSec": 8,
+          "playCount": 0,
+          "skipReason": "late-readiness-cutoff",
+          "targets": {
+            "dragonHeadNorm": {
+              "x": 0.5943998017839446,
+              "y": 0.144325
+            },
+            "phoenixTorsoNorm": {
+              "x": 0.7868981169474728,
+              "y": 0.17089447576099212
+            },
+            "dragonScale": 1,
+            "phoenixScale": 1
+          },
+          "dragonEmergenceVfxWeight": 0,
+          "phoenixTakeoffVfxWeight": 0
+        }
+      }
+    },
+    "390x844": {
+      "viewport": {
+        "W": 390,
+        "H": 844
+      },
+      "overflowX": 0,
+      "heroSection": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 1,
+        "y1": 1.274,
+        "cx": 0.5,
+        "cy": 0.637,
+        "w": 1,
+        "h": 1.274,
+        "px": {
+          "left": 0,
+          "top": 0,
+          "width": 390,
+          "height": 1075
+        }
+      },
+      "header": {
+        "x0": 0,
+        "y0": 0,
+        "x1": 1,
+        "y1": 0.0853,
+        "cx": 0.5,
+        "cy": 0.0427,
+        "w": 1,
+        "h": 0.0853,
+        "px": {
+          "left": 0,
+          "top": 0,
+          "width": 390,
+          "height": 72
+        }
+      },
+      "logo": {
+        "x0": 0.0359,
+        "y0": 0.0166,
+        "x1": 0.3644,
+        "y1": 0.0687,
+        "cx": 0.2002,
+        "cy": 0.0427,
+        "w": 0.3285,
+        "h": 0.0521,
+        "px": {
+          "left": 14,
+          "top": 14,
+          "width": 128,
+          "height": 44
+        }
+      },
+      "navOrderCta": {
+        "x0": 0.5546,
+        "y0": 0.0166,
+        "x1": 0.8308,
+        "y1": 0.0687,
+        "cx": 0.6927,
+        "cy": 0.0427,
+        "w": 0.2762,
+        "h": 0.0521,
+        "px": {
+          "left": 216,
+          "top": 14,
+          "width": 108,
+          "height": 44
+        }
+      },
+      "h1Title": {
+        "x0": 0.041,
+        "y0": 0.1063,
+        "x1": 0.4363,
+        "y1": 0.2108,
+        "cx": 0.2387,
+        "cy": 0.1586,
+        "w": 0.3953,
+        "h": 0.1045,
+        "px": {
+          "left": 16,
+          "top": 90,
+          "width": 154,
+          "height": 88
+        }
+      },
+      "ctaGroup": {
+        "x0": 0.041,
+        "y0": 0.3239,
+        "x1": 0.959,
+        "y1": 0.3761,
+        "cx": 0.5,
+        "cy": 0.35,
+        "w": 0.9179,
+        "h": 0.0521,
+        "px": {
+          "left": 16,
+          "top": 273,
+          "width": 358,
+          "height": 44
+        }
+      },
+      "giftStage": {
+        "x0": 0.1821,
+        "y0": 0.5704,
+        "x1": 0.8179,
+        "y1": 0.8642,
+        "cx": 0.5,
+        "cy": 0.7173,
+        "w": 0.6359,
+        "h": 0.2938,
+        "px": {
+          "left": 71,
+          "top": 481,
+          "width": 248,
+          "height": 248
+        }
+      },
+      "bronzeDrum": {
+        "x0": 0.1248,
+        "y0": 0.732,
+        "x1": 0.8752,
+        "y1": 1.0097,
+        "cx": 0.5,
+        "cy": 0.8708,
+        "w": 0.7503,
+        "h": 0.2777,
+        "px": {
+          "left": 49,
+          "top": 618,
+          "width": 293,
+          "height": 234
+        }
+      },
+      "lanternLeft": null,
+      "lanternRight": null,
+      "goatFallback": {
+        "x0": 0.73,
+        "y0": 0.5745,
+        "x1": 0.97,
+        "y1": 0.6927,
+        "cx": 0.85,
+        "cy": 0.6336,
+        "w": 0.24,
+        "h": 0.1182,
+        "px": {
+          "left": 285,
+          "top": 485,
+          "width": 94,
+          "height": 100
+        }
+      },
+      "dragonFallback": null,
+      "phoenixFallback": null,
+      "engineConfig": {
+        "schemaVersion": "2.3.0",
+        "enabled": true,
+        "quality": "low",
+        "masterCycleSeconds": 30,
+        "dragon": {
+          "enabled": true,
+          "flightDuration": 30,
+          "bodyWaveAmplitude": 0.45,
+          "segmentCount": 12,
+          "interactive": false,
+          "scale": 1
+        },
+        "phoenix": {
+          "enabled": true,
+          "flightDuration": 30,
+          "wingFlapDuration": 2.6,
+          "tailMotionEnabled": false,
+          "scale": 1
+        },
+        "birds": {
+          "enabled": true,
+          "maxSwallows": 2,
+          "maxLacBirds": 0
+        },
+        "petals": {
+          "enabled": true,
+          "maxParticles": 8,
+          "interactiveWind": false,
+          "sparkleEnabled": false
+        },
+        "drum": {
+          "enabled": true,
+          "rotationDuration": 150,
+          "lightSweepEnabled": false
+        },
+        "unboxing": {
+          "enabled": true,
+          "hoverEnabled": false,
+          "clickEnabled": true,
+          "scrollEnabled": false,
+          "hoverDwellMs": 320
+        },
+        "parallax": {
+          "mouseEnabled": false,
+          "scrollEnabled": false,
+          "intensity": 0,
+          "dampingK": 6
+        },
+        "lighting": {
+          "enabled": true,
+          "lanternSpillIntensity": 0.65,
+          "lanternSpillRadiusPx": 210,
+          "skyRaysIntensity": 0.35,
+          "bloomIntensity": 0.25,
+          "fogOpacity": 0.35,
+          "windMultiplier": 0.6
+        },
+        "layers": {
+          "landscape": true,
+          "clouds": true,
+          "drum": true,
+          "dragon": true,
+          "phoenix": true,
+          "swallows": true,
+          "lanterns": true,
+          "blossoms": true,
+          "vfx": true
+        }
+      },
+      "heroDebug": null
+    }
+  }
+}

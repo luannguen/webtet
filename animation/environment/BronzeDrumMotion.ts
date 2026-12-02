@@ -16,9 +16,10 @@ export interface BronzePlinthAnchorContract {
 }
 
 export const BRONZE_PLINTH_ANCHOR: BronzePlinthAnchorContract = {
-  stageNormalizedCenter: { x: 0.67, y: 0.72 },
-  widthToGiftRatio: 1.16,
-  giftSeatTopOffsetFrac: 0.28,
+  // Single authoritative Concept 16 normalized center (x: .475-.765 => 0.620, y: .69-.88 => 0.785; zero downstream -0.05/+0.04 drift)
+  stageNormalizedCenter: { x: 0.62, y: 0.785 },
+  widthToGiftRatio: 1.52,
+  giftSeatTopOffsetFrac: 0.16,
   modelMetricsM: { height: 0.752, maxRadius: 1.044, groundZ: 0.0 },
 } as const;
 
