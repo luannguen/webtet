@@ -437,3 +437,6 @@ SAT positive-area test on actual dragon/phoenix mesh: dragon .16 rad 181 samples
 
 ## PREP-12 integration contract draft (HOLD)
 Actual source wiring documented, including shared clock, resource callback repeat risk, same-frame camera, fitted candidate limits, existing SwallowFlock discontinuity, gaze and water. Not runtime implementation or launch authorization. Source/visual gates incomplete.
+
+## PREP-13 — swallow candidate payload publication (HOLD)
+Recovered all 12 missing candidate files from LX265 transfer text, matched pinned per-file SHA-256 locally, then verified all 12 Git blob SHAs at main publication commit cf424a1ae62f6ede71a66a39c0556086e2ef9afc. Compare confirms only 12 added source-pack files, no runtime changes. Atlas decoded to 3072x1536, 32 distinct cells and zero outer-cell alpha; GIF has 32 frames. This is the limited-view candidate only. Root collar, actual display-size and browser motion QA, independent phoenix/landscape/cloud masters and integration remain open. Original archive container not reverified this run; sourceComplete remains false, execution HOLD. No execution prompt or deployment.

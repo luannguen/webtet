@@ -114,18 +114,30 @@
       ],
       "missing": [
         "improve wing-root collar seam and inspect actual display size",
-        "publish exact candidate binaries or reproducibly regenerate and verify",
         "integrate continuous phase and trajectory, actual browser QA",
         "no full 3D roll with one texture view"
       ],
-      "status": "LAYERED_TEXTURED_CANDIDATE_LOCAL_RENDER_PASS_VISUAL_PARTIAL",
+      "status": "LAYERED_TEXTURED_CANDIDATE_PUBLISHED_VISUAL_PARTIAL",
       "publication": {
-        "status": "BINARY_UPLOAD_BLOCKED",
+        "status": "REMOTE_CANDIDATE_PAYLOAD_VERIFIED",
         "expectedArchiveSHA256": "43289b9a71a8b24b90a4e924d8f5388e5beb6e3eec46ece1bb1f36ce8e87df9a",
         "manifest": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/swallow-motion-265/candidate-pack-manifest.json",
         "importScript": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/swallow-motion-265/import_candidate.py",
         "publishScript": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/swallow-motion-265/publish_candidate.py",
-        "tests": "PASS actual ZIP verification, tamper/overwrite rejection, idempotent import; local bare repo push; real remote NOT executed"
+        "tests": "PASS actual ZIP verification, tamper/overwrite rejection, idempotent import; local bare repo push; real remote NOT executed",
+        "commit": "cf424a1ae62f6ede71a66a39c0556086e2ef9afc",
+        "verifiedRecoveredFiles": 12,
+        "verification": "Recovered exact per-file payloads from transfer text; SHA-256 matched pinned manifest locally for all 12, then Git blob SHA matched remote at publication commit. Original ZIP container was not reconstructed or hash-verified in this run. Existing two generator scripts retained.",
+        "localDecode": {
+          "atlas": [
+            3072,
+            1536
+          ],
+          "uniqueFrames": 32,
+          "gifFrames": 32,
+          "maxCellBorderAlpha": 0,
+          "scope": "offline decoded asset only; root collar and runtime visual QA remain open"
+        }
       }
     },
     {
