@@ -1,0 +1,337 @@
+{
+  "cleanProdDist": true,
+  "viewports": {
+    "1920x1080": {
+      "innerWidth": 1920,
+      "innerHeight": 1080,
+      "overflowX": -15,
+      "heroHeight": 1080,
+      "h1Text": "Lộc XuânĐinh Mùi",
+      "h1Rect": {
+        "left": 167.6,
+        "top": 199.5,
+        "width": 441.1,
+        "height": 246.5
+      },
+      "modes": {
+        "landscape": "webgl-3d",
+        "dragon": "webgl-mesh",
+        "phoenix": "webgl-mesh",
+        "goat": "webgl-mesh",
+        "entranceState": "INTRO",
+        "entrancePlays": 1
+      },
+      "heroCanvasCount": 2,
+      "heroWebglCanvases": 1,
+      "qaGlobalsAbsent": true,
+      "closingFormsCount": 0
+    },
+    "1440x810": {
+      "innerWidth": 1440,
+      "innerHeight": 810,
+      "overflowX": -15,
+      "heroHeight": 810,
+      "h1Text": "Lộc XuânĐinh Mùi",
+      "h1Rect": {
+        "left": 125.4,
+        "top": 155,
+        "width": 346.1,
+        "height": 189.9
+      },
+      "modes": {
+        "landscape": "webgl-3d",
+        "dragon": "webgl-mesh",
+        "phoenix": "webgl-mesh",
+        "goat": "webgl-mesh",
+        "entranceState": "INTRO",
+        "entrancePlays": 1
+      },
+      "heroCanvasCount": 2,
+      "heroWebglCanvases": 1,
+      "qaGlobalsAbsent": true,
+      "closingFormsCount": 0
+    },
+    "1440x900": {
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "overflowX": -15,
+      "heroHeight": 900,
+      "h1Text": "Lộc XuânĐinh Mùi",
+      "h1Rect": {
+        "left": 125.4,
+        "top": 169.8,
+        "width": 346.1,
+        "height": 189.9
+      },
+      "modes": {
+        "landscape": "webgl-3d",
+        "dragon": "webgl-mesh",
+        "phoenix": "webgl-mesh",
+        "goat": "webgl-mesh",
+        "entranceState": "INTRO",
+        "entrancePlays": 1
+      },
+      "heroCanvasCount": 2,
+      "heroWebglCanvases": 1,
+      "qaGlobalsAbsent": true,
+      "closingFormsCount": 0
+    },
+    "1280x800": {
+      "innerWidth": 1280,
+      "innerHeight": 800,
+      "overflowX": -15,
+      "heroHeight": 800,
+      "h1Text": "Lộc XuânĐinh Mùi",
+      "h1Rect": {
+        "left": 111.3,
+        "top": 153.3,
+        "width": 312.1,
+        "height": 169.7
+      },
+      "modes": {
+        "landscape": "webgl-3d",
+        "dragon": "webgl-mesh",
+        "phoenix": "webgl-mesh",
+        "goat": "webgl-mesh",
+        "entranceState": "AMBIENT",
+        "entrancePlays": 1
+      },
+      "heroCanvasCount": 2,
+      "heroWebglCanvases": 1,
+      "qaGlobalsAbsent": true,
+      "closingFormsCount": 0
+    },
+    "1024x768": {
+      "innerWidth": 1024,
+      "innerHeight": 768,
+      "overflowX": -15,
+      "heroHeight": 768,
+      "h1Text": "Lộc XuânĐinh Mùi",
+      "h1Rect": {
+        "left": 75.7,
+        "top": 162.7,
+        "width": 257.7,
+        "height": 137.4
+      },
+      "modes": {
+        "landscape": "webgl-3d",
+        "dragon": "webgl-mesh",
+        "phoenix": "webgl-mesh",
+        "goat": "webgl-mesh",
+        "entranceState": "AMBIENT",
+        "entrancePlays": 1
+      },
+      "heroCanvasCount": 2,
+      "heroWebglCanvases": 1,
+      "qaGlobalsAbsent": true,
+      "closingFormsCount": 0
+    },
+    "390x844": {
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "overflowX": 0,
+      "heroHeight": 1070.8,
+      "h1Text": "Lộc XuânĐinh Mùi",
+      "h1Rect": {
+        "left": 16,
+        "top": 89.8,
+        "width": 154.2,
+        "height": 88.2
+      },
+      "modes": {
+        "landscape": "static-fallback",
+        "dragon": "static-poster",
+        "phoenix": "static-poster",
+        "goat": "static-poster",
+        "entranceState": "AMBIENT",
+        "entrancePlays": 0
+      },
+      "heroCanvasCount": 1,
+      "heroWebglCanvases": 0,
+      "qaGlobalsAbsent": true,
+      "closingFormsCount": 0
+    },
+    "430x932": {
+      "innerWidth": 430,
+      "innerHeight": 932,
+      "overflowX": 0,
+      "heroHeight": 1079.4,
+      "h1Text": "Lộc XuânĐinh Mùi",
+      "h1Rect": {
+        "left": 16,
+        "top": 89.8,
+        "width": 168.3,
+        "height": 96.8
+      },
+      "modes": {
+        "landscape": "static-fallback",
+        "dragon": "static-poster",
+        "phoenix": "static-poster",
+        "goat": "static-poster",
+        "entranceState": "AMBIENT",
+        "entrancePlays": 0
+      },
+      "heroCanvasCount": 1,
+      "heroWebglCanvases": 0,
+      "qaGlobalsAbsent": true,
+      "closingFormsCount": 0
+    }
+  },
+  "initialLazyNetwork": {
+    "totalRequests": 66,
+    "glbRequestsOnInitialLoad": [],
+    "letterChunkOnInitialLoad": [],
+    "obsoleteCreatureGlbs": []
+  },
+  "giftHoverFocusCleanProd": {
+    "widthRatio": 1.1444,
+    "contactDriftPx": 1.95,
+    "drumDeltaPx": 0.33,
+    "remainedClosedAfter2250msHover": true,
+    "glbLoadedDuringHover": 0,
+    "remainedOpenAfterLeave": true,
+    "returnedToRestAfterClose": true
+  },
+  "ctaRoutes8of8": [
+    {
+      "route": "1. Navbar Desktop CTA",
+      "expectType": "personal",
+      "ok": true,
+      "title": "Thư gửi Lộc Xuân",
+      "typeSel": "personal",
+      "hasDemoCopy": true,
+      "matchedPrice": null
+    },
+    {
+      "route": "2. Hero Personal CTA",
+      "expectType": "personal",
+      "ok": true,
+      "title": "Thư gửi Lộc Xuân",
+      "typeSel": "personal",
+      "hasDemoCopy": true,
+      "matchedPrice": null
+    },
+    {
+      "route": "3. Hero Corporate CTA",
+      "expectType": "corporate",
+      "ok": true,
+      "title": "Thư gửi Lộc Xuân",
+      "typeSel": "corporate",
+      "hasDemoCopy": true,
+      "matchedPrice": null
+    },
+    {
+      "route": "4. Hero Opened Tray CTA",
+      "expectType": "personal",
+      "ok": true,
+      "title": "Thư gửi Lộc Xuân",
+      "typeSel": "personal",
+      "hasDemoCopy": true,
+      "matchedPrice": null
+    },
+    {
+      "route": "5. Ch.03 Collection Gallery CTA",
+      "expectType": "personal",
+      "ok": true,
+      "title": "Thư gửi Lộc Xuân",
+      "typeSel": "personal",
+      "hasDemoCopy": true,
+      "matchedPrice": null
+    },
+    {
+      "route": "6. Ch.04 Unboxing CTA",
+      "expectType": "personal",
+      "ok": true,
+      "title": "Thư gửi Lộc Xuân",
+      "typeSel": "personal",
+      "hasDemoCopy": true,
+      "matchedPrice": null
+    },
+    {
+      "route": "7. Ch.07 Closing Personal CTA",
+      "expectType": "personal",
+      "ok": true,
+      "title": "Thư gửi Lộc Xuân",
+      "typeSel": "personal",
+      "hasDemoCopy": true,
+      "matchedPrice": null
+    },
+    {
+      "route": "8. Ch.07 Closing Corporate CTA",
+      "expectType": "corporate",
+      "ok": true,
+      "title": "Thư gửi Lộc Xuân",
+      "typeSel": "corporate",
+      "hasDemoCopy": true,
+      "matchedPrice": null
+    }
+  ],
+  "ch4Regression": {
+    "before": 42,
+    "after": 100,
+    "changed": true
+  },
+  "safetyModes": {
+    "effectsOff": {
+      "innerWidth": 1440,
+      "innerHeight": 810,
+      "overflowX": -15,
+      "heroHeight": 810,
+      "h1Text": "Lộc XuânĐinh Mùi",
+      "h1Rect": {
+        "left": 125.4,
+        "top": 155,
+        "width": 346.1,
+        "height": 189.9
+      },
+      "modes": {
+        "landscape": "static-fallback",
+        "dragon": "static-poster",
+        "phoenix": "static-poster",
+        "goat": "static-poster",
+        "entranceState": "AMBIENT",
+        "entrancePlays": 1
+      },
+      "heroCanvasCount": 1,
+      "heroWebglCanvases": 0,
+      "qaGlobalsAbsent": true,
+      "closingFormsCount": 0
+    },
+    "reducedMotion": {
+      "innerWidth": 1440,
+      "innerHeight": 810,
+      "overflowX": -15,
+      "heroHeight": 810,
+      "h1Text": "Lộc XuânĐinh Mùi",
+      "h1Rect": {
+        "left": 125.4,
+        "top": 155,
+        "width": 346.1,
+        "height": 189.9
+      },
+      "modes": {
+        "landscape": "static-fallback",
+        "dragon": "static-poster",
+        "phoenix": "static-poster",
+        "goat": "static-poster",
+        "entranceState": "AMBIENT",
+        "entrancePlays": 0
+      },
+      "heroCanvasCount": 1,
+      "heroWebglCanvases": 0,
+      "qaGlobalsAbsent": true,
+      "closingFormsCount": 0
+    }
+  },
+  "basicSmoothnessSanity": {
+    "sampleFrames": 103,
+    "p50Ms": 33.2,
+    "p95Ms": 49.6,
+    "meanFps": 34
+  },
+  "errors": {
+    "console": [],
+    "page": [],
+    "failedRequests": []
+  }
+}
