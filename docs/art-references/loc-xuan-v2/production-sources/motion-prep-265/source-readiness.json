@@ -40,10 +40,12 @@
         "asset/seasonal/spring-2027/swallows/swallow-atlas-v255.webp"
       ],
       "missing": [
-        "consistent torso/wing articulation or same-rig rendered phase sequence",
-        "registered wing/torso/feet anchors, alpha audit"
+        "improve wing-root collar seam and inspect actual display size",
+        "publish exact candidate binaries or reproducibly regenerate and verify",
+        "integrate continuous phase and trajectory, actual browser QA",
+        "no full 3D roll with one texture view"
       ],
-      "status": "WAITING_FOR_ART_SOURCE_OR_RIG"
+      "status": "LAYERED_TEXTURED_CANDIDATE_LOCAL_RENDER_PASS_VISUAL_PARTIAL"
     },
     {
       "id": "cloud",
