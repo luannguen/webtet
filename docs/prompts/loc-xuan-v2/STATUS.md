@@ -434,3 +434,6 @@ Offline 1648x928 layered composite had opaque coverage/zero mountain haze-water 
 
 ## PREP-11 mesh overlap and offline preview (HOLD)
 SAT positive-area test on actual dragon/phoenix mesh: dragon .16 rad 181 samples no overlaps; phoenix .30 rad despite no flips had overlaps in 90/181 samples. Refined phoenix max tested no-overlap candidate 0.16 rad, 361 poses per amplitude. New docs-only WebGL preview harness loads existing actual texture/mesh from local repository, adjustable phase/rest/wireframe/background; browser playback NOT_VERIFIED. Last image generator returned unrelated infographic with false release claims; excluded from source. All missing independent master/artwork and binary publication remain open. No runtime changes or launch.
+
+## PREP-12 integration contract draft (HOLD)
+Actual source wiring documented, including shared clock, resource callback repeat risk, same-frame camera, fitted candidate limits, existing SwallowFlock discontinuity, gaze and water. Not runtime implementation or launch authorization. Source/visual gates incomplete.

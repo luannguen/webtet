@@ -165,7 +165,11 @@
       "missing": [
         "fitted rigs, browser fresh-load and ambient motion proof, no clipped masks, source verification and visual acceptance"
       ],
-      "status": "NOT_IMPLEMENTED"
+      "status": "NOT_IMPLEMENTED",
+      "contract": {
+        "status": "DRAFT_WIRING_CONTRACT_READY_NOT_EXECUTED",
+        "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/INTEGRATION-CONTRACT-PREP.md"
+      }
     }
   ]
 }
