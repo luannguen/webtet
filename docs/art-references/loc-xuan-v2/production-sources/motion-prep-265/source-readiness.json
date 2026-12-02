@@ -448,10 +448,16 @@
     "status": "SOURCE_COMMITTED_BROWSER_NOT_RUN",
     "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/index.html",
     "remaining": [
-      "local browser startup and render",
-      "motion and artwork approval",
-      "actual dragon/swallow combined preview",
-      "new landscape master"
-    ]
+      "local browser startup and rendered art QA",
+      "production safe areas and depth masks",
+      "new landscape painterly master and phoenix silhouette approval"
+    ],
+    "combined": {
+      "status": "COMBINED_LAB_SOURCE_READY_BROWSER_NOT_RUN",
+      "motion": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/combined-motion.mjs",
+      "renderer": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/combined-creatures.mjs",
+      "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/combined-test.json",
+      "scope": "Existing landscape and phoenix GLB + textured dragon deforming mesh and swallow atlas, shared preview clock. Lab only."
+    }
   }
 }

@@ -1,0 +1,13 @@
+{
+  "status": "COMBINED_MOTION_NUMERIC_PASS_BROWSER_PENDING",
+  "dragonSamples": 3601,
+  "flockSamples": 14404,
+  "uniqueAtlasFrames": 32,
+  "frameRange": [
+    0,
+    31
+  ],
+  "maxDragonStepWorld": 0.016794327121937954,
+  "velocityDeltaAtIntroBoundary": 9.783613760822722e-7,
+  "execution": "Pure module bodies executed in JS isolate, Three renderer not executed."
+}

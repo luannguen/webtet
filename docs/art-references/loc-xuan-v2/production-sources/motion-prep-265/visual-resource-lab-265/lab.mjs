@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {createCombinedCreatures} from './combined-creatures.mjs';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {HeroLandscapePass} from '@/ui/scene/HeroLandscapePass.ts';
 import {createSceneConfig} from '@animation/engine/sceneConfig.ts';
@@ -25,7 +26,7 @@ const $=id=>document.getElementById(id),status=$('status'),stage=$('stage'),fx=$
 $('ref').src=referenceURL;
 $('reduce').checked=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let renderer,landscape,mixer,action,model,clip,closeScene,closeCamera,clock=0,last=0,raf=0,playing=false,ready=false,disposed=false,loadError=null,W=1,H=1;
-let originals=[],replacements=[],textures=[],images={},ro;
+let originals=[],replacements=[],textures=[],images={},ro,combined;
 const timeline=new TimelineController(30);
 const origin=reliefPoint(cfg,...cfg.perchPixel),contact=new THREE.Vector3(...origin);
 const loadImage=url=>new Promise((ok,fail)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>fail(Error('FX image load failed'));i.src=url;});
@@ -90,7 +91,7 @@ function draw(){
   const root=model.getObjectByName('Root');closeCamera.position.set(-.4,1.2,5.8);closeCamera.lookAt(root.position.x,root.position.y+.18,root.position.z);closeCamera.position.add(root.position);closeCamera.updateMatrixWorld(true);cam=closeCamera;renderer.render(closeScene,cam);
  }else{
   if(model.parent!==landscape.scene)landscape.scene.add(model);model.scale.setScalar(cfg.scale);model.position.copy(contact).sub(new THREE.Vector3(...cfg.modelContact).multiplyScalar(cfg.scale));
-  landscape.setCameraPreset($('camera').value);landscape.update(frameContext(t));cam=landscape.camera;renderer.render(landscape.scene,cam);
+  landscape.setCameraPreset($('camera').value);landscape.update(frameContext(t));cam=landscape.camera;combined.update(t,cam,{mobile:$('mobile').checked,reducedMotion:$('reduce').checked,visible:$('combined').checked});renderer.render(landscape.scene,cam);
  }
  drawFX(t,cam);$('clock').value=t.toFixed(3);status.textContent='CANDIDATE | clip '+clip.name+' | '+clip.tracks.length+' tracks | '+W+'×'+H+' | draw calls '+renderer.info.render.calls+' | triangles '+renderer.info.render.triangles+' | t='+t.toFixed(3)+' s.\nNo physical roof/production acceptance implied.';
 }
@@ -99,15 +100,15 @@ async function init(){
  renderer=new THREE.WebGLRenderer({canvas:$('gl'),antialias:true,alpha:false});renderer.setClearColor(0x442c26,1);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
  const landscapeReady=new Promise((resolve,reject)=>{landscape=new HeroLandscapePass(renderer,960,540,resolve,reject);});
  closeScene=new THREE.Scene();closeScene.background=new THREE.Color(0x392a27);closeCamera=new THREE.PerspectiveCamera(42,16/9,.01,100);initLighting(closeScene);initLighting(landscape.scene);
- const [gltf,table,fxImages]=await Promise.all([new GLTFLoader().loadAsync(glbURL),maps(),Promise.all([cloudURL,moteURL,wakeURL,shadowURL].map(loadImage)),landscapeReady]);
+ const [gltf,table,fxImages,_,creatures]=await Promise.all([new GLTFLoader().loadAsync(glbURL),maps(),Promise.all([cloudURL,moteURL,wakeURL,shadowURL].map(loadImage)),landscapeReady,createCombinedCreatures(landscape.scene)]);combined=creatures;
  model=gltf.scene;images={cloud:fxImages[0],mote:fxImages[1],wake:fxImages[2],shadow:fxImages[3]};
  clip=gltf.animations.find(a=>a.name==='Phoenix_Takeoff_Full_Candidate');if(!clip||clip.tracks.length!==34)throw Error('wrong motion clip');mixer=new THREE.AnimationMixer(model);action=mixer.clipAction(clip);action.setLoop(THREE.LoopOnce,1);action.clampWhenFinished=true;action.play();assignMaterials(table);
  ready=true;$('play').disabled=false;resize();ro=new ResizeObserver(resize);ro.observe(stage);draw();
 }
 $('play').onclick=()=>{if(!ready)return;if(playing){stop();return;}if($('reduce').checked)return;if(clock>=8)clock=0;playing=true;last=0;$('play').textContent='Dừng';raf=requestAnimationFrame(tick);};
 $('time').oninput=()=>{stop();clock=Number($('time').value);draw();};
-for(const k of ['view','camera','material','effects','cloud','reduce','mobile'])$(k).onchange=()=>{if(k==='reduce'&&$('reduce').checked)stop();draw();};
+for(const k of ['view','camera','material','effects','cloud','reduce','mobile','combined'])$(k).onchange=()=>{if(k==='reduce'&&$('reduce').checked)stop();draw();};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
 $('gl').addEventListener('webglcontextlost',e=>{e.preventDefault();fail('WebGL context lost — reload lab');});
-window.addEventListener('pagehide',()=>{disposed=true;stop();ro?.disconnect();mixer?.stopAllAction();if(model){mixer?.uncacheRoot(model);const seen=new Set();model.traverse(o=>{if(o.isMesh){o.geometry?.dispose();for(const m of [o.material,...originals.filter(a=>a.mesh===o).map(a=>a.material)])if(m&&!seen.has(m)){seen.add(m);for(const v of Object.values(m))if(v?.isTexture)v.dispose();m.dispose();}}});}for(const m of replacements)m.dispose();for(const t of textures)t.dispose();landscape?.dispose();renderer?.dispose();});
+window.addEventListener('pagehide',()=>{disposed=true;stop();ro?.disconnect();mixer?.stopAllAction();if(model){mixer?.uncacheRoot(model);const seen=new Set();model.traverse(o=>{if(o.isMesh){o.geometry?.dispose();for(const m of [o.material,...originals.filter(a=>a.mesh===o).map(a=>a.material)])if(m&&!seen.has(m)){seen.add(m);for(const v of Object.values(m))if(v?.isTexture)v.dispose();m.dispose();}}});}for(const m of replacements)m.dispose();for(const t of textures)t.dispose();combined?.dispose();landscape?.dispose();renderer?.dispose();});
 init().catch(fail);
