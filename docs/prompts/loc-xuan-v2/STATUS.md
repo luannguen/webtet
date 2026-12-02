@@ -431,3 +431,6 @@ Actual swallow ZIP verified, 15 archive members. Binary upload BLOCKED by contai
 
 ## PREP-08/10 — landscape candidate rejected, actual river UV/mask math tested (HOLD)
 Offline 1648x928 layered composite had opaque coverage/zero mountain haze-water overlap but visually failed (white cutout edges/flat terrain/baked sun), not a production asset. Read LANDSCAPE-PREP-REVIEW.md. Existing actual river geometry UV direction and reversed smoothstep findings documented. CPU reference and test passed 29403 ray scenarios, no browser validation. New independent landscape and phoenix sources still missing. No runtime changes or release.
+
+## PREP-11 mesh overlap and offline preview (HOLD)
+SAT positive-area test on actual dragon/phoenix mesh: dragon .16 rad 181 samples no overlaps; phoenix .30 rad despite no flips had overlaps in 90/181 samples. Refined phoenix max tested no-overlap candidate 0.16 rad, 361 poses per amplitude. New docs-only WebGL preview harness loads existing actual texture/mesh from local repository, adjustable phase/rest/wireframe/background; browser playback NOT_VERIFIED. Last image generator returned unrelated infographic with false release claims; excluded from source. All missing independent master/artwork and binary publication remain open. No runtime changes or launch.

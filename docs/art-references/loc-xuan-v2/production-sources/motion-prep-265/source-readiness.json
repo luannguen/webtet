@@ -98,6 +98,12 @@
             }
           ]
         }
+      },
+      "limitedViewAmplitude": {
+        "previousAreaOnly": 0.3,
+        "largestTestedNoOverlap": 0.16,
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-overlap-refinement.json",
+        "usage": "offline preview only, not final flap"
       }
     },
     {

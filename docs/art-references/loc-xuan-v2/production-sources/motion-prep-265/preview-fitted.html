@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lộc Xuân — Mesh QA / HOLD</title>
+<style>body{background:#350507;color:#ffe9bd;font:16px system-ui;margin:24px}main{max-width:1200px;margin:auto}canvas{width:100%;height:auto;border:1px solid #886d48;display:block;margin:16px 0}button,input,select{font:inherit}label{display:inline-block;margin:8px}output{display:block;white-space:pre-wrap}small{display:block}</style>
+<main><h1>Kiểm tra mesh rồng và phượng — 2.6.5</h1><p>Chỉ kiểm tra texture và biến dạng giới hạn theo một góc nhìn. Không phải bản Hero, không phát hành Antigravity.</p>
+<label>Đối tượng <select id="animal"><option value="dragon">Rồng</option><option value="phoenix">Phượng</option></select></label>
+<label>Nền <select id="bg"><option value="#350507">Đỏ son</option><option value="#153a36">Xanh ngọc</option><option value="#2a2a2a">Xám</option><option value="#fff1d6">Kem</option></select></label>
+<label><input type="checkbox" id="rest"> Tư thế nghỉ</label><label><input type="checkbox" id="wire"> Mesh</label>
+<button id="play">Phát</button><label>Pha <input id="phase" type="range" min="0" max="1" step=".001" value="0"></label>
+<canvas id="view" width="1200" height="760" aria-label="Kiểm tra texture biến dạng"></canvas><output id="info">Đang tải source...</output><small>Chạy qua HTTP localhost ở thư mục gốc repository. Không có mã này trong runtime ứng dụng.</small></main>
+<script type="module" src="./preview-fitted.mjs"></script></html>

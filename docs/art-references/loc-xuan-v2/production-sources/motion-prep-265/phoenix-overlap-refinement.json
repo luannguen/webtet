@@ -1,0 +1,121 @@
+{
+  "baseline": "6af223128ee7d1913b31b88eefacc045fd189629",
+  "steps": 361,
+  "results": [
+    {
+      "amplitude": 0.14,
+      "poses": 361,
+      "maxPairs": 0,
+      "maxNewPairs": 0,
+      "posesWithNewOverlap": 0,
+      "uniqueNewPairs": 0,
+      "area": {
+        "amplitudeRad": 0.14,
+        "steps": 361,
+        "minRatio": 0.6421747996206215,
+        "maxRatio": 1.3922183989398729,
+        "flips": 0,
+        "maxVertexDisplacementPx": 78.68327429862568,
+        "maxLengthErrorPx": 1.1368683772161603e-13,
+        "farTipYTravelPx": 52.28980256397159,
+        "nearTipYTravelPx": 24.28583451694999
+      }
+    },
+    {
+      "amplitude": 0.16,
+      "poses": 361,
+      "maxPairs": 0,
+      "maxNewPairs": 0,
+      "posesWithNewOverlap": 0,
+      "uniqueNewPairs": 0,
+      "area": {
+        "amplitudeRad": 0.16,
+        "steps": 361,
+        "minRatio": 0.5887820897611953,
+        "maxRatio": 1.4459140646604594,
+        "flips": 0,
+        "maxVertexDisplacementPx": 89.92227725673672,
+        "maxLengthErrorPx": 8.526512829121202e-14,
+        "farTipYTravelPx": 60.52239275830607,
+        "nearTipYTravelPx": 27.16369142548939
+      }
+    },
+    {
+      "amplitude": 0.18,
+      "poses": 361,
+      "maxPairs": 1,
+      "maxNewPairs": 1,
+      "posesWithNewOverlap": 59,
+      "uniqueNewPairs": 1,
+      "area": {
+        "amplitudeRad": 0.18,
+        "steps": 361,
+        "minRatio": 0.5348926827526649,
+        "maxRatio": 1.4989206009317844,
+        "flips": 0,
+        "maxVertexDisplacementPx": 101.15264538219819,
+        "maxLengthErrorPx": 8.526512829121202e-14,
+        "farTipYTravelPx": 68.9245293975805,
+        "nearTipYTravelPx": 29.886187485083724
+      }
+    },
+    {
+      "amplitude": 0.2,
+      "poses": 361,
+      "maxPairs": 3,
+      "maxNewPairs": 3,
+      "posesWithNewOverlap": 101,
+      "uniqueNewPairs": 3,
+      "area": {
+        "amplitudeRad": 0.2,
+        "steps": 361,
+        "minRatio": 0.4805414621730091,
+        "maxRatio": 1.5512036628706816,
+        "flips": 0,
+        "maxVertexDisplacementPx": 112.37162364521873,
+        "maxLengthErrorPx": 1.1368683772161603e-13,
+        "farTipYTravelPx": 77.48872924694285,
+        "nearTipYTravelPx": 32.45263828507433
+      }
+    },
+    {
+      "amplitude": 0.22,
+      "poses": 361,
+      "maxPairs": 3,
+      "maxNewPairs": 3,
+      "posesWithNewOverlap": 123,
+      "uniqueNewPairs": 3,
+      "area": {
+        "amplitudeRad": 0.22,
+        "steps": 361,
+        "minRatio": 0.4257565810762006,
+        "maxRatio": 1.6027292466980196,
+        "flips": 0,
+        "maxVertexDisplacementPx": 123.57645908822083,
+        "maxLengthErrorPx": 8.526512829121202e-14,
+        "farTipYTravelPx": 86.20734548648619,
+        "nearTipYTravelPx": 34.85978358500273
+      }
+    }
+  ],
+  "largestTestedNoOverlap": {
+    "amplitude": 0.16,
+    "poses": 361,
+    "maxPairs": 0,
+    "maxNewPairs": 0,
+    "posesWithNewOverlap": 0,
+    "uniqueNewPairs": 0,
+    "area": {
+      "amplitudeRad": 0.16,
+      "steps": 361,
+      "minRatio": 0.5887820897611953,
+      "maxRatio": 1.4459140646604594,
+      "flips": 0,
+      "maxVertexDisplacementPx": 89.92227725673672,
+      "maxLengthErrorPx": 8.526512829121202e-14,
+      "farTipYTravelPx": 60.52239275830607,
+      "nearTipYTravelPx": 27.16369142548939
+    }
+  },
+  "limitations": "Numerical sampled 2D only. No independent source or actual browser rendering executed in this environment."
+}
