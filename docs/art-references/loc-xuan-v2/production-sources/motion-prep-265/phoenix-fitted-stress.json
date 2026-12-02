@@ -1,0 +1,112 @@
+{
+  "status": "FITTED_LIMITED_VIEW_REFERENCE_ONLY",
+  "baseline": "6dcc0664842ff7eaa51065a72c467ce9b0698388",
+  "restErrorPx": 1.7288250917028502e-13,
+  "vertices": 515,
+  "triangles": 888,
+  "sampleResults": [
+    {
+      "amplitudeRad": 0.06,
+      "steps": 181,
+      "minRatio": 0.8503195364560334,
+      "maxRatio": 1.171242104251022,
+      "flips": 0,
+      "maxVertexDisplacementPx": 33.696046547430505,
+      "maxLengthErrorPx": 1.1368683772161603e-13,
+      "farTipYTravelPx": 21.198038763077193,
+      "nearTipYTravelPx": 11.270967212974597
+    },
+    {
+      "amplitudeRad": 0.12,
+      "steps": 181,
+      "minRatio": 0.6950503578913441,
+      "maxRatio": 1.337868268878745,
+      "flips": 0,
+      "maxVertexDisplacementPx": 67.43839288297775,
+      "maxLengthErrorPx": 1.1368683772161603e-13,
+      "farTipYTravelPx": 44.230923855931735,
+      "nearTipYTravelPx": 21.253266249620083
+    },
+    {
+      "amplitudeRad": 0.18,
+      "steps": 181,
+      "minRatio": 0.5349075871687512,
+      "maxRatio": 1.4989206009317844,
+      "flips": 0,
+      "maxVertexDisplacementPx": 101.15264538219819,
+      "maxLengthErrorPx": 8.526512829121202e-14,
+      "farTipYTravelPx": 68.91654597788892,
+      "nearTipYTravelPx": 29.883820764398592
+    },
+    {
+      "amplitudeRad": 0.24,
+      "steps": 181,
+      "minRatio": 0.37063403244131915,
+      "maxRatio": 1.6542993046686356,
+      "flips": 0,
+      "maxVertexDisplacementPx": 134.76440155215064,
+      "maxLengthErrorPx": 8.526512829121202e-14,
+      "farTipYTravelPx": 95.05900724641799,
+      "nearTipYTravelPx": 37.10472801551339
+    },
+    {
+      "amplitudeRad": 0.3,
+      "steps": 181,
+      "minRatio": 0.20298782297708914,
+      "maxRatio": 1.8054218999563136,
+      "flips": 0,
+      "maxVertexDisplacementPx": 168.1994266861537,
+      "maxLengthErrorPx": 1.1368683772161603e-13,
+      "farTipYTravelPx": 122.45334698182006,
+      "nearTipYTravelPx": 42.870637468650784
+    },
+    {
+      "amplitudeRad": 0.4,
+      "steps": 181,
+      "minRatio": -0.08198698114241634,
+      "maxRatio": 2.0419310293376123,
+      "flips": 41,
+      "maxVertexDisplacementPx": 223.33127203025225,
+      "maxLengthErrorPx": 8.526512829121202e-14,
+      "farTipYTravelPx": 170.2761349436385,
+      "nearTipYTravelPx": 49.164915629873576
+    },
+    {
+      "amplitudeRad": 0.55,
+      "steps": 181,
+      "minRatio": -0.5148600592795148,
+      "maxRatio": 2.3535110312117062,
+      "flips": 137,
+      "maxVertexDisplacementPx": 303.98524699839425,
+      "maxLengthErrorPx": 8.526512829121202e-14,
+      "farTipYTravelPx": 244.96309347367549,
+      "nearTipYTravelPx": 52.74455109842671
+    },
+    {
+      "amplitudeRad": 0.7,
+      "steps": 181,
+      "minRatio": -0.9442897445378005,
+      "maxRatio": 2.6036553412747216,
+      "flips": 375,
+      "maxVertexDisplacementPx": 381.19920945559466,
+      "maxLengthErrorPx": 1.1368683772161603e-13,
+      "farTipYTravelPx": 319.7824552864907,
+      "nearTipYTravelPx": 56.03150767061874
+    }
+  ],
+  "largestTestedSafeCandidate": {
+    "amplitudeRad": 0.3,
+    "steps": 181,
+    "minRatio": 0.20298782297708914,
+    "maxRatio": 1.8054218999563136,
+    "flips": 0,
+    "maxVertexDisplacementPx": 168.1994266861537,
+    "maxLengthErrorPx": 1.1368683772161603e-13,
+    "farTipYTravelPx": 122.45334698182006,
+    "nearTipYTravelPx": 42.870637468650784
+  },
+  "limitations": [
+    "Single downstroke drawing; no new hidden surfaces or perched pose.",
+    "Numerical test only, no texture rendering or proof of natural flight."
+  ]
+}

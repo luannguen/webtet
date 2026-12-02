@@ -419,3 +419,6 @@ Owner has NOT sent any 2.6.4 execution prompt to Antigravity. All runtime execut
 
 ## 2.6.5 preparation (HOLD)
 Numerical motion reference and tests added under docs/art-references/loc-xuan-v2/production-sources/motion-prep-265. JS numeric test PASS, art/integration NOT_READY. Source-readiness.json is explicit gate. No runtime or execution prompt. No new valid isolated art from image generator; infographic is rejected. Owner requested complete before release. HANDOFF-07 deferred.
+
+## 2.6.5 mesh fitting update — HOLD
+Dragon actual mesh fitted candidate .16 rad, 181 poses, no sampled triangle flips, 39.12px max vertex displacement. Phoenix actual mesh tested, candidate 0.3 rad, far/near wingtip travel 122.5/42.9 px. Numerical reference only. Still missing independent phoenix/landscape art and registered swallow cycle; no runtime edits or release command. 

@@ -2,7 +2,7 @@
   "version": "2.6.5-prep",
   "execution": "HOLD",
   "sourceComplete": false,
-  "algorithmReference": "MATH_REFERENCE_PASS",
+  "algorithmReference": "MATH_REFERENCE_AND_MESH_STRESS_TESTED",
   "integratedRig": "NOT_IMPLEMENTED",
   "visualProof": "NOT_VERIFIED",
   "requirements": [
@@ -13,10 +13,11 @@
         "animation/creatures/dragonRigData.ts"
       ],
       "missing": [
-        "actual rest-length skin mapping and weighted spine validation against final alpha",
-        "separate mane/claws/tail if current mesh cannot support motion"
+        "textured visual proof and nonadjacent collision check",
+        "entrance/ambient coupling and projected anchor validation",
+        "separate mane/claws/tail if needed"
       ],
-      "status": "FIT_REQUIRED"
+      "status": "FITTED_REFERENCE_NUMERIC_PASS_VISUAL_PENDING"
     },
     {
       "id": "phoenix",
@@ -30,7 +31,7 @@
         "matching body, near/far wing upper and underside, tail",
         "matched 3/4 and back view or textured 3D rig for full turn"
       ],
-      "status": "WAITING_FOR_ART_SOURCE"
+      "status": "LIMITED_VIEW_REFERENCE_NUMERIC_PASS_ART_MISSING"
     },
     {
       "id": "swallow",
