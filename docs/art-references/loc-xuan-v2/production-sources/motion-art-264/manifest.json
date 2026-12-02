@@ -1,0 +1,105 @@
+{
+  "version": "2.6.4",
+  "records": [
+    {
+      "path": "atmosphere/cloud-scroll-01.png",
+      "role": "source-derived-alpha-candidate",
+      "width": 636,
+      "height": 154,
+      "mode": "RGBA",
+      "bytes": 150169,
+      "sha256": "3d7641932aa5448294d9c54cd8b25bd20145ce07de587791bb86a65a0738153c",
+      "sourceCrop": [
+        0,
+        0,
+        640,
+        155
+      ],
+      "sourceSha256": "ff87edcd9e27a886d32267d51b9b6855a5ee1a4d2d94b288b1e8ee1ba4adae1e",
+      "gitBlobSha1": "ada95714fad2ff0b6f401b4b2981fc9f7636d463"
+    },
+    {
+      "path": "atmosphere/cloud-scroll-02.png",
+      "role": "source-derived-alpha-candidate",
+      "width": 461,
+      "height": 127,
+      "mode": "RGBA",
+      "bytes": 90069,
+      "sha256": "578002dec9f84186bed670ab95c6c42aaeadf7a1ae1dbe00139ad41f43c5eff8",
+      "sourceCrop": [
+        640,
+        0,
+        1120,
+        155
+      ],
+      "sourceSha256": "ff87edcd9e27a886d32267d51b9b6855a5ee1a4d2d94b288b1e8ee1ba4adae1e",
+      "gitBlobSha1": "0248eaf9b0ef1d0e2b8e4fa9645e449850914196"
+    },
+    {
+      "path": "atmosphere/cloud-scroll-03.png",
+      "role": "source-derived-alpha-candidate",
+      "width": 556,
+      "height": 157,
+      "mode": "RGBA",
+      "bytes": 127587,
+      "sha256": "4df6dfb17a0a1fbcc630255ee67a33ae4ec978befabe9c14fb7a13395f5bc05a",
+      "sourceCrop": [
+        1120,
+        0,
+        1672,
+        155
+      ],
+      "sourceSha256": "ff87edcd9e27a886d32267d51b9b6855a5ee1a4d2d94b288b1e8ee1ba4adae1e",
+      "gitBlobSha1": "a47f346ea32a27783fbc622f3d7a9da836037e10"
+    },
+    {
+      "path": "references/hero-lookdev-reference.webp",
+      "role": "reference-only-not-runtime",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "bytes": 520158,
+      "sha256": "69da834c94e8db4401619a2d6f5884a23b5a93e867080c6ef137843456e69330",
+      "gitBlobSha1": "c0bb6e4236e9a40c15eb44d65de503312a7c8219"
+    },
+    {
+      "path": "atmosphere/foreground-cloud-band-1920x320.webp",
+      "role": "composite-candidate-not-independent-master",
+      "width": 1920,
+      "height": 320,
+      "mode": "RGBA",
+      "bytes": 228214,
+      "sha256": "ac64030030db5d6d750aa7c5e739496c26a47ded258467e01e05b5b8638c5496",
+      "source": "three cloud-scroll derivatives + supplement-256/atmosphere/01-cloud-large-alpha-candidate.png and 02-cloud-wide-alpha-candidate.png",
+      "nativeUpscale": false,
+      "layout": [
+        [
+          -25,
+          188
+        ],
+        [
+          520,
+          212
+        ],
+        [
+          1360,
+          183
+        ],
+        [
+          990,
+          163
+        ],
+        [
+          1220,
+          224
+        ]
+      ],
+      "gitBlobSha1": "f4e76101eb55aa267329658c9906d0b6122dc7e7"
+    }
+  ],
+  "limitations": [
+    "Alpha candidates require edge audit on four grounds. Cloud strip is a composite, not an independently painted 1920-wide master.",
+    "No newly registered perched phoenix or wing underside source. Existing pose boards must not be called new masters.",
+    "Lookdev reference is a complete illustrative scene, not a runtime layer or verified UI."
+  ]
+}
