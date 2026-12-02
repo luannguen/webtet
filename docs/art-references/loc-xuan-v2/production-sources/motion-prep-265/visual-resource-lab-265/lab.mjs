@@ -1,10 +1,12 @@
 import * as THREE from 'three';
 import {createCombinedCreatures} from './combined-creatures.mjs';
+import {phoenixAmbientAt} from './combined-motion.mjs';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {HeroLandscapePass} from '@/ui/scene/HeroLandscapePass.ts';
 import {createSceneConfig} from '@animation/engine/sceneConfig.ts';
 import {TimelineController} from '@animation/engine/TimelineController.ts';
 import {reliefPoint} from '../phoenix-roof-registration-265/roof-registration.mjs';
+import {worldAtUV,shorelineMask} from '../river-occlusion-reference.mjs';
 import {contactShadow,wakeAt,moteAt,atmosphereAt} from '../effects-resource-265/effect-motion.mjs';
 import cfg from '../phoenix-ankle-clearance-265/fit.json';
 import glbURL from '../phoenix-ankle-clearance-265/phoenix-ankle-clearance.glb?url';
@@ -17,34 +19,68 @@ import tailO from '../phoenix-lookdev-265/tail-orm.png?url';
 import bodyA from '../phoenix-lookdev-265/body-albedo.png?url';
 import bodyN from '../phoenix-lookdev-265/body-normal.png?url';
 import bodyO from '../phoenix-lookdev-265/body-orm.png?url';
-import cloudURL from '../ornamental-cloud-265/auspicious-cloud-master-1920x360.png?url';
+import cloud265URL from '../ornamental-cloud-265/auspicious-cloud-master-1920x360.png?url';
+import cloud264URL from '../../motion-art-264/atmosphere/foreground-cloud-band-1920x320.webp?url';
+import mistURL from '../effects-resource-265/valley-mist-1024x192.png?url';
 import moteURL from '../effects-resource-265/golden-mote-128.png?url';
 import wakeURL from '../effects-resource-265/wing-wake-512x128.png?url';
 import shadowURL from '../effects-resource-265/contact-shadow-256.png?url';
 import referenceURL from '@asset/seasonal/spring-2027/phoenix/phoenix-artwork-v255-hero.webp?url';
+
+const MAX_TIME=12;
 const $=id=>document.getElementById(id),status=$('status'),stage=$('stage'),fx=$('fx'),ctx=fx.getContext('2d');
 $('ref').src=referenceURL;
 $('reduce').checked=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let renderer,landscape,mixer,action,model,clip,closeScene,closeCamera,clock=0,last=0,raf=0,playing=false,ready=false,disposed=false,loadError=null,W=1,H=1;
+
+let renderer,landscape,mixer,action,model,clip,rootNode,closeScene,closeCamera,clawCamera;
+let clock=0,last=0,raf=0,playing=false,ready=false,disposed=false,loadError=null,W=1,H=1;
 let originals=[],replacements=[],textures=[],images={},ro,combined;
+
 const timeline=new TimelineController(30);
 const origin=reliefPoint(cfg,...cfg.perchPixel),contact=new THREE.Vector3(...origin);
-const loadImage=url=>new Promise((ok,fail)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>fail(Error('FX image load failed'));i.src=url;});
+const modelContactVec=new THREE.Vector3(...cfg.modelContact).multiplyScalar(cfg.scale);
+const cloudCanvas=document.createElement('canvas');
+const riverMaskCanvas=document.createElement('canvas');
+const tmpV=new THREE.Vector3();
+let cachedRiverKey='',cachedRiverPoly=null;
+
+const loadImage=url=>new Promise((ok,fail)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>fail(Error('FX image load failed: '+url));i.src=url;});
 function fail(e){loadError=String(e?.message??e);stop();status.textContent='ERROR: '+loadError;}
 function stop(){playing=false;cancelAnimationFrame(raf);$('play').textContent='Phát';last=0;}
+
 function frameContext(t){
  const reduced=$('reduce').checked,mobile=$('mobile').checked,config=createSceneConfig(mobile?'low':'high',true);
  config.parallax.mouseEnabled=false;config.parallax.scrollEnabled=false;
- // Existing landscape renderer already contains atmosphere. New strip is optional, and old ornamental plates are suppressed when selected.
- if($('cloud').checked)config.layers.clouds=false;
- return {nowMs:t*1000,dtSec:0,wallDtSec:0,elapsedSec:t,timeline:timeline.evaluate(t),pointer:{normalizedX:0,normalizedY:0,viewportX:50,viewportY:50,velocityX:0,velocityY:0,isInsideHero:false,isActive:false},viewport:{width:W,height:H,isMobile:mobile,isTablet:false,hasFinePointer:false,devicePixelRatio:1},heroExitProgress:0,config,isReducedMotion:reduced};
+ // Suppress legacy HeroLandscapePass ornamental cloud plates whenever evaluating candidate cloud strip
+ // (the legacy ground-launch plate sits over the water surface).
+ if($('cloudMode').value!=='off')config.layers.clouds=false;
+ return {
+  nowMs:t*1000,dtSec:0,wallDtSec:0,elapsedSec:t,timeline:timeline.evaluate(t),
+  pointer:{normalizedX:0,normalizedY:0,viewportX:50,viewportY:50,velocityX:0,velocityY:0,isInsideHero:false,isActive:false},
+  viewport:{width:W,height:H,isMobile:mobile,isTablet:false,hasFinePointer:false,devicePixelRatio:1},
+  heroExitProgress:0,config,isReducedMotion:reduced,
+ };
 }
-function initLighting(scene){const hemi=new THREE.HemisphereLight(0xffe3af,0x56342c,2.1),key=new THREE.DirectionalLight(0xffd3a0,3.0),fill=new THREE.DirectionalLight(0xbfd6ef,1.25);key.position.set(-4,7,7);fill.position.set(3,2,-4);scene.add(hemi,key,fill);}
+
+function initLighting(scene){
+ const hemi=new THREE.HemisphereLight(0xffe3af,0x56342c,2.1);
+ const key=new THREE.DirectionalLight(0xffd3a0,3.0);
+ const fill=new THREE.DirectionalLight(0xbfd6ef,1.25);
+ key.position.set(-4,7,7);fill.position.set(3,2,-4);
+ scene.add(hemi,key,fill);
+}
+
 const materialName={M_PhoenixWingFeather:'wing',M_PhoenixTailPlume:'tail',M_PhoenixBodyPlumage:'body'};
-async function tex(url,srgb){const t=await new THREE.TextureLoader().loadAsync(url);t.flipY=false;t.colorSpace=srgb?THREE.SRGBColorSpace:THREE.NoColorSpace;t.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());t.needsUpdate=true;textures.push(t);return t;}
+async function tex(url,srgb){
+ const t=await new THREE.TextureLoader().loadAsync(url);
+ t.flipY=false;t.colorSpace=srgb?THREE.SRGBColorSpace:THREE.NoColorSpace;
+ t.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
+ t.needsUpdate=true;textures.push(t);return t;
+}
 async function maps(){
  const table={wing:[wingA,wingN,wingO],tail:[tailA,tailN,tailO],body:[bodyA,bodyN,bodyO]};
- const pairs=await Promise.all(Object.entries(table).map(async ([k,u])=>[k,await Promise.all(u.map((v,i)=>tex(v,i===0)))]));return Object.fromEntries(pairs);
+ const pairs=await Promise.all(Object.entries(table).map(async ([k,u])=>[k,await Promise.all(u.map((v,i)=>tex(v,i===0)))]));
+ return Object.fromEntries(pairs);
 }
 function switchMaterials(){
  const useNew=$('material').value==='new';
@@ -54,61 +90,318 @@ function assignMaterials(table){
  model.traverse(o=>{
   if(!o.isMesh)return;
   const a=o.material;if(Array.isArray(a))throw Error('unexpected multi-material mesh');
-  const part=materialName[a.name];if(!part)return;const [color,normal,orm]=table[part],b=a.clone();b.map=color;b.normalMap=normal;b.normalScale.set(.75,.75);b.roughnessMap=orm;b.metalnessMap=orm;b.roughness=1;b.metalness=1;b.needsUpdate=true;
+  const part=materialName[a.name];if(!part)return;
+  const [color,normal,orm]=table[part],b=a.clone();
+  b.map=color;b.normalMap=normal;b.normalScale.set(0.75,0.75);
+  b.roughnessMap=orm;b.metalnessMap=orm;b.roughness=1;b.metalness=1;b.needsUpdate=true;
   originals.push({mesh:o,material:a});replacements.push(b);
- });if(originals.length!==3)throw Error('expected three named plumage materials, got '+originals.length);switchMaterials();
+ });
+ if(originals.length!==3)throw Error('expected three named plumage materials, got '+originals.length);
+ switchMaterials();
 }
+
 function resize(){
- const r=stage.getBoundingClientRect();W=Math.max(320,Math.round(r.width));H=Math.max(180,Math.round(r.height));renderer.setPixelRatio(1);renderer.setSize(W,H,false);fx.width=W;fx.height=H;landscape.setSize(W,H);closeCamera.aspect=W/H;closeCamera.updateProjectionMatrix();if(ready)draw();
+ const r=stage.getBoundingClientRect();
+ W=Math.max(320,Math.round(r.width));H=Math.max(180,Math.round(r.height));
+ renderer.setPixelRatio(1);renderer.setSize(W,H,false);
+ fx.width=W;fx.height=H;
+ landscape.setSize(W,H);
+ closeCamera.aspect=W/H;closeCamera.updateProjectionMatrix();
+ clawCamera.aspect=W/H;clawCamera.updateProjectionMatrix();
+ if(ready)draw();
 }
-function imageAt(img,x,y,w,h,alpha,rotation=0){if(!img||alpha<=0)return;ctx.save();ctx.globalAlpha=alpha;ctx.translate(x,y);ctx.rotate(rotation);ctx.drawImage(img,-w/2,-h/2,w,h);ctx.restore();}
-function projected(p,camera){const q=p.clone().project(camera);return [(q.x+1)*W/2,(1-q.y)*H/2,q.z];}
-function drawFX(t,cam){
- ctx.clearRect(0,0,W,H);if($('view').value!=='roof')return;
- const reduced=$('reduce').checked,mobile=$('mobile').checked,[x,y,z]=projected(contact,cam);
- if($('effects').checked&&z>-1&&z<1){
-  const age=t-1.45,height=Math.max(0,model.getObjectByName('Root').position.y*cfg.scale),s=contactShadow(height);
-  // Contact overlay is deliberately a QA approximation, not a physically registered support or production occlusion implementation.
-  imageAt(images.shadow,x,y+2,28*s.scale,8*s.scale,s.opacity);
-  if(!reduced){const w=wakeAt(age);imageAt(images.wake,x+12,y-12-age*22,65*w.scale,17*w.scale,w.opacity,-.32);
-   for(let i=0;i<(mobile?8:24);i++){const m=moteAt(i,age,{mobile});if(m.visible)imageAt(images.mote,x+m.x*90,y-m.y*90,5,5,m.opacity);}
+
+function imageAt(img,x,y,w,h,alpha,rotation=0){
+ if(!img||alpha<=0.002)return;
+ ctx.save();ctx.globalAlpha=alpha;ctx.translate(x,y);ctx.rotate(rotation);
+ ctx.drawImage(img,-w/2,-h/2,w,h);ctx.restore();
+}
+
+function projected(p,camera){
+ tmpV.copy(p).project(camera);
+ return [(tmpV.x+1)*W/2,(1-tmpV.y)*H/2,tmpV.z];
+}
+
+// Build real camera-projected river surface exclusion polygon from river-occlusion-reference.mjs.
+// Cached per (W, H, camera preset, view) so CPU blur never runs on animation frames (keeps 60fps!).
+function drawProjectedRiverMask(cam){
+ const key=`${W}x${H}:${$('camera').value}:${$('view').value}`;
+ if(key===cachedRiverKey&&cachedRiverPoly)return cachedRiverPoly;
+ if(riverMaskCanvas.width!==W||riverMaskCanvas.height!==H){riverMaskCanvas.width=W;riverMaskCanvas.height=H;}
+ const g=riverMaskCanvas.getContext('2d');
+ g.clearRect(0,0,W,H);
+ const leftPts=[],rightPts=[];
+ const steps=24;
+ for(let i=0;i<=steps;i++){
+  const v=0.02+0.90*(i/steps);
+  // Conservative water bank span where shorelineMask(u,v) >= 0.01
+  let uL=0.08,uR=0.92;
+  for(let u=0.04;u<=0.45;u+=0.02){if(shorelineMask(u,v)>=0.01){uL=Math.max(0.04,u-0.02);break;}}
+  for(let u=0.96;u>=0.55;u-=0.02){if(shorelineMask(u,v)>=0.01){uR=Math.min(0.96,u+0.02);break;}}
+  const pL=worldAtUV(uL,v),pR=worldAtUV(uR,v);
+  const sL=projected(new THREE.Vector3(...pL),cam);
+  const sR=projected(new THREE.Vector3(...pR),cam);
+  leftPts.push(sL);rightPts.push(sR);
+ }
+ g.save();
+ g.filter='blur(14px)';
+ g.fillStyle='rgba(0,0,0,1)';
+ g.beginPath();
+ leftPts.forEach((p,i)=>i===0?g.moveTo(p[0],p[1]):g.lineTo(p[0],p[1]));
+ for(let i=rightPts.length-1;i>=0;i--)g.lineTo(rightPts[i][0],rightPts[i][1]);
+ g.closePath();
+ g.fill();
+ // Also extend bottom-center opening down to viewport bottom so foreground river reflection stays clean.
+ const nearL=leftPts[0],nearR=rightPts[0];
+ g.beginPath();
+ g.moveTo(nearL[0],nearL[1]);g.lineTo(nearR[0],nearR[1]);
+ g.lineTo(nearR[0]+W*0.04,H+20);g.lineTo(nearL[0]-W*0.04,H+20);
+ g.closePath();g.fill();
+ g.restore();
+ cachedRiverKey=key;
+ cachedRiverPoly={leftPts,rightPts};
+ return cachedRiverPoly;
+}
+
+function drawFX(t,cam,creatureState){
+ ctx.clearRect(0,0,W,H);
+ const view=$('view').value;
+ if(view==='close')return;
+ const reduced=$('reduce').checked,mobile=$('mobile').checked;
+ const a=atmosphereAt(t,{reducedMotion:reduced});
+
+ // 1. Natural valley mist (distinct from ornamental clouds; stays high behind pavilion & above river water).
+ if($('effects').checked&&view==='roof'){
+  const mistY=H*0.40,mistH=H*0.16,shift=reduced?0:-a.mistOffset*W*0.45;
+  ctx.save();
+  ctx.globalAlpha=a.mistOpacity*0.58;
+  ctx.drawImage(images.mist,shift,mistY,W,mistH);
+  ctx.drawImage(images.mist,shift+W,mistY,W,mistH);
+  ctx.restore();
+ }
+
+ // 2. Dragon emergence left-bank ground mist accent (0..2.6s, anchored strictly on left land bank, off river).
+ if($('effects').checked&&$('combined').checked&&view==='roof'&&creatureState?.dragon){
+  const d=creatureState.dragon;
+  if(d.emergenceAura>0.01&&!reduced){
+   const [dx,dy,dz]=projected(new THREE.Vector3(...d.emergenceOrigin),cam);
+   if(dz>-1&&dz<1){
+    const puffW=W*0.24,puffH=H*0.11;
+    imageAt(images.mist,dx,dy+H*0.02,puffW,puffH,0.42*d.emergenceAura);
+    imageAt(images.mist,dx+W*0.03,dy-H*0.01,puffW*0.72,puffH*0.75,0.28*d.emergenceAura);
+   }
   }
  }
- // The foreground texture is not applied as an unrestricted fullscreen mask; preserve an open center river view in this lab.
- if($('cloud').checked){const a=atmosphereAt(t,{reducedMotion:reduced}),w=W,h=w*360/1920,shift=reduced?0:Math.sin(t*.45)*W*.008;
-  ctx.save();const mask=ctx.createLinearGradient(0,0,W,0);mask.addColorStop(0,'rgba(0,0,0,1)');mask.addColorStop(.29,'rgba(0,0,0,1)');mask.addColorStop(.43,'rgba(0,0,0,0)');mask.addColorStop(.65,'rgba(0,0,0,0)');mask.addColorStop(.79,'rgba(0,0,0,1)');mask.addColorStop(1,'rgba(0,0,0,1)');
-  // Use a separate offscreen compositing surface so the mask never removes other effects.
-  const off=cloudCanvas;if(off.width!==W||off.height!==H){off.width=W;off.height=H;}const g=off.getContext('2d');g.clearRect(0,0,W,H);g.globalCompositeOperation='source-over';g.globalAlpha=Math.min(1,a.cloudOpacity+.24);g.drawImage(images.cloud,shift,H-h*.69,w,h);g.globalAlpha=1;g.globalCompositeOperation='destination-in';g.fillStyle=mask;g.fillRect(0,0,W,H);g.globalCompositeOperation='source-over';ctx.drawImage(off,0,0);ctx.restore();
+
+ // 3. Phoenix takeoff contact shadow, directional wing wake, and restrained dawn motes.
+ const [x,y,z]=projected(contact,cam);
+ if($('effects').checked&&z>-1&&z<1){
+  const age=t-1.45;
+  const height=Math.max(0,(rootNode.position.y+0.035)*cfg.scale);
+  const s=contactShadow(height);
+  const pxScale=view==='claws'?3.2:1.0;
+  // Contact shadow diagnostic on roof perch (never opaque smoke hiding claws).
+  imageAt(images.shadow,x,y+2*pxScale,26*s.scale*pxScale,7*s.scale*pxScale,s.opacity);
+  if(!reduced){
+   const w=wakeAt(age);
+   imageAt(images.wake,x+12*pxScale,y-(12+age*22)*pxScale,64*w.scale*pxScale,16*w.scale*pxScale,w.opacity,-0.32);
+   const cap=mobile?8:24;
+   for(let i=0;i<cap;i++){
+    const m=moteAt(i,age,{mobile});
+    if(m.visible)imageAt(images.mote,x+m.x*90*pxScale,y-m.y*90*pxScale,5*pxScale,5*pxScale,m.opacity);
+   }
+  }
+ }
+
+ // 4. Camera-projected river mask + Ornamental Eastern foreground clouds strictly outside river water.
+ if(view==='roof'){
+  const riverPoly=drawProjectedRiverMask(cam);
+  const mode=$('cloudMode').value;
+  if(mode!=='off'){
+   const cloudImg=mode==='painterly264'?images.cloud264:images.cloud265;
+   const ratio=cloudImg.height/cloudImg.width;
+   const cw=W*1.04,ch=cw*ratio;
+   const shift=reduced?0:Math.sin(t*0.42)*W*0.008;
+   if(cloudCanvas.width!==W||cloudCanvas.height!==H){cloudCanvas.width=W;cloudCanvas.height=H;}
+   const g=cloudCanvas.getContext('2d');
+   g.clearRect(0,0,W,H);
+   g.globalCompositeOperation='source-over';
+   g.globalAlpha=Math.min(0.95,a.cloudOpacity+0.26);
+   // Place decorative cloud frame cleanly along lower edge without floating orb crop.
+   g.drawImage(cloudImg,-W*0.02+shift,H-ch*0.92,cw,ch);
+   // Cut out the exact 3D camera-projected river surface so ornamental clouds NEVER appear over water.
+   g.globalAlpha=1;
+   g.globalCompositeOperation='destination-out';
+   g.drawImage(riverMaskCanvas,0,0);
+   g.globalCompositeOperation='source-over';
+   ctx.drawImage(cloudCanvas,0,0);
+  }
+  if($('riverMaskDebug').checked){
+   ctx.save();
+   ctx.strokeStyle='rgba(70,245,255,0.92)';
+   ctx.fillStyle='rgba(30,190,220,0.22)';
+   ctx.lineWidth=2;
+   ctx.beginPath();
+   riverPoly.leftPts.forEach((p,i)=>i===0?ctx.moveTo(p[0],p[1]):ctx.lineTo(p[0],p[1]));
+   for(let i=riverPoly.rightPts.length-1;i>=0;i--)ctx.lineTo(riverPoly.rightPts[i][0],riverPoly.rightPts[i][1]);
+   ctx.closePath();ctx.fill();ctx.stroke();
+   ctx.fillStyle='#e8ffff';ctx.font='12px ui-monospace,monospace';
+   ctx.fillText('Projected 3D River Exclusion Mask (river-occlusion-reference.mjs)',14,22);
+   ctx.restore();
+  }
  }
 }
-const cloudCanvas=document.createElement('canvas');
+
+function positionCloseCamera(angle,rootPos){
+ const target=new THREE.Vector3(rootPos.x,rootPos.y+0.12,rootPos.z);
+ if(angle==='underside'){
+  closeCamera.position.set(rootPos.x-0.35,rootPos.y-1.65,rootPos.z+4.1);
+  target.set(rootPos.x,rootPos.y+0.25,rootPos.z);
+ }else if(angle==='rear'){
+  closeCamera.position.set(rootPos.x+3.8,rootPos.y+1.15,rootPos.z-2.9);
+  target.set(rootPos.x,rootPos.y+0.15,rootPos.z);
+ }else if(angle==='talons'){
+  closeCamera.position.set(rootPos.x-0.45,rootPos.y-0.55,rootPos.z+2.25);
+  target.set(rootPos.x+0.12,rootPos.y-0.65,rootPos.z);
+ }else{
+  // Fixed baseline bug: add rootPos BEFORE lookAt so Phoenix stays centered during climb!
+  closeCamera.position.set(rootPos.x-0.4,rootPos.y+0.95,rootPos.z+5.1);
+ }
+ closeCamera.lookAt(target);
+ closeCamera.updateMatrixWorld(true);
+}
+
 function draw(){
  if(!ready||disposed||loadError)return;
- const t=$('reduce').checked?0:clock;action.paused=false;mixer.setTime(Math.min(t,clip.duration));action.paused=true;model.updateMatrixWorld(true);switchMaterials();
- let cam;
- if($('view').value==='close'){
-  if(model.parent!==closeScene)closeScene.add(model);model.position.set(0,0,0);model.scale.setScalar(1);
-  const root=model.getObjectByName('Root');closeCamera.position.set(-.4,1.2,5.8);closeCamera.lookAt(root.position.x,root.position.y+.18,root.position.z);closeCamera.position.add(root.position);closeCamera.updateMatrixWorld(true);cam=closeCamera;renderer.render(closeScene,cam);
- }else{
-  if(model.parent!==landscape.scene)landscape.scene.add(model);model.scale.setScalar(cfg.scale);model.position.copy(contact).sub(new THREE.Vector3(...cfg.modelContact).multiplyScalar(cfg.scale));
-  landscape.setCameraPreset($('camera').value);landscape.update(frameContext(t));cam=landscape.camera;combined.update(t,cam,{mobile:$('mobile').checked,reducedMotion:$('reduce').checked,visible:$('combined').checked});renderer.render(landscape.scene,cam);
+ const t=$('reduce').checked?0:clock;
+ const ph=phoenixAmbientAt(t);
+ action.paused=false;
+ mixer.setTime(ph.clipTime);
+ action.paused=true;
+ if(ph.isAmbient){
+  // C1 continuation beyond t=8.0s: apply exact ambient orbit root position over wrapped wingbeat cycle.
+  rootNode.position.set(...ph.rootModelPos);
  }
- drawFX(t,cam);$('clock').value=t.toFixed(3);status.textContent='CANDIDATE | clip '+clip.name+' | '+clip.tracks.length+' tracks | '+W+'×'+H+' | draw calls '+renderer.info.render.calls+' | triangles '+renderer.info.render.triangles+' | t='+t.toFixed(3)+' s.\nNo physical roof/production acceptance implied.';
+ model.updateMatrixWorld(true);
+ switchMaterials();
+
+ let cam,creatureState=null;
+ const view=$('view').value;
+ if(view==='close'){
+  if(model.parent!==closeScene)closeScene.add(model);
+  model.position.set(0,0,0);model.scale.setScalar(1);
+  model.updateMatrixWorld(true);
+  positionCloseCamera($('closeAngle').value,rootNode.position);
+  cam=closeCamera;
+  renderer.render(closeScene,cam);
+ }else{
+  if(model.parent!==landscape.scene)landscape.scene.add(model);
+  model.scale.setScalar(cfg.scale);
+  model.position.copy(contact).sub(modelContactVec);
+  model.updateMatrixWorld(true);
+  landscape.setCameraPreset($('camera').value);
+  landscape.update(frameContext(t));
+  if(view==='claws'){
+   // Dedicated close-up inspection camera on actual Đình Làng roof perch & rear claws (Toe4.L/Toe4.R).
+   const liftY=Math.max(0,(rootNode.position.y+0.035)*cfg.scale);
+   clawCamera.position.set(contact.x-0.95,contact.y+0.42+liftY*0.35,contact.z+3.65);
+   clawCamera.lookAt(contact.x+0.05,contact.y+0.24+liftY*0.55,contact.z);
+   clawCamera.updateMatrixWorld(true);
+   cam=clawCamera;
+  }else{
+   cam=landscape.camera;
+  }
+  creatureState=combined.update(t,cam,{mobile:$('mobile').checked,reducedMotion:$('reduce').checked,visible:$('combined').checked});
+  renderer.render(landscape.scene,cam);
+ }
+
+ drawFX(t,cam,creatureState);
+ $('clock').value=t.toFixed(3);
+ const phaseTag=t<=8?'INTRO (0–8s)':'AMBIENT (8–12s C1)';
+ const calls=renderer.info.render.calls,tris=renderer.info.render.triangles;
+ const speed=Number($('speed').value);
+ status.textContent=`CANDIDATE | ${phaseTag} | ${speed}× | clip ${clip.name} (${clip.tracks.length} tracks) | ${W}×${H} | draw calls ${calls} | triangles ${tris} | t=${t.toFixed(3)}s\nNo physical roof/production acceptance implied; see PASS/HOLD matrix.`;
+
+ window.__LAB_QA__={
+  ready,t,phaseTag,speed,view,closeAngle:$('closeAngle').value,camera:$('camera').value,
+  material:$('material').value,cloudMode:$('cloudMode').value,
+  width:W,height:H,drawCalls:calls,triangles:tris,
+  phoenixAmbient:ph.isAmbient,phoenixClipTime:+ph.clipTime.toFixed(4),
+  phoenixRootModel:rootNode.position.toArray().map(v=>+v.toFixed(4)),
+  dragon:creatureState?.dragon?{p:creatureState.dragon.p.map(v=>+v.toFixed(3)),width:+creatureState.dragon.width.toFixed(3),pitch:+creatureState.dragon.headingPitch.toFixed(4)}:null,
+  birds:creatureState?.birds||[],
+ };
 }
-function tick(now){if(!playing||disposed)return;if(last)clock=Math.min(8,clock+Math.min(.1,(now-last)/1000));last=now;$('time').value=clock;draw();if(clock>=8){stop();return;}raf=requestAnimationFrame(tick);}
+
+function tick(now){
+ if(!playing||disposed)return;
+ const speed=Number($('speed').value)||1;
+ if(last)clock=Math.min(MAX_TIME,clock+Math.min(0.1,(now-last)/1000)*speed);
+ last=now;$('time').value=clock;draw();
+ if(clock>=MAX_TIME){stop();return;}
+ raf=requestAnimationFrame(tick);
+}
+
 async function init(){
- renderer=new THREE.WebGLRenderer({canvas:$('gl'),antialias:true,alpha:false});renderer.setClearColor(0x442c26,1);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
+ renderer=new THREE.WebGLRenderer({canvas:$('gl'),antialias:true,alpha:false});
+ renderer.setClearColor(0x442c26,1);
+ renderer.outputColorSpace=THREE.SRGBColorSpace;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;
+ renderer.toneMappingExposure=1.0;
+
  const landscapeReady=new Promise((resolve,reject)=>{landscape=new HeroLandscapePass(renderer,960,540,resolve,reject);});
- closeScene=new THREE.Scene();closeScene.background=new THREE.Color(0x392a27);closeCamera=new THREE.PerspectiveCamera(42,16/9,.01,100);initLighting(closeScene);initLighting(landscape.scene);
- const [gltf,table,fxImages,_,creatures]=await Promise.all([new GLTFLoader().loadAsync(glbURL),maps(),Promise.all([cloudURL,moteURL,wakeURL,shadowURL].map(loadImage)),landscapeReady,createCombinedCreatures(landscape.scene)]);combined=creatures;
- model=gltf.scene;images={cloud:fxImages[0],mote:fxImages[1],wake:fxImages[2],shadow:fxImages[3]};
- clip=gltf.animations.find(a=>a.name==='Phoenix_Takeoff_Full_Candidate');if(!clip||clip.tracks.length!==34)throw Error('wrong motion clip');mixer=new THREE.AnimationMixer(model);action=mixer.clipAction(clip);action.setLoop(THREE.LoopOnce,1);action.clampWhenFinished=true;action.play();assignMaterials(table);
- ready=true;$('play').disabled=false;resize();ro=new ResizeObserver(resize);ro.observe(stage);draw();
+ closeScene=new THREE.Scene();closeScene.background=new THREE.Color(0x392a27);
+ closeCamera=new THREE.PerspectiveCamera(40,16/9,0.01,100);
+ clawCamera=new THREE.PerspectiveCamera(26,16/9,0.05,120);
+ initLighting(closeScene);initLighting(landscape.scene);
+
+ const [gltf,table,fxImages,_,creatures]=await Promise.all([
+  new GLTFLoader().loadAsync(glbURL),
+  maps(),
+  Promise.all([cloud265URL,cloud264URL,mistURL,moteURL,wakeURL,shadowURL].map(loadImage)),
+  landscapeReady,
+  createCombinedCreatures(landscape.scene),
+ ]);
+ combined=creatures;model=gltf.scene;
+ rootNode=model.getObjectByName('Root');
+ if(!rootNode)throw Error('missing Root node');
+ images={cloud265:fxImages[0],cloud264:fxImages[1],mist:fxImages[2],mote:fxImages[3],wake:fxImages[4],shadow:fxImages[5]};
+
+ clip=gltf.animations.find(a=>a.name==='Phoenix_Takeoff_Full_Candidate');
+ if(!clip||clip.tracks.length!==34)throw Error('wrong motion clip');
+ mixer=new THREE.AnimationMixer(model);action=mixer.clipAction(clip);
+ action.setLoop(THREE.LoopOnce,1);action.clampWhenFinished=true;action.play();
+ assignMaterials(table);
+
+ ready=true;$('play').disabled=false;
+ resize();ro=new ResizeObserver(resize);ro.observe(stage);draw();
 }
-$('play').onclick=()=>{if(!ready)return;if(playing){stop();return;}if($('reduce').checked)return;if(clock>=8)clock=0;playing=true;last=0;$('play').textContent='Dừng';raf=requestAnimationFrame(tick);};
+
+$('play').onclick=()=>{
+ if(!ready)return;
+ if(playing){stop();return;}
+ if($('reduce').checked)return;
+ if(clock>=MAX_TIME)clock=0;
+ playing=true;last=0;$('play').textContent='Dừng';raf=requestAnimationFrame(tick);
+};
 $('time').oninput=()=>{stop();clock=Number($('time').value);draw();};
-for(const k of ['view','camera','material','effects','cloud','reduce','mobile','combined'])$(k).onchange=()=>{if(k==='reduce'&&$('reduce').checked)stop();draw();};
+for(const btn of document.querySelectorAll('.stamps button')){
+ btn.onclick=()=>{stop();clock=Number(btn.dataset.t);$('time').value=clock;draw();};
+}
+for(const k of ['view','closeAngle','camera','material','cloudMode','speed','effects','riverMaskDebug','reduce','mobile','combined']){
+ $(k).onchange=()=>{if(k==='reduce'&&$('reduce').checked)stop();draw();};
+}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
 $('gl').addEventListener('webglcontextlost',e=>{e.preventDefault();fail('WebGL context lost — reload lab');});
-window.addEventListener('pagehide',()=>{disposed=true;stop();ro?.disconnect();mixer?.stopAllAction();if(model){mixer?.uncacheRoot(model);const seen=new Set();model.traverse(o=>{if(o.isMesh){o.geometry?.dispose();for(const m of [o.material,...originals.filter(a=>a.mesh===o).map(a=>a.material)])if(m&&!seen.has(m)){seen.add(m);for(const v of Object.values(m))if(v?.isTexture)v.dispose();m.dispose();}}});}for(const m of replacements)m.dispose();for(const t of textures)t.dispose();combined?.dispose();landscape?.dispose();renderer?.dispose();});
+window.addEventListener('pagehide',()=>{
+ disposed=true;stop();ro?.disconnect();mixer?.stopAllAction();
+ if(model){
+  mixer?.uncacheRoot(model);
+  const seen=new Set();
+  model.traverse(o=>{if(o.isMesh){o.geometry?.dispose();for(const m of [o.material,...originals.filter(a=>a.mesh===o).map(a=>a.material)])if(m&&!seen.has(m)){seen.add(m);for(const v of Object.values(m))if(v?.isTexture)v.dispose();m.dispose();}}});
+ }
+ for(const m of replacements)m.dispose();
+ for(const t of textures)t.dispose();
+ combined?.dispose();landscape?.dispose();renderer?.dispose();
+});
 init().catch(fail);

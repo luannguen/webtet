@@ -4,7 +4,7 @@
   "sourceComplete": false,
   "algorithmReference": "MATH_REFERENCE_AND_MESH_STRESS_TESTED",
   "integratedRig": "NOT_IMPLEMENTED",
-  "visualProof": "NOT_VERIFIED",
+  "visualProof": "PREP_LAB_VERIFIED_WITH_OPEN_HOLD_BLOCKERS",
   "requirements": [
     {
       "id": "dragon",
@@ -445,19 +445,40 @@
     "sourceComplete": false
   },
   "visualResourceLab": {
-    "status": "SOURCE_COMMITTED_BROWSER_NOT_RUN",
+    "status": "BROWSER_VERIFIED_VISUAL_FINISHING_HOLD",
     "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/index.html",
+    "evidence": "docs/evidence/loc-xuan-v2/LX-V2-PREP-265-VERIFY/report.md",
+    "browserMetrics": {
+      "desktop1440x900": {
+        "drawCalls": 40,
+        "triangles": 13098,
+        "p50Ms": 16.7,
+        "p95Ms": 16.9,
+        "meanFps": 59.6
+      },
+      "mobile390x844": {
+        "drawCalls": 36,
+        "triangles": 13090,
+        "p50Ms": 16.7,
+        "p95Ms": 16.8,
+        "meanFps": 60.0
+      },
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "networkErrors": 0
+    },
     "remaining": [
-      "local browser startup and rendered art QA",
-      "production safe areas and depth masks",
-      "new landscape painterly master and phoenix silhouette approval"
+      "independent painterly continuous valley landscape master matching Concept 16 (SVG vector candidate HOLD)",
+      "painted Concept-16-grade Phoenix silhouette, folded wing curve, long flowing tail plumes, warmer wing underside, closed 3D Đình Làng roof volume, and zero Toe4.L/Toe4.R post-release overlap",
+      "painterly lacquer ornamental auspicious cloud master replacing procedural sphere-seam PREP-265 strip (2.7 MB uncompressed PNG)",
+      "lossless/WebP/KTX2 optimization of 9 uncompressed PNG PBR maps (7.78 MB raw) before any runtime promotion"
     ],
     "combined": {
-      "status": "COMBINED_LAB_SOURCE_READY_BROWSER_NOT_RUN",
+      "status": "COMBINED_LAB_BROWSER_VERIFIED_PRODUCTION_HOLD",
       "motion": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/combined-motion.mjs",
       "renderer": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/combined-creatures.mjs",
       "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/combined-test.json",
-      "scope": "Existing landscape and phoenix GLB + textured dragon deforming mesh and swallow atlas, shared preview clock. Lab only."
+      "scope": "Existing landscape and phoenix GLB (with C1 ambient continuation >8s) + textured dragon deforming mesh (with secondary mane/limb/whisker motion and left-bank emergence) + 32-frame swallow atlas (with C2 monotonic flap-to-glide hold on frame 24) + cached 3D camera-projected river exclusion mask. Prep lab only; production runtime untouched."
     }
   },
   "resourceHandoff": {

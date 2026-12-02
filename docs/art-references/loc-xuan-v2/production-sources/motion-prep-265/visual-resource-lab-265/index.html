@@ -1,3 +1,67 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lộc Xuân — Resource lookdev lab</title><style>
-*{box-sizing:border-box}body{margin:0;background:#1d1615;color:#f1dcb5;font:14px system-ui}main{max-width:1480px;margin:auto;padding:18px}h1{font:400 28px Georgia,serif;margin:0 0 8px}p{color:#c9b8a2;margin:6px 0 12px}.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 0}button,select,input{accent-color:#e2ad61}button,select{background:#463022;color:#f6dfb4;border:1px solid #946b45;border-radius:5px;padding:7px 10px}#stage{position:relative;aspect-ratio:16/9;background:#3f2b26;overflow:hidden;border:1px solid #795a3e}#stage canvas{position:absolute;width:100%;height:100%;inset:0;display:block}#fx{pointer-events:none}#time{width:min(280px,65vw)}#status{white-space:pre-wrap;font:12px monospace}#ref{max-width:320px;width:100%;background:#333}a{color:#eac787}label{display:inline-flex;gap:6px;align-items:center}.links{display:flex;gap:18px;flex-wrap:wrap}
-</style></head><body><main><h1>Lộc Xuân · Visual resource lab 2.6.5</h1><p>Ứng viên đồ họa — cảnh thử độc lập, dùng tài nguyên và renderer phong cảnh hiện có. Không phải website sản xuất hoặc bản duyệt mỹ thuật.</p><div class="controls"><button id="play" disabled>Phát</button><label>Time <input id="time" type="range" min="0" max="8" step=".001" value="0"><output id="clock">0.000</output></label><label>View <select id="view"><option value="roof">Mái đình</option><option value="close">Cận cảnh phượng</option></select></label><label>Camera <select id="camera"><option value="camera-center">Center</option><option value="camera-left">Left</option><option value="camera-right">Right</option><option value="camera-elevated">Elevated</option></select></label><label>Material <select id="material"><option value="new">PBR mới</option><option value="old">GLB gốc</option></select></label><label><input id="combined" type="checkbox" checked> Rồng + én</label><label><input id="effects" type="checkbox" checked> FX accents</label><label><input id="cloud" type="checkbox" checked> Mây mới</label><label><input id="reduce" type="checkbox"> Reduced motion</label><label><input id="mobile" type="checkbox"> Mobile budget</label></div><div id="stage"><canvas id="gl"></canvas><canvas id="fx"></canvas></div><p id="status">Loading…</p><div class="links"><a href="../preview-fitted.html">Dragon / Phoenix 2D fitted lab</a><a href="../effects-resource-265/preview.html">FX texture lab</a><a href="../swallow-motion-265/swallow-layered-motion.gif">Swallow 32-frame preview</a><a href="../ornamental-cloud-265/auspicious-cloud-master-1920x360.png">Cloud master</a></div><p>Artwork phượng hiện hành (đối chiếu hình dáng, không dùng làm texture 3D):</p><img id="ref" alt="Phoenix original reference"></main><script type="module" src="./lab.mjs"></script></body></html>
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Lộc Xuân — Visual Resource Lab 2.6.5</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#1d1615;color:#f1dcb5;font:14px system-ui,-apple-system,sans-serif}
+main{max-width:1480px;margin:auto;padding:14px 18px}
+h1{font:400 24px Georgia,serif;margin:0 0 6px}
+p{color:#c9b8a2;margin:4px 0 10px;line-height:1.45}
+.controls{display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap;padding:8px 0}
+.stamps{display:flex;gap:6px;flex-wrap:wrap;padding:0 0 8px}
+button,select,input{accent-color:#e2ad61;font:inherit}
+button,select{background:#463022;color:#f6dfb4;border:1px solid #946b45;border-radius:5px;padding:6px 10px;cursor:pointer}
+.stamps button{padding:4px 8px;font-size:12px;background:#332219}
+.stamps button:hover{background:#523727}
+#stage{position:relative;aspect-ratio:16/9;width:100%;background:#3f2b26;overflow:hidden;border:1px solid #795a3e;border-radius:4px}
+#stage.mobile-portrait{max-width:390px;aspect-ratio:9/14;margin:0 auto}
+#stage canvas{position:absolute;width:100%;height:100%;inset:0;display:block}
+#fx{pointer-events:none}
+#time{width:min(300px,62vw)}
+#status{white-space:pre-wrap;font:12px/1.45 ui-monospace,Consolas,monospace;background:#140f0e;padding:10px 12px;border:1px solid #4c3829;border-radius:4px;margin:10px 0}
+#ref{max-width:320px;width:100%;background:#333;border:1px solid #6b5039}
+a{color:#eac787}
+label{display:inline-flex;gap:6px;align-items:center;font-size:13px}
+.links{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0}
+@media (max-width:520px){
+ main{padding:10px}
+ h1{font-size:19px}
+ #stage{min-height:240px}
+}
+</style></head><body><main>
+<h1>Lộc Xuân · Visual Resource Lab 2.6.5 (PREP Verification)</h1>
+<p>Cảnh thử đồ họa độc lập (preparation &amp; visual QA — chưa thay thế runtime sản xuất). Kế thừa HeroLandscapePass, HeroSceneAnchors và một nguồn thời gian duy nhất (0–8s intro → 8–12s ambient).</p>
+<div class="controls">
+ <button id="play" disabled>Phát</button>
+ <label>Tốc độ <select id="speed"><option value="1">1.0×</option><option value="0.5">0.5×</option><option value="0.25">0.25×</option></select></label>
+ <label>Time <input id="time" type="range" min="0" max="12" step=".001" value="0"><output id="clock">0.000</output>s</label>
+ <label>View <select id="view"><option value="roof">Mái đình (Full)</option><option value="claws">Cận móng &amp; mái đình</option><option value="close">Cận cảnh phượng</option></select></label>
+ <label>Close angle <select id="closeAngle"><option value="side">3/4 bên</option><option value="underside">Mặt dưới cánh</option><option value="rear">Đuôi &amp; gập cánh</option><option value="talons">2 móng sau</option></select></label>
+ <label>Camera <select id="camera"><option value="camera-center">Center</option><option value="camera-left">Left</option><option value="camera-right">Right</option><option value="camera-elevated">Elevated</option></select></label>
+ <label>Material <select id="material"><option value="new">PBR mới</option><option value="old">GLB gốc</option></select></label>
+ <label>Mây Á Đông <select id="cloudMode"><option value="prep265">PREP-265 Master</option><option value="painterly264">Painterly 264 (Ref)</option><option value="off">Tắt mây mới</option></select></label>
+ <label><input id="combined" type="checkbox" checked> Rồng + én</label>
+ <label><input id="effects" type="checkbox" checked> FX + Sương</label>
+ <label><input id="riverMaskDebug" type="checkbox"> Hiện mask mặt sông</label>
+ <label><input id="reduce" type="checkbox"> Reduced motion</label>
+ <label><input id="mobile" type="checkbox"> Mobile budget</label>
+</div>
+<div class="stamps" aria-label="Mốc kiểm thử nhanh">
+ <button type="button" data-t="0">0.00s (Đậu mái)</button>
+ <button type="button" data-t="0.65">0.65s (Hạ thân)</button>
+ <button type="button" data-t="1.45">1.45s (Đạp chân)</button>
+ <button type="button" data-t="1.5">1.50s (Nhả móng)</button>
+ <button type="button" data-t="2">2.00s (Leo cao)</button>
+ <button type="button" data-t="4.5">4.50s (Giữa trời)</button>
+ <button type="button" data-t="8">8.00s (Cuối intro)</button>
+ <button type="button" data-t="10.5">10.50s (Ambient)</button>
+</div>
+<div id="stage"><canvas id="gl"></canvas><canvas id="fx"></canvas></div>
+<p id="status">Loading…</p>
+<div class="links">
+ <a href="../preview-fitted.html">Dragon / Phoenix 2D fitted lab</a>
+ <a href="../effects-resource-265/preview.html">FX texture lab</a>
+ <a href="../landscape-master-265/preview.html">Vector valley candidate (HOLD)</a>
+ <a href="../swallow-motion-265/swallow-layered-motion.gif">Swallow 32-frame preview</a>
+ <a href="../ornamental-cloud-265/auspicious-cloud-master-1920x360.png">Cloud master 265</a>
+</div>
+<p>Artwork phượng hiện hành (đối chiếu hình dáng, không dùng làm texture 3D):</p>
+<img id="ref" alt="Phoenix original reference">
+</main><script type="module" src="./lab.mjs"></script></body></html>
