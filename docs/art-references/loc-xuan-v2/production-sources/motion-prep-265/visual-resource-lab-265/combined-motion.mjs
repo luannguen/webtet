@@ -10,7 +10,8 @@ export function flockAt(t,index){
  if(!Number.isFinite(t)||t<0||!Number.isInteger(index)||index<0||index>3)throw Error('flock input');
  const p=swallowPose(t,index,[.72,.32,0]);
  // Atlas is a single-view art asset; no abrupt flip or fake full yaw.
- // Amplitude compresses phase around the resting glide sample (frame zero).
- const phase=wrap(p.flap),signed=phase>.5?phase-1:phase,frame=Math.floor(wrap(signed*p.amplitude)*32)%32;
+ // A baked full-stroke atlas cannot reduce amplitude without a phase discontinuity.
+ // Preserve the unwrapped phase. True glide needs a separate fitted pose/deformer.
+ const phase=wrap(p.flap),frame=Math.floor(phase*32)%32;
  return {p:[3.2+(p.p[0]-.72)*18,6.0+(p.p[1]-.32)*11-index*.24,-29+p.p[2]*10],frame,bank:p.bank*.45,opacity:smoother((t-.25-index*.18)/.9),width:.62+index*.045};
 }

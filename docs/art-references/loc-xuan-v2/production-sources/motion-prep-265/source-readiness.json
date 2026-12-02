@@ -459,5 +459,11 @@
       "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/combined-test.json",
       "scope": "Existing landscape and phoenix GLB + textured dragon deforming mesh and swallow atlas, shared preview clock. Lab only."
     }
+  },
+  "resourceHandoff": {
+    "status": "VERIFICATION_ONLY_PRODUCTION_HOLD",
+    "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/resource-handoff-265/ANTIGRAVITY-VERIFY.md",
+    "inventory": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/resource-handoff-265/inventory.json",
+    "baseline": "7ba8fb24e9b49add009f8c287a58b479146d5b72"
   }
 }

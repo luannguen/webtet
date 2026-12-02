@@ -9,5 +9,7 @@
   ],
   "maxDragonStepWorld": 0.016794327121937954,
   "velocityDeltaAtIntroBoundary": 9.783613760822722e-7,
-  "execution": "Pure module bodies executed in JS isolate, Three renderer not executed."
+  "execution": "Pure module bodies executed in JS isolate, Three renderer not executed.",
+  "maxAtlasFrameAdvanceAt120Hz": 2,
+  "glide": "NOT_IMPLEMENTED_FULL_STROKE_ATLAS_ONLY"
 }

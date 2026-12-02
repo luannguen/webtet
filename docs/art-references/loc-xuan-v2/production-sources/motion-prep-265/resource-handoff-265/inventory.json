@@ -1,0 +1,71 @@
+{
+  "baseline": "7ba8fb24e9b49add009f8c287a58b479146d5b72",
+  "scope": "Selected entry files; per-pack manifests enumerate payloads. Combined-motion revision belongs to handoff commit.",
+  "files": [
+    {
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-fitted-reference.mjs",
+      "gitBlob": "5cd5cc16b62f1fee91dfaa9fe5b683b08399991b",
+      "bytes": 4222
+    },
+    {
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/effects-resource-265/manifest.json",
+      "gitBlob": "60c593ce254f99c4a4d321ff4b0bf296c54c10aa",
+      "bytes": 3789
+    },
+    {
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/landscape-master-265/manifest.json",
+      "gitBlob": "2f2ca115fe85a5be7a4acb71e505c9a1a60d9c1b",
+      "bytes": 1581
+    },
+    {
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/ornamental-cloud-265/manifest.json",
+      "gitBlob": "05d3548d68dea934e6bbf72f07bc91098c6dec55",
+      "bytes": 706
+    },
+    {
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-ankle-clearance-265/fit.json",
+      "gitBlob": "84130d4cca5def5824e2e2e8a01943ad39728a04",
+      "bytes": 3018
+    },
+    {
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-ankle-clearance-265/phoenix-ankle-clearance.glb",
+      "gitBlob": "56eadf52a1a483c60228e7705afc9168bb46221a",
+      "bytes": 2358592
+    },
+    {
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-lookdev-265/manifest.json",
+      "gitBlob": "6bf3c85f0f9f93701a31b2d5605d5490de5cda40",
+      "bytes": 4122
+    },
+    {
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/source-readiness.json",
+      "gitBlob": "e694c194a1054924a5aa0a2e1292c94e1f078e56",
+      "bytes": 21996
+    },
+    {
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/swallow-motion-265/swallow-layered-cycle-32.webp",
+      "gitBlob": "f03ded6c79f99eea377cb83a4dccc2e55e240b28",
+      "bytes": 398244
+    },
+    {
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/swallow-motion-265/swallow-layered-manifest.json",
+      "gitBlob": "4d9b7eb7e70a1e4609bf9dcacad88860affa3fe9",
+      "bytes": 1970
+    },
+    {
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/combined-creatures.mjs",
+      "gitBlob": "c0fc03ff4f04a46f2fca159be9764be7ce7a8d81",
+      "bytes": 3669
+    },
+    {
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/index.html",
+      "gitBlob": "7719b59e1c85286c0dcd4b8ecd260b8bbc087cbe",
+      "bytes": 3014
+    },
+    {
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+      "gitBlob": "97e26ef2927b67c6260ea551ee0d5f658bff8dac",
+      "bytes": 11710
+    }
+  ]
+}
