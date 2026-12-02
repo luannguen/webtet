@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+import {createHash} from 'node:crypto';
+import {fullBake,audit} from '../phoenix-full-motion-265/full-motion.mjs';
+import {verify} from '../phoenix-ik-265/bake-leg-clip.mjs';
+const [input,output]=process.argv.slice(2);
+if(!input||!output||input===output)throw Error('Usage: node build.mjs input.glb output.glb');
+const bytes=fs.readFileSync(input),rest=JSON.parse(fs.readFileSync(new URL('../phoenix-legs-265/rest-joints.json',import.meta.url),'utf8'));
+if(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex')!=='22d6a03d5a4ddd5a9b0ef09180fe1ef8ffda4f9b')throw Error('input blob mismatch');
+const baseline=audit(fullBake(bytes,rest).bytes,rest),r=fullBake(bytes,rest,{tailClearanceRad:.18}),fk=verify(bytes,r.bytes,rest),surface=audit(r.bytes,rest,{keyStride:1,substeps:2});
+if(baseline.roofHitSamples!==11||surface.roofHitSamples!==0||surface.surfaceSamples!==1921||!(surface.tailMinClearance>0))throw Error('proxy regression');
+fs.writeFileSync(output,r.bytes,{flag:'wx'});console.log(JSON.stringify({baseline,fk,surface},null,2));

@@ -212,6 +212,22 @@
           "rendered visual approval and continuous ambient transition",
           "approved matching art"
         ]
+      },
+      "tailClearance": {
+        "status": "PROXY_TAIL_CLEARANCE_PASS_VISUAL_HOLD",
+        "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-tail-clearance-265/phoenix-takeoff-tail-clearance.glb",
+        "gitBlob": "edc38cb43c67cbb4e7786d7b132b0cf7d67a5ac5",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-full-motion-265/full-motion.mjs",
+        "test": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-tail-clearance-265/tail-clearance-test.json",
+        "roofHitSamples": 0,
+        "surfaceSamples": 1921,
+        "tailMinClearance": 0.026809608605244506,
+        "remaining": [
+          "actual roof geometry and projection",
+          "triangle and self collision",
+          "approved matching artwork",
+          "rendered visual and ambient continuation"
+        ]
       }
     },
     {

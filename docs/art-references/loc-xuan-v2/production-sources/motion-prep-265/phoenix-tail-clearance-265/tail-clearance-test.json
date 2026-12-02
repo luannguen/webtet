@@ -1,0 +1,869 @@
+{
+  "status": "PROXY_TAIL_CLEARANCE_PASS_VISUAL_HOLD",
+  "inputBlob": "22d6a03d5a4ddd5a9b0ef09180fe1ef8ffda4f9b",
+  "outputBlob": "edc38cb43c67cbb4e7786d7b132b0cf7d67a5ac5",
+  "tailClearanceRad": 0.18,
+  "baseline": {
+    "roofHitSamples": 11,
+    "surfaceSamples": 241,
+    "maxBelow": 0.12381167555785011
+  },
+  "fk": {
+    "status": "DECODED_TRACK_FK_PASS",
+    "samples": 1921,
+    "keyframes": 961,
+    "channels": 34,
+    "maxContactDrift": 0.000027384033335033265,
+    "maxFootError": 0.00007893987555819933,
+    "maxKneeError": 0.00015234475670343115,
+    "maxHipError": 0.00001461481090921619,
+    "maxQuaternionNormError": 4.350721272139424e-8,
+    "maxFootOrientationError": 1.4482328669629396e-9,
+    "originalAnimationPreserved": true,
+    "scope": "Decoded keys and interpolated midpoints; ankle contact only, no roof/tail collision or rendering proof."
+  },
+  "surface": {
+    "status": "PROXY_VERTEX_CLEARANCE_PASS",
+    "clip": "Phoenix_Takeoff_Full_Candidate",
+    "channels": 34,
+    "keyframes": 961,
+    "maxQuatNormError": 4.350721272139424e-8,
+    "maxAngleStep": 0.055081432425470186,
+    "roofProxy": {
+      "planeY": -0.8247179482933464,
+      "x": [
+        -0.45,
+        0.85
+      ],
+      "z": [
+        -0.45,
+        0.45
+      ],
+      "tolerance": 0.003
+    },
+    "surfaceSamples": 1921,
+    "keyStride": 1,
+    "substeps": 2,
+    "tailMinClearance": 0.026809608605244506,
+    "roofHitSamples": 0,
+    "fullPlaneHitSamples": 131,
+    "maxBelow": 0,
+    "byGroup": {
+      "PhoenixMesh:0": {
+        "minY": -1.1371017961585699,
+        "maxRoofVerticesBelow": 0
+      },
+      "PhoenixMesh:1": {
+        "minY": -0.7979083396881019,
+        "maxRoofVerticesBelow": 0
+      },
+      "PhoenixMesh:2": {
+        "minY": -0.6464581386894992,
+        "maxRoofVerticesBelow": 0
+      },
+      "PhoenixMesh:3": {
+        "minY": 0.7057398598293021,
+        "maxRoofVerticesBelow": 0
+      },
+      "PhoenixMesh:4": {
+        "minY": -0.40324870389879486,
+        "maxRoofVerticesBelow": 0
+      },
+      "PhoenixMesh:5": {
+        "minY": 0.7902465381189651,
+        "maxRoofVerticesBelow": 0
+      },
+      "Phoenix_ProceduralLegs_Candidate:0": {
+        "minY": -0.8008953648744365,
+        "maxRoofVerticesBelow": 0
+      },
+      "Phoenix_ProceduralLegs_Candidate:1": {
+        "minY": -0.8247451566305689,
+        "maxRoofVerticesBelow": 0
+      }
+    },
+    "samples": [
+      {
+        "t": 0,
+        "hits": 0,
+        "planeHits": 78,
+        "minY": -1.0697938045574107
+      },
+      {
+        "t": 0.06250000186264515,
+        "hits": 0,
+        "planeHits": 78,
+        "minY": -1.072920796470134
+      },
+      {
+        "t": 0.125,
+        "hits": 0,
+        "planeHits": 78,
+        "minY": -1.0814005425287165
+      },
+      {
+        "t": 0.1875,
+        "hits": 0,
+        "planeHits": 88,
+        "minY": -1.093994987205951
+      },
+      {
+        "t": 0.25,
+        "hits": 0,
+        "planeHits": 114,
+        "minY": -1.10939325672516
+      },
+      {
+        "t": 0.3125,
+        "hits": 0,
+        "planeHits": 142,
+        "minY": -1.1263345433486387
+      },
+      {
+        "t": 0.375,
+        "hits": 0,
+        "planeHits": 154,
+        "minY": -1.1368287505765549
+      },
+      {
+        "t": 0.4375,
+        "hits": 0,
+        "planeHits": 102,
+        "minY": -1.1013510768536725
+      },
+      {
+        "t": 0.5,
+        "hits": 0,
+        "planeHits": 52,
+        "minY": -0.9807462477970996
+      },
+      {
+        "t": 0.5625,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.8247182133598235
+      },
+      {
+        "t": 0.625,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.8247179613204793
+      },
+      {
+        "t": 0.6875,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.8247179535967943
+      },
+      {
+        "t": 0.75,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.8247179573201254
+      },
+      {
+        "t": 0.8125,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.8247181850177538
+      },
+      {
+        "t": 0.875,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.8247179464415222
+      },
+      {
+        "t": 0.9375,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.8247186777766581
+      },
+      {
+        "t": 1,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.8247179485950016
+      },
+      {
+        "t": 1.0625,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.8247196360482663
+      },
+      {
+        "t": 1.125,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.8247179522404948
+      },
+      {
+        "t": 1.1875,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.8247214425253908
+      },
+      {
+        "t": 1.25,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.8247179436817783
+      },
+      {
+        "t": 1.3125,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.8247254824069572
+      },
+      {
+        "t": 1.375,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.8247179525262579
+      },
+      {
+        "t": 1.4375,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.8247419955239025
+      },
+      {
+        "t": 1.5,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.8137581797496449
+      },
+      {
+        "t": 1.5625,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.7799646457473687
+      },
+      {
+        "t": 1.625,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.734801857497478
+      },
+      {
+        "t": 1.6875,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.6809047760655392
+      },
+      {
+        "t": 1.75,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.6161020140553981
+      },
+      {
+        "t": 1.8125,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.5396604063035697
+      },
+      {
+        "t": 1.875,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.4592315124020663
+      },
+      {
+        "t": 1.9375,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.38798173461647634
+      },
+      {
+        "t": 2,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.3384936287891785
+      },
+      {
+        "t": 2.0625,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.33570690477940746
+      },
+      {
+        "t": 2.125,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.35478705541964817
+      },
+      {
+        "t": 2.1875,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.36890355614592174
+      },
+      {
+        "t": 2.25,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.3824945138789844
+      },
+      {
+        "t": 2.3125,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.39593581434701786
+      },
+      {
+        "t": 2.375,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.41166457404174567
+      },
+      {
+        "t": 2.4375,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.43165551593919954
+      },
+      {
+        "t": 2.5,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.46764781132508954
+      },
+      {
+        "t": 2.5625,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.5388890726753707
+      },
+      {
+        "t": 2.625,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.6177068643721362
+      },
+      {
+        "t": 2.6875,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.6951006288199021
+      },
+      {
+        "t": 2.75,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.7559574130590723
+      },
+      {
+        "t": 2.8125,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.7908755601928326
+      },
+      {
+        "t": 2.875,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.7965711777669585
+      },
+      {
+        "t": 2.9375,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.7765045057386724
+      },
+      {
+        "t": 3,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.733700710644334
+      },
+      {
+        "t": 3.0625,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.6732361768490339
+      },
+      {
+        "t": 3.125,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.6013448538938999
+      },
+      {
+        "t": 3.1875,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.5253883616035557
+      },
+      {
+        "t": 3.25,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.4524218693298292
+      },
+      {
+        "t": 3.3125,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.38842433619756633
+      },
+      {
+        "t": 3.375,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.3380235386002462
+      },
+      {
+        "t": 3.4375,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.30501226274760695
+      },
+      {
+        "t": 3.5,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.2906991796245535
+      },
+      {
+        "t": 3.5625,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.29466844431443695
+      },
+      {
+        "t": 3.625,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.308248959373381
+      },
+      {
+        "t": 3.6875,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.32445640257682035
+      },
+      {
+        "t": 3.75,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.3369856899864811
+      },
+      {
+        "t": 3.8125,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.3416049997794384
+      },
+      {
+        "t": 3.875,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.3365191811710157
+      },
+      {
+        "t": 3.9375,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.3218483189504545
+      },
+      {
+        "t": 4,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.29959537941485914
+      },
+      {
+        "t": 4.0625,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.2711799665465571
+      },
+      {
+        "t": 4.125,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.23751030735698084
+      },
+      {
+        "t": 4.1875,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.19984486842870153
+      },
+      {
+        "t": 4.25,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.15971853815875628
+      },
+      {
+        "t": 4.3125,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.11948711137760697
+      },
+      {
+        "t": 4.375,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.08200467278608406
+      },
+      {
+        "t": 4.4375,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.04921268190932314
+      },
+      {
+        "t": 4.5,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.022539081240894154
+      },
+      {
+        "t": 4.5625,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.0028882093167706692
+      },
+      {
+        "t": 4.625,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": 0.00946859984988929
+      },
+      {
+        "t": 4.6875,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": 0.013659509772120458
+      },
+      {
+        "t": 4.75,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": 0.010799666022938522
+      },
+      {
+        "t": 4.8125,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": 0.00292450613207513
+      },
+      {
+        "t": 4.875,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.008108257886805305
+      },
+      {
+        "t": 4.9375,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.020431376646627173
+      },
+      {
+        "t": 5,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.03228194057539919
+      },
+      {
+        "t": 5.0625,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.04226646927316216
+      },
+      {
+        "t": 5.125,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.04943853679182244
+      },
+      {
+        "t": 5.1875,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.0532944289521801
+      },
+      {
+        "t": 5.25,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.053754978608289726
+      },
+      {
+        "t": 5.3125,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.05098775899977409
+      },
+      {
+        "t": 5.375,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.04547417492460095
+      },
+      {
+        "t": 5.4375,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.038410149388252234
+      },
+      {
+        "t": 5.5,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.02927884417145773
+      },
+      {
+        "t": 5.5625,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.01852200148909875
+      },
+      {
+        "t": 5.625,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.006658022585851272
+      },
+      {
+        "t": 5.6875,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": 0.005675264554229685
+      },
+      {
+        "t": 5.75,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": 0.017708309466300448
+      },
+      {
+        "t": 5.8125,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": 0.028492960055953927
+      },
+      {
+        "t": 5.875,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": 0.037039971635412096
+      },
+      {
+        "t": 5.9375,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": 0.04230171319751741
+      },
+      {
+        "t": 6,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": 0.043444619148877255
+      },
+      {
+        "t": 6.0625,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": 0.039803709999434646
+      },
+      {
+        "t": 6.125,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": 0.031172175310235646
+      },
+      {
+        "t": 6.1875,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": 0.01680595087894384
+      },
+      {
+        "t": 6.25,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.0022451069871795505
+      },
+      {
+        "t": 6.3125,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.024553605700814222
+      },
+      {
+        "t": 6.375,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.04886772970703407
+      },
+      {
+        "t": 6.4375,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.07390617794641777
+      },
+      {
+        "t": 6.5,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.09840537850336543
+      },
+      {
+        "t": 6.5625,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.12127860235908008
+      },
+      {
+        "t": 6.625,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.14168172969054368
+      },
+      {
+        "t": 6.6875,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.15902584339037518
+      },
+      {
+        "t": 6.75,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.17301960414891468
+      },
+      {
+        "t": 6.8125,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.1835629793503426
+      },
+      {
+        "t": 6.875,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.1907692676422025
+      },
+      {
+        "t": 6.9375,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.19481637232947988
+      },
+      {
+        "t": 7,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.1964229304569314
+      },
+      {
+        "t": 7.0625,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.19582478593774033
+      },
+      {
+        "t": 7.125,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.1928427774144331
+      },
+      {
+        "t": 7.1875,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.1877460535506789
+      },
+      {
+        "t": 7.25,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.18086172935903413
+      },
+      {
+        "t": 7.3125,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.17255854885749441
+      },
+      {
+        "t": 7.375,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.16328596177631352
+      },
+      {
+        "t": 7.4375,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.15357387481629053
+      },
+      {
+        "t": 7.5,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.14400164393647757
+      },
+      {
+        "t": 7.5625,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.13519879224679798
+      },
+      {
+        "t": 7.625,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.12774153403800945
+      },
+      {
+        "t": 7.6875,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.12216805420552253
+      },
+      {
+        "t": 7.75,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.11883630357309315
+      },
+      {
+        "t": 7.8125,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.11797730398754569
+      },
+      {
+        "t": 7.875,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.11956378903474284
+      },
+      {
+        "t": 7.9375,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.12438246216071759
+      },
+      {
+        "t": 8,
+        "hits": 0,
+        "planeHits": 0,
+        "minY": -0.13110561786684222
+      }
+    ],
+    "scope": "Actual indexed skin vertices, rigid quaternion FK and normalized weights, tiny node scale ignored; sampled decoded keys and optional slerp midpoints. Proxy only, not actual pavilion, triangle intersection, self collision or visual approval."
+  },
+  "fps": 120,
+  "frames": 961,
+  "channels": 34,
+  "minimumReachMargin": 0.02059270673466207,
+  "outputBytes": 1840160,
+  "execution": "Executed fetched JS module bodies in isolate; Node CLI and rendering not executed"
+}
