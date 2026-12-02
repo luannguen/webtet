@@ -391,6 +391,17 @@
         "opaqueFinal": true,
         "mountainHazeWaterOverlapPixels": 0,
         "reason": "Visible matte edges, discontinuous banks and double/baked sun artifacts; source lacks coherent terrain textures and clean continuous valley. Not approved for runtime."
+      },
+      "independentVector": {
+        "status": "INDEPENDENT_STYLIZED_VECTOR_CANDIDATE_VISUAL_HOLD",
+        "manifest": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/landscape-master-265/manifest.json",
+        "master": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/landscape-master-265/valley-master.svg",
+        "preview": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/landscape-master-265/preview.html",
+        "remaining": [
+          "painterly style match",
+          "render inspection and live 3D shoreline registration",
+          "approval before runtime use"
+        ]
       }
     },
     {

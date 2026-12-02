@@ -1,0 +1,55 @@
+{
+  "status": "INDEPENDENT_STYLIZED_VECTOR_CANDIDATE_VISUAL_HOLD",
+  "size": [
+    1920,
+    1080
+  ],
+  "assets": [
+    {
+      "name": "sky.svg",
+      "gitBlob": "90d35052c8bd68915f6110dbe08c87a3943d8744",
+      "bytes": 1179
+    },
+    {
+      "name": "far-mountains.svg",
+      "gitBlob": "3fe8ab9e47023625f2bb843d3bf1909857f002e2",
+      "bytes": 2504
+    },
+    {
+      "name": "mid-karst.svg",
+      "gitBlob": "d37d796fe822020449cf94fd4843138ac63272d4",
+      "bytes": 3572
+    },
+    {
+      "name": "river.svg",
+      "gitBlob": "5aa8c618f7b6430d07300dce046458d9c9a1b605",
+      "bytes": 40181
+    },
+    {
+      "name": "near-banks.svg",
+      "gitBlob": "f7c903f32ebbc381a71c3185c7eed45a40a83506",
+      "bytes": 137552
+    },
+    {
+      "name": "valley-master.svg",
+      "gitBlob": "d37ef53b6ef6e915375c57a4241343de6de65dfd",
+      "bytes": 180476
+    },
+    {
+      "name": "shoreline-mask.svg",
+      "gitBlob": "45fe82e96c8fe04e27806cac65f0dc7492c234f7",
+      "bytes": 440
+    }
+  ],
+  "layerOrder": [
+    "sky.svg",
+    "far-mountains.svg",
+    "mid-karst.svg",
+    "river.svg",
+    "near-banks.svg"
+  ],
+  "mask": "shoreline-mask.svg",
+  "maskConvention": "white water, black banks, transparent outside water",
+  "scope": "Independent landscape artwork in editable SVG, no creatures, product, text or legacy crop. Stylized vector not approved painterly master; screen-space design only; river/roof alignment to actual 3D camera not verified.",
+  "execution": "Generated and deterministic structural checks in JS isolate. SVG renderer/browser not executed."
+}
