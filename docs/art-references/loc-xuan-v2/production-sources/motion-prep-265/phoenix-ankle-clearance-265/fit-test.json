@@ -1,0 +1,456 @@
+{
+  "status": "DENSE_RELEASE_PROJECTED_CLEARANCE_IMPROVED_OPEN",
+  "options": {
+    "tailClearanceRad": 0.18,
+    "perchTail": 0.35,
+    "foldRaise": 0.5,
+    "wingDelay": 0.45,
+    "departureLift": 0.4,
+    "liftRamp": 0.35,
+    "tuckEnd": 1.85,
+    "ankleLift": 0.18,
+    "ankleRamp": 0.12,
+    "fps": 240
+  },
+  "fk": {
+    "status": "DECODED_TRACK_FK_PASS",
+    "samples": 3841,
+    "keyframes": 1921,
+    "channels": 34,
+    "maxContactDrift": 0.000007068949589355324,
+    "maxFootError": 0.00018988056145676782,
+    "maxKneeError": 0.00025807427192609824,
+    "maxHipError": 0.0000416514141336533,
+    "maxQuaternionNormError": 4.551205456948537e-8,
+    "maxFootOrientationError": 3.2473768118990165e-10,
+    "originalAnimationPreserved": true,
+    "scope": "Decoded keys and interpolated midpoints; ankle contact only, no roof/tail collision or rendering proof."
+  },
+  "minimumReachMargin": 0.02889362608537871,
+  "baseline": {
+    "sampleHz": 240,
+    "samples": 157,
+    "details": [
+      {
+        "maxAfterReleasePx": 5.090150284682352,
+        "firstHit": 1.5041666626930237,
+        "lastHit": 1.5541666150093079,
+        "hits": 13
+      },
+      {
+        "maxAfterReleasePx": 5.261393097077303,
+        "firstHit": 1.5041666626930237,
+        "lastHit": 1.5583332777023315,
+        "hits": 14
+      },
+      {
+        "maxAfterReleasePx": 4.930628293208599,
+        "firstHit": 1.5041666626930237,
+        "lastHit": 1.5541666150093079,
+        "hits": 13
+      },
+      {
+        "maxAfterReleasePx": 5.002177228191044,
+        "firstHit": 1.5041666626930237,
+        "lastHit": 1.5583332777023315,
+        "hits": 14
+      }
+    ]
+  },
+  "dense": {
+    "sampleHz": 120,
+    "samples": 79,
+    "details": [
+      {
+        "maxAfterReleasePx": 2.9072021475213887,
+        "firstHit": 1.5083333253860474,
+        "lastHit": 1.5083333253860474,
+        "hits": 1
+      },
+      {
+        "maxAfterReleasePx": 3.0856442198325453,
+        "firstHit": 1.5083333253860474,
+        "lastHit": 1.5166666507720947,
+        "hits": 2
+      },
+      {
+        "maxAfterReleasePx": 2.743167806044596,
+        "firstHit": 1.5083333253860474,
+        "lastHit": 1.5083333253860474,
+        "hits": 1
+      },
+      {
+        "maxAfterReleasePx": 2.956616409303763,
+        "firstHit": 1.5083333253860474,
+        "lastHit": 1.5166666507720947,
+        "hits": 2
+      }
+    ],
+    "views": [
+      {
+        "preset": "center",
+        "w": 1440,
+        "h": 900,
+        "samples": 79,
+        "nonLegOverlapSamples": 0,
+        "legOverlapAfterReleaseSamples": 1,
+        "maxNonLegOverlapPx": 0,
+        "firstNonLegOverlapSec": null,
+        "byGroup": {
+          "PhoenixMesh:0": {
+            "maxBelowPx": 0,
+            "overlapSamples": 0
+          },
+          "PhoenixMesh:1": {
+            "maxBelowPx": 0,
+            "overlapSamples": 0
+          },
+          "PhoenixMesh:2": {
+            "maxBelowPx": 0,
+            "overlapSamples": 0
+          },
+          "PhoenixMesh:3": {
+            "maxBelowPx": 0,
+            "overlapSamples": 0
+          },
+          "PhoenixMesh:4": {
+            "maxBelowPx": 0,
+            "overlapSamples": 0
+          },
+          "PhoenixMesh:5": {
+            "maxBelowPx": 0,
+            "overlapSamples": 0
+          },
+          "Phoenix_ProceduralLegs_Candidate:0": {
+            "maxBelowPx": 4.7401076693957975,
+            "overlapSamples": 7
+          },
+          "Phoenix_ProceduralLegs_Candidate:1": {
+            "maxBelowPx": 6.024294525398318,
+            "overlapSamples": 8
+          }
+        }
+      },
+      {
+        "preset": "left",
+        "w": 1440,
+        "h": 900,
+        "samples": 79,
+        "nonLegOverlapSamples": 0,
+        "legOverlapAfterReleaseSamples": 2,
+        "maxNonLegOverlapPx": 0,
+        "firstNonLegOverlapSec": null,
+        "byGroup": {
+          "PhoenixMesh:0": {
+            "maxBelowPx": 0,
+            "overlapSamples": 0
+          },
+          "PhoenixMesh:1": {
+            "maxBelowPx": 0,
+            "overlapSamples": 0
+          },
+          "PhoenixMesh:2": {
+            "maxBelowPx": 0,
+            "overlapSamples": 0
+          },
+          "PhoenixMesh:3": {
+            "maxBelowPx": 0,
+            "overlapSamples": 0
+          },
+          "PhoenixMesh:4": {
+            "maxBelowPx": 0,
+            "overlapSamples": 0
+          },
+          "PhoenixMesh:5": {
+            "maxBelowPx": 0,
+            "overlapSamples": 0
+          },
+          "Phoenix_ProceduralLegs_Candidate:0": {
+            "maxBelowPx": 4.910759088119903,
+            "overlapSamples": 7
+          },
+          "Phoenix_ProceduralLegs_Candidate:1": {
+            "maxBelowPx": 6.192593228526448,
+            "overlapSamples": 9
+          }
+        }
+      },
+      {
+        "preset": "right",
+        "w": 1440,
+        "h": 900,
+        "samples": 79,
+        "nonLegOverlapSamples": 0,
+        "legOverlapAfterReleaseSamples": 1,
+        "maxNonLegOverlapPx": 0,
+        "firstNonLegOverlapSec": null,
+        "byGroup": {
+          "PhoenixMesh:0": {
+            "maxBelowPx": 0,
+            "overlapSamples": 0
+          },
+          "PhoenixMesh:1": {
+            "maxBelowPx": 0,
+            "overlapSamples": 0
+          },
+          "PhoenixMesh:2": {
+            "maxBelowPx": 0,
+            "overlapSamples": 0
+          },
+          "PhoenixMesh:3": {
+            "maxBelowPx": 0,
+            "overlapSamples": 0
+          },
+          "PhoenixMesh:4": {
+            "maxBelowPx": 0,
+            "overlapSamples": 0
+          },
+          "PhoenixMesh:5": {
+            "maxBelowPx": 0,
+            "overlapSamples": 0
+          },
+          "Phoenix_ProceduralLegs_Candidate:0": {
+            "maxBelowPx": 4.58143211612537,
+            "overlapSamples": 7
+          },
+          "Phoenix_ProceduralLegs_Candidate:1": {
+            "maxBelowPx": 5.866570699988699,
+            "overlapSamples": 8
+          }
+        }
+      },
+      {
+        "preset": "elevated",
+        "w": 1440,
+        "h": 900,
+        "samples": 79,
+        "nonLegOverlapSamples": 0,
+        "legOverlapAfterReleaseSamples": 2,
+        "maxNonLegOverlapPx": 0,
+        "firstNonLegOverlapSec": null,
+        "byGroup": {
+          "PhoenixMesh:0": {
+            "maxBelowPx": 0,
+            "overlapSamples": 0
+          },
+          "PhoenixMesh:1": {
+            "maxBelowPx": 0,
+            "overlapSamples": 0
+          },
+          "PhoenixMesh:2": {
+            "maxBelowPx": 0,
+            "overlapSamples": 0
+          },
+          "PhoenixMesh:3": {
+            "maxBelowPx": 0,
+            "overlapSamples": 0
+          },
+          "PhoenixMesh:4": {
+            "maxBelowPx": 0,
+            "overlapSamples": 0
+          },
+          "PhoenixMesh:5": {
+            "maxBelowPx": 0,
+            "overlapSamples": 0
+          },
+          "Phoenix_ProceduralLegs_Candidate:0": {
+            "maxBelowPx": 4.671796292556564,
+            "overlapSamples": 7
+          },
+          "Phoenix_ProceduralLegs_Candidate:1": {
+            "maxBelowPx": 5.877535416730495,
+            "overlapSamples": 9
+          }
+        }
+      }
+    ],
+    "roofHitSamples": 0
+  },
+  "global": {
+    "sampleHz": 30,
+    "samples": 241,
+    "views": [
+      {
+        "preset": "center",
+        "w": 1440,
+        "h": 900,
+        "samples": 241,
+        "nonLegOverlapSamples": 0,
+        "legOverlapAfterReleaseSamples": 0,
+        "maxNonLegOverlapPx": 0,
+        "firstNonLegOverlapSec": null,
+        "byGroup": {
+          "PhoenixMesh:0": {
+            "maxBelowPx": 0,
+            "overlapSamples": 0
+          },
+          "PhoenixMesh:1": {
+            "maxBelowPx": 0,
+            "overlapSamples": 0
+          },
+          "PhoenixMesh:2": {
+            "maxBelowPx": 0,
+            "overlapSamples": 0
+          },
+          "PhoenixMesh:3": {
+            "maxBelowPx": 0,
+            "overlapSamples": 0
+          },
+          "PhoenixMesh:4": {
+            "maxBelowPx": 0,
+            "overlapSamples": 0
+          },
+          "PhoenixMesh:5": {
+            "maxBelowPx": 0,
+            "overlapSamples": 0
+          },
+          "Phoenix_ProceduralLegs_Candidate:0": {
+            "maxBelowPx": 4.740108154297843,
+            "overlapSamples": 46
+          },
+          "Phoenix_ProceduralLegs_Candidate:1": {
+            "maxBelowPx": 6.024295006595196,
+            "overlapSamples": 46
+          }
+        }
+      },
+      {
+        "preset": "left",
+        "w": 1440,
+        "h": 900,
+        "samples": 241,
+        "nonLegOverlapSamples": 0,
+        "legOverlapAfterReleaseSamples": 0,
+        "maxNonLegOverlapPx": 0,
+        "firstNonLegOverlapSec": null,
+        "byGroup": {
+          "PhoenixMesh:0": {
+            "maxBelowPx": 0,
+            "overlapSamples": 0
+          },
+          "PhoenixMesh:1": {
+            "maxBelowPx": 0,
+            "overlapSamples": 0
+          },
+          "PhoenixMesh:2": {
+            "maxBelowPx": 0,
+            "overlapSamples": 0
+          },
+          "PhoenixMesh:3": {
+            "maxBelowPx": 0,
+            "overlapSamples": 0
+          },
+          "PhoenixMesh:4": {
+            "maxBelowPx": 0,
+            "overlapSamples": 0
+          },
+          "PhoenixMesh:5": {
+            "maxBelowPx": 0,
+            "overlapSamples": 0
+          },
+          "Phoenix_ProceduralLegs_Candidate:0": {
+            "maxBelowPx": 4.910759571529866,
+            "overlapSamples": 46
+          },
+          "Phoenix_ProceduralLegs_Candidate:1": {
+            "maxBelowPx": 6.192593706434877,
+            "overlapSamples": 46
+          }
+        }
+      },
+      {
+        "preset": "right",
+        "w": 1440,
+        "h": 900,
+        "samples": 241,
+        "nonLegOverlapSamples": 0,
+        "legOverlapAfterReleaseSamples": 0,
+        "maxNonLegOverlapPx": 0,
+        "firstNonLegOverlapSec": null,
+        "byGroup": {
+          "PhoenixMesh:0": {
+            "maxBelowPx": 0,
+            "overlapSamples": 0
+          },
+          "PhoenixMesh:1": {
+            "maxBelowPx": 0,
+            "overlapSamples": 0
+          },
+          "PhoenixMesh:2": {
+            "maxBelowPx": 0,
+            "overlapSamples": 0
+          },
+          "PhoenixMesh:3": {
+            "maxBelowPx": 0,
+            "overlapSamples": 0
+          },
+          "PhoenixMesh:4": {
+            "maxBelowPx": 0,
+            "overlapSamples": 0
+          },
+          "PhoenixMesh:5": {
+            "maxBelowPx": 0,
+            "overlapSamples": 0
+          },
+          "Phoenix_ProceduralLegs_Candidate:0": {
+            "maxBelowPx": 4.581432601931169,
+            "overlapSamples": 46
+          },
+          "Phoenix_ProceduralLegs_Candidate:1": {
+            "maxBelowPx": 5.86657118371545,
+            "overlapSamples": 46
+          }
+        }
+      },
+      {
+        "preset": "elevated",
+        "w": 1440,
+        "h": 900,
+        "samples": 241,
+        "nonLegOverlapSamples": 0,
+        "legOverlapAfterReleaseSamples": 0,
+        "maxNonLegOverlapPx": 0,
+        "firstNonLegOverlapSec": null,
+        "byGroup": {
+          "PhoenixMesh:0": {
+            "maxBelowPx": 0,
+            "overlapSamples": 0
+          },
+          "PhoenixMesh:1": {
+            "maxBelowPx": 0,
+            "overlapSamples": 0
+          },
+          "PhoenixMesh:2": {
+            "maxBelowPx": 0,
+            "overlapSamples": 0
+          },
+          "PhoenixMesh:3": {
+            "maxBelowPx": 0,
+            "overlapSamples": 0
+          },
+          "PhoenixMesh:4": {
+            "maxBelowPx": 0,
+            "overlapSamples": 0
+          },
+          "PhoenixMesh:5": {
+            "maxBelowPx": 0,
+            "overlapSamples": 0
+          },
+          "Phoenix_ProceduralLegs_Candidate:0": {
+            "maxBelowPx": 4.671796747052156,
+            "overlapSamples": 46
+          },
+          "Phoenix_ProceduralLegs_Candidate:1": {
+            "maxBelowPx": 5.877535865491154,
+            "overlapSamples": 46
+          }
+        }
+      }
+    ],
+    "roofHitSamples": 0
+  },
+  "outputBlob": "56eadf52a1a483c60228e7705afc9168bb46221a",
+  "outputBytes": 2358592,
+  "scope": "Indexed skin vertex samples vs hand-traced projected upper envelope; two-pixel tolerance, 0.05s post-release grace. Not physical support, alpha, triangle intersection or render proof. Different baseline/candidate dense sample rates, so counts not directly comparable.",
+  "execution": "Executed fetched JS module bodies in isolate, not Node CLI"
+}

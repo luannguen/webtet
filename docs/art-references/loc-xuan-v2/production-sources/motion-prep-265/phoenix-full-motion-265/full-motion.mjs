@@ -53,10 +53,10 @@ export function addUpper(ctx,t,q,options={}){
 }
 export function fullBake(bytes,rest,options={}){
  const ctx=prepare(bytes,rest);
- return bake(bytes,rest,{departureLift:options.departureLift,liftRamp:options.liftRamp,tuckEnd:options.tuckEnd,name:'Phoenix_Takeoff_Full_Candidate',extra:(_g,_rig,t,q)=>addUpper(ctx,t,q,options)});
+ return bake(bytes,rest,{departureLift:options.departureLift,liftRamp:options.liftRamp,tuckEnd:options.tuckEnd,ankleLift:options.ankleLift,ankleRamp:options.ankleRamp,fps:options.fps,name:'Phoenix_Takeoff_Full_Candidate',extra:(_g,_rig,t,q)=>addUpper(ctx,t,q,options)});
 }
 // Actual skin vertices against a synthetic horizontal roof plane. No triangle-triangle or real scene collision claim.
-export function audit(bytes,rest,{keyStride=4,substeps=1,onPose=null}={}){
+export function audit(bytes,rest,{keyStride=4,substeps=1,onPose=null,timeRange=null}={}){
  if(!Number.isInteger(keyStride)||keyStride<1||![1,2].includes(substeps)||keyStride>1&&substeps>1)throw Error('audit sampling options');
  const c=prepare(bytes,rest),{g,read,rig,bind,parents}=c,clip=g.animations.at(-1),times=read(clip.samplers[0].input).flat(),tracks=new Map();
  for(const ch of clip.channels){const s=clip.samplers[ch.sampler];tracks.set(ch.target.node+':'+ch.target.path,read(s.output));}
@@ -67,10 +67,11 @@ export function audit(bytes,rest,{keyStride=4,substeps=1,onPose=null}={}){
  function sampleTrack(id,path,i,fallback){const tr=tracks.get(id+':'+path);if(!tr)return fallback;const j=Math.floor(i),u=i-j,a=tr[j];if(!u)return a;let b=tr[j+1];if(path==='rotation'){let d=dot(norm(a),norm(b));if(d<0){b=mul(b,-1);d=-d;}d=Math.min(1,d);if(d>.9995)return norm(mix(a,b,u));const th=Math.acos(d);return add(mul(a,Math.sin((1-u)*th)/Math.sin(th)),mul(b,Math.sin(u*th)/Math.sin(th)));}return mix(a,b,u);}
  function fkAt(i){const cache=new Map();function fk(id){if(cache.has(id))return cache.get(id);const n=g.nodes[id],parent=parents.get(id),a=parent===undefined?{p:[0,0,0],q:[0,0,0,1]}:fk(parent),p=sampleTrack(id,'translation',i,n.translation||[0,0,0]),q=norm(sampleTrack(id,'rotation',i,n.rotation||[0,0,0,1]));const out={p:add(a.p,rot(a.q,p)),q:qm(a.q,q)};cache.set(id,out);return out;}return fk;}
  function skinPoints(i){const fk=fkAt(i);return groups.map(group=>{const xforms=group.skin.joints.map(id=>{const f=fk(id),b=bind.get(id),q=qm(f.q,inv(b.q));return {q,p:sub(f.p,rot(q,b.p))};});return {name:group.name,points:group.vertices.map(v=>{let p=[0,0,0],sum=0;for(let k=0;k<4;k++){const w=v.w[k];if(w===0)continue;const x=xforms[v.j[k]];p=add(p,mul(add(rot(x.q,v.p),x.p),w));sum+=w;}return mul(p,1/sum);})};});}
+ if(timeRange!==null&&(!Array.isArray(timeRange)||timeRange.length!==2||!timeRange.every(Number.isFinite)||timeRange[0]<0||timeRange[0]>timeRange[1]||timeRange[1]>times.at(-1)))throw Error('audit time range');
  const initial=skinPoints(0),plane=Math.min(...initial.filter(x=>x.name.startsWith('Phoenix_ProceduralLegs')).flatMap(x=>x.points.map(p=>p[1])));
  if(onPose!==null&&typeof onPose!=='function')throw Error('onPose');
  const byGroup={},samples=[];let maxBelow=0,roofHitSamples=0,fullPlaneHitSamples=0,tailMinClearance=Infinity;
- for(let i=0;i<=times.length-1;i+=keyStride/substeps){const j=Math.floor(i),u=i-j,t=u?times[j]+u*(times[j+1]-times[j]):times[j],groups=skinPoints(i);if(onPose)onPose(t,groups);let hits=0,planeHits=0,minY=Infinity;
+ for(let i=0;i<=times.length-1;i+=keyStride/substeps){const j=Math.floor(i),u=i-j,t=u?times[j]+u*(times[j+1]-times[j]):times[j],groups=(!timeRange||t>=timeRange[0]-1e-7&&t<=timeRange[1]+1e-7)?skinPoints(i):null;if(!groups)continue;if(onPose)onPose(t,groups);let hits=0,planeHits=0,minY=Infinity;
   for(const g of groups){const r=byGroup[g.name]??={minY:Infinity,maxRoofVerticesBelow:0};let n=0;
    for(const p of g.points){if(g.name==='PhoenixMesh:1'&&p[0]>=-.45&&p[0]<=.85&&Math.abs(p[2])<=.45)tailMinClearance=Math.min(tailMinClearance,p[1]-plane);minY=Math.min(minY,p[1]);r.minY=Math.min(r.minY,p[1]);if(p[1]<plane-.003){planeHits++;if(p[0]>=-.45&&p[0]<=.85&&Math.abs(p[2])<=.45){hits++;n++;maxBelow=Math.max(maxBelow,plane-p[1]);}}}r.maxRoofVerticesBelow=Math.max(r.maxRoofVerticesBelow,n);
   }if(hits)roofHitSamples++;if(planeHits)fullPlaneHitSamples++;samples.push({t,hits,planeHits,minY});

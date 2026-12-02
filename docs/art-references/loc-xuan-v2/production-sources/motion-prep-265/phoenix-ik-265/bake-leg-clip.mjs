@@ -28,7 +28,11 @@ export function pose(rig,t,options={}){
   const {h,k,f,a,b,A,B,toes}=l,hip=add(h.p,root.p),end=add(h.p,[.18,-.26,0]);
   const tuckEnd=options.tuckEnd??TUCK_END;
   if(!Number.isFinite(tuckEnd)||tuckEnd<RELEASE+.25||tuckEnd>TUCK_END)throw Error('tuckEnd range');
-  const local=t<=RELEASE?sub(f.p,root.p):t<tuckEnd?hermite(sub(f.p,rel.p),end,mul(rel.v,-1),[0,0,0],tuckEnd-RELEASE,t-RELEASE).p:end;
+  const local=t<=RELEASE?sub(f.p,root.p):t<tuckEnd?hermite(sub(f.p,rel.p),end,mul(rel.v,-1),[0,0,0],tuckEnd-RELEASE,t-RELEASE).p:end.slice();
+  // PREP-20D: transient ankle lift with zero velocity and acceleration at both ends.
+  const clearance=options.ankleLift??0,ramp=options.ankleRamp??.15;
+  if(!Number.isFinite(clearance)||clearance<0||clearance>.25||!Number.isFinite(ramp)||ramp<.10||ramp>.25)throw Error('ankle clearance range');
+  local[1]+=clearance*smoother((t-RELEASE)/ramp)*(1-smoother((t-RELEASE-ramp)/.25));
   const foot=add(root.p,local),delta=sub(foot,hip),r=len(delta),u=norm(delta);
   if(r>=A+B||r<=Math.abs(A-B))throw Error('unreachable '+t+' '+r);
   const pole=[-1,0,0],bend=norm(sub(pole,mul(u,dot(pole,u)))),along=(A*A-B*B+r*r)/(2*r);
@@ -40,7 +44,9 @@ export function pose(rig,t,options={}){
  }return {q,expected};
 }
 export function bake(bytes,rest,options={}){
- const {g,bin}=readGLB(bytes),rig=setup(g,rest),fps=120,frames=INTRO_END*fps+1,times=Float32Array.from({length:frames},(_,i)=>i/fps),tracks=new Map();
+ const fps=options.fps??120;
+ if(![120,240].includes(fps))throw Error('bake fps');
+ const {g,bin}=readGLB(bytes),rig=setup(g,rest),frames=INTRO_END*fps+1,times=Float32Array.from({length:frames},(_,i)=>i/fps),tracks=new Map();
  let minimumReachMargin=Infinity;
  for(const t of times){const p=pose(rig,t,options);if(options.extra)options.extra(g,rig,t,p.q);for(const e of p.expected)minimumReachMargin=Math.min(minimumReachMargin,e.margin);
   for(const [node,props] of p.q)for(const [path,value] of Object.entries(props)){const key=node+':'+path;if(!tracks.has(key))tracks.set(key,{node,path,data:[]});const tr=tracks.get(key);let v=value;if(path==='rotation'&&tr.data.length&&dot(tr.data.slice(-4),v)<0)v=mul(v,-1);tr.data.push(...v);}

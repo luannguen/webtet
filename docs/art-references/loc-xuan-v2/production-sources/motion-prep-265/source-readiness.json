@@ -264,6 +264,19 @@
           "between-sample clearance, alpha occlusion, self collision and visual QA",
           "ambient clip continuation"
         ]
+      },
+      "ankleClearance": {
+        "status": "DENSE_RELEASE_PROJECTED_CLEARANCE_IMPROVED_OPEN",
+        "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-ankle-clearance-265/phoenix-ankle-clearance.glb",
+        "gitBlob": "56eadf52a1a483c60228e7705afc9168bb46221a",
+        "config": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-ankle-clearance-265/fit.json",
+        "test": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-ankle-clearance-265/fit-test.json",
+        "maxDenseLegOverlapSamples": 2,
+        "remaining": [
+          "physical ridge support and claw contact",
+          "alpha occlusion and self collision",
+          "rendered visual QA and ambient continuation"
+        ]
       }
     },
     {
