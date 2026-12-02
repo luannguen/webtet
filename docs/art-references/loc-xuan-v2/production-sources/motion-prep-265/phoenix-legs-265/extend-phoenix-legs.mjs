@@ -15,7 +15,7 @@ export function readGLB(bytes){
  if(d.getUint32(16,true)!==0x4e4f534a||d.getUint32(o+4,true)!==0x004e4942||o+8+d.getUint32(o,true)!==bytes.length)throw Error('chunks');
  return {g:JSON.parse(ascii(bytes.subarray(20,o))),bin:bytes.slice(o+8)};
 }
-function writeGLB(g,bin){
+export function writeGLB(g,bin){
  const s=JSON.stringify(g),n=(s.length+3)&~3,b=(bin.length+3)&~3,out=new Uint8Array(28+n+b),d=new DataView(out.buffer);
  [0x46546c67,2,out.length,n,0x4e4f534a].forEach((v,i)=>d.setUint32(i*4,v,true));
  out.fill(32,20,20+n);for(let i=0;i<s.length;i++){if(s.charCodeAt(i)>127)throw Error('non-ascii JSON');out[20+i]=s.charCodeAt(i);}

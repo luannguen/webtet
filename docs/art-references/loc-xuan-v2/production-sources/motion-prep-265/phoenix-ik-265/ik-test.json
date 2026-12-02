@@ -1,0 +1,21 @@
+{
+  "status": "DECODED_TRACK_FK_PASS",
+  "samples": 1921,
+  "keyframes": 961,
+  "channels": 17,
+  "maxContactDrift": 0.000027384033335033265,
+  "maxFootError": 0.00007893987555819933,
+  "maxKneeError": 0.00015234475670343115,
+  "maxHipError": 0.00001461481090921619,
+  "maxQuaternionNormError": 3.319103625276654e-8,
+  "maxFootOrientationError": 1.4482328669629396e-9,
+  "originalAnimationPreserved": true,
+  "scope": "Decoded keys and interpolated midpoints; ankle contact only, no roof/tail collision or rendering proof.",
+  "fps": 120,
+  "frames": 961,
+  "minimumReachMargin": 0.02059270673466207,
+  "outputBytes": 1313376,
+  "inputBlob": "469db8d9040989b38b25ba01b53dd3077fe57d83",
+  "outputBlob": "22d6a03d5a4ddd5a9b0ef09180fe1ef8ffda4f9b",
+  "execution": "JS isolate module bodies; Node CLI not invoked"
+}

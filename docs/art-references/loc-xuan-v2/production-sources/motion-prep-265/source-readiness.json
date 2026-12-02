@@ -187,6 +187,17 @@
           "folded and underside visual match",
           "tail/roof collision and rendered proof"
         ]
+      },
+      "legAnimation": {
+        "status": "CALIBRATED_LEG_CLIP_CANDIDATE",
+        "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-ik-265/phoenix-takeoff-legs.glb",
+        "gitBlob": "22d6a03d5a4ddd5a9b0ef09180fe1ef8ffda4f9b",
+        "test": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-ik-265/ik-test.json",
+        "remaining": [
+          "wing/tail pose and clip integration",
+          "roof geometry and collision",
+          "rendered art QA"
+        ]
       }
     },
     {
