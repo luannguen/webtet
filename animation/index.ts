@@ -17,6 +17,7 @@ export { SeasonalExperienceEngine, seasonalEngine } from './engine/SeasonalExper
 export {
   EntranceChoreographyController,
   ENTRANCE_DURATION_SEC,
+  LATE_READY_CUTOFF_SEC,
   evaluateEntrancePose,
   getDragonNeutralSlot,
   getPhoenixNeutralSlot,

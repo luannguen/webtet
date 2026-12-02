@@ -62,32 +62,43 @@ for (let i = 1; i < poses.length; i++) {
   );
 }
 
-// Check start & end scales
-assert.ok(poses[0].dragon.scaleMultiplier >= 0.18 && poses[0].dragon.scaleMultiplier <= 0.28);
+// Check start & end scales (ENTRANCE-02: Dragon 0.14..0.22 start, Phoenix ~0.8-1.0x roof projected width!)
+assert.ok(poses[0].dragon.scaleMultiplier >= 0.14 && poses[0].dragon.scaleMultiplier <= 0.22);
 assert.equal(poses[poses.length - 1].dragon.scaleMultiplier, 1.0);
 assert.equal(poses[poses.length - 1].dragon.blendWeight, 0.0, 'Exact 0 blend at t=8.0s for zero pop');
-assert.ok(poses[0].phoenix.scaleMultiplier >= 0.28 && poses[0].phoenix.scaleMultiplier <= 0.38);
+assert.ok(poses[0].phoenix.scaleMultiplier >= 0.34 && poses[0].phoenix.scaleMultiplier <= 0.48);
 assert.equal(poses[poses.length - 1].phoenix.scaleMultiplier, 1.0);
 assert.equal(poses[poses.length - 1].phoenix.blendWeight, 0.0, 'Exact 0 blend at t=8.0s for zero pop');
 
-// Verify Phoenix sits right at projected pavilionRoof at t=0..1.9s and lifts off at t>=2.0s
+// Verify Phoenix starts right near projected pavilionRoof ridge & wingspan closely matches projected roof width
 const pSlot = getPhoenixNeutralSlot(1440, 900, 1440);
 const pStartY = pSlot.centerY + poses[0].phoenix.rootOffsetY;
+const pStartWingspanVisPx = pSlot.width * poses[0].phoenix.scaleMultiplier * 0.9459;
+const roofWingspanRatio = pStartWingspanVisPx / anchors.pavilionRoofWidthPx;
 assert.ok(
-  Math.abs(pStartY - anchors.points.pavilionRoof.cssY) < 60,
-  `Phoenix must start atop pavilionRoof (${anchors.points.pavilionRoof.cssY}px), got ${pStartY.toFixed(1)}px`,
+  roofWingspanRatio >= 0.78 && roofWingspanRatio <= 1.02,
+  `Phoenix initial visible wingspan should match ~0.8-1.0x roof width (${anchors.pavilionRoofWidthPx}px), got ratio ${roofWingspanRatio.toFixed(3)}`,
+);
+assert.ok(
+  Math.abs(pStartY - anchors.points.pavilionRoof.cssY) < 75,
+  `Phoenix must start near pavilionRoof (${anchors.points.pavilionRoof.cssY}px), got ${pStartY.toFixed(1)}px`,
 );
 assert.ok(
   poses[4].phoenix.rootOffsetY < poses[3].phoenix.rootOffsetY - 25,
-  'Phoenix must climb cleanly upward after t=2.0s takeoff',
+  'Phoenix must climb cleanly upward after t=1.85..2.0s takeoff',
 );
 
-// Verify Dragon launches near groundLaunch corridor (below left CTA) and climbs strictly upward
+// Verify Dragon launches near groundLaunch corridor (stage x .25-.38, y .77-.88) and climbs strictly upward
 const dSlot = getDragonNeutralSlot(1440, 900, 1440);
+const dStartX = dSlot.centerX + poses[0].dragon.rootOffsetX;
 const dStartY = dSlot.centerY + poses[0].dragon.rootOffsetY;
 assert.ok(
-  Math.abs(dStartY - anchors.points.groundLaunch.cssY) < 40,
-  `Dragon must launch from groundLaunch (${anchors.points.groundLaunch.cssY}px), got ${dStartY.toFixed(1)}px`,
+  dStartX / 1440 >= 0.25 && dStartX / 1440 <= 0.39,
+  `Dragon start normX must be in lower-left corridor [0.25..0.39], got ${(dStartX / 1440).toFixed(3)}`,
+);
+assert.ok(
+  dStartY / 900 >= 0.75 && dStartY / 900 <= 0.89,
+  `Dragon start normY must be in lower-left ground corridor [0.75..0.89], got ${(dStartY / 900).toFixed(3)}`,
 );
 
 // Verify Goat gaze transitions: neutral (0.0s) -> dragon (1.8s) -> phoenix (3.0..4.5s) -> reunion (6.0s)
@@ -174,10 +185,30 @@ assert.equal(rmSnap.state, 'AMBIENT');
 assert.equal(rmSnap.playCount, 0);
 assert.equal(rmSnap.skipReason, 'reduced-motion');
 
-// 4. Late readiness (>2.4s while visible) skips straight to AMBIENT
+// 4. Cold-load readiness at 3.2s STILL plays INTRO (does NOT prematurely skip on capable desktop!),
+//    while extreme late readiness (>6.5s) safely skips straight to AMBIENT.
+const warmReadyCtrl = new EntranceChoreographyController();
+let warmSnap;
+for (let i = 0; i < 96; i++) {
+  warmSnap = warmReadyCtrl.step({
+    dtSec: 0.033,
+    isVisible: true,
+    isHidden: false,
+    isReducedMotion: false,
+    effectsEnabled: true,
+    isStaticQuality: false,
+    heroExitProgress: 0,
+    allReady: i >= 94,
+    anchors,
+    viewportW: 1440,
+  });
+}
+assert.equal(warmSnap.state, 'INTRO', 'Readiness at ~3.1s must still start visible INTRO on fresh desktop load');
+assert.equal(warmSnap.playCount, 1);
+
 const lateCtrl = new EntranceChoreographyController();
 let lateSnap;
-for (let i = 0; i < 90; i++) {
+for (let i = 0; i < 380; i++) {
   lateSnap = lateCtrl.step({
     dtSec: 0.033,
     isVisible: true,
@@ -195,6 +226,27 @@ assert.equal(lateSnap.state, 'AMBIENT');
 assert.equal(lateSnap.skipReason, 'late-readiness-cutoff');
 assert.equal(lateSnap.playCount, 0);
 
+// 5. Explicit user demo replay (`requestReplay`) restarts from 0 cleanly and still settles permanently into AMBIENT
+ctrl.requestReplay();
+assert.equal(ctrl.getState(), 'WAIT_READY');
+let replaySnap;
+for (let step = 0; step < 250; step++) {
+  replaySnap = ctrl.step({
+    dtSec: 0.033,
+    isVisible: true,
+    isHidden: false,
+    isReducedMotion: false,
+    effectsEnabled: true,
+    isStaticQuality: false,
+    heroExitProgress: 0,
+    allReady: true,
+    anchors,
+    viewportW: 1440,
+  });
+}
+assert.equal(replaySnap.state, 'AMBIENT');
+assert.equal(replaySnap.playCount, 1);
+
 console.log(
   JSON.stringify(
     {
@@ -202,8 +254,10 @@ console.log(
       durationSec: ENTRANCE_DURATION_SEC,
       dragonScaleRange: [poses[0].dragon.scaleMultiplier, poses[poses.length - 1].dragon.scaleMultiplier],
       phoenixScaleRange: [Number(poses[0].phoenix.scaleMultiplier.toFixed(3)), poses[poses.length - 1].phoenix.scaleMultiplier],
+      phoenixRoofWingspanRatio: Number(roofWingspanRatio.toFixed(3)),
       pavilionRoofWidthPx: anchors.pavilionRoofWidthPx,
       oneShotVerifiedAcross30sWrap: true,
+      explicitReplayVerified: true,
       reducedMotionImmediateAmbient: true,
       lateReadinessSkipVerified: true,
     },

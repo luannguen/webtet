@@ -164,6 +164,10 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
   const [isDragonGpuActive, setIsDragonGpuActive] = useState<boolean>(false);
   const [isPhoenixGpuActive, setIsPhoenixGpuActive] = useState<boolean>(false);
   const [isGoatGpuActive, setIsGoatGpuActive] = useState<boolean>(false);
+  const [isWebglFailed, setIsWebglFailed] = useState<boolean>(false);
+  const [entranceReplayNonce, setEntranceReplayNonce] = useState<number>(0);
+  const [entranceUiState, setEntranceUiState] = useState<'WAIT_READY' | 'INTRO' | 'AMBIENT'>('WAIT_READY');
+  const [entrancePlayCount, setEntrancePlayCount] = useState<number>(0);
   const [anchorDebugVisible, setAnchorDebugVisible] = useState<boolean>(false);
   const [resolvedAnchors, setResolvedAnchors] = useState<ResolvedHeroAnchors | null>(null);
 
@@ -212,6 +216,9 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
     }
   }, [isCreatureStaticFallback]);
 
+  const handleWebglFailedChange = useCallback((failed: boolean) => {
+    setIsWebglFailed(failed);
+  }, []);
   const handleLandscapeGpuActiveChange = useCallback((active: boolean) => {
     setIsLandscapeGpuActive(active);
   }, []);
@@ -229,7 +236,13 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
   }, []);
   const handleEntranceFrame = useCallback((snap: EntranceSnapshot, anchors: ResolvedHeroAnchors) => {
     entranceVfxRef.current = { snap, anchors };
+    setEntranceUiState((prev) => (prev === snap.state ? prev : snap.state));
+    setEntrancePlayCount((prev) => (prev === snap.playCount ? prev : snap.playCount));
   }, []);
+  const handleReplayEntrance = useCallback(() => {
+    if (isCreatureStaticFallback || isWebglFailed) return;
+    setEntranceReplayNonce((prev) => prev + 1);
+  }, [isCreatureStaticFallback, isWebglFailed]);
   const handleToggleAnchorDebug = useCallback((enabled: boolean) => {
     setAnchorDebugVisible(enabled);
   }, []);
@@ -503,6 +516,8 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
       data-dragon-mode={dragonMode}
       data-phoenix-mode={phoenixMode}
       data-goat-mode={goatMode}
+      data-entrance-state={isCreatureStaticFallback || isWebglFailed ? 'AMBIENT' : entranceUiState}
+      data-entrance-plays={entrancePlayCount}
       className="relative min-h-[100svh] w-full overflow-x-clip bg-[#2b0508] pb-10 pt-[70px] lg:h-[100svh] lg:min-h-[720px] lg:overflow-hidden lg:pb-0 lg:pt-0"
       aria-label="Lộc Xuân Đinh Mùi 2027 - Bộ Sưu Tập Quà Tết"
     >
@@ -534,6 +549,8 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
           <Suspense fallback={null}>
             <HeroCreatureStage
               isStaticFallback={isCreatureStaticFallback}
+              replayNonce={entranceReplayNonce}
+              onWebglFailedChange={handleWebglFailedChange}
               onLandscapeGpuActiveChange={handleLandscapeGpuActiveChange}
               onDragonGpuActiveChange={handleDragonGpuActiveChange}
               onPhoenixGpuActiveChange={handlePhoenixGpuActiveChange}
@@ -611,9 +628,10 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
         aria-hidden="true"
       />
 
-      {/* LAYER 6 (z-6): Static Fallback Posters for Dragon & Phoenix ONLY when WebGL mesh pass is inactive/static */}
+      {/* LAYER 6 (z-6): Static Fallback Posters for Dragon & Phoenix ONLY when static/reduced-motion/WebGL-failed
+          (avoids flashing static sky creatures right before live 0..8s WebGL ground/roof entrance plays!) */}
       <div className="pointer-events-none absolute inset-0 z-[6] hidden lg:block" aria-hidden="true">
-        {isDesktopStage && dragonLayerVisible && (!isDragonGpuActive || isCreatureStaticFallback) && (
+        {isDesktopStage && dragonLayerVisible && (isCreatureStaticFallback || isWebglFailed) && (
           <img
             src={ASSET_REGISTRY.dragon.poster}
             alt=""
@@ -631,7 +649,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
             decoding="async"
           />
         )}
-        {isDesktopStage && phoenixLayerVisible && (!isPhoenixGpuActive || isCreatureStaticFallback) && (
+        {isDesktopStage && phoenixLayerVisible && (isCreatureStaticFallback || isWebglFailed) && (
           <img
             src={ASSET_REGISTRY.phoenix.poster}
             alt=""
@@ -1109,6 +1127,19 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
             <option value="static">Tĩnh</option>
           </select>
         </label>
+        {!isCreatureStaticFallback && !isWebglFailed && (
+          <>
+            <span className="text-[#E9B84D]/30">|</span>
+            <button
+              type="button"
+              onClick={handleReplayEntrance}
+              data-hero-replay-entrance="true"
+              className="inline-flex items-center gap-1 rounded-full border border-[#E9B84D]/30 bg-[#3D060A]/80 px-2 py-0.5 text-[10.5px] font-medium text-[#FFE4A0]/92 transition hover:border-[#FFE4A0] hover:bg-[#5E0B11] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFE4A0]"
+            >
+              <span>Xem lại màn Long Phụng</span>
+            </button>
+          </>
+        )}
       </div>
 
       {/* Desktop Non-Obscuring Inspection Tray docked in Lower-Left Crimson Lacquer Safe Alcove:

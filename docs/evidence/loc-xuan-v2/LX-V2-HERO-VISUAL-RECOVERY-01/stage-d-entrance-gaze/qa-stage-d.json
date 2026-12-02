@@ -1,0 +1,942 @@
+{
+  "naturalCleanProd": {
+    "mode": "clean-production-screencast",
+    "viewport": "1440x810",
+    "qaGlobalsClean": true,
+    "introSeen": true,
+    "ambientAfterIntroSeen": true,
+    "introStartWallSec": 6.72,
+    "totalFrames": 70,
+    "afterReplay": {
+      "state": "INTRO",
+      "plays": 1
+    },
+    "ctaDuringIntro": {
+      "stateBefore": "INTRO",
+      "dialogOpened": true,
+      "title": "Th\u01b0 g\u1eedi L\u1ed9c Xu\u00e2n"
+    },
+    "reducedCheck": {
+      "state": "AMBIENT",
+      "plays": 0,
+      "hasReplayBtn": false,
+      "dragonMode": "static-poster",
+      "phoenixMode": "static-poster"
+    },
+    "errors": {
+      "console": [],
+      "page": []
+    },
+    "frames": [
+      {
+        "idx": 0,
+        "wallSec": 0.12,
+        "introRelSec": null,
+        "state": "PRE_LOAD",
+        "plays": 0,
+        "dragonMode": null,
+        "phoenixMode": null,
+        "goatMode": null,
+        "file": "sc_000.jpg"
+      },
+      {
+        "idx": 1,
+        "wallSec": 0.87,
+        "introRelSec": null,
+        "state": "LOADING",
+        "plays": 0,
+        "file": "sc_001.jpg"
+      },
+      {
+        "idx": 2,
+        "wallSec": 3.84,
+        "introRelSec": null,
+        "state": "WAIT_READY",
+        "plays": 0,
+        "dragonMode": "static-poster",
+        "phoenixMode": "static-poster",
+        "goatMode": "static-poster",
+        "file": "sc_002.jpg"
+      },
+      {
+        "idx": 3,
+        "wallSec": 4.5,
+        "introRelSec": null,
+        "state": "WAIT_READY",
+        "plays": 0,
+        "dragonMode": "static-poster",
+        "phoenixMode": "static-poster",
+        "goatMode": "static-poster",
+        "file": "sc_003.jpg"
+      },
+      {
+        "idx": 4,
+        "wallSec": 4.65,
+        "introRelSec": null,
+        "state": "WAIT_READY",
+        "plays": 0,
+        "dragonMode": "static-poster",
+        "phoenixMode": "static-poster",
+        "goatMode": "static-poster",
+        "file": "sc_004.jpg"
+      },
+      {
+        "idx": 5,
+        "wallSec": 5.58,
+        "introRelSec": null,
+        "state": "WAIT_READY",
+        "plays": 0,
+        "dragonMode": "static-poster",
+        "phoenixMode": "static-poster",
+        "goatMode": "static-poster",
+        "file": "sc_005.jpg"
+      },
+      {
+        "idx": 6,
+        "wallSec": 5.74,
+        "introRelSec": null,
+        "state": "WAIT_READY",
+        "plays": 0,
+        "dragonMode": "static-poster",
+        "phoenixMode": "static-poster",
+        "goatMode": "static-poster",
+        "file": "sc_006.jpg"
+      },
+      {
+        "idx": 7,
+        "wallSec": 5.95,
+        "introRelSec": null,
+        "state": "WAIT_READY",
+        "plays": 0,
+        "dragonMode": "static-poster",
+        "phoenixMode": "static-poster",
+        "goatMode": "static-poster",
+        "file": "sc_007.jpg"
+      },
+      {
+        "idx": 8,
+        "wallSec": 6.21,
+        "introRelSec": null,
+        "state": "WAIT_READY",
+        "plays": 0,
+        "dragonMode": "static-poster",
+        "phoenixMode": "static-poster",
+        "goatMode": "static-poster",
+        "file": "sc_008.jpg"
+      },
+      {
+        "idx": 9,
+        "wallSec": 6.43,
+        "introRelSec": null,
+        "state": "WAIT_READY",
+        "plays": 0,
+        "dragonMode": "static-poster",
+        "phoenixMode": "static-poster",
+        "goatMode": "static-poster",
+        "file": "sc_009.jpg"
+      },
+      {
+        "idx": 10,
+        "wallSec": 6.58,
+        "introRelSec": null,
+        "state": "WAIT_READY",
+        "plays": 0,
+        "dragonMode": "static-poster",
+        "phoenixMode": "static-poster",
+        "goatMode": "static-poster",
+        "file": "sc_010.jpg"
+      },
+      {
+        "idx": 11,
+        "wallSec": 6.73,
+        "introRelSec": null,
+        "state": "WAIT_READY",
+        "plays": 0,
+        "dragonMode": "static-poster",
+        "phoenixMode": "static-poster",
+        "goatMode": "static-poster",
+        "file": "sc_011.jpg"
+      },
+      {
+        "idx": 12,
+        "wallSec": 6.96,
+        "introRelSec": 0.24,
+        "state": "INTRO",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_012.jpg"
+      },
+      {
+        "idx": 13,
+        "wallSec": 7.1,
+        "introRelSec": 0.38,
+        "state": "INTRO",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_013.jpg"
+      },
+      {
+        "idx": 14,
+        "wallSec": 7.28,
+        "introRelSec": 0.56,
+        "state": "INTRO",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_014.jpg"
+      },
+      {
+        "idx": 15,
+        "wallSec": 7.44,
+        "introRelSec": 0.72,
+        "state": "INTRO",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_015.jpg"
+      },
+      {
+        "idx": 16,
+        "wallSec": 7.58,
+        "introRelSec": 0.86,
+        "state": "INTRO",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_016.jpg"
+      },
+      {
+        "idx": 17,
+        "wallSec": 7.72,
+        "introRelSec": 1,
+        "state": "INTRO",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_017.jpg"
+      },
+      {
+        "idx": 18,
+        "wallSec": 7.89,
+        "introRelSec": 1.17,
+        "state": "INTRO",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_018.jpg"
+      },
+      {
+        "idx": 19,
+        "wallSec": 8.05,
+        "introRelSec": 1.33,
+        "state": "INTRO",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_019.jpg"
+      },
+      {
+        "idx": 20,
+        "wallSec": 8.2,
+        "introRelSec": 1.48,
+        "state": "INTRO",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_020.jpg"
+      },
+      {
+        "idx": 21,
+        "wallSec": 8.35,
+        "introRelSec": 1.63,
+        "state": "INTRO",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_021.jpg"
+      },
+      {
+        "idx": 22,
+        "wallSec": 8.52,
+        "introRelSec": 1.8,
+        "state": "INTRO",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_022.jpg"
+      },
+      {
+        "idx": 23,
+        "wallSec": 8.66,
+        "introRelSec": 1.94,
+        "state": "INTRO",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_023.jpg"
+      },
+      {
+        "idx": 24,
+        "wallSec": 8.83,
+        "introRelSec": 2.11,
+        "state": "INTRO",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_024.jpg"
+      },
+      {
+        "idx": 25,
+        "wallSec": 9,
+        "introRelSec": 2.28,
+        "state": "INTRO",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_025.jpg"
+      },
+      {
+        "idx": 26,
+        "wallSec": 9.15,
+        "introRelSec": 2.43,
+        "state": "INTRO",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_026.jpg"
+      },
+      {
+        "idx": 27,
+        "wallSec": 9.3,
+        "introRelSec": 2.58,
+        "state": "INTRO",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_027.jpg"
+      },
+      {
+        "idx": 28,
+        "wallSec": 9.48,
+        "introRelSec": 2.76,
+        "state": "INTRO",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_028.jpg"
+      },
+      {
+        "idx": 29,
+        "wallSec": 9.92,
+        "introRelSec": 3.2,
+        "state": "INTRO",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_029.jpg"
+      },
+      {
+        "idx": 30,
+        "wallSec": 10.06,
+        "introRelSec": 3.34,
+        "state": "INTRO",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_030.jpg"
+      },
+      {
+        "idx": 31,
+        "wallSec": 10.22,
+        "introRelSec": 3.5,
+        "state": "INTRO",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_031.jpg"
+      },
+      {
+        "idx": 32,
+        "wallSec": 10.37,
+        "introRelSec": 3.65,
+        "state": "INTRO",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_032.jpg"
+      },
+      {
+        "idx": 33,
+        "wallSec": 10.53,
+        "introRelSec": 3.81,
+        "state": "INTRO",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_033.jpg"
+      },
+      {
+        "idx": 34,
+        "wallSec": 10.68,
+        "introRelSec": 3.96,
+        "state": "INTRO",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_034.jpg"
+      },
+      {
+        "idx": 35,
+        "wallSec": 10.82,
+        "introRelSec": 4.1,
+        "state": "INTRO",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_035.jpg"
+      },
+      {
+        "idx": 36,
+        "wallSec": 10.99,
+        "introRelSec": 4.27,
+        "state": "INTRO",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_036.jpg"
+      },
+      {
+        "idx": 37,
+        "wallSec": 11.14,
+        "introRelSec": 4.42,
+        "state": "INTRO",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_037.jpg"
+      },
+      {
+        "idx": 38,
+        "wallSec": 11.29,
+        "introRelSec": 4.57,
+        "state": "INTRO",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_038.jpg"
+      },
+      {
+        "idx": 39,
+        "wallSec": 11.43,
+        "introRelSec": 4.71,
+        "state": "INTRO",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_039.jpg"
+      },
+      {
+        "idx": 40,
+        "wallSec": 11.62,
+        "introRelSec": 4.9,
+        "state": "INTRO",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_040.jpg"
+      },
+      {
+        "idx": 41,
+        "wallSec": 11.76,
+        "introRelSec": 5.04,
+        "state": "INTRO",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_041.jpg"
+      },
+      {
+        "idx": 42,
+        "wallSec": 11.9,
+        "introRelSec": 5.18,
+        "state": "INTRO",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_042.jpg"
+      },
+      {
+        "idx": 43,
+        "wallSec": 12.07,
+        "introRelSec": 5.35,
+        "state": "INTRO",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_043.jpg"
+      },
+      {
+        "idx": 44,
+        "wallSec": 12.23,
+        "introRelSec": 5.51,
+        "state": "INTRO",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_044.jpg"
+      },
+      {
+        "idx": 45,
+        "wallSec": 12.4,
+        "introRelSec": 5.68,
+        "state": "INTRO",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_045.jpg"
+      },
+      {
+        "idx": 46,
+        "wallSec": 12.58,
+        "introRelSec": 5.86,
+        "state": "INTRO",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_046.jpg"
+      },
+      {
+        "idx": 47,
+        "wallSec": 12.74,
+        "introRelSec": 6.02,
+        "state": "INTRO",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_047.jpg"
+      },
+      {
+        "idx": 48,
+        "wallSec": 12.89,
+        "introRelSec": 6.17,
+        "state": "INTRO",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_048.jpg"
+      },
+      {
+        "idx": 49,
+        "wallSec": 13.07,
+        "introRelSec": 6.35,
+        "state": "INTRO",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_049.jpg"
+      },
+      {
+        "idx": 50,
+        "wallSec": 13.21,
+        "introRelSec": 6.49,
+        "state": "INTRO",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_050.jpg"
+      },
+      {
+        "idx": 51,
+        "wallSec": 13.37,
+        "introRelSec": 6.65,
+        "state": "INTRO",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_051.jpg"
+      },
+      {
+        "idx": 52,
+        "wallSec": 13.56,
+        "introRelSec": 6.84,
+        "state": "INTRO",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_052.jpg"
+      },
+      {
+        "idx": 53,
+        "wallSec": 13.73,
+        "introRelSec": 7.01,
+        "state": "INTRO",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_053.jpg"
+      },
+      {
+        "idx": 54,
+        "wallSec": 13.91,
+        "introRelSec": 7.19,
+        "state": "AMBIENT",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_054.jpg"
+      },
+      {
+        "idx": 55,
+        "wallSec": 14.06,
+        "introRelSec": 7.34,
+        "state": "AMBIENT",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_055.jpg"
+      },
+      {
+        "idx": 56,
+        "wallSec": 14.25,
+        "introRelSec": 7.53,
+        "state": "AMBIENT",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_056.jpg"
+      },
+      {
+        "idx": 57,
+        "wallSec": 14.39,
+        "introRelSec": 7.67,
+        "state": "AMBIENT",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_057.jpg"
+      },
+      {
+        "idx": 58,
+        "wallSec": 14.57,
+        "introRelSec": 7.85,
+        "state": "AMBIENT",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_058.jpg"
+      },
+      {
+        "idx": 59,
+        "wallSec": 14.75,
+        "introRelSec": 8.03,
+        "state": "AMBIENT",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_059.jpg"
+      },
+      {
+        "idx": 60,
+        "wallSec": 14.92,
+        "introRelSec": 8.2,
+        "state": "AMBIENT",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_060.jpg"
+      },
+      {
+        "idx": 61,
+        "wallSec": 15.08,
+        "introRelSec": 8.36,
+        "state": "AMBIENT",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_061.jpg"
+      },
+      {
+        "idx": 62,
+        "wallSec": 15.24,
+        "introRelSec": 8.52,
+        "state": "AMBIENT",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_062.jpg"
+      },
+      {
+        "idx": 63,
+        "wallSec": 15.41,
+        "introRelSec": 8.69,
+        "state": "AMBIENT",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_063.jpg"
+      },
+      {
+        "idx": 64,
+        "wallSec": 15.56,
+        "introRelSec": 8.84,
+        "state": "AMBIENT",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_064.jpg"
+      },
+      {
+        "idx": 65,
+        "wallSec": 15.73,
+        "introRelSec": 9.01,
+        "state": "AMBIENT",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_065.jpg"
+      },
+      {
+        "idx": 66,
+        "wallSec": 15.88,
+        "introRelSec": 9.16,
+        "state": "AMBIENT",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_066.jpg"
+      },
+      {
+        "idx": 67,
+        "wallSec": 16.03,
+        "introRelSec": 9.31,
+        "state": "AMBIENT",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_067.jpg"
+      },
+      {
+        "idx": 68,
+        "wallSec": 16.18,
+        "introRelSec": 9.46,
+        "state": "AMBIENT",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_068.jpg"
+      },
+      {
+        "idx": 69,
+        "wallSec": 16.33,
+        "introRelSec": 9.61,
+        "state": "AMBIENT",
+        "plays": 1,
+        "dragonMode": "webgl-mesh",
+        "phoenixMode": "webgl-mesh",
+        "goatMode": "webgl-mesh",
+        "file": "sc_069.jpg"
+      }
+    ]
+  },
+  "telemetry": {
+    "mode": "telemetry-qa",
+    "natural1440": {
+      "sampleCount": 30,
+      "introSeen": true,
+      "finalState": {
+        "state": "AMBIENT",
+        "introActiveSec": 8,
+        "playCount": 1,
+        "skipReason": null,
+        "targets": {
+          "dragonHeadNorm": {
+            "x": 0.47264336842105265,
+            "y": 0.15212222222222221
+          },
+          "phoenixTorsoNorm": {
+            "x": 0.7705510175438597,
+            "y": 0.18661555555555553
+          },
+          "dragonScale": 1,
+          "phoenixScale": 1
+        },
+        "dragonEmergenceVfxWeight": 0,
+        "phoenixTakeoffVfxWeight": 0
+      },
+      "maxHoofDriftPx": 0,
+      "gazeModesSeen": [
+        "neutral",
+        "dragon",
+        "phoenix",
+        "reunion"
+      ],
+      "headPitchRangeDeg": [
+        -6,
+        21.98
+      ]
+    },
+    "wrap30sNonRepeat": {
+      "at29_8": {
+        "state": "AMBIENT",
+        "introActiveSec": 8,
+        "playCount": 1,
+        "skipReason": null,
+        "targets": {
+          "dragonHeadNorm": {
+            "x": 0.47264336842105265,
+            "y": 0.15212222222222221
+          },
+          "phoenixTorsoNorm": {
+            "x": 0.7705510175438597,
+            "y": 0.18661555555555553
+          },
+          "dragonScale": 1,
+          "phoenixScale": 1
+        },
+        "dragonEmergenceVfxWeight": 0,
+        "phoenixTakeoffVfxWeight": 0
+      },
+      "at30_6": {
+        "state": "AMBIENT",
+        "introActiveSec": 8,
+        "playCount": 1,
+        "skipReason": null,
+        "targets": {
+          "dragonHeadNorm": {
+            "x": 0.47264336842105265,
+            "y": 0.15212222222222221
+          },
+          "phoenixTorsoNorm": {
+            "x": 0.7705510175438597,
+            "y": 0.18661555555555553
+          },
+          "dragonScale": 1,
+          "phoenixScale": 1
+        },
+        "dragonEmergenceVfxWeight": 0,
+        "phoenixTakeoffVfxWeight": 0
+      }
+    },
+    "natural1920": {
+      "introSeen": true,
+      "finalState": {
+        "state": "AMBIENT",
+        "introActiveSec": 8,
+        "playCount": 1,
+        "skipReason": null,
+        "targets": {
+          "dragonHeadNorm": {
+            "x": 0.47264671916010503,
+            "y": 0.1523861111111111
+          },
+          "phoenixTorsoNorm": {
+            "x": 0.7705499212598426,
+            "y": 0.18654814814814816
+          },
+          "dragonScale": 1,
+          "phoenixScale": 1
+        },
+        "dragonEmergenceVfxWeight": 0,
+        "phoenixTakeoffVfxWeight": 0
+      }
+    },
+    "measuredTargets": {
+      "pavilionRoofWidthPx1920": 254,
+      "t05": {
+        "dragonHeadNorm": {
+          "x": 0.39695386739626315,
+          "y": 0.7519249790367037
+        },
+        "phoenixTorsoNorm": {
+          "x": 0.779972283464567,
+          "y": 0.41278058424085273
+        },
+        "dragonScale": 0.2196,
+        "phoenixScale": 0.3964
+      },
+      "t22": {
+        "dragonHeadNorm": {
+          "x": 0.4518307326000445,
+          "y": 0.5415521013533231
+        },
+        "phoenixTorsoNorm": {
+          "x": 0.7892995598698127,
+          "y": 0.38032391150893907
+        },
+        "dragonScale": 0.432,
+        "phoenixScale": 0.433
+      },
+      "t80": {
+        "dragonHeadNorm": {
+          "x": 0.47264671916010503,
+          "y": 0.1523861111111111
+        },
+        "phoenixTorsoNorm": {
+          "x": 0.7705499212598426,
+          "y": 0.18654814814814816
+        },
+        "dragonScale": 1,
+        "phoenixScale": 1
+      }
+    }
+  }
+}

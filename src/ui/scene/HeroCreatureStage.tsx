@@ -41,6 +41,8 @@ export interface HeroRenderTelemetry {
 interface HeroCreatureStageProps {
   className?: string;
   isStaticFallback: boolean;
+  replayNonce?: number;
+  onWebglFailedChange?: (failed: boolean) => void;
   onLandscapeGpuActiveChange?: (active: boolean) => void;
   onDragonGpuActiveChange?: (active: boolean) => void;
   onPhoenixGpuActiveChange?: (active: boolean) => void;
@@ -67,6 +69,8 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
   ({
     className = '',
     isStaticFallback,
+    replayNonce = 0,
+    onWebglFailedChange,
     onLandscapeGpuActiveChange,
     onDragonGpuActiveChange,
     onPhoenixGpuActiveChange,
@@ -76,6 +80,9 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
     onToggleAnchorDebug,
   }) => {
     const hostRef = useRef<HTMLDivElement>(null);
+    const replayHandlerRef = useRef<(() => void) | null>(null);
+    const prevReplayNonceRef = useRef(replayNonce);
+    const onWebglFailedRef = useRef(onWebglFailedChange);
     const onLandscapeGpuActiveRef = useRef(onLandscapeGpuActiveChange);
     const onDragonGpuActiveRef = useRef(onDragonGpuActiveChange);
     const onPhoenixGpuActiveRef = useRef(onPhoenixGpuActiveChange);
@@ -84,6 +91,7 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
     const onEntranceFrameRef = useRef(onEntranceFrame);
     const onToggleAnchorDebugRef = useRef(onToggleAnchorDebug);
 
+    onWebglFailedRef.current = onWebglFailedChange;
     onLandscapeGpuActiveRef.current = onLandscapeGpuActiveChange;
     onDragonGpuActiveRef.current = onDragonGpuActiveChange;
     onPhoenixGpuActiveRef.current = onPhoenixGpuActiveChange;
@@ -96,8 +104,18 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
     const [glError, setGlError] = useState(false);
 
     useEffect(() => {
+      if (replayNonce > prevReplayNonceRef.current) {
+        prevReplayNonceRef.current = replayNonce;
+        if (!isStaticFallback) {
+          replayHandlerRef.current?.();
+        }
+      }
+    }, [replayNonce, isStaticFallback]);
+
+    useEffect(() => {
       if (isStaticFallback) {
         setCanvasVisible(false);
+        onWebglFailedRef.current?.(false);
         onLandscapeGpuActiveRef.current?.(false);
         onDragonGpuActiveRef.current?.(false);
         onPhoenixGpuActiveRef.current?.(false);
@@ -109,6 +127,7 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
       if (!host) return;
 
       setGlError(false);
+      onWebglFailedRef.current?.(false);
 
       let renderer: THREE.WebGLRenderer | null = null;
       try {
@@ -119,6 +138,7 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
         });
       } catch {
         setGlError(true);
+        onWebglFailedRef.current?.(true);
         onLandscapeGpuActiveRef.current?.(false);
         onDragonGpuActiveRef.current?.(false);
         onPhoenixGpuActiveRef.current?.(false);
@@ -176,6 +196,7 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
         e.preventDefault();
         setGlError(true);
         setCanvasVisible(false);
+        onWebglFailedRef.current?.(true);
         onLandscapeGpuActiveRef.current?.(false);
         onDragonGpuActiveRef.current?.(false);
         onPhoenixGpuActiveRef.current?.(false);
@@ -529,6 +550,16 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
         }
       });
 
+      replayHandlerRef.current = () => {
+        if (disposed) return;
+        sessionEntranceSettled = false;
+        manualGoatGaze = null;
+        entrance.requestReplay();
+        const ctx = lastFrameCtx ?? buildFallbackCtx();
+        const anchors = resolveCurrentAnchors(true);
+        applyStageFrame({ ...ctx, dtSec: 0, wallDtSec: 0 }, anchors, true);
+      };
+
       const unsub = seasonalEngine.subscribeFrame((ctx) => {
         if (disposed || !renderer || !isInView || document.hidden) return;
         lastFrameCtx = ctx;
@@ -537,6 +568,7 @@ export const HeroCreatureStage: React.FC<HeroCreatureStageProps> = React.memo(
 
       return () => {
         disposed = true;
+        replayHandlerRef.current = null;
         if (ENABLE_QA_HOOKS) {
           delete (window as unknown as Record<string, unknown>).__LX_HERO_DEBUG__;
         }

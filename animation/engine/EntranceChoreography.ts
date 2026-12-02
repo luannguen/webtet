@@ -32,7 +32,12 @@ export interface EntranceSnapshot {
 }
 
 export const ENTRANCE_DURATION_SEC = 8.0;
-const LATE_READY_CUTOFF_SEC = 2.4;
+/**
+ * Readiness window for cold desktop page loads (empty GPU shader cache + lazy WebGL stage + texture decode)
+ * so even a first-ever cold browser visit genuinely plays the 0..8s Long Phụng entrance rather than skipping,
+ * while broken/stalled networks still safely settle to AMBIENT after 12s.
+ */
+export const LATE_READY_CUTOFF_SEC = 12.0;
 
 function clamp(v: number, lo: number, hi: number): number {
   if (!Number.isFinite(v)) return lo;
@@ -132,14 +137,14 @@ export function evaluateEntrancePose(
   const dSlot = getDragonNeutralSlot(w, h, viewportW);
   const gLaunch = anchors.points.groundLaunch;
 
-  // Launch directly from the illuminated lower-left river rock & cloud corridor (`groundLaunch`),
-  // cleanly clear of the left crimson text vignette & 4-pillar block from t=0.6s onward!
-  const dP0x = gLaunch.cssX + w * 0.035;
-  const dP0y = gLaunch.cssY - h * 0.035;
-  const dP1x = w * 0.415; // sweeps cleanly up-right through the open river mist corridor
-  const dP1y = h * 0.62;
-  const dP2x = w * 0.445; // climbs steeply through open dawn valley sky (right of H1, left of gift box)
-  const dP2y = h * 0.26;
+  // Launch visibly small (~0.18 of final width) from lower-left grounded bank & cloud corridor (`groundLaunch`),
+  // cleanly clear of left H1/CTA/4-pillar block and rising through the open mist corridor into Concept 16 sky slot!
+  const dP0x = Math.max(w * 0.27, Math.min(w * 0.37, gLaunch.cssX + w * 0.025));
+  const dP0y = Math.max(h * 0.77, Math.min(h * 0.87, gLaunch.cssY + h * 0.02));
+  const dP1x = w * 0.435; // sweeps cleanly up-right through open river mist corridor (clear of CTA & Gift)
+  const dP1y = h * 0.60;
+  const dP2x = w * 0.455; // rises steeply through open dawn valley sky right of H1, left of Gift
+  const dP2y = h * 0.25;
   const dP3x = dSlot.centerX;
   const dP3y = dSlot.centerY;
 
@@ -150,13 +155,13 @@ export function evaluateEntrancePose(
   const dVx = cubicBezierDeriv(dP0x, dP1x, dP2x, dP3x, dU);
   const dVy = cubicBezierDeriv(dP0y, dP1y, dP2y, dP3y, dU);
 
-  // Strictly monotonic perspective scale growth 0.24 -> 1.00
-  const dScale = lerp(0.24, 1.0, 0.35 * (1 - Math.pow(1 - clamp01(t / 6.8), 1.9)) + 0.65 * smootherstep(0.0, 6.8, t));
-  const dOpacity = smootherstep(0.0, 0.55, t);
+  // Strictly monotonic perspective scale growth 0.18 -> 1.00 (matches ENTRANCE-02 target 0.14..0.22 start!)
+  const dScale = lerp(0.18, 1.0, 0.34 * (1 - Math.pow(1 - clamp01(t / 6.8), 1.9)) + 0.66 * smootherstep(0.0, 6.8, t));
+  const dOpacity = smootherstep(0.0, 0.50, t);
   // Restrained head-leading climb pitch that levels smoothly to 0 as Dragon reaches sky zenith
   const climbSlope = Math.atan2(dVy, Math.max(80, Math.abs(dVx) + 120));
-  const dBankRad = clamp(climbSlope * 0.24, -0.22, 0.14) * (1 - smootherstep(5.4, 7.6, t));
-  const dWarpGain = lerp(0.76, 1.06, smootherstep(0.5, 3.6, t)) * lerp(1.0, 1.0 / 1.06, smootherstep(5.5, 7.6, t));
+  const dBankRad = clamp(climbSlope * 0.25, -0.24, 0.14) * (1 - smootherstep(5.4, 7.6, t));
+  const dWarpGain = lerp(0.78, 1.12, smootherstep(0.45, 3.6, t)) * lerp(1.0, 1.0 / 1.12, smootherstep(5.5, 7.6, t));
 
   const dragon: DragonEntranceOverride = {
     blendWeight: handoffBlend,
@@ -177,41 +182,41 @@ export function evaluateEntrancePose(
   };
 
   // =========================================================================
-  // 2. PHOENIX — Đình Làng Pavilion Roof (`pavilionRoof`) -> Sky Neutral
+  // 2. PHOENIX — Near-Roof Hover/Gathered Start (`pavilionRoof`) -> Sky Neutral
   // =========================================================================
   const pSlot = getPhoenixNeutralSlot(w, h, viewportW);
   const roof = anchors.points.pavilionRoof;
 
-  // Match initial visible phoenix scale cleanly to projected pavilion roof width (Concept 16 scale discipline)
-  const pStartScale = clamp((anchors.pavilionRoofWidthPx * 0.68) / Math.max(120, pSlot.width), 0.28, 0.38);
+  // Match initial visible phoenix wingspan cleanly to ~0.82-0.95x projected Đình Làng roof width!
+  const pStartScale = clamp((anchors.pavilionRoofWidthPx * 0.88) / Math.max(120, pSlot.width), 0.34, 0.48);
   const pStartH = pSlot.height * pStartScale;
 
-  // Seat Phoenix just above the curved upturned Đình Làng roof crest
-  const pQ0x = roof.cssX + w * 0.006;
-  const pQ0y = roof.cssY - pStartH * 0.26;
+  // Seat Phoenix in a calm near-roof hovering/gathered pose right above the curved Đình Làng roof ridge
+  const pQ0x = roof.cssX + w * 0.008;
+  const pQ0y = roof.cssY - pStartH * 0.32;
   const pQ1x = Math.min(w - 90, roof.cssX + w * 0.055);
-  const pQ1y = roof.cssY - h * 0.14;
-  const pQ2x = pSlot.centerX + w * 0.025;
+  const pQ1y = roof.cssY - h * 0.16;
+  const pQ2x = pSlot.centerX + w * 0.024;
   const pQ2y = pSlot.centerY - h * 0.05;
   const pQ3x = pSlot.centerX;
   const pQ3y = pSlot.centerY;
 
-  // 0.0..1.9s: calm gathered presence atop pavilion roof; 1.9..7.1s: decisive wingbeat takeoff & smooth sky glide
-  const rawP = clamp01((t - 1.9) / 5.2);
-  const pU = 0.55 * (1 - Math.pow(1 - rawP, 2.4)) + 0.45 * smootherstep(1.9, 7.1, t);
+  // 0.0..1.85s: visible near-roof gathered/hovering presence; 1.85..7.1s: energetic wingbeat climb & sky settle
+  const rawP = clamp01((t - 1.85) / 5.25);
+  const pU = 0.55 * (1 - Math.pow(1 - rawP, 2.4)) + 0.45 * smootherstep(1.85, 7.1, t);
   const pCenterX = cubicBezier(pQ0x, pQ1x, pQ2x, pQ3x, pU);
   const pCenterY = cubicBezier(pQ0y, pQ1y, pQ2y, pQ3y, pU);
 
   // Strictly monotonic scale growth pStartScale -> 1.00 starting cleanly at takeoff
-  const pScale = lerp(pStartScale, 1.0, 0.45 * (1 - Math.pow(1 - clamp01((t - 1.9) / 5.1), 2.0)) + 0.55 * smootherstep(1.9, 7.0, t));
-  const pOpacity = smootherstep(0.0, 0.45, t);
+  const pScale = lerp(pStartScale, 1.0, 0.45 * (1 - Math.pow(1 - clamp01((t - 1.85) / 5.15), 2.0)) + 0.55 * smootherstep(1.85, 7.0, t));
+  const pOpacity = smootherstep(0.0, 0.40, t);
 
-  // Wingbeat dynamics: calm gathered motion on roof -> energetic climb strokes (1.55x freq, 1.18x amp) -> smooth ambient handoff
-  const takeoffPulse = smootherstep(1.85, 2.55, t) * (1 - smootherstep(5.6, 7.4, t));
-  const roofStillness = 1 - smootherstep(1.6, 2.3, t);
-  const pFlapFreq = lerp(1.0, 1.55, takeoffPulse);
-  const pFlapAmp = lerp(1.0, 0.42, roofStillness) * lerp(1.0, 1.18, takeoffPulse);
-  const pBankRad = -0.11 * takeoffPulse;
+  // Wingbeat dynamics: calm near-roof hover -> vigorous takeoff climb strokes (1.62x freq, 1.22x amp) -> smooth ambient handoff
+  const takeoffPulse = smootherstep(1.8, 2.5, t) * (1 - smootherstep(5.6, 7.4, t));
+  const roofStillness = 1 - smootherstep(1.55, 2.25, t);
+  const pFlapFreq = lerp(1.0, 1.62, takeoffPulse);
+  const pFlapAmp = lerp(1.0, 0.46, roofStillness) * lerp(1.0, 1.22, takeoffPulse);
+  const pBankRad = -0.12 * takeoffPulse;
 
   const phoenix: PhoenixEntranceOverride = {
     blendWeight: handoffBlend,
@@ -335,6 +340,20 @@ export class EntranceChoreographyController {
   }
 
   /**
+   * Explicit user-triggered demo replay ("Xem lại màn Long Phụng").
+   * Re-arms the single controller cleanly from t = 0 without creating a second loop,
+   * without production debug seek, and without weakening the automatic non-repeat guarantee on 30s wrap!
+   */
+  public requestReplay(): void {
+    this.state = 'WAIT_READY';
+    this.introActiveSec = 0;
+    this.waitVisibleSec = 0;
+    this.sustainedSlowIntroFrames = 0;
+    this.playCount = 0;
+    this.skipReason = null;
+  }
+
+  /**
    * Deterministic QA seek (for Chrome CDP proof of 0..8s keyframes and 30s non-repeat).
    * Seeking `activeSec >= 8.0` settles cleanly into permanent `AMBIENT` (`playCount = 1`).
    */
@@ -446,7 +465,7 @@ export class EntranceChoreographyController {
           return this.buildAmbientSnapshot(anchors, viewportW);
         }
       } else {
-        this.waitVisibleSec += activeStepSec;
+        this.waitVisibleSec += Math.min(0.25, activeStepSec);
         if (this.waitVisibleSec > LATE_READY_CUTOFF_SEC) {
           this.forceAmbient('late-readiness-cutoff');
           return this.buildAmbientSnapshot(anchors, viewportW);
