@@ -163,6 +163,17 @@
             "gitBlob": "d7d0fdb27f7cace8446b98012e8e59c6569d119d"
           }
         ]
+      },
+      "takeoffReference": {
+        "status": "NUMERIC_REFERENCE_ONLY",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-takeoff-265/takeoff-reference.mjs",
+        "test": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-takeoff-265/takeoff-test.json",
+        "existingModelAudit": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-takeoff-265/existing-model-audit.json",
+        "missing": [
+          "matched perch/underside artwork",
+          "leg mesh and skin",
+          "actual roof/creature collision and visual proof"
+        ]
       }
     },
     {

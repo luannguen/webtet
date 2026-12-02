@@ -1,0 +1,32 @@
+{
+  "modelPath": "asset/models/vietnamese-phoenix.glb",
+  "gitBlob": "1648a14a352d078eec421b7b5c1fd00b22d98f6e",
+  "bytes": 994616,
+  "inspection": "Actual GLB JSON chunk decoded from GitHub base64; generator source inspected",
+  "skinJoints": 19,
+  "animation": {
+    "name": "Phoenix_FeatherDance",
+    "channels": 57
+  },
+  "wingChains": [
+    "WingUpper.L",
+    "WingFore.L",
+    "WingTip.L",
+    "WingUpper.R",
+    "WingFore.R",
+    "WingTip.R"
+  ],
+  "tailChains": [
+    "TailL_0..2",
+    "TailC_0..2",
+    "TailR_0..2"
+  ],
+  "legJointCount": 0,
+  "legMeshInGenerator": false,
+  "materialsDoubleSided": true,
+  "limitations": [
+    "No new model or textures created",
+    "No rendered comparison against approved artwork",
+    "No folded pose, skin extension or collision proof"
+  ]
+}

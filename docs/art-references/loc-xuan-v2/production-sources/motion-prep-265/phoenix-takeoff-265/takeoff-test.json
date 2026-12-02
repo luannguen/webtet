@@ -1,0 +1,12 @@
+{
+  "status": "NUMERICAL_REFERENCE_PASS",
+  "samples": 2401,
+  "maxLegError": 2.7755575615628914e-16,
+  "maxWingError": 2.220446049250313e-16,
+  "maxContactDrift": 0,
+  "minFootHeight": 0,
+  "maxRootVelocityJump": 0.000011994805965737472,
+  "maxFootVelocityJump": 0.00007342407473019544,
+  "maxPhaseJump": 0.012077294685990614,
+  "scope": "Synthetic coordinates; no textured collision, real roof projection or runtime claim."
+}
