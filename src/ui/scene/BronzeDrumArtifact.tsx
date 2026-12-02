@@ -83,7 +83,7 @@ export const BronzeDrumArtifact: React.FC<BronzeDrumArtifactProps> = React.memo(
     return (
       <div
         ref={containerRef}
-        data-bronze-artifact="plinth-v255"
+        data-bronze-artifact="plinth-v263"
         className={`relative select-none will-change-transform ${className}`}
         onPointerEnter={() => setIsHovered(true)}
         onPointerLeave={() => setIsHovered(false)}
@@ -91,30 +91,30 @@ export const BronzeDrumArtifact: React.FC<BronzeDrumArtifactProps> = React.memo(
       >
         {/* Grounded pedestal ambient base shadow & warm gold rim halo */}
         <div
-          className="pointer-events-none absolute inset-x-[6%] -bottom-3 h-9 rounded-full blur-xl"
-          style={{ background: 'radial-gradient(ellipse at center, rgba(16, 2, 3, 0.85) 0%, transparent 72%)' }}
+          className="pointer-events-none absolute inset-x-[10%] -bottom-2 h-8 rounded-full blur-xl"
+          style={{ background: 'radial-gradient(ellipse at center, rgba(16, 2, 3, 0.86) 0%, transparent 72%)' }}
         />
         <div
           ref={haloRef}
           className="pointer-events-none absolute -inset-x-6 -top-8 bottom-0 transition-opacity duration-500"
         />
 
-        {/* Stationary Wide Low Antique Bronze Drum Pedestal (Concept 16 proportions — ZERO squashing of Đông Sơn relief!) */}
-        <div className="relative w-full drop-shadow-[0_16px_28px_rgba(14,2,3,0.72)]">
-          {/* Lower soft mask trims tall bottom skirt seamlessly into auspicious clouds while preserving crisp top relief */}
+        {/* Stationary Low Wide Antique Dong Son Bronze Drum Pedestal (960x440 Cycles AgX, Concept 16 proportions) */}
+        <div className="relative w-full drop-shadow-[0_14px_26px_rgba(14,2,3,0.72)]">
+          {/* Preserve full undistorted Dong Son boat & Lac bird frieze; only softly ground lowest rim */}
           <div
             className="relative w-full overflow-hidden"
             style={{
               WebkitMaskImage:
-                'linear-gradient(180deg, black 0%, black 58%, rgba(0, 0, 0, 0.78) 72%, transparent 88%)',
+                'linear-gradient(180deg, black 0%, black 88%, rgba(0, 0, 0, 0.85) 95%, transparent 100%)',
               maskImage:
-                'linear-gradient(180deg, black 0%, black 58%, rgba(0, 0, 0, 0.78) 72%, transparent 88%)',
+                'linear-gradient(180deg, black 0%, black 88%, rgba(0, 0, 0, 0.85) 95%, transparent 100%)',
             }}
           >
             <img
               src={plinthUrl}
               alt=""
-              className="pointer-events-none block h-auto w-full select-none object-contain brightness-[1.10] contrast-[1.07] saturate-[1.12]"
+              className="pointer-events-none block h-auto w-full select-none object-contain brightness-[1.06] contrast-[1.06] saturate-[1.08]"
               draggable={false}
               decoding="async"
             />
@@ -122,10 +122,10 @@ export const BronzeDrumArtifact: React.FC<BronzeDrumArtifactProps> = React.memo(
 
           {/* Warm Dawn Sunlight Gold Rim Kiss along the sculpted top tympanum rim */}
           <div
-            className="pointer-events-none absolute left-[8%] right-[8%] top-[3%] h-[18%] rounded-full mix-blend-screen"
+            className="pointer-events-none absolute left-[12%] right-[12%] top-[19%] h-[22%] rounded-full mix-blend-screen"
             style={{
               background:
-                'radial-gradient(ellipse at center, rgba(255, 232, 162, 0.52) 0%, rgba(233, 184, 77, 0.18) 56%, transparent 82%)',
+                'radial-gradient(ellipse at center, rgba(255, 232, 162, 0.44) 0%, rgba(233, 184, 77, 0.16) 58%, transparent 82%)',
             }}
           />
 

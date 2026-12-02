@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { ZODIAC_ASSETS } from '@asset/landscapeAssets';
 import {
+  computeGoatConceptSlot,
   evaluateGoatMotionFrame,
   GOAT_LEFT_CALIBRATION,
   GOAT_MESH_INDICES,
@@ -284,19 +285,14 @@ export class GoatWebGLOverlay {
     snapSmoothing = false,
   ): GoatMotionFrame {
     const gGround = anchors.points.goatGround;
-    const goatW = Math.min(248, Math.max(128, this.stageW * GOAT_LEFT_CALIBRATION.stageWidthFrac));
-    const goatH = goatW * (GOAT_LEFT_CALIBRATION.nativeHeight / GOAT_LEFT_CALIBRATION.nativeWidth);
-
-    // Clamp cleanly inside right edge so tail/hind leg never clips while keeping hooves anchored on rock plinth
-    const desiredLeft = gGround.cssX - goatW * GOAT_LEFT_CALIBRATION.stanceCenterNormX;
-    const maxLeft = this.stageW - goatW - 16;
+    // Consume single authoritative Concept 16 Goat slot (zero 248px cap, hooves anchored strictly to goatGround!)
+    const slot = computeGoatConceptSlot(this.stageW, this.stageH, gGround);
+    const goatW = slot.width;
+    const goatH = slot.height;
     this.boxWidthPx = goatW;
     this.boxHeightPx = goatH;
-    this.boxLeftPx = Math.min(maxLeft, Math.max(this.stageW * 0.68, desiredLeft));
-    this.boxTopPx = Math.min(
-      this.stageH - goatH - 6,
-      gGround.cssY - goatH * GOAT_LEFT_CALIBRATION.groundLineNormY,
-    );
+    this.boxLeftPx = slot.left;
+    this.boxTopPx = slot.top;
     this.groundCssX = this.boxLeftPx + goatW * GOAT_LEFT_CALIBRATION.stanceCenterNormX;
     this.groundCssY = this.boxTopPx + goatH * GOAT_LEFT_CALIBRATION.groundLineNormY;
 

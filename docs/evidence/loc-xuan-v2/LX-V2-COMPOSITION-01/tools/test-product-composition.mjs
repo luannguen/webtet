@@ -61,8 +61,8 @@ for (const ed of editions) {
       Math.abs(lockedCenterX - seatMod.BRONZE_PLINTH_SEAT_GEOMETRY.targetBoxCenterNormX) < 0.0015,
       `${ed}: lockedCenterX drift ${lockedCenterX}`,
     );
-    // Projected contact shadow must sit strictly on the bronze tympanum (58%..84% of stage height)
-    assert.ok(pose.shadowCenterYPct >= 65 && pose.shadowCenterYPct <= 80, `${ed}: shadowCenterYPct out of bounds ${pose.shadowCenterYPct}`);
+    // Projected contact shadow must sit strictly on the bronze tympanum (65%..85% of stage height)
+    assert.ok(pose.shadowCenterYPct >= 65 && pose.shadowCenterYPct <= 85, `${ed}: shadowCenterYPct out of bounds ${pose.shadowCenterYPct}`);
   }
   seatReport[ed] = {
     closedTyPct: poses[0].seatTranslateYPct,

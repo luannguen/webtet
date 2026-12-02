@@ -30,6 +30,7 @@ const phoenixData = loadTs('animation/creatures/phoenixRigData.ts');
 const entranceMod = loadTs('animation/engine/EntranceChoreography.ts', {
   '../creatures/dragonRigData': dragonData,
   '../creatures/phoenixRigData': phoenixData,
+  '../environment/HeroSceneAnchors': anchorsMod,
 });
 
 // 1. Quality-aware render scales strictly decrease fill-rate across high -> balanced -> low -> static

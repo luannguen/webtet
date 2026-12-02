@@ -120,6 +120,7 @@ export {
 } from './product/GiftUnboxingStateMachine';
 export type {
   UnboxingState,
+  UnboxingOpenPolicy,
   UnboxingSnapshot,
   UnboxingChoreographyPose,
   UnboxingListener,
@@ -131,6 +132,7 @@ export type { TiltPose } from './product/ProductTiltController';
 export {
   BLENDER_PRODUCT_FOV_DEG,
   BRONZE_PLINTH_SEAT_GEOMETRY,
+  GIFT_HOVER_FOCUS_SCALES,
   evaluateProductSeatPose,
 } from './product/productSeatCalibration';
 export type { ProductEditionId, ProjectedProductSeatPose } from './product/productSeatCalibration';

@@ -1,9 +1,11 @@
 import type { DragonEntranceOverride } from '../creatures/DragonMeshRig';
 import type { GoatGazeOverride } from '../creatures/GoatMeshRig';
 import type { PhoenixEntranceOverride } from '../creatures/PhoenixMeshRig';
-import type { ResolvedHeroAnchors } from '../environment/HeroSceneAnchors';
-import { DRAGON_RIG_META } from '../creatures/dragonRigData';
-import { PHOENIX_RIG_META } from '../creatures/phoenixRigData';
+import {
+  computeDragonConceptSlot,
+  computePhoenixConceptSlot,
+  type ResolvedHeroAnchors,
+} from '../environment/HeroSceneAnchors';
 
 export type EntrancePhaseState = 'WAIT_READY' | 'INTRO' | 'AMBIENT';
 
@@ -61,40 +63,34 @@ function cubicBezierDeriv(p0: number, p1: number, p2: number, p3: number, t: num
 }
 
 /**
- * Computes exact neutral Dragon desktop slot center & dimensions (matching DragonWebGLOverlay.ts).
+ * Computes exact neutral Dragon desktop slot center & dimensions from single Concept 16 contract
+ * (shared across DragonWebGLOverlay, HeroScene static fallback, and EntranceChoreography!).
  */
-export function getDragonNeutralSlot(stageW: number, stageH: number, viewportW = stageW) {
-  const aspect = DRAGON_RIG_META.aspectHeight / DRAGON_RIG_META.aspectWidth;
-  const width = Math.min(viewportW * 0.355, 575);
-  const height = width * aspect;
-  const left = stageW * 0.335;
-  const top = stageH * 0.068;
+export function getDragonNeutralSlot(stageW: number, stageH: number, _viewportW = stageW) {
+  const slot = computeDragonConceptSlot(stageW, stageH);
   return {
-    left,
-    top,
-    width,
-    height,
-    centerX: left + width * 0.5,
-    centerY: top + height * 0.5,
+    left: slot.left,
+    top: slot.top,
+    width: slot.width,
+    height: slot.height,
+    centerX: slot.centerX,
+    centerY: slot.centerY,
   };
 }
 
 /**
- * Computes exact neutral Phoenix desktop slot center & dimensions (matching PhoenixWebGLOverlay.ts).
+ * Computes exact neutral Phoenix desktop slot center & dimensions from single Concept 16 contract
+ * (shared across PhoenixWebGLOverlay, HeroScene static fallback, and EntranceChoreography!).
  */
-export function getPhoenixNeutralSlot(stageW: number, stageH: number, viewportW = stageW) {
-  const aspect = PHOENIX_RIG_META.aspectHeight / PHOENIX_RIG_META.aspectWidth;
-  const width = Math.min(viewportW * 0.305, 455);
-  const height = width * aspect;
-  const left = stageW * (1 - 0.015) - width;
-  const top = stageH * 0.075;
+export function getPhoenixNeutralSlot(stageW: number, stageH: number, _viewportW = stageW) {
+  const slot = computePhoenixConceptSlot(stageW, stageH);
   return {
-    left,
-    top,
-    width,
-    height,
-    centerX: left + width * 0.5,
-    centerY: top + height * 0.5,
+    left: slot.left,
+    top: slot.top,
+    width: slot.width,
+    height: slot.height,
+    centerX: slot.centerX,
+    centerY: slot.centerY,
   };
 }
 

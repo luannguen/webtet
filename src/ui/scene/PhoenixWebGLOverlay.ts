@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { ASSET_REGISTRY } from '@asset/assetRegistry';
 import {
   clampPhoenixRootOffset,
+  computePhoenixConceptSlot,
   evaluatePhoenixMotionFrame,
   PHOENIX_MESH_INDICES,
   PHOENIX_MESH_PACKED_VERTS,
@@ -201,8 +202,8 @@ export class PhoenixWebGLOverlay {
   }
 
   /**
-   * Matches Concept 16 Phoenix upper-right framing (right: 1.5%, top: 7.5%, w: min(30.5vw, 455px))
-   * with safe-margin clamping so articulated wingtips & tail plumes never clip right edge or navbar.
+   * Computes exact pixel box directly from single authoritative `computePhoenixConceptSlot`
+   * (Concept 16 target `x .68-.96, y .07-.35`, zero 455px cap!) with safe-margin clamping.
    */
   private writeLayoutPositions(
     rootX: number,
@@ -211,20 +212,19 @@ export class PhoenixWebGLOverlay {
     scale: number,
     entranceBlend = 0,
   ): void {
-    const aspect = PHOENIX_RIG_META.aspectHeight / PHOENIX_RIG_META.aspectWidth;
-    const viewportW = typeof window !== 'undefined' ? window.innerWidth : this.stageW;
-    const baseW = Math.min(viewportW * 0.305, 455);
-    const baseH = baseW * aspect;
-    const baseLeft = this.stageW * (1 - 0.015) - baseW;
-    const baseTop = this.stageH * 0.075;
+    const slot = computePhoenixConceptSlot(this.stageW, this.stageH);
+    const baseW = slot.width;
+    const baseH = slot.height;
+    const baseLeft = slot.left;
+    const baseTop = slot.top;
 
     const scaledW = baseW * scale;
     const scaledH = baseH * scale;
     const centeredLeft = baseLeft - (scaledW - baseW) * 0.5;
     const centeredTop = baseTop - (scaledH - baseH) * 0.5;
 
-    // Keep full wing/tail silhouette inside stage & safely below navbar (>= 62px)
-    const minLeftPx = entranceBlend > 0.001 ? this.stageW * 0.48 : this.stageW * 0.55;
+    // Keep full wing/tail silhouette inside stage & safely below navbar
+    const minLeftPx = entranceBlend > 0.001 ? this.stageW * 0.48 : this.stageW * 0.58;
     const clamped = clampPhoenixRootOffset(
       rootX,
       rootY,
@@ -233,8 +233,8 @@ export class PhoenixWebGLOverlay {
       scaledW,
       scaledH,
       minLeftPx,
-      62,
-      this.stageW - 14,
+      Math.max(54, this.stageH * 0.055),
+      this.stageW - 10,
       this.stageH - 16,
     );
 

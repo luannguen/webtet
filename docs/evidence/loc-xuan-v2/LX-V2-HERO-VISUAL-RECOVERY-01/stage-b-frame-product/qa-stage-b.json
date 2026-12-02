@@ -1,0 +1,2611 @@
+{
+  "viewports": {
+    "1920x1080": {
+      "viewport": {
+        "W": 1920,
+        "H": 1080
+      },
+      "overflowX": -15,
+      "hero": {
+        "left": 0,
+        "top": 0,
+        "right": 1905,
+        "bottom": 1080,
+        "width": 1905,
+        "height": 1080,
+        "nx0": 0,
+        "ny0": 0,
+        "nx1": 0.9922,
+        "ny1": 1
+      },
+      "h1": {
+        "left": 167.63,
+        "top": 199.52,
+        "right": 608.75,
+        "bottom": 445.98,
+        "width": 441.13,
+        "height": 246.47,
+        "nx0": 0.0873,
+        "ny0": 0.1847,
+        "nx1": 0.3171,
+        "ny1": 0.4129
+      },
+      "ctaGroup": {
+        "left": 167.63,
+        "top": 595.88,
+        "right": 619.81,
+        "bottom": 645.88,
+        "width": 452.19,
+        "height": 50,
+        "nx0": 0.0873,
+        "ny0": 0.5517,
+        "nx1": 0.3228,
+        "ny1": 0.598
+      },
+      "giftInteractive": {
+        "left": 917.09,
+        "top": 324,
+        "right": 1445.09,
+        "bottom": 852,
+        "width": 528,
+        "height": 528,
+        "nx0": 0.4777,
+        "ny0": 0.3,
+        "nx1": 0.7527,
+        "ny1": 0.7889
+      },
+      "bronzeDrum": {
+        "left": 827.34,
+        "top": 621.78,
+        "right": 1534.85,
+        "bottom": 946.05,
+        "width": 707.52,
+        "height": 324.27,
+        "nx0": 0.4309,
+        "ny0": 0.5757,
+        "nx1": 0.7994,
+        "ny1": 0.876
+      },
+      "inspectionTray": null,
+      "contactPt": {
+        "x": 1181.09,
+        "y": 767.52,
+        "layerW": 475.2,
+        "layerH": 475.2
+      },
+      "unboxDom": {
+        "policy": "click-only",
+        "state": "Closed",
+        "locked": "false",
+        "previewFocused": "false",
+        "holdEnlarged": "false",
+        "focusScale": 0.9
+      },
+      "unboxSnap": {
+        "state": "Closed",
+        "openPolicy": "click-only",
+        "targetOpen": 0,
+        "openProgress": 0,
+        "isLockedOpen": false,
+        "isHovered": false,
+        "hasInteriorFocus": false,
+        "isPreviewFocused": false,
+        "holdEnlarged": false,
+        "inspectedItemId": null,
+        "suppressHoverUntilLeave": false
+      },
+      "unboxVisualProgress": 0,
+      "heroDebug": {
+        "anchors": {
+          "stageWidth": 1905,
+          "stageHeight": 1080,
+          "cameraPreset": "default",
+          "pavilionRoofWidthPx": 254,
+          "points": {
+            "sunHorizon": {
+              "normX": 0.5497,
+              "normY": 0.357,
+              "cssX": 1047.1,
+              "cssY": 385.6,
+              "world": {
+                "x": 4.8,
+                "y": 6.2,
+                "z": -56
+              }
+            },
+            "groundLaunch": {
+              "normX": 0.3541,
+              "normY": 0.7794,
+              "cssX": 674.7,
+              "cssY": 841.7,
+              "world": {
+                "x": -4.4,
+                "y": -3.85,
+                "z": -11.4
+              }
+            },
+            "pavilionRoof": {
+              "normX": 0.7884,
+              "normY": 0.4592,
+              "cssX": 1501.9,
+              "cssY": 496,
+              "world": {
+                "x": 12.05,
+                "y": 1.95,
+                "z": -18.8
+              }
+            },
+            "stoneBridge": {
+              "normX": 0.697,
+              "normY": 0.5884,
+              "cssX": 1327.8,
+              "cssY": 635.5,
+              "world": {
+                "x": 8.15,
+                "y": -0.92,
+                "z": -17.8
+              }
+            },
+            "dragonSkyNeutral": {
+              "normX": 0.395,
+              "normY": 0.205,
+              "cssX": 752.5,
+              "cssY": 221.4
+            },
+            "phoenixSkyNeutral": {
+              "normX": 0.82,
+              "normY": 0.21,
+              "cssX": 1562.1,
+              "cssY": 226.8
+            },
+            "goatGround": {
+              "normX": 0.8516,
+              "normY": 0.8455,
+              "cssX": 1622.2,
+              "cssY": 913.2,
+              "world": {
+                "x": 11.65,
+                "y": -5.02,
+                "z": -11
+              }
+            },
+            "goatNeckPivot": {
+              "normX": 0.8161,
+              "normY": 0.5637,
+              "cssX": 1554.7,
+              "cssY": 608.8
+            },
+            "goatEye": {
+              "normX": 0.809,
+              "normY": 0.5308,
+              "cssX": 1541.2,
+              "cssY": 573.3
+            },
+            "bronzePlinth": {
+              "normX": 0.62,
+              "normY": 0.785,
+              "cssX": 1181.1,
+              "cssY": 847.8
+            },
+            "giftBox": {
+              "normX": 0.62,
+              "normY": 0.57,
+              "cssX": 1181.1,
+              "cssY": 615.6
+            }
+          },
+          "protectedRects": {
+            "navbar": {
+              "x": 0,
+              "y": 0,
+              "width": 1905,
+              "height": 68
+            },
+            "headline": {
+              "x": 133.35000000000002,
+              "y": 194.4,
+              "width": 647.7,
+              "height": 388.8
+            },
+            "ctaGroup": {
+              "x": 133.35000000000002,
+              "y": 604.8000000000001,
+              "width": 647.7,
+              "height": 110
+            },
+            "giftBox": {
+              "x": 1046.1,
+              "y": 475.6,
+              "width": 270,
+              "height": 310
+            }
+          }
+        },
+        "entrance": null
+      }
+    },
+    "1440x810": {
+      "viewport": {
+        "W": 1440,
+        "H": 810
+      },
+      "overflowX": -15,
+      "hero": {
+        "left": 0,
+        "top": 0,
+        "right": 1425,
+        "bottom": 810,
+        "width": 1425,
+        "height": 810,
+        "nx0": 0,
+        "ny0": 0,
+        "nx1": 0.9896,
+        "ny1": 1
+      },
+      "h1": {
+        "left": 125.39,
+        "top": 154.97,
+        "right": 471.47,
+        "bottom": 344.91,
+        "width": 346.08,
+        "height": 189.94,
+        "nx0": 0.0871,
+        "ny0": 0.1913,
+        "nx1": 0.3274,
+        "ny1": 0.4258
+      },
+      "ctaGroup": {
+        "left": 125.39,
+        "top": 494.8,
+        "right": 577.58,
+        "bottom": 544.8,
+        "width": 452.19,
+        "height": 50,
+        "nx0": 0.0871,
+        "ny0": 0.6109,
+        "nx1": 0.4011,
+        "ny1": 0.6726
+      },
+      "giftInteractive": {
+        "left": 685.5,
+        "top": 243,
+        "right": 1081.5,
+        "bottom": 639,
+        "width": 396,
+        "height": 396,
+        "nx0": 0.476,
+        "ny0": 0.3,
+        "nx1": 0.751,
+        "ny1": 0.7889
+      },
+      "bronzeDrum": {
+        "left": 618.19,
+        "top": 466.34,
+        "right": 1148.81,
+        "bottom": 709.55,
+        "width": 530.63,
+        "height": 243.2,
+        "nx0": 0.4293,
+        "ny0": 0.5757,
+        "nx1": 0.7978,
+        "ny1": 0.876
+      },
+      "inspectionTray": null,
+      "contactPt": {
+        "x": 883.5,
+        "y": 575.64,
+        "layerW": 356.4,
+        "layerH": 356.4
+      },
+      "unboxDom": {
+        "policy": "click-only",
+        "state": "Closed",
+        "locked": "false",
+        "previewFocused": "false",
+        "holdEnlarged": "false",
+        "focusScale": 0.9
+      },
+      "unboxSnap": {
+        "state": "Closed",
+        "openPolicy": "click-only",
+        "targetOpen": 0,
+        "openProgress": 0,
+        "isLockedOpen": false,
+        "isHovered": false,
+        "hasInteriorFocus": false,
+        "isPreviewFocused": false,
+        "holdEnlarged": false,
+        "inspectedItemId": null,
+        "suppressHoverUntilLeave": false
+      },
+      "unboxVisualProgress": 0,
+      "heroDebug": {
+        "anchors": {
+          "stageWidth": 1425,
+          "stageHeight": 810,
+          "cameraPreset": "default",
+          "pavilionRoofWidthPx": 190.5,
+          "points": {
+            "sunHorizon": {
+              "normX": 0.5498,
+              "normY": 0.357,
+              "cssX": 783.5,
+              "cssY": 289.2,
+              "world": {
+                "x": 4.8,
+                "y": 6.2,
+                "z": -56
+              }
+            },
+            "groundLaunch": {
+              "normX": 0.3538,
+              "normY": 0.7794,
+              "cssX": 504.1,
+              "cssY": 631.3,
+              "world": {
+                "x": -4.4,
+                "y": -3.85,
+                "z": -11.4
+              }
+            },
+            "pavilionRoof": {
+              "normX": 0.7892,
+              "normY": 0.4592,
+              "cssX": 1124.6,
+              "cssY": 372,
+              "world": {
+                "x": 12.05,
+                "y": 1.95,
+                "z": -18.8
+              }
+            },
+            "stoneBridge": {
+              "normX": 0.6975,
+              "normY": 0.5884,
+              "cssX": 994,
+              "cssY": 476.6,
+              "world": {
+                "x": 8.15,
+                "y": -0.92,
+                "z": -17.8
+              }
+            },
+            "dragonSkyNeutral": {
+              "normX": 0.395,
+              "normY": 0.205,
+              "cssX": 562.9,
+              "cssY": 166
+            },
+            "phoenixSkyNeutral": {
+              "normX": 0.82,
+              "normY": 0.21,
+              "cssX": 1168.5,
+              "cssY": 170.1
+            },
+            "goatGround": {
+              "normX": 0.8525,
+              "normY": 0.8455,
+              "cssX": 1214.8,
+              "cssY": 684.9,
+              "world": {
+                "x": 11.65,
+                "y": -5.02,
+                "z": -11
+              }
+            },
+            "goatNeckPivot": {
+              "normX": 0.8163,
+              "normY": 0.5637,
+              "cssX": 1163.2,
+              "cssY": 456.6
+            },
+            "goatEye": {
+              "normX": 0.8091,
+              "normY": 0.5308,
+              "cssX": 1153,
+              "cssY": 430
+            },
+            "bronzePlinth": {
+              "normX": 0.62,
+              "normY": 0.785,
+              "cssX": 883.5,
+              "cssY": 635.9
+            },
+            "giftBox": {
+              "normX": 0.62,
+              "normY": 0.57,
+              "cssX": 883.5,
+              "cssY": 461.7
+            }
+          },
+          "protectedRects": {
+            "navbar": {
+              "x": 0,
+              "y": 0,
+              "width": 1425,
+              "height": 68
+            },
+            "headline": {
+              "x": 99.75000000000001,
+              "y": 145.79999999999998,
+              "width": 484.50000000000006,
+              "height": 291.59999999999997
+            },
+            "ctaGroup": {
+              "x": 99.75000000000001,
+              "y": 453.6,
+              "width": 484.50000000000006,
+              "height": 110
+            },
+            "giftBox": {
+              "x": 748.5,
+              "y": 321.7,
+              "width": 270,
+              "height": 310
+            }
+          }
+        },
+        "entrance": null
+      }
+    },
+    "1280x800": {
+      "viewport": {
+        "W": 1280,
+        "H": 800
+      },
+      "overflowX": -15,
+      "hero": {
+        "left": 0,
+        "top": 0,
+        "right": 1265,
+        "bottom": 800,
+        "width": 1265,
+        "height": 800,
+        "nx0": 0,
+        "ny0": 0,
+        "nx1": 0.9883,
+        "ny1": 1
+      },
+      "h1": {
+        "left": 111.31,
+        "top": 153.33,
+        "right": 423.39,
+        "bottom": 323.05,
+        "width": 312.08,
+        "height": 169.72,
+        "nx0": 0.087,
+        "ny0": 0.1917,
+        "nx1": 0.3308,
+        "ny1": 0.4038
+      },
+      "ctaGroup": {
+        "left": 111.31,
+        "top": 472.94,
+        "right": 554.06,
+        "bottom": 524.94,
+        "width": 442.75,
+        "height": 52,
+        "nx0": 0.087,
+        "ny0": 0.5912,
+        "nx1": 0.4329,
+        "ny1": 0.6562
+      },
+      "giftInteractive": {
+        "left": 608.3,
+        "top": 240,
+        "right": 960.3,
+        "bottom": 592,
+        "width": 352,
+        "height": 352,
+        "nx0": 0.4752,
+        "ny0": 0.3,
+        "nx1": 0.7502,
+        "ny1": 0.74
+      },
+      "bronzeDrum": {
+        "left": 548.46,
+        "top": 438.52,
+        "right": 1020.13,
+        "bottom": 654.69,
+        "width": 471.67,
+        "height": 216.17,
+        "nx0": 0.4285,
+        "ny0": 0.5481,
+        "nx1": 0.797,
+        "ny1": 0.8184
+      },
+      "inspectionTray": null,
+      "contactPt": {
+        "x": 784.3,
+        "y": 535.68,
+        "layerW": 316.8,
+        "layerH": 316.8
+      },
+      "unboxDom": {
+        "policy": "click-only",
+        "state": "Closed",
+        "locked": "false",
+        "previewFocused": "false",
+        "holdEnlarged": "false",
+        "focusScale": 0.9
+      },
+      "unboxSnap": {
+        "state": "Closed",
+        "openPolicy": "click-only",
+        "targetOpen": 0,
+        "openProgress": 0,
+        "isLockedOpen": false,
+        "isHovered": false,
+        "hasInteriorFocus": false,
+        "isPreviewFocused": false,
+        "holdEnlarged": false,
+        "inspectedItemId": null,
+        "suppressHoverUntilLeave": false
+      },
+      "unboxVisualProgress": 0,
+      "heroDebug": {
+        "anchors": {
+          "stageWidth": 1265,
+          "stageHeight": 800,
+          "cameraPreset": "default",
+          "pavilionRoofWidthPx": 188.1,
+          "points": {
+            "sunHorizon": {
+              "normX": 0.5554,
+              "normY": 0.357,
+              "cssX": 702.6,
+              "cssY": 285.6,
+              "world": {
+                "x": 4.8,
+                "y": 6.2,
+                "z": -56
+              }
+            },
+            "groundLaunch": {
+              "normX": 0.3373,
+              "normY": 0.7794,
+              "cssX": 426.7,
+              "cssY": 623.5,
+              "world": {
+                "x": -4.4,
+                "y": -3.85,
+                "z": -11.4
+              }
+            },
+            "pavilionRoof": {
+              "normX": 0.8217,
+              "normY": 0.4592,
+              "cssX": 1039.5,
+              "cssY": 367.4,
+              "world": {
+                "x": 12.05,
+                "y": 1.95,
+                "z": -18.8
+              }
+            },
+            "stoneBridge": {
+              "normX": 0.7198,
+              "normY": 0.5884,
+              "cssX": 910.5,
+              "cssY": 470.8,
+              "world": {
+                "x": 8.15,
+                "y": -0.92,
+                "z": -17.8
+              }
+            },
+            "dragonSkyNeutral": {
+              "normX": 0.395,
+              "normY": 0.205,
+              "cssX": 499.7,
+              "cssY": 164
+            },
+            "phoenixSkyNeutral": {
+              "normX": 0.82,
+              "normY": 0.21,
+              "cssX": 1037.3,
+              "cssY": 168
+            },
+            "goatGround": {
+              "normX": 0.8922,
+              "normY": 0.8455,
+              "cssX": 1128.6,
+              "cssY": 676.4,
+              "world": {
+                "x": 11.65,
+                "y": -5.02,
+                "z": -11
+              }
+            },
+            "goatNeckPivot": {
+              "normX": 0.8312,
+              "normY": 0.5684,
+              "cssX": 1051.5,
+              "cssY": 454.7
+            },
+            "goatEye": {
+              "normX": 0.8234,
+              "normY": 0.5361,
+              "cssX": 1041.6,
+              "cssY": 428.9
+            },
+            "bronzePlinth": {
+              "normX": 0.62,
+              "normY": 0.785,
+              "cssX": 784.3,
+              "cssY": 628
+            },
+            "giftBox": {
+              "normX": 0.62,
+              "normY": 0.57,
+              "cssX": 784.3,
+              "cssY": 456
+            }
+          },
+          "protectedRects": {
+            "navbar": {
+              "x": 0,
+              "y": 0,
+              "width": 1265,
+              "height": 68
+            },
+            "headline": {
+              "x": 88.55000000000001,
+              "y": 144,
+              "width": 430.1,
+              "height": 288
+            },
+            "ctaGroup": {
+              "x": 88.55000000000001,
+              "y": 448.00000000000006,
+              "width": 430.1,
+              "height": 110
+            },
+            "giftBox": {
+              "x": 649.3,
+              "y": 316,
+              "width": 270,
+              "height": 310
+            }
+          }
+        },
+        "entrance": null
+      }
+    },
+    "1024x768": {
+      "viewport": {
+        "W": 1024,
+        "H": 768
+      },
+      "overflowX": -15,
+      "hero": {
+        "left": 0,
+        "top": 0,
+        "right": 1009,
+        "bottom": 768,
+        "width": 1009,
+        "height": 768,
+        "nx0": 0,
+        "ny0": 0,
+        "nx1": 0.9854,
+        "ny1": 1
+      },
+      "h1": {
+        "left": 75.67,
+        "top": 162.72,
+        "right": 333.33,
+        "bottom": 300.09,
+        "width": 257.66,
+        "height": 137.38,
+        "nx0": 0.0739,
+        "ny0": 0.2119,
+        "nx1": 0.3255,
+        "ny1": 0.3907
+      },
+      "ctaGroup": {
+        "left": 75.67,
+        "top": 442.91,
+        "right": 428.81,
+        "bottom": 510.91,
+        "width": 353.14,
+        "height": 68,
+        "nx0": 0.0739,
+        "ny0": 0.5767,
+        "nx1": 0.4188,
+        "ny1": 0.6652
+      },
+      "giftInteractive": {
+        "left": 462.94,
+        "top": 230.39,
+        "right": 757.94,
+        "bottom": 525.39,
+        "width": 295,
+        "height": 295,
+        "nx0": 0.4521,
+        "ny0": 0.3,
+        "nx1": 0.7402,
+        "ny1": 0.6841
+      },
+      "bronzeDrum": {
+        "left": 412.79,
+        "top": 396.77,
+        "right": 808.09,
+        "bottom": 577.94,
+        "width": 395.3,
+        "height": 181.17,
+        "nx0": 0.4031,
+        "ny0": 0.5166,
+        "nx1": 0.7891,
+        "ny1": 0.7525
+      },
+      "inspectionTray": null,
+      "contactPt": {
+        "x": 610.44,
+        "y": 478.19,
+        "layerW": 265.5,
+        "layerH": 265.5
+      },
+      "unboxDom": {
+        "policy": "click-only",
+        "state": "Closed",
+        "locked": "false",
+        "previewFocused": "false",
+        "holdEnlarged": "false",
+        "focusScale": 0.9
+      },
+      "unboxSnap": {
+        "state": "Closed",
+        "openPolicy": "click-only",
+        "targetOpen": 0,
+        "openProgress": 0,
+        "isLockedOpen": false,
+        "isHovered": false,
+        "hasInteriorFocus": false,
+        "isPreviewFocused": false,
+        "holdEnlarged": false,
+        "inspectedItemId": null,
+        "suppressHoverUntilLeave": false
+      },
+      "unboxVisualProgress": 0,
+      "heroDebug": {
+        "anchors": {
+          "stageWidth": 1009,
+          "stageHeight": 768,
+          "cameraPreset": "default",
+          "pavilionRoofWidthPx": 180.6,
+          "points": {
+            "sunHorizon": {
+              "normX": 0.5667,
+              "normY": 0.357,
+              "cssX": 571.8,
+              "cssY": 274.2,
+              "world": {
+                "x": 4.8,
+                "y": 6.2,
+                "z": -56
+              }
+            },
+            "groundLaunch": {
+              "normX": 0.3042,
+              "normY": 0.7794,
+              "cssX": 306.9,
+              "cssY": 598.6,
+              "world": {
+                "x": -4.4,
+                "y": -3.85,
+                "z": -11.4
+              }
+            },
+            "pavilionRoof": {
+              "normX": 0.8872,
+              "normY": 0.4592,
+              "cssX": 895.2,
+              "cssY": 352.7,
+              "world": {
+                "x": 12.05,
+                "y": 1.95,
+                "z": -18.8
+              }
+            },
+            "stoneBridge": {
+              "normX": 0.7645,
+              "normY": 0.5884,
+              "cssX": 771.4,
+              "cssY": 451.9,
+              "world": {
+                "x": 8.15,
+                "y": -0.92,
+                "z": -17.8
+              }
+            },
+            "dragonSkyNeutral": {
+              "normX": 0.395,
+              "normY": 0.205,
+              "cssX": 398.6,
+              "cssY": 157.4
+            },
+            "phoenixSkyNeutral": {
+              "normX": 0.82,
+              "normY": 0.21,
+              "cssX": 827.4,
+              "cssY": 161.3
+            },
+            "goatGround": {
+              "normX": 0.972,
+              "normY": 0.8455,
+              "cssX": 980.8,
+              "cssY": 649.4,
+              "world": {
+                "x": 11.65,
+                "y": -5.02,
+                "z": -11
+              }
+            },
+            "goatNeckPivot": {
+              "normX": 0.8532,
+              "normY": 0.6153,
+              "cssX": 860.9,
+              "cssY": 472.6
+            },
+            "goatEye": {
+              "normX": 0.8454,
+              "normY": 0.5885,
+              "cssX": 853,
+              "cssY": 452
+            },
+            "bronzePlinth": {
+              "normX": 0.62,
+              "normY": 0.785,
+              "cssX": 625.6,
+              "cssY": 602.9
+            },
+            "giftBox": {
+              "normX": 0.62,
+              "normY": 0.57,
+              "cssX": 625.6,
+              "cssY": 437.8
+            }
+          },
+          "protectedRects": {
+            "navbar": {
+              "x": 0,
+              "y": 0,
+              "width": 1009,
+              "height": 68
+            },
+            "headline": {
+              "x": 70.63000000000001,
+              "y": 138.24,
+              "width": 343.06,
+              "height": 276.48
+            },
+            "ctaGroup": {
+              "x": 70.63000000000001,
+              "y": 430.08000000000004,
+              "width": 343.06,
+              "height": 110
+            },
+            "giftBox": {
+              "x": 490.6,
+              "y": 297.8,
+              "width": 270,
+              "height": 310
+            }
+          }
+        },
+        "entrance": null
+      }
+    },
+    "390x844": {
+      "viewport": {
+        "W": 390,
+        "H": 844
+      },
+      "overflowX": 0,
+      "hero": {
+        "left": 0,
+        "top": 0,
+        "right": 390,
+        "bottom": 1070.8,
+        "width": 390,
+        "height": 1070.8,
+        "nx0": 0,
+        "ny0": 0,
+        "nx1": 1,
+        "ny1": 1.2687
+      },
+      "h1": {
+        "left": 16,
+        "top": 89.75,
+        "right": 170.17,
+        "bottom": 177.91,
+        "width": 154.17,
+        "height": 88.16,
+        "nx0": 0.041,
+        "ny0": 0.1063,
+        "nx1": 0.4363,
+        "ny1": 0.2108
+      },
+      "ctaGroup": {
+        "left": 16,
+        "top": 273.41,
+        "right": 354,
+        "bottom": 317.41,
+        "width": 338,
+        "height": 44,
+        "nx0": 0.041,
+        "ny0": 0.3239,
+        "nx1": 0.9077,
+        "ny1": 0.3761
+      },
+      "giftInteractive": {
+        "left": 65,
+        "top": 497.41,
+        "right": 325,
+        "bottom": 757.41,
+        "width": 260,
+        "height": 260,
+        "nx0": 0.1667,
+        "ny0": 0.5893,
+        "nx1": 0.8333,
+        "ny1": 0.8974
+      },
+      "bronzeDrum": {
+        "left": 20.8,
+        "top": 644.03,
+        "right": 369.2,
+        "bottom": 803.7,
+        "width": 348.39,
+        "height": 159.67,
+        "nx0": 0.0533,
+        "ny0": 0.7631,
+        "nx1": 0.9467,
+        "ny1": 0.9523
+      },
+      "inspectionTray": null,
+      "contactPt": {
+        "x": 195,
+        "y": 715.81,
+        "layerW": 234,
+        "layerH": 234
+      },
+      "unboxDom": {
+        "policy": "click-only",
+        "state": "Closed",
+        "locked": "false",
+        "previewFocused": "false",
+        "holdEnlarged": "false",
+        "focusScale": 0.9
+      },
+      "unboxSnap": {
+        "state": "Closed",
+        "openPolicy": "click-only",
+        "targetOpen": 0,
+        "openProgress": 0,
+        "isLockedOpen": false,
+        "isHovered": false,
+        "hasInteriorFocus": false,
+        "isPreviewFocused": false,
+        "holdEnlarged": false,
+        "inspectedItemId": null,
+        "suppressHoverUntilLeave": false
+      },
+      "unboxVisualProgress": 0,
+      "heroDebug": null
+    }
+  },
+  "hoverFocus": {
+    "rest": {
+      "viewport": {
+        "W": 1440,
+        "H": 810
+      },
+      "overflowX": -15,
+      "hero": {
+        "left": 0,
+        "top": 0,
+        "right": 1425,
+        "bottom": 810,
+        "width": 1425,
+        "height": 810,
+        "nx0": 0,
+        "ny0": 0,
+        "nx1": 0.9896,
+        "ny1": 1
+      },
+      "h1": {
+        "left": 125.39,
+        "top": 154.97,
+        "right": 471.47,
+        "bottom": 344.91,
+        "width": 346.08,
+        "height": 189.94,
+        "nx0": 0.0871,
+        "ny0": 0.1913,
+        "nx1": 0.3274,
+        "ny1": 0.4258
+      },
+      "ctaGroup": {
+        "left": 125.39,
+        "top": 494.8,
+        "right": 577.58,
+        "bottom": 544.8,
+        "width": 452.19,
+        "height": 50,
+        "nx0": 0.0871,
+        "ny0": 0.6109,
+        "nx1": 0.4011,
+        "ny1": 0.6726
+      },
+      "giftInteractive": {
+        "left": 685.5,
+        "top": 243,
+        "right": 1081.5,
+        "bottom": 639,
+        "width": 396,
+        "height": 396,
+        "nx0": 0.476,
+        "ny0": 0.3,
+        "nx1": 0.751,
+        "ny1": 0.7889
+      },
+      "bronzeDrum": {
+        "left": 618.19,
+        "top": 466.34,
+        "right": 1148.81,
+        "bottom": 709.55,
+        "width": 530.63,
+        "height": 243.2,
+        "nx0": 0.4293,
+        "ny0": 0.5757,
+        "nx1": 0.7978,
+        "ny1": 0.876
+      },
+      "inspectionTray": null,
+      "contactPt": {
+        "x": 883.5,
+        "y": 575.64,
+        "layerW": 356.4,
+        "layerH": 356.4
+      },
+      "unboxDom": {
+        "policy": "click-only",
+        "state": "Closed",
+        "locked": "false",
+        "previewFocused": "false",
+        "holdEnlarged": "false",
+        "focusScale": 0.9
+      },
+      "unboxSnap": {
+        "state": "Closed",
+        "openPolicy": "click-only",
+        "targetOpen": 0,
+        "openProgress": 0,
+        "isLockedOpen": false,
+        "isHovered": false,
+        "hasInteriorFocus": false,
+        "isPreviewFocused": false,
+        "holdEnlarged": false,
+        "inspectedItemId": null,
+        "suppressHoverUntilLeave": false
+      },
+      "unboxVisualProgress": 0,
+      "heroDebug": {
+        "anchors": {
+          "stageWidth": 1425,
+          "stageHeight": 810,
+          "cameraPreset": "default",
+          "pavilionRoofWidthPx": 190.5,
+          "points": {
+            "sunHorizon": {
+              "normX": 0.5498,
+              "normY": 0.357,
+              "cssX": 783.5,
+              "cssY": 289.2,
+              "world": {
+                "x": 4.8,
+                "y": 6.2,
+                "z": -56
+              }
+            },
+            "groundLaunch": {
+              "normX": 0.3538,
+              "normY": 0.7794,
+              "cssX": 504.1,
+              "cssY": 631.3,
+              "world": {
+                "x": -4.4,
+                "y": -3.85,
+                "z": -11.4
+              }
+            },
+            "pavilionRoof": {
+              "normX": 0.7892,
+              "normY": 0.4592,
+              "cssX": 1124.6,
+              "cssY": 372,
+              "world": {
+                "x": 12.05,
+                "y": 1.95,
+                "z": -18.8
+              }
+            },
+            "stoneBridge": {
+              "normX": 0.6975,
+              "normY": 0.5884,
+              "cssX": 994,
+              "cssY": 476.6,
+              "world": {
+                "x": 8.15,
+                "y": -0.92,
+                "z": -17.8
+              }
+            },
+            "dragonSkyNeutral": {
+              "normX": 0.395,
+              "normY": 0.205,
+              "cssX": 562.9,
+              "cssY": 166
+            },
+            "phoenixSkyNeutral": {
+              "normX": 0.82,
+              "normY": 0.21,
+              "cssX": 1168.5,
+              "cssY": 170.1
+            },
+            "goatGround": {
+              "normX": 0.8525,
+              "normY": 0.8455,
+              "cssX": 1214.8,
+              "cssY": 684.9,
+              "world": {
+                "x": 11.65,
+                "y": -5.02,
+                "z": -11
+              }
+            },
+            "goatNeckPivot": {
+              "normX": 0.8163,
+              "normY": 0.5637,
+              "cssX": 1163.2,
+              "cssY": 456.6
+            },
+            "goatEye": {
+              "normX": 0.8091,
+              "normY": 0.5308,
+              "cssX": 1153,
+              "cssY": 430
+            },
+            "bronzePlinth": {
+              "normX": 0.62,
+              "normY": 0.785,
+              "cssX": 883.5,
+              "cssY": 635.9
+            },
+            "giftBox": {
+              "normX": 0.62,
+              "normY": 0.57,
+              "cssX": 883.5,
+              "cssY": 461.7
+            }
+          },
+          "protectedRects": {
+            "navbar": {
+              "x": 0,
+              "y": 0,
+              "width": 1425,
+              "height": 68
+            },
+            "headline": {
+              "x": 99.75000000000001,
+              "y": 145.79999999999998,
+              "width": 484.50000000000006,
+              "height": 291.59999999999997
+            },
+            "ctaGroup": {
+              "x": 99.75000000000001,
+              "y": 453.6,
+              "width": 484.50000000000006,
+              "height": 110
+            },
+            "giftBox": {
+              "x": 748.5,
+              "y": 321.7,
+              "width": 270,
+              "height": 310
+            }
+          }
+        },
+        "entrance": null
+      }
+    },
+    "afterHover2350ms": {
+      "viewport": {
+        "W": 1440,
+        "H": 810
+      },
+      "overflowX": -15,
+      "hero": {
+        "left": 0,
+        "top": 0,
+        "right": 1425,
+        "bottom": 810,
+        "width": 1425,
+        "height": 810,
+        "nx0": 0,
+        "ny0": 0,
+        "nx1": 0.9896,
+        "ny1": 1
+      },
+      "h1": {
+        "left": 125.39,
+        "top": 154.97,
+        "right": 471.47,
+        "bottom": 344.91,
+        "width": 346.08,
+        "height": 189.94,
+        "nx0": 0.0871,
+        "ny0": 0.1913,
+        "nx1": 0.3274,
+        "ny1": 0.4258
+      },
+      "ctaGroup": {
+        "left": 125.39,
+        "top": 494.8,
+        "right": 577.58,
+        "bottom": 544.8,
+        "width": 452.19,
+        "height": 50,
+        "nx0": 0.0871,
+        "ny0": 0.6109,
+        "nx1": 0.4011,
+        "ny1": 0.6726
+      },
+      "giftInteractive": {
+        "left": 683.56,
+        "top": 242.79,
+        "right": 1079.57,
+        "bottom": 638.74,
+        "width": 396.01,
+        "height": 395.95,
+        "nx0": 0.4747,
+        "ny0": 0.2997,
+        "nx1": 0.7497,
+        "ny1": 0.7886
+      },
+      "bronzeDrum": {
+        "left": 616.26,
+        "top": 466.08,
+        "right": 1146.88,
+        "bottom": 709.29,
+        "width": 530.63,
+        "height": 243.2,
+        "nx0": 0.428,
+        "ny0": 0.5754,
+        "nx1": 0.7964,
+        "ny1": 0.8757
+      },
+      "inspectionTray": null,
+      "contactPt": {
+        "x": 881.56,
+        "y": 575.39,
+        "layerW": 407.9,
+        "layerH": 407.83
+      },
+      "unboxDom": {
+        "policy": "click-only",
+        "state": "Closed",
+        "locked": "false",
+        "previewFocused": "true",
+        "holdEnlarged": "true",
+        "focusScale": 1.03
+      },
+      "unboxSnap": {
+        "state": "Closed",
+        "openPolicy": "click-only",
+        "targetOpen": 0,
+        "openProgress": 0,
+        "isLockedOpen": false,
+        "isHovered": true,
+        "hasInteriorFocus": false,
+        "isPreviewFocused": true,
+        "holdEnlarged": true,
+        "inspectedItemId": null,
+        "suppressHoverUntilLeave": false
+      },
+      "unboxVisualProgress": 0,
+      "heroDebug": {
+        "anchors": {
+          "stageWidth": 1425,
+          "stageHeight": 810,
+          "cameraPreset": "default",
+          "pavilionRoofWidthPx": 190.8,
+          "points": {
+            "sunHorizon": {
+              "normX": 0.5503,
+              "normY": 0.3572,
+              "cssX": 784.1,
+              "cssY": 289.3,
+              "world": {
+                "x": 4.8,
+                "y": 6.2,
+                "z": -56
+              }
+            },
+            "groundLaunch": {
+              "normX": 0.3517,
+              "normY": 0.7789,
+              "cssX": 501.1,
+              "cssY": 630.9,
+              "world": {
+                "x": -4.4,
+                "y": -3.85,
+                "z": -11.4
+              }
+            },
+            "pavilionRoof": {
+              "normX": 0.7881,
+              "normY": 0.459,
+              "cssX": 1123.1,
+              "cssY": 371.8,
+              "world": {
+                "x": 12.05,
+                "y": 1.95,
+                "z": -18.8
+              }
+            },
+            "stoneBridge": {
+              "normX": 0.6963,
+              "normY": 0.5883,
+              "cssX": 992.2,
+              "cssY": 476.5,
+              "world": {
+                "x": 8.15,
+                "y": -0.92,
+                "z": -17.8
+              }
+            },
+            "dragonSkyNeutral": {
+              "normX": 0.395,
+              "normY": 0.205,
+              "cssX": 562.9,
+              "cssY": 166
+            },
+            "phoenixSkyNeutral": {
+              "normX": 0.82,
+              "normY": 0.21,
+              "cssX": 1168.5,
+              "cssY": 170.1
+            },
+            "goatGround": {
+              "normX": 0.8507,
+              "normY": 0.8455,
+              "cssX": 1212.2,
+              "cssY": 684.9,
+              "world": {
+                "x": 11.65,
+                "y": -5.02,
+                "z": -11
+              }
+            },
+            "goatNeckPivot": {
+              "normX": 0.8163,
+              "normY": 0.5637,
+              "cssX": 1163.2,
+              "cssY": 456.6
+            },
+            "goatEye": {
+              "normX": 0.8091,
+              "normY": 0.5308,
+              "cssX": 1153,
+              "cssY": 430
+            },
+            "bronzePlinth": {
+              "normX": 0.62,
+              "normY": 0.785,
+              "cssX": 883.5,
+              "cssY": 635.9
+            },
+            "giftBox": {
+              "normX": 0.62,
+              "normY": 0.57,
+              "cssX": 883.5,
+              "cssY": 461.7
+            }
+          },
+          "protectedRects": {
+            "navbar": {
+              "x": 0,
+              "y": 0,
+              "width": 1425,
+              "height": 68
+            },
+            "headline": {
+              "x": 99.75000000000001,
+              "y": 145.79999999999998,
+              "width": 484.50000000000006,
+              "height": 291.59999999999997
+            },
+            "ctaGroup": {
+              "x": 99.75000000000001,
+              "y": 453.6,
+              "width": 484.50000000000006,
+              "height": 110
+            },
+            "giftBox": {
+              "x": 748.5,
+              "y": 321.7,
+              "width": 270,
+              "height": 310
+            }
+          }
+        },
+        "entrance": null
+      }
+    },
+    "glbLoadedDuringHover": 0,
+    "afterLeaveClosed": {
+      "viewport": {
+        "W": 1440,
+        "H": 810
+      },
+      "overflowX": -15,
+      "hero": {
+        "left": 0,
+        "top": 0,
+        "right": 1425,
+        "bottom": 810,
+        "width": 1425,
+        "height": 810,
+        "nx0": 0,
+        "ny0": 0,
+        "nx1": 0.9896,
+        "ny1": 1
+      },
+      "h1": {
+        "left": 125.39,
+        "top": 154.97,
+        "right": 471.47,
+        "bottom": 344.91,
+        "width": 346.08,
+        "height": 189.94,
+        "nx0": 0.0871,
+        "ny0": 0.1913,
+        "nx1": 0.3274,
+        "ny1": 0.4258
+      },
+      "ctaGroup": {
+        "left": 125.39,
+        "top": 494.8,
+        "right": 577.58,
+        "bottom": 544.8,
+        "width": 452.19,
+        "height": 50,
+        "nx0": 0.0871,
+        "ny0": 0.6109,
+        "nx1": 0.4011,
+        "ny1": 0.6726
+      },
+      "giftInteractive": {
+        "left": 685.39,
+        "top": 242.99,
+        "right": 1081.39,
+        "bottom": 638.99,
+        "width": 396,
+        "height": 396,
+        "nx0": 0.476,
+        "ny0": 0.3,
+        "nx1": 0.751,
+        "ny1": 0.7889
+      },
+      "bronzeDrum": {
+        "left": 618.08,
+        "top": 466.33,
+        "right": 1148.7,
+        "bottom": 709.54,
+        "width": 530.63,
+        "height": 243.2,
+        "nx0": 0.4292,
+        "ny0": 0.5757,
+        "nx1": 0.7977,
+        "ny1": 0.876
+      },
+      "inspectionTray": null,
+      "contactPt": {
+        "x": 883.39,
+        "y": 575.63,
+        "layerW": 356.4,
+        "layerH": 356.4
+      },
+      "unboxDom": {
+        "policy": "click-only",
+        "state": "Closed",
+        "locked": "false",
+        "previewFocused": "false",
+        "holdEnlarged": "false",
+        "focusScale": 0.9
+      },
+      "unboxSnap": {
+        "state": "Closed",
+        "openPolicy": "click-only",
+        "targetOpen": 0,
+        "openProgress": 0,
+        "isLockedOpen": false,
+        "isHovered": false,
+        "hasInteriorFocus": false,
+        "isPreviewFocused": false,
+        "holdEnlarged": false,
+        "inspectedItemId": null,
+        "suppressHoverUntilLeave": false
+      },
+      "unboxVisualProgress": 0,
+      "heroDebug": {
+        "anchors": {
+          "stageWidth": 1425,
+          "stageHeight": 810,
+          "cameraPreset": "default",
+          "pavilionRoofWidthPx": 190.5,
+          "points": {
+            "sunHorizon": {
+              "normX": 0.5498,
+              "normY": 0.357,
+              "cssX": 783.5,
+              "cssY": 289.2,
+              "world": {
+                "x": 4.8,
+                "y": 6.2,
+                "z": -56
+              }
+            },
+            "groundLaunch": {
+              "normX": 0.3535,
+              "normY": 0.7793,
+              "cssX": 503.8,
+              "cssY": 631.3,
+              "world": {
+                "x": -4.4,
+                "y": -3.85,
+                "z": -11.4
+              }
+            },
+            "pavilionRoof": {
+              "normX": 0.7891,
+              "normY": 0.4592,
+              "cssX": 1124.4,
+              "cssY": 372,
+              "world": {
+                "x": 12.05,
+                "y": 1.95,
+                "z": -18.8
+              }
+            },
+            "stoneBridge": {
+              "normX": 0.6974,
+              "normY": 0.5884,
+              "cssX": 993.8,
+              "cssY": 476.6,
+              "world": {
+                "x": 8.15,
+                "y": -0.92,
+                "z": -17.8
+              }
+            },
+            "dragonSkyNeutral": {
+              "normX": 0.395,
+              "normY": 0.205,
+              "cssX": 562.9,
+              "cssY": 166
+            },
+            "phoenixSkyNeutral": {
+              "normX": 0.82,
+              "normY": 0.21,
+              "cssX": 1168.5,
+              "cssY": 170.1
+            },
+            "goatGround": {
+              "normX": 0.8523,
+              "normY": 0.8455,
+              "cssX": 1214.5,
+              "cssY": 684.9,
+              "world": {
+                "x": 11.65,
+                "y": -5.02,
+                "z": -11
+              }
+            },
+            "goatNeckPivot": {
+              "normX": 0.8163,
+              "normY": 0.5637,
+              "cssX": 1163.2,
+              "cssY": 456.6
+            },
+            "goatEye": {
+              "normX": 0.8091,
+              "normY": 0.5308,
+              "cssX": 1153,
+              "cssY": 430
+            },
+            "bronzePlinth": {
+              "normX": 0.62,
+              "normY": 0.785,
+              "cssX": 883.5,
+              "cssY": 635.9
+            },
+            "giftBox": {
+              "normX": 0.62,
+              "normY": 0.57,
+              "cssX": 883.5,
+              "cssY": 461.7
+            }
+          },
+          "protectedRects": {
+            "navbar": {
+              "x": 0,
+              "y": 0,
+              "width": 1425,
+              "height": 68
+            },
+            "headline": {
+              "x": 99.75000000000001,
+              "y": 145.79999999999998,
+              "width": 484.50000000000006,
+              "height": 291.59999999999997
+            },
+            "ctaGroup": {
+              "x": 99.75000000000001,
+              "y": 453.6,
+              "width": 484.50000000000006,
+              "height": 110
+            },
+            "giftBox": {
+              "x": 748.5,
+              "y": 321.7,
+              "width": 270,
+              "height": 310
+            }
+          }
+        },
+        "entrance": null
+      }
+    },
+    "midOpen": {
+      "viewport": {
+        "W": 1440,
+        "H": 810
+      },
+      "overflowX": -15,
+      "hero": {
+        "left": 0,
+        "top": 0,
+        "right": 1425,
+        "bottom": 810,
+        "width": 1425,
+        "height": 810,
+        "nx0": 0,
+        "ny0": 0,
+        "nx1": 0.9896,
+        "ny1": 1
+      },
+      "h1": {
+        "left": 125.39,
+        "top": 154.97,
+        "right": 471.47,
+        "bottom": 344.91,
+        "width": 346.08,
+        "height": 189.94,
+        "nx0": 0.0871,
+        "ny0": 0.1913,
+        "nx1": 0.3274,
+        "ny1": 0.4258
+      },
+      "ctaGroup": {
+        "left": 125.39,
+        "top": 494.8,
+        "right": 577.58,
+        "bottom": 544.8,
+        "width": 452.19,
+        "height": 50,
+        "nx0": 0.0871,
+        "ny0": 0.6109,
+        "nx1": 0.4011,
+        "ny1": 0.6726
+      },
+      "giftInteractive": {
+        "left": 683.57,
+        "top": 242.74,
+        "right": 1079.57,
+        "bottom": 638.74,
+        "width": 396,
+        "height": 396,
+        "nx0": 0.4747,
+        "ny0": 0.2997,
+        "nx1": 0.7497,
+        "ny1": 0.7886
+      },
+      "bronzeDrum": {
+        "left": 616.26,
+        "top": 466.08,
+        "right": 1146.88,
+        "bottom": 709.29,
+        "width": 530.63,
+        "height": 243.2,
+        "nx0": 0.428,
+        "ny0": 0.5754,
+        "nx1": 0.7964,
+        "ny1": 0.8757
+      },
+      "inspectionTray": null,
+      "contactPt": {
+        "x": 881.57,
+        "y": 575.38,
+        "layerW": 407.88,
+        "layerH": 407.88
+      },
+      "unboxDom": {
+        "policy": "click-only",
+        "state": "Opened",
+        "locked": "true",
+        "previewFocused": "true",
+        "holdEnlarged": "true",
+        "focusScale": 1.03
+      },
+      "unboxSnap": {
+        "state": "Opened",
+        "openPolicy": "click-only",
+        "targetOpen": 1,
+        "openProgress": 1,
+        "isLockedOpen": true,
+        "isHovered": true,
+        "hasInteriorFocus": false,
+        "isPreviewFocused": true,
+        "holdEnlarged": true,
+        "inspectedItemId": null,
+        "suppressHoverUntilLeave": false
+      },
+      "unboxVisualProgress": 1,
+      "heroDebug": {
+        "anchors": {
+          "stageWidth": 1425,
+          "stageHeight": 810,
+          "cameraPreset": "default",
+          "pavilionRoofWidthPx": 190.8,
+          "points": {
+            "sunHorizon": {
+              "normX": 0.5503,
+              "normY": 0.3572,
+              "cssX": 784.1,
+              "cssY": 289.3,
+              "world": {
+                "x": 4.8,
+                "y": 6.2,
+                "z": -56
+              }
+            },
+            "groundLaunch": {
+              "normX": 0.3517,
+              "normY": 0.7789,
+              "cssX": 501.1,
+              "cssY": 630.9,
+              "world": {
+                "x": -4.4,
+                "y": -3.85,
+                "z": -11.4
+              }
+            },
+            "pavilionRoof": {
+              "normX": 0.7881,
+              "normY": 0.459,
+              "cssX": 1123.1,
+              "cssY": 371.8,
+              "world": {
+                "x": 12.05,
+                "y": 1.95,
+                "z": -18.8
+              }
+            },
+            "stoneBridge": {
+              "normX": 0.6963,
+              "normY": 0.5883,
+              "cssX": 992.2,
+              "cssY": 476.5,
+              "world": {
+                "x": 8.15,
+                "y": -0.92,
+                "z": -17.8
+              }
+            },
+            "dragonSkyNeutral": {
+              "normX": 0.395,
+              "normY": 0.205,
+              "cssX": 562.9,
+              "cssY": 166
+            },
+            "phoenixSkyNeutral": {
+              "normX": 0.82,
+              "normY": 0.21,
+              "cssX": 1168.5,
+              "cssY": 170.1
+            },
+            "goatGround": {
+              "normX": 0.8507,
+              "normY": 0.8455,
+              "cssX": 1212.2,
+              "cssY": 684.9,
+              "world": {
+                "x": 11.65,
+                "y": -5.02,
+                "z": -11
+              }
+            },
+            "goatNeckPivot": {
+              "normX": 0.8163,
+              "normY": 0.5637,
+              "cssX": 1163.2,
+              "cssY": 456.6
+            },
+            "goatEye": {
+              "normX": 0.8091,
+              "normY": 0.5308,
+              "cssX": 1153,
+              "cssY": 430
+            },
+            "bronzePlinth": {
+              "normX": 0.62,
+              "normY": 0.785,
+              "cssX": 883.5,
+              "cssY": 635.9
+            },
+            "giftBox": {
+              "normX": 0.62,
+              "normY": 0.57,
+              "cssX": 883.5,
+              "cssY": 461.7
+            }
+          },
+          "protectedRects": {
+            "navbar": {
+              "x": 0,
+              "y": 0,
+              "width": 1425,
+              "height": 68
+            },
+            "headline": {
+              "x": 99.75000000000001,
+              "y": 145.79999999999998,
+              "width": 484.50000000000006,
+              "height": 291.59999999999997
+            },
+            "ctaGroup": {
+              "x": 99.75000000000001,
+              "y": 453.6,
+              "width": 484.50000000000006,
+              "height": 110
+            },
+            "giftBox": {
+              "x": 748.5,
+              "y": 321.7,
+              "width": 270,
+              "height": 310
+            }
+          }
+        },
+        "entrance": null
+      }
+    },
+    "openAfterPointerLeave": {
+      "viewport": {
+        "W": 1440,
+        "H": 810
+      },
+      "overflowX": -15,
+      "hero": {
+        "left": 0,
+        "top": 0,
+        "right": 1425,
+        "bottom": 810,
+        "width": 1425,
+        "height": 810,
+        "nx0": 0,
+        "ny0": 0,
+        "nx1": 0.9896,
+        "ny1": 1
+      },
+      "h1": {
+        "left": 125.39,
+        "top": 154.97,
+        "right": 471.47,
+        "bottom": 344.91,
+        "width": 346.08,
+        "height": 189.94,
+        "nx0": 0.0871,
+        "ny0": 0.1913,
+        "nx1": 0.3274,
+        "ny1": 0.4258
+      },
+      "ctaGroup": {
+        "left": 125.39,
+        "top": 494.8,
+        "right": 577.58,
+        "bottom": 544.8,
+        "width": 452.19,
+        "height": 50,
+        "nx0": 0.0871,
+        "ny0": 0.6109,
+        "nx1": 0.4011,
+        "ny1": 0.6726
+      },
+      "giftInteractive": {
+        "left": 685.43,
+        "top": 242.99,
+        "right": 1081.43,
+        "bottom": 638.99,
+        "width": 396,
+        "height": 396,
+        "nx0": 0.476,
+        "ny0": 0.3,
+        "nx1": 0.751,
+        "ny1": 0.7889
+      },
+      "bronzeDrum": {
+        "left": 618.12,
+        "top": 466.33,
+        "right": 1148.74,
+        "bottom": 709.54,
+        "width": 530.62,
+        "height": 243.2,
+        "nx0": 0.4292,
+        "ny0": 0.5757,
+        "nx1": 0.7977,
+        "ny1": 0.876
+      },
+      "inspectionTray": null,
+      "contactPt": {
+        "x": 883.43,
+        "y": 575.63,
+        "layerW": 407.88,
+        "layerH": 407.88
+      },
+      "unboxDom": {
+        "policy": "click-only",
+        "state": "Opened",
+        "locked": "true",
+        "previewFocused": "false",
+        "holdEnlarged": "true",
+        "focusScale": 1.03
+      },
+      "unboxSnap": {
+        "state": "Opened",
+        "openPolicy": "click-only",
+        "targetOpen": 1,
+        "openProgress": 1,
+        "isLockedOpen": true,
+        "isHovered": false,
+        "hasInteriorFocus": false,
+        "isPreviewFocused": false,
+        "holdEnlarged": true,
+        "inspectedItemId": null,
+        "suppressHoverUntilLeave": false
+      },
+      "unboxVisualProgress": 1,
+      "heroDebug": {
+        "anchors": {
+          "stageWidth": 1425,
+          "stageHeight": 810,
+          "cameraPreset": "default",
+          "pavilionRoofWidthPx": 190.5,
+          "points": {
+            "sunHorizon": {
+              "normX": 0.5498,
+              "normY": 0.357,
+              "cssX": 783.5,
+              "cssY": 289.2,
+              "world": {
+                "x": 4.8,
+                "y": 6.2,
+                "z": -56
+              }
+            },
+            "groundLaunch": {
+              "normX": 0.3536,
+              "normY": 0.7793,
+              "cssX": 503.9,
+              "cssY": 631.3,
+              "world": {
+                "x": -4.4,
+                "y": -3.85,
+                "z": -11.4
+              }
+            },
+            "pavilionRoof": {
+              "normX": 0.7891,
+              "normY": 0.4592,
+              "cssX": 1124.5,
+              "cssY": 372,
+              "world": {
+                "x": 12.05,
+                "y": 1.95,
+                "z": -18.8
+              }
+            },
+            "stoneBridge": {
+              "normX": 0.6974,
+              "normY": 0.5884,
+              "cssX": 993.9,
+              "cssY": 476.6,
+              "world": {
+                "x": 8.15,
+                "y": -0.92,
+                "z": -17.8
+              }
+            },
+            "dragonSkyNeutral": {
+              "normX": 0.395,
+              "normY": 0.205,
+              "cssX": 562.9,
+              "cssY": 166
+            },
+            "phoenixSkyNeutral": {
+              "normX": 0.82,
+              "normY": 0.21,
+              "cssX": 1168.5,
+              "cssY": 170.1
+            },
+            "goatGround": {
+              "normX": 0.8524,
+              "normY": 0.8455,
+              "cssX": 1214.6,
+              "cssY": 684.9,
+              "world": {
+                "x": 11.65,
+                "y": -5.02,
+                "z": -11
+              }
+            },
+            "goatNeckPivot": {
+              "normX": 0.8163,
+              "normY": 0.5637,
+              "cssX": 1163.2,
+              "cssY": 456.6
+            },
+            "goatEye": {
+              "normX": 0.8091,
+              "normY": 0.5308,
+              "cssX": 1153,
+              "cssY": 430
+            },
+            "bronzePlinth": {
+              "normX": 0.62,
+              "normY": 0.785,
+              "cssX": 883.5,
+              "cssY": 635.9
+            },
+            "giftBox": {
+              "normX": 0.62,
+              "normY": 0.57,
+              "cssX": 883.5,
+              "cssY": 461.7
+            }
+          },
+          "protectedRects": {
+            "navbar": {
+              "x": 0,
+              "y": 0,
+              "width": 1425,
+              "height": 68
+            },
+            "headline": {
+              "x": 99.75000000000001,
+              "y": 145.79999999999998,
+              "width": 484.50000000000006,
+              "height": 291.59999999999997
+            },
+            "ctaGroup": {
+              "x": 99.75000000000001,
+              "y": 453.6,
+              "width": 484.50000000000006,
+              "height": 110
+            },
+            "giftBox": {
+              "x": 748.5,
+              "y": 321.7,
+              "width": 270,
+              "height": 310
+            }
+          }
+        },
+        "entrance": null
+      }
+    },
+    "midClosing": {
+      "viewport": {
+        "W": 1440,
+        "H": 810
+      },
+      "overflowX": -15,
+      "hero": {
+        "left": 0,
+        "top": 0,
+        "right": 1425,
+        "bottom": 810,
+        "width": 1425,
+        "height": 810,
+        "nx0": 0,
+        "ny0": 0,
+        "nx1": 0.9896,
+        "ny1": 1
+      },
+      "h1": {
+        "left": 125.39,
+        "top": 154.97,
+        "right": 471.47,
+        "bottom": 344.91,
+        "width": 346.08,
+        "height": 189.94,
+        "nx0": 0.0871,
+        "ny0": 0.1913,
+        "nx1": 0.3274,
+        "ny1": 0.4258
+      },
+      "ctaGroup": {
+        "left": 125.39,
+        "top": 494.8,
+        "right": 577.58,
+        "bottom": 544.8,
+        "width": 452.19,
+        "height": 50,
+        "nx0": 0.0871,
+        "ny0": 0.6109,
+        "nx1": 0.4011,
+        "ny1": 0.6726
+      },
+      "giftInteractive": {
+        "left": 685.5,
+        "top": 243,
+        "right": 1081.5,
+        "bottom": 639,
+        "width": 396,
+        "height": 396,
+        "nx0": 0.476,
+        "ny0": 0.3,
+        "nx1": 0.751,
+        "ny1": 0.7889
+      },
+      "bronzeDrum": {
+        "left": 618.19,
+        "top": 466.34,
+        "right": 1148.81,
+        "bottom": 709.55,
+        "width": 530.63,
+        "height": 243.2,
+        "nx0": 0.4293,
+        "ny0": 0.5757,
+        "nx1": 0.7978,
+        "ny1": 0.876
+      },
+      "inspectionTray": null,
+      "contactPt": {
+        "x": 883.5,
+        "y": 575.64,
+        "layerW": 407.88,
+        "layerH": 407.88
+      },
+      "unboxDom": {
+        "policy": "click-only",
+        "state": "Closing",
+        "locked": "false",
+        "previewFocused": "false",
+        "holdEnlarged": "true",
+        "focusScale": 1.03
+      },
+      "unboxSnap": {
+        "state": "Closing",
+        "openPolicy": "click-only",
+        "targetOpen": 0,
+        "openProgress": 0.7712,
+        "isLockedOpen": false,
+        "isHovered": false,
+        "hasInteriorFocus": false,
+        "isPreviewFocused": false,
+        "holdEnlarged": true,
+        "inspectedItemId": null,
+        "suppressHoverUntilLeave": false
+      },
+      "unboxVisualProgress": 0.7712025994691294,
+      "heroDebug": {
+        "anchors": {
+          "stageWidth": 1425,
+          "stageHeight": 810,
+          "cameraPreset": "default",
+          "pavilionRoofWidthPx": 190.5,
+          "points": {
+            "sunHorizon": {
+              "normX": 0.5498,
+              "normY": 0.357,
+              "cssX": 783.5,
+              "cssY": 289.2,
+              "world": {
+                "x": 4.8,
+                "y": 6.2,
+                "z": -56
+              }
+            },
+            "groundLaunch": {
+              "normX": 0.3538,
+              "normY": 0.7794,
+              "cssX": 504.1,
+              "cssY": 631.3,
+              "world": {
+                "x": -4.4,
+                "y": -3.85,
+                "z": -11.4
+              }
+            },
+            "pavilionRoof": {
+              "normX": 0.7892,
+              "normY": 0.4592,
+              "cssX": 1124.6,
+              "cssY": 372,
+              "world": {
+                "x": 12.05,
+                "y": 1.95,
+                "z": -18.8
+              }
+            },
+            "stoneBridge": {
+              "normX": 0.6975,
+              "normY": 0.5884,
+              "cssX": 994,
+              "cssY": 476.6,
+              "world": {
+                "x": 8.15,
+                "y": -0.92,
+                "z": -17.8
+              }
+            },
+            "dragonSkyNeutral": {
+              "normX": 0.395,
+              "normY": 0.205,
+              "cssX": 562.9,
+              "cssY": 166
+            },
+            "phoenixSkyNeutral": {
+              "normX": 0.82,
+              "normY": 0.21,
+              "cssX": 1168.5,
+              "cssY": 170.1
+            },
+            "goatGround": {
+              "normX": 0.8525,
+              "normY": 0.8455,
+              "cssX": 1214.8,
+              "cssY": 684.9,
+              "world": {
+                "x": 11.65,
+                "y": -5.02,
+                "z": -11
+              }
+            },
+            "goatNeckPivot": {
+              "normX": 0.8163,
+              "normY": 0.5637,
+              "cssX": 1163.2,
+              "cssY": 456.6
+            },
+            "goatEye": {
+              "normX": 0.8091,
+              "normY": 0.5308,
+              "cssX": 1153,
+              "cssY": 430
+            },
+            "bronzePlinth": {
+              "normX": 0.62,
+              "normY": 0.785,
+              "cssX": 883.5,
+              "cssY": 635.9
+            },
+            "giftBox": {
+              "normX": 0.62,
+              "normY": 0.57,
+              "cssX": 883.5,
+              "cssY": 461.7
+            }
+          },
+          "protectedRects": {
+            "navbar": {
+              "x": 0,
+              "y": 0,
+              "width": 1425,
+              "height": 68
+            },
+            "headline": {
+              "x": 99.75000000000001,
+              "y": 145.79999999999998,
+              "width": 484.50000000000006,
+              "height": 291.59999999999997
+            },
+            "ctaGroup": {
+              "x": 99.75000000000001,
+              "y": 453.6,
+              "width": 484.50000000000006,
+              "height": 110
+            },
+            "giftBox": {
+              "x": 748.5,
+              "y": 321.7,
+              "width": 270,
+              "height": 310
+            }
+          }
+        },
+        "entrance": null
+      }
+    },
+    "afterCloseSettled": {
+      "viewport": {
+        "W": 1440,
+        "H": 810
+      },
+      "overflowX": -15,
+      "hero": {
+        "left": 0,
+        "top": 0,
+        "right": 1425,
+        "bottom": 810,
+        "width": 1425,
+        "height": 810,
+        "nx0": 0,
+        "ny0": 0,
+        "nx1": 0.9896,
+        "ny1": 1
+      },
+      "h1": {
+        "left": 125.39,
+        "top": 154.97,
+        "right": 471.47,
+        "bottom": 344.91,
+        "width": 346.08,
+        "height": 189.94,
+        "nx0": 0.0871,
+        "ny0": 0.1913,
+        "nx1": 0.3274,
+        "ny1": 0.4258
+      },
+      "ctaGroup": {
+        "left": 125.39,
+        "top": 494.8,
+        "right": 577.58,
+        "bottom": 544.8,
+        "width": 452.19,
+        "height": 50,
+        "nx0": 0.0871,
+        "ny0": 0.6109,
+        "nx1": 0.4011,
+        "ny1": 0.6726
+      },
+      "giftInteractive": {
+        "left": 685.5,
+        "top": 243,
+        "right": 1081.5,
+        "bottom": 639,
+        "width": 396,
+        "height": 396,
+        "nx0": 0.476,
+        "ny0": 0.3,
+        "nx1": 0.751,
+        "ny1": 0.7889
+      },
+      "bronzeDrum": {
+        "left": 618.19,
+        "top": 466.34,
+        "right": 1148.81,
+        "bottom": 709.55,
+        "width": 530.63,
+        "height": 243.2,
+        "nx0": 0.4293,
+        "ny0": 0.5757,
+        "nx1": 0.7978,
+        "ny1": 0.876
+      },
+      "inspectionTray": null,
+      "contactPt": {
+        "x": 883.5,
+        "y": 575.64,
+        "layerW": 356.4,
+        "layerH": 356.4
+      },
+      "unboxDom": {
+        "policy": "click-only",
+        "state": "Closed",
+        "locked": "false",
+        "previewFocused": "false",
+        "holdEnlarged": "false",
+        "focusScale": 0.9
+      },
+      "unboxSnap": {
+        "state": "Closed",
+        "openPolicy": "click-only",
+        "targetOpen": 0,
+        "openProgress": 0,
+        "isLockedOpen": false,
+        "isHovered": false,
+        "hasInteriorFocus": false,
+        "isPreviewFocused": false,
+        "holdEnlarged": false,
+        "inspectedItemId": null,
+        "suppressHoverUntilLeave": false
+      },
+      "unboxVisualProgress": 0,
+      "heroDebug": {
+        "anchors": {
+          "stageWidth": 1425,
+          "stageHeight": 810,
+          "cameraPreset": "default",
+          "pavilionRoofWidthPx": 190.5,
+          "points": {
+            "sunHorizon": {
+              "normX": 0.5498,
+              "normY": 0.357,
+              "cssX": 783.5,
+              "cssY": 289.2,
+              "world": {
+                "x": 4.8,
+                "y": 6.2,
+                "z": -56
+              }
+            },
+            "groundLaunch": {
+              "normX": 0.3538,
+              "normY": 0.7794,
+              "cssX": 504.1,
+              "cssY": 631.3,
+              "world": {
+                "x": -4.4,
+                "y": -3.85,
+                "z": -11.4
+              }
+            },
+            "pavilionRoof": {
+              "normX": 0.7892,
+              "normY": 0.4592,
+              "cssX": 1124.6,
+              "cssY": 372,
+              "world": {
+                "x": 12.05,
+                "y": 1.95,
+                "z": -18.8
+              }
+            },
+            "stoneBridge": {
+              "normX": 0.6975,
+              "normY": 0.5884,
+              "cssX": 994,
+              "cssY": 476.6,
+              "world": {
+                "x": 8.15,
+                "y": -0.92,
+                "z": -17.8
+              }
+            },
+            "dragonSkyNeutral": {
+              "normX": 0.395,
+              "normY": 0.205,
+              "cssX": 562.9,
+              "cssY": 166
+            },
+            "phoenixSkyNeutral": {
+              "normX": 0.82,
+              "normY": 0.21,
+              "cssX": 1168.5,
+              "cssY": 170.1
+            },
+            "goatGround": {
+              "normX": 0.8525,
+              "normY": 0.8455,
+              "cssX": 1214.8,
+              "cssY": 684.9,
+              "world": {
+                "x": 11.65,
+                "y": -5.02,
+                "z": -11
+              }
+            },
+            "goatNeckPivot": {
+              "normX": 0.8163,
+              "normY": 0.5637,
+              "cssX": 1163.2,
+              "cssY": 456.6
+            },
+            "goatEye": {
+              "normX": 0.8091,
+              "normY": 0.5308,
+              "cssX": 1153,
+              "cssY": 430
+            },
+            "bronzePlinth": {
+              "normX": 0.62,
+              "normY": 0.785,
+              "cssX": 883.5,
+              "cssY": 635.9
+            },
+            "giftBox": {
+              "normX": 0.62,
+              "normY": 0.57,
+              "cssX": 883.5,
+              "cssY": 461.7
+            }
+          },
+          "protectedRects": {
+            "navbar": {
+              "x": 0,
+              "y": 0,
+              "width": 1425,
+              "height": 68
+            },
+            "headline": {
+              "x": 99.75000000000001,
+              "y": 145.79999999999998,
+              "width": 484.50000000000006,
+              "height": 291.59999999999997
+            },
+            "ctaGroup": {
+              "x": 99.75000000000001,
+              "y": 453.6,
+              "width": 484.50000000000006,
+              "height": 110
+            },
+            "giftBox": {
+              "x": 748.5,
+              "y": 321.7,
+              "width": 270,
+              "height": 310
+            }
+          }
+        },
+        "entrance": null
+      }
+    }
+  },
+  "checks": {
+    "keyboard": {
+      "focusEnlargedOnly": true,
+      "enterOpened": true
+    },
+    "rapidToggle": {
+      "r1State": "Opening",
+      "r2State": "Closing",
+      "r3State": "Opening"
+    },
+    "ch4AndOrderDialog": {
+      "beforeVal": 42,
+      "afterVal": 100,
+      "dialogOpen": false
+    },
+    "reducedMotion": {
+      "restScale": 1,
+      "instantOpenProgress": 1,
+      "instantOpenState": "Opened"
+    },
+    "mobileFirstTapOpens": {
+      "state": "Opening",
+      "targetOpen": 1,
+      "isLockedOpen": true,
+      "overflowX": 0
+    }
+  },
+  "summary": {
+    "hero1920HeightPx": 1080,
+    "widthRatioHoverToRest": 1.1445,
+    "contactDriftPx": 1.96,
+    "drumDeltaPx": 0.26,
+    "h1DeltaPx": 0,
+    "ctaDeltaPx": 0,
+    "trayCtaOverlapPx": 0,
+    "lidProgressAfterHover2350ms": 0,
+    "targetOpenAfterHover2350ms": 0,
+    "glbLoadedDuringHover": 0,
+    "holdEnlargedDuringClosing": "true",
+    "holdEnlargedAfterCloseSettled": "false",
+    "consoleErrors": [],
+    "pageErrors": []
+  }
+}

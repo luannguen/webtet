@@ -238,7 +238,7 @@ export const HERO_WORLD_ANCHORS = {
   pavilionRoof: { x: 12.05, y: 1.95, z: -18.8 } as Vec3Tuple,
   pavilionRoofWidthWorld: 5.4,
   stoneBridge: { x: 8.15, y: -0.92, z: -17.8 } as Vec3Tuple,
-  goatGround: { x: 10.25, y: -5.12, z: -11.0 } as Vec3Tuple,
+  goatGround: { x: 11.65, y: -5.02, z: -11.0 } as Vec3Tuple,
 } as const;
 
 /**
@@ -626,11 +626,12 @@ export function resolveHeroSceneAnchors(
   });
   const pavilionRoofWidthPx = Math.max(48, Math.abs(roofR.normX - roofL.normX) * w);
 
-  // Derive Goat neck & eye pivots directly from grounded lower-right goat rect!
-  const goatW = Math.min(248, Math.max(128, w * GOAT_LEFT_CALIBRATION.stageWidthFrac));
-  const goatH = goatW * (GOAT_LEFT_CALIBRATION.nativeHeight / GOAT_LEFT_CALIBRATION.nativeWidth);
-  const goatLeftPx = goatGround.cssX - goatW * GOAT_LEFT_CALIBRATION.stanceCenterNormX;
-  const goatTopPx = goatGround.cssY - goatH * GOAT_LEFT_CALIBRATION.groundLineNormY;
+  // Derive Goat neck & eye pivots directly from single Concept 16 grounded lower-right goat slot!
+  const goatSlot = computeGoatConceptSlot(w, h, goatGround);
+  const goatW = goatSlot.width;
+  const goatH = goatSlot.height;
+  const goatLeftPx = goatSlot.left;
+  const goatTopPx = goatSlot.top;
 
   const goatNeckPivot = makeNormPoint(
     (goatLeftPx + goatW * GOAT_LEFT_CALIBRATION.neckPivot.x) / w,

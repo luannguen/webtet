@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { ASSET_REGISTRY } from '@asset/assetRegistry';
 import {
   clampDragonRootOffset,
+  computeDragonConceptSlot,
   DRAGON_MESH_INDICES,
   DRAGON_MESH_PACKED_VERTS,
   DRAGON_RIG_META,
@@ -204,8 +205,9 @@ export class DragonWebGLOverlay {
   }
 
   /**
-   * Computes exact pixel box matching Concept 16 Dragon composition (left: 33.5%, top: 6.8%, w: min(35.5vw, 575px)),
-   * applies clamped rigid root offset, and writes deformed vertices in-place.
+   * Computes exact pixel box directly from single authoritative `computeDragonConceptSlot`
+   * (Concept 16 target `x .23-.56, y .06-.35`, zero 575px cap!), applies clamped root offset,
+   * and writes deformed vertices in-place.
    */
   private writeLayoutPositions(
     rootX: number,
@@ -214,22 +216,21 @@ export class DragonWebGLOverlay {
     scale: number,
     entranceBlend = 0,
   ): void {
-    const aspect = DRAGON_RIG_META.aspectHeight / DRAGON_RIG_META.aspectWidth;
-    const viewportW = typeof window !== 'undefined' ? window.innerWidth : this.stageW;
-    const baseW = Math.min(viewportW * 0.355, 575);
-    const baseH = baseW * aspect;
-    const baseLeft = this.stageW * 0.335;
-    const baseTop = this.stageH * 0.068;
+    const slot = computeDragonConceptSlot(this.stageW, this.stageH);
+    const baseW = slot.width;
+    const baseH = slot.height;
+    const baseLeft = slot.left;
+    const baseTop = slot.top;
 
     const scaledW = baseW * scale;
     const scaledH = baseH * scale;
     const centeredLeft = baseLeft - (scaledW - baseW) * 0.5;
     const centeredTop = baseTop - (scaledH - baseH) * 0.5;
 
-    // During ambient mode protect left headline/CTA safe zone; during one-shot ENTRANCE-01 allow lower-left corridor launch!
-    const ambientMinLeft = this.stageW < 1160 ? this.stageW * 0.345 : this.stageW * 0.315;
+    // Protect Concept 16 upper-left breathing room while allowing full x .23-.56 Dragon body & lower-left launch!
+    const ambientMinLeft = this.stageW * 0.205;
     const safeMinLeft = entranceBlend > 0.001 ? ambientMinLeft * (1 - entranceBlend) + 12 * entranceBlend : ambientMinLeft;
-    const safeMinTop = 58;
+    const safeMinTop = Math.max(48, this.stageH * 0.048);
     const clamped = clampDragonRootOffset(
       rootX,
       rootY,

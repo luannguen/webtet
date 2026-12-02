@@ -15,7 +15,7 @@ import drumFullUrl from './seasonal/spring-2027/bronze-drum/drum-full.webp';
 import drumCoreUrl from './seasonal/spring-2027/bronze-drum/drum-core.webp';
 import drumLacRingUrl from './seasonal/spring-2027/bronze-drum/drum-lac-ring.webp';
 import drumOuterRingUrl from './seasonal/spring-2027/bronze-drum/drum-outer-ring.webp';
-import drumPlinthUrl from './seasonal/spring-2027/bronze-drum/drum-plinth-v255.webp';
+import drumPlinthUrl from './seasonal/spring-2027/bronze-drum/drum-plinth-v263.webp';
 
 import mountainFarUrl from './seasonal/spring-2027/mountains/layer-far.webp';
 import mountainMidPavilionUrl from './seasonal/spring-2027/mountains/layer-mid-pavilion.webp';

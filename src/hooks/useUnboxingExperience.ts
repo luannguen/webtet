@@ -23,7 +23,11 @@ export function useUnboxingExperience(
 ) {
   const machineRef = useRef<GiftUnboxingStateMachine | null>(null);
   if (!machineRef.current) {
-    machineRef.current = new GiftUnboxingStateMachine(hoverEnabled, hoverDwellMs);
+    // GIFT-HOVER-FOCUS-01 (v2.6.3): Hero strictly enforces click-only opening!
+    // Hover / focus enlarges closed gift preview ONLY; explicit click/tap/Enter/Space opens the lid.
+    machineRef.current = new GiftUnboxingStateMachine(false, hoverDwellMs, {
+      openPolicy: 'click-only',
+    });
   }
 
   const [snapshot, setSnapshot] = useState<UnboxingSnapshot>(() =>
@@ -92,7 +96,8 @@ export function useUnboxingExperience(
   useEffect(() => {
     const cfg = seasonalEngine.getConfig();
     const reduced = !isMotionActive || !cfg.enabled || cfg.quality === 'static';
-    machineRef.current?.configure(hoverEnabled, hoverDwellMs, reduced);
+    // Keep Hero strictly on 'click-only' openPolicy regardless of legacy hoverEnabled flag
+    machineRef.current?.configure(false, hoverDwellMs, reduced, 'click-only');
   }, [hoverEnabled, hoverDwellMs, isMotionActive]);
 
   const handlePointerEnter = useCallback(() => {

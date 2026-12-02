@@ -24,24 +24,36 @@ const EDITION_DIMS_CM: Record<ProductEditionId, EditionPhysicalDims> = {
 };
 
 /**
- * Measured geometry of `asset/seasonal/spring-2027/bronze-drum/drum-plinth-v255.webp` (593×475):
- * - Top tympanum ellipse spans normY [0.025 .. 0.285], widest rim span at normY = 0.280 (width 95.6%).
- * - Center of flat bronze drum face sits around normY = 0.155; safe front-rim contact sits at normY = 0.265.
- * - With pedestal width = 118% of square gift stage (`widthRatio = 1.18`), plinth height = 0.9452 of stage height.
- * - Placing pedestal top at `55%` of gift stage height seats the gift box front-bottom (`normY = 0.800`) directly
- *   onto plinth tympanum `normY = (0.800 - 0.550) / 0.9452 = 0.2645`, flush on the sculpted bronze surface!
+ * Measured geometry of low wide antique Dong Son Bronze Drum Plinth
+ * (`asset/seasonal/spring-2027/bronze-drum/drum-plinth-v263.webp`, 960x440 RGBA Cycles AgX):
+ * - Visible alpha width = 76.04% (x0=0.1198..x1=0.8802), visible height = 76.59% (y0=0.2068..y1=0.9727).
+ * - With pedestal width = 134% of square gift stage (`widthToStageRatio = 1.34`), visible drum width
+ *   matches Concept 16's 1.53x ratio to the upright Son Son box (`0.290` vs `0.190` viewport width)!
+ * - Top tympanum ellipse spans normY [0.2048 .. 0.6090], center at normY = 0.3588.
+ * - Placing pedestal top at `56.4%` of gift stage seats gift front-bottom (`normY = 0.840`) strictly at
+ *   plinth normY = (0.840 - 0.564) / 0.6142 = 0.4494 — solidly inside the flat engraved bronze tympanum!
  */
 export const BRONZE_PLINTH_SEAT_GEOMETRY = {
-  nativeWidth: 593,
-  nativeHeight: 475,
-  widthToStageRatio: 1.18,
-  heightToStageRatio: 1.18 * (475 / 593), // ~0.9452
-  plinthTopPctOfStage: 55.0,
-  targetBoxFrontContactNormY: 0.80,
+  nativeWidth: 960,
+  nativeHeight: 440,
+  widthToStageRatio: 1.34,
+  heightToStageRatio: 1.34 * (440 / 960), // 0.6142
+  plinthTopPctOfStage: 56.4,
+  targetBoxFrontContactNormY: 0.84,
   targetBoxCenterNormX: 0.50,
-  tympanumTopRimNormY: 0.0253,
-  tympanumCenterNormY: 0.155,
-  tympanumFrontLipNormY: 0.28,
+  tympanumTopRimNormY: 0.2048,
+  tympanumCenterNormY: 0.3588,
+  tympanumFrontLipNormY: 0.609,
+} as const;
+
+/**
+ * Mandatory GIFT-HOVER-FOCUS-01 (v2.6.3) Hero gift scale contract pivoted strictly at
+ * `(targetBoxCenterNormX * 100%, targetBoxFrontContactNormY * 100%)` so base contact drift === 0.00px!
+ */
+export const GIFT_HOVER_FOCUS_SCALES = {
+  rest: 0.90,
+  focused: 1.03,
+  transitionMs: 260,
 } as const;
 
 export interface ProjectedProductSeatPose {
@@ -141,20 +153,40 @@ export function evaluateProductSeatPose(
   editionId: ProductEditionId,
   progress: number,
 ): ProjectedProductSeatPose {
-  const dims = EDITION_DIMS_CM[editionId] ?? EDITION_DIMS_CM['son-son'];
-  const W = dims.widthCm / 16.0;
-  const D = dims.depthCm / 16.0;
-  const dScale = W / 2.25;
-
   const pose = evaluateUnboxingChoreography(progress);
   const s = pose.cameraElevate;
 
-  const camBx = (1.32 - s * 0.08) * dScale;
-  const camBy = (-4.55 - s * 0.78) * dScale;
-  const camBz = (2.15 + s * 1.48) * dScale;
-  const tgtBx = 0.0;
-  const tgtBy = -0.06 + s * 0.14;
-  const tgtBz = 0.44 + s * 0.54;
+  let W: number;
+  let D: number;
+  let camBx: number;
+  let camBy: number;
+  let camBz: number;
+  let tgtBx: number;
+  let tgtBy: number;
+  let tgtBz: number;
+
+  if (editionId === 'son-son') {
+    // PRODUCT-SILHOUETTE-02 Upright Concept 16 Son Son pilot (`build_son_son_upright_pilot.py`)
+    W = 2.04;
+    D = 1.04;
+    camBx = 0.58 + s * 0.30;
+    camBy = -5.45 + s * 0.45;
+    camBz = 1.54 + s * 2.96;
+    tgtBx = 0.0;
+    tgtBy = 0.04 + s * 0.10;
+    tgtBz = 1.06 + s * 0.36;
+  } else {
+    const dims = EDITION_DIMS_CM[editionId] ?? EDITION_DIMS_CM['ngoc-bich'];
+    W = dims.widthCm / 16.0;
+    D = dims.depthCm / 16.0;
+    const dScale = W / 2.25;
+    camBx = (1.32 - s * 0.08) * dScale;
+    camBy = (-4.55 - s * 0.78) * dScale;
+    camBz = (2.15 + s * 1.48) * dScale;
+    tgtBx = 0.0;
+    tgtBy = -0.06 + s * 0.14;
+    tgtBz = 0.44 + s * 0.54;
+  }
 
   const baseCenter = projectBlenderPoint(0, 0, 0, camBx, camBy, camBz, tgtBx, tgtBy, tgtBz);
   const frontMid = projectBlenderPoint(0, -D / 2, 0, camBx, camBy, camBz, tgtBx, tgtBy, tgtBz);
@@ -173,8 +205,8 @@ export function evaluateProductSeatPose(
 
   // Projected contact shadow ellipse sits right underneath the locked base footprint
   const shadowCenterXPct = ((baseMinX + baseMaxX) * 0.5) * 100 + seatTranslateXPct;
-  const shadowCenterYPct = ((baseCenter.y + frontRightMaxY) * 0.52) * 100 + seatTranslateYPct;
-  const shadowWidthPct = Math.min(86, Math.max(54, baseSpanNormW * 104));
+  const shadowCenterYPct = Math.min(82, Math.max(66, ((baseCenter.y + frontRightMaxY) * 0.5) * 100 + seatTranslateYPct));
+  const shadowWidthPct = Math.min(86, Math.max(54, baseSpanNormW * 108));
 
   return {
     baseCenterNormX: Number(baseCenter.x.toFixed(4)),

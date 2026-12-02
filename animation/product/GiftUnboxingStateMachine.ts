@@ -1,7 +1,18 @@
 export type UnboxingState = 'Closed' | 'HoverArmed' | 'Opening' | 'Opened' | 'Closing';
 
+/**
+ * Hero interaction policy (GIFT-HOVER-FOCUS-01, v2.6.3):
+ * - `'click-only'` (authoritative Hero policy): hover / focus ONLY enlarges the closed gift preview
+ *   around its calibrated drum contact pivot (`lidProgress === 0`, `targetOpen === 0`, zero dwell open).
+ *   Explicit click / tap / Enter / Space opens & locks open, keeping enlarged scale through open &
+ *   reverse-closing until the lid settles completely closed.
+ * - `'hover-dwell'` (legacy optional mode, NOT used on Hero).
+ */
+export type UnboxingOpenPolicy = 'click-only' | 'hover-dwell';
+
 export interface UnboxingSnapshot {
   state: UnboxingState;
+  openPolicy: UnboxingOpenPolicy;
   /** Semantic target intent: 0 = closed, 1 = open */
   targetOpen: 0 | 1;
   /** Latest quantized/checkpoint progress (0..1); high-frequency 60fps updates use subscribeVisualProgress! */
@@ -9,6 +20,14 @@ export interface UnboxingSnapshot {
   isLockedOpen: boolean;
   isHovered: boolean;
   hasInteriorFocus: boolean;
+  /** True when pointer hover or keyboard focus emphasizes the gift (NEVER opens lid in click-only mode!) */
+  isPreviewFocused: boolean;
+  /**
+   * True when the gift MUST display at its enlarged focus scale:
+   * - While Opening, Opened, or Closing (holds enlarged scale until lid settles completely closed!)
+   * - While Closed AND (isHovered || hasInteriorFocus)
+   */
+  holdEnlarged: boolean;
   inspectedItemId: string | null;
   suppressHoverUntilLeave: boolean;
 }
@@ -98,19 +117,24 @@ export interface UnboxingTimingConfig {
   openDurationSec?: number;
   closeDurationSec?: number;
   leaveGraceMs?: number;
+  openPolicy?: UnboxingOpenPolicy;
 }
 
 /**
- * LX-V2-UNBOX-01 Continuous Reversible Gift Unboxing State Machine.
+ * LX-V2-UNBOX-01 + GIFT-HOVER-FOCUS-01 (v2.6.3) Continuous Reversible Gift Unboxing State Machine.
  * - Driven exclusively by the single SeasonalExperienceEngine frame loop (`step(dtSec, reducedMotion)`).
  * - ZERO internal rAF loops; ZERO React re-renders per frame (visual listeners receive 60fps progress;
- *   semantic listeners only fire when state / lock / hover / inspectedItem changes).
- * - Hover dwell (280ms fine-pointer) -> smooth reversible 1.35s open / 0.95s close from exact current progress.
- * - Clicking while hover-open/hover-opening LOCKS IT OPEN (`isLockedOpen = true`) instead of closing!
- * - Explicit close sets `suppressHoverUntilLeave = true` until pointer leaves.
+ *   semantic listeners only fire when state / lock / hover / focus / inspectedItem changes).
+ * - Authoritative Hero policy (`openPolicy = 'click-only'`):
+ *   * Pointer hover / keyboard focus sets `isPreviewFocused = true` for contact-pivoted enlargement ONLY
+ *     (`lidProgress === 0`, `targetOpen === 0`, ZERO dwell timer opening, ZERO Closing reversal!).
+ *   * Explicit click / tap / Enter / Space starts continuous reversible opening (`0 -> 1`) and locks open.
+ *   * `holdEnlarged` remains `true` while Opening, Opened (even after pointer leaves), and throughout
+ *     reverse Closing (`1 -> 0`) until lid settles cleanly at `Closed`, then resolves to live hover/focus!
  */
 export class GiftUnboxingStateMachine {
   private state: UnboxingState = 'Closed';
+  private openPolicy: UnboxingOpenPolicy;
   private targetOpen: 0 | 1 = 0;
   private rawProgress = 0;
   private visualProgress = 0;
@@ -135,20 +159,30 @@ export class GiftUnboxingStateMachine {
   private readonly listeners = new Set<UnboxingListener>();
   private readonly visualListeners = new Set<UnboxingVisualListener>();
 
-  constructor(hoverEnabled = true, hoverDwellMs = 280, timing: UnboxingTimingConfig = {}) {
-    this.hoverEnabled = hoverEnabled;
+  constructor(hoverEnabled = false, hoverDwellMs = 280, timing: UnboxingTimingConfig = {}) {
+    this.openPolicy = timing.openPolicy ?? (hoverEnabled ? 'hover-dwell' : 'click-only');
+    this.hoverEnabled = this.openPolicy === 'hover-dwell' && hoverEnabled;
     this.hoverDwellMs = hoverDwellMs;
     this.openDurationSec = timing.openDurationSec ?? 1.35;
     this.closeDurationSec = timing.closeDurationSec ?? 0.95;
     this.leaveGraceMs = timing.leaveGraceMs ?? 110;
   }
 
-  public configure(hoverEnabled: boolean, hoverDwellMs: number, reducedMotion = false): void {
-    this.hoverEnabled = hoverEnabled;
+  public configure(
+    hoverEnabled: boolean,
+    hoverDwellMs: number,
+    reducedMotion = false,
+    openPolicy?: UnboxingOpenPolicy,
+  ): void {
+    if (openPolicy) {
+      this.openPolicy = openPolicy;
+    }
+    this.hoverEnabled = this.openPolicy === 'hover-dwell' && hoverEnabled;
     this.hoverDwellMs = hoverDwellMs;
     this.reducedMotion = reducedMotion;
-    if (!hoverEnabled) {
+    if (!this.hoverEnabled) {
       this.clearDwellTimer();
+      this.clearLeaveGraceTimer();
       if (this.state === 'HoverArmed') {
         this.state = 'Closed';
         this.emitSemantic();
@@ -167,13 +201,18 @@ export class GiftUnboxingStateMachine {
   }
 
   public getSnapshot(): UnboxingSnapshot {
+    const isPreviewFocused = this.isHovered || this.hasInteriorFocus;
+    const isLidActive = this.state !== 'Closed' || this.visualProgress > 0.005 || this.targetOpen === 1;
     return {
       state: this.state,
+      openPolicy: this.openPolicy,
       targetOpen: this.targetOpen,
       openProgress: Number(this.visualProgress.toFixed(4)),
       isLockedOpen: this.isLockedOpen,
       isHovered: this.isHovered,
       hasInteriorFocus: this.hasInteriorFocus,
+      isPreviewFocused,
+      holdEnlarged: isLidActive || isPreviewFocused,
       inspectedItemId: this.inspectedItemId,
       suppressHoverUntilLeave: this.suppressHoverUntilLeave,
     };
@@ -200,15 +239,23 @@ export class GiftUnboxingStateMachine {
   }
 
   public onPointerEnter(): void {
+    const wasHovered = this.isHovered;
     this.isHovered = true;
     this.clearLeaveGraceTimer();
+
+    // GIFT-HOVER-FOCUS-01 ('click-only'): hover ONLY updates preview focus state — NEVER opens lid,
+    // NEVER schedules dwell timer, NEVER reverses Closing on re-entry!
+    if (this.openPolicy === 'click-only') {
+      if (!wasHovered) this.emitSemantic();
+      return;
+    }
 
     if (!this.hoverEnabled || this.suppressHoverUntilLeave) {
       this.emitSemantic();
       return;
     }
 
-    // Mid-close re-entry reverses seamlessly back toward Open without waiting dwell again!
+    // Legacy hover-dwell mode only:
     if (this.state === 'Closing' || this.visualProgress > 0.05) {
       this.setTargetOpen(1);
       return;
@@ -230,9 +277,17 @@ export class GiftUnboxingStateMachine {
   }
 
   public onPointerLeave(): void {
+    const wasHovered = this.isHovered;
     this.isHovered = false;
     this.suppressHoverUntilLeave = false;
     this.clearDwellTimer();
+
+    // GIFT-HOVER-FOCUS-01 ('click-only'): leaving pointer ONLY clears hover preview;
+    // an open/opening box stays open & enlarged, and a closing box keeps enlarged until settled Closed!
+    if (this.openPolicy === 'click-only') {
+      if (wasHovered) this.emitSemantic();
+      return;
+    }
 
     if (this.state === 'HoverArmed') {
       this.state = 'Closed';
@@ -259,14 +314,27 @@ export class GiftUnboxingStateMachine {
   }
 
   /**
-   * Authoritative click/keyboard toggle:
-   * - Clicking while hover-open or hover-opening LOCKS OPEN (`isLockedOpen = true`) — NEVER closes unexpectedly!
-   * - Clicking while closed/armed/closing opens & locks open.
-   * - Clicking while ALREADY locked open closes smoothly & suppresses hover re-open until pointer leaves.
+   * Authoritative click / tap / Enter / Space toggle:
+   * - In `'click-only'` mode: Closed / Closing -> Opening & locked open (`targetOpen = 1`);
+   *   Opening / Opened -> Closing smoothly (`targetOpen = 0`, keeping enlarged until settled Closed!).
+   * - Rapid click/reverse smoothly reverses from exact current progress without snapping.
    */
   public toggleClickOpen(): void {
     this.clearDwellTimer();
     this.clearLeaveGraceTimer();
+
+    if (this.openPolicy === 'click-only') {
+      if (this.targetOpen === 1) {
+        this.isLockedOpen = false;
+        this.inspectedItemId = null;
+        this.setTargetOpen(0);
+        return;
+      }
+      this.isLockedOpen = true;
+      this.suppressHoverUntilLeave = false;
+      this.setTargetOpen(1);
+      return;
+    }
 
     if (this.isLockedOpen) {
       this.isLockedOpen = false;
@@ -276,27 +344,35 @@ export class GiftUnboxingStateMachine {
       return;
     }
 
-    // Closed, HoverArmed, Closing, OR hover-Opening / hover-Opened -> lock open cleanly!
     this.isLockedOpen = true;
     this.suppressHoverUntilLeave = false;
     this.setTargetOpen(1);
   }
 
-  /** Explicit Close action (e.g. Close button, Escape key when topmost) */
+  /** Explicit Close action (Close button, Escape key when topmost) */
   public forceClose(): void {
     this.clearDwellTimer();
     this.clearLeaveGraceTimer();
     this.isLockedOpen = false;
     this.hasInteriorFocus = false;
     this.inspectedItemId = null;
-    this.suppressHoverUntilLeave = this.isHovered;
+    if (this.openPolicy === 'hover-dwell') {
+      this.suppressHoverUntilLeave = this.isHovered;
+    }
     this.setTargetOpen(0);
   }
 
   public setFocusWithin(focused: boolean): void {
     if (this.hasInteriorFocus === focused) return;
     this.hasInteriorFocus = focused;
-    if (!focused && !this.isLockedOpen && !this.isHovered && (this.targetOpen === 1 || this.visualProgress > 0)) {
+    // In click-only mode, focus shows preview focus only (never opens, never auto-closes an opened box!)
+    if (
+      this.openPolicy === 'hover-dwell' &&
+      !focused &&
+      !this.isLockedOpen &&
+      !this.isHovered &&
+      (this.targetOpen === 1 || this.visualProgress > 0)
+    ) {
       this.clearDwellTimer();
       this.setTargetOpen(0);
       return;

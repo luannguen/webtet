@@ -28,8 +28,8 @@ export class ProductTiltController {
       this.targetY = 0;
       return;
     }
-    this.targetY = Math.max(-4.2, Math.min(4.2, normX * 4.2));
-    this.targetX = Math.max(-2.4, Math.min(2.4, -normY * 2.4));
+    this.targetY = Math.max(-2.6, Math.min(2.6, normX * 2.6));
+    this.targetX = Math.max(-1.1, Math.min(1.1, -normY * 1.1));
     this.spotX = Math.max(0, Math.min(100, (normX * 0.5 + 0.5) * 100));
     this.spotY = Math.max(0, Math.min(100, (normY * 0.5 + 0.5) * 100));
   }
@@ -47,7 +47,8 @@ export class ProductTiltController {
       spotlightX: this.spotX,
       spotlightY: this.spotY,
       spotlightOpacity: this.isHovered && !dampened ? 0.14 : 0,
-      scale: this.isHovered && !dampened ? 1.012 : 1,
+      // Single-owner scale lives in GIFT-HOVER-FOCUS-01 contact-pivoted layer (zero double scaling!)
+      scale: 1,
     };
   }
 }

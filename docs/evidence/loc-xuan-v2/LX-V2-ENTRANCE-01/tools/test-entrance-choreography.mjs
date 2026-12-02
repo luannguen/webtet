@@ -33,6 +33,7 @@ const phoenixDataMod = loadTsModule('animation/creatures/phoenixRigData.ts');
 const entranceMod = loadTsModule('animation/engine/EntranceChoreography.ts', {
   '../creatures/dragonRigData': dragonDataMod,
   '../creatures/phoenixRigData': phoenixDataMod,
+  '../environment/HeroSceneAnchors': anchorsMod,
 });
 
 const {

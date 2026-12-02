@@ -2,6 +2,7 @@ import React, { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useStat
 import {
   BRONZE_PLINTH_SEAT_GEOMETRY,
   evaluateProductSeatPose,
+  GIFT_HOVER_FOCUS_SCALES,
   ProductTiltController,
   seasonalEngine,
   type UnboxingSnapshot,
@@ -88,10 +89,10 @@ export const HeroInspectionTray: React.FC<HeroInspectionTrayProps> = React.memo(
           </button>
         </div>
 
-        {/* All 6/8/10/12 items visible as compact tactile buttons — ZERO nested scroll trap! */}
+        {/* All 6/8/10/12 items visible as compact tactile buttons — 3-col on desktop keeps tray <= 185px tall (ZERO CTA overlap on 810px!) */}
         <div
           className={`grid gap-1 ${
-            denseGrid ? 'grid-cols-2 sm:grid-cols-3' : 'grid-cols-2 lg:grid-cols-3 xl:grid-cols-2'
+            denseGrid ? 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-4' : 'grid-cols-2 sm:grid-cols-3'
           }`}
         >
           {specialties.map((item, idx) => {
@@ -233,9 +234,25 @@ export const InteractiveGiftShowcase: React.FC<InteractiveGiftShowcaseProps> = (
   hasPedestalRef.current = Boolean(pedestal);
   const latestProgressRef = useRef(unboxing.openProgress);
 
+  // GIFT-HOVER-FOCUS-01 (v2.6.3):
+  // On Hero (hasPedestal): resting closed gift sits slightly smaller (0.90 of calibrated target);
+  // hover/focus/open/closing enlarges smoothly (1.03, ~1.144x vs rest) around the exact calibrated
+  // drum contact pivot `(50%, 84%)` so base drift === 0.00px and drum stays 100% unchanged!
+  // Reduced-motion / effects-off skips decorative enlargement animation (stays 1.00 cleanly).
+  const appliedFocusScale = pedestal
+    ? isMotionActive
+      ? unboxing.holdEnlarged
+        ? GIFT_HOVER_FOCUS_SCALES.focused
+        : GIFT_HOVER_FOCUS_SCALES.rest
+      : 1.0
+    : 1.0;
+  const focusScaleRatioRef = useRef(appliedFocusScale / GIFT_HOVER_FOCUS_SCALES.focused);
+  focusScaleRatioRef.current = appliedFocusScale / GIFT_HOVER_FOCUS_SCALES.focused;
+
   const applySeatPose = useCallback((p: number) => {
     latestProgressRef.current = p;
     const seat = evaluateProductSeatPose(editionIdRef.current, p);
+    const scaleFactor = focusScaleRatioRef.current;
     if (seatLayerRef.current) {
       if (hasPedestalRef.current) {
         seatLayerRef.current.style.transform = `translate3d(${seat.seatTranslateXPct}%, ${seat.seatTranslateYPct}%, 0)`;
@@ -249,21 +266,21 @@ export const InteractiveGiftShowcase: React.FC<InteractiveGiftShowcaseProps> = (
     if (contactShadowRef.current && hasPedestalRef.current) {
       contactShadowRef.current.style.left = `${seat.shadowCenterXPct}%`;
       contactShadowRef.current.style.top = `${seat.shadowCenterYPct}%`;
-      contactShadowRef.current.style.width = `${seat.shadowWidthPct}%`;
-      contactShadowRef.current.style.opacity = (0.86 - p * 0.1).toFixed(3);
+      contactShadowRef.current.style.width = `${(seat.shadowWidthPct * scaleFactor).toFixed(2)}%`;
+      contactShadowRef.current.style.opacity = (0.88 - p * 0.1).toFixed(3);
     }
     if (contactRimGlowRef.current && hasPedestalRef.current) {
       contactRimGlowRef.current.style.left = `${seat.shadowCenterXPct}%`;
       contactRimGlowRef.current.style.top = `${seat.shadowCenterYPct}%`;
-      contactRimGlowRef.current.style.width = `${Math.min(92, seat.shadowWidthPct * 1.12).toFixed(2)}%`;
-      contactRimGlowRef.current.style.opacity = (0.48 + p * 0.34).toFixed(3);
+      contactRimGlowRef.current.style.width = `${Math.min(92, seat.shadowWidthPct * 1.12 * scaleFactor).toFixed(2)}%`;
+      contactRimGlowRef.current.style.opacity = (0.50 + p * 0.34).toFixed(3);
     }
   }, []);
 
-  // Re-apply exact seat calibration immediately whenever edition changes or initial progress changes
+  // Re-apply exact seat calibration immediately whenever edition or focus scale changes
   useEffect(() => {
     applySeatPose(latestProgressRef.current);
-  }, [edition.id, applySeatPose]);
+  }, [edition.id, appliedFocusScale, applySeatPose]);
 
   useEffect(() => {
     if (!subscribeVisualProgress) {
@@ -323,11 +340,21 @@ export const InteractiveGiftShowcase: React.FC<InteractiveGiftShowcaseProps> = (
   }, [subscribeVisualProgress, applySeatPose]);
 
   const handleBoxPointerMove = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === 'touch') return;
     const rect = e.currentTarget.getBoundingClientRect();
     const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
     const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
     tiltCtrlRef.current?.setPointerLocal(nx, ny, true);
   }, []);
+
+  const handleBoxPointerEnter = useCallback(
+    (e: React.PointerEvent<HTMLDivElement>) => {
+      // Touch: never simulate hover — first explicit tap opens directly!
+      if (e.pointerType === 'touch') return;
+      onPointerEnter();
+    },
+    [onPointerEnter],
+  );
 
   const handleBoxPointerLeave = useCallback(() => {
     tiltCtrlRef.current?.setPointerLocal(0, 0, false);
@@ -364,29 +391,41 @@ export const InteractiveGiftShowcase: React.FC<InteractiveGiftShowcaseProps> = (
 
   const inspectedItem = specialties.find((s) => s.id === unboxing.inspectedItemId) ?? specialties[0];
   const show3D = viewMode === '3d' && enable3DModel && !webglFailed;
+  // GIFT-HOVER-FOCUS-01: keep product strips & GLB strictly lazy on hover (load only when opening/opened/3D!)
   const shouldLoadStrip =
-    unboxing.isHovered ||
     unboxing.state !== 'Closed' ||
     unboxing.openProgress > 0.001 ||
-    isOpen;
+    isOpen ||
+    show3D;
 
-  const primaryButtonLabel = unboxing.isLockedOpen
+  const primaryButtonLabel = unboxing.isLockedOpen || isOpen
     ? 'Đóng hộp quà'
-    : isOpen
-      ? 'Giữ mở hộp quà'
-      : 'Khám phá bên trong hộp quà';
+    : 'Khám phá bên trong hộp quà';
 
   const initialSeat = evaluateProductSeatPose(edition.id, unboxing.openProgress);
+  const contactOriginCss = `${(BRONZE_PLINTH_SEAT_GEOMETRY.targetBoxCenterNormX * 100).toFixed(1)}% ${(BRONZE_PLINTH_SEAT_GEOMETRY.targetBoxFrontContactNormY * 100).toFixed(1)}%`;
+  const focusScaleTransition = isMotionActive
+    ? `transform ${GIFT_HOVER_FOCUS_SCALES.transitionMs}ms cubic-bezier(0.16, 1, 0.3, 1), filter ${GIFT_HOVER_FOCUS_SCALES.transitionMs}ms ease-out`
+    : 'none';
+  const showHoverRimEmphasis = Boolean(pedestal && unboxing.isPreviewFocused && !isOpen && isMotionActive);
 
   return (
     <div
       className="relative mx-auto flex w-full flex-col items-center"
       data-unboxing-state={unboxing.state}
       data-unboxing-locked={unboxing.isLockedOpen ? 'true' : 'false'}
+      data-unboxing-policy={unboxing.openPolicy}
+      data-gift-preview-focused={unboxing.isPreviewFocused ? 'true' : 'false'}
+      data-gift-hold-enlarged={unboxing.holdEnlarged ? 'true' : 'false'}
+      data-gift-focus-scale={appliedFocusScale.toFixed(3)}
       data-product-representation={presentation.representation}
-      onPointerEnter={onPointerEnter}
+      onPointerEnter={handleBoxPointerEnter}
       onPointerLeave={handleBoxPointerLeave}
-      onFocus={() => onFocusChange(true)}
+      onFocus={(e) => {
+        if (e.target instanceof Element && e.target.matches(':focus-visible')) {
+          onFocusChange(true);
+        }
+      }}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
           onFocusChange(false);
@@ -397,7 +436,7 @@ export const InteractiveGiftShowcase: React.FC<InteractiveGiftShowcaseProps> = (
       <div
         className={`relative w-full ${
           pedestal
-            ? 'max-w-[248px] sm:max-w-[280px] lg:max-w-[316px] xl:max-w-[356px]'
+            ? 'max-w-[260px] sm:max-w-[300px] lg:max-w-none'
             : 'max-w-[430px]'
         }`}
       >
@@ -415,7 +454,7 @@ export const InteractiveGiftShowcase: React.FC<InteractiveGiftShowcaseProps> = (
             </div>
           )}
 
-          {/* Projected Contact Shadow & Warm Dawn Rim Seal directly on Bronze Drum Tympanum */}
+          {/* Projected Contact Shadow & Warm Dawn Rim Seal directly on Bronze Drum Tympanum (width scales smoothly with gift!) */}
           {pedestal && (
             <>
               <div
@@ -425,49 +464,55 @@ export const InteractiveGiftShowcase: React.FC<InteractiveGiftShowcaseProps> = (
                 style={{
                   left: `${initialSeat.shadowCenterXPct}%`,
                   top: `${initialSeat.shadowCenterYPct}%`,
-                  width: `${Math.min(92, initialSeat.shadowWidthPct * 1.12).toFixed(2)}%`,
-                  opacity: 0.48,
+                  width: `${Math.min(92, initialSeat.shadowWidthPct * 1.12 * (appliedFocusScale / GIFT_HOVER_FOCUS_SCALES.focused)).toFixed(2)}%`,
+                  opacity: showHoverRimEmphasis ? 0.68 : 0.50,
+                  transition: isMotionActive
+                    ? `width ${GIFT_HOVER_FOCUS_SCALES.transitionMs}ms cubic-bezier(0.16, 1, 0.3, 1), opacity ${GIFT_HOVER_FOCUS_SCALES.transitionMs}ms ease-out`
+                    : 'none',
                   background:
-                    'radial-gradient(ellipse at center, rgba(255, 228, 148, 0.72) 0%, rgba(233, 184, 77, 0.24) 55%, transparent 80%)',
+                    'radial-gradient(ellipse at center, rgba(255, 228, 148, 0.78) 0%, rgba(233, 184, 77, 0.26) 55%, transparent 80%)',
                 }}
               />
               <div
                 ref={contactShadowRef}
                 data-gift-contact-shadow="true"
                 aria-hidden="true"
-                className="pointer-events-none absolute z-[16] h-[12.5%] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[6px]"
+                className="pointer-events-none absolute z-[16] h-[12%] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[6px]"
                 style={{
                   left: `${initialSeat.shadowCenterXPct}%`,
                   top: `${initialSeat.shadowCenterYPct}%`,
-                  width: `${initialSeat.shadowWidthPct}%`,
-                  opacity: 0.86,
+                  width: `${(initialSeat.shadowWidthPct * (appliedFocusScale / GIFT_HOVER_FOCUS_SCALES.focused)).toFixed(2)}%`,
+                  opacity: 0.88,
+                  transition: isMotionActive
+                    ? `width ${GIFT_HOVER_FOCUS_SCALES.transitionMs}ms cubic-bezier(0.16, 1, 0.3, 1), opacity ${GIFT_HOVER_FOCUS_SCALES.transitionMs}ms ease-out`
+                    : 'none',
                   background:
-                    'radial-gradient(ellipse at center, rgba(16, 3, 2, 0.88) 0%, rgba(22, 5, 3, 0.56) 52%, transparent 82%)',
+                    'radial-gradient(ellipse at center, rgba(16, 3, 2, 0.90) 0%, rgba(22, 5, 3, 0.58) 52%, transparent 82%)',
                 }}
               />
             </>
           )}
 
-          {/* Stationary Seated Gift Box Wrapper (base strictly grounded onto bronze pedestal!) */}
+          {/* Stationary Seated Gift Box Wrapper (stable non-scaling hit target prevents hover edge oscillation!) */}
           <div className="relative z-20 w-full lx-float-paused">
-            {/* Warm Interior Reveal Halo when Hover-Armed / Opening / Opened */}
+            {/* Warm Interior Reveal / Hover Focus Halo */}
             <div
               ref={haloRef}
               className="pointer-events-none absolute -inset-5 rounded-full transition-opacity duration-300"
               style={{
-                opacity: isOpen ? 0.72 : unboxing.isHovered ? 0.42 : 0.18,
+                opacity: isOpen ? 0.72 : unboxing.isPreviewFocused ? 0.46 : 0.18,
                 background:
-                  'radial-gradient(circle at 50% 52%, rgba(255, 224, 152, 0.44) 0%, rgba(233, 184, 77, 0.13) 48%, transparent 74%)',
+                  'radial-gradient(circle at 50% 52%, rgba(255, 224, 152, 0.46) 0%, rgba(233, 184, 77, 0.14) 48%, transparent 74%)',
               }}
             />
 
-            {/* Interactive Tilt & Click-to-Lock / Open Stage (pivoted at grounded contact base 50% 78%!) */}
+            {/* Stable Interactive Hit Area (pivoted at exact drum contact point 50% 84%!) */}
             <div
               ref={tiltWrapperRef}
               data-gift-stage-interactive="true"
               onPointerMove={handleBoxPointerMove}
-              className="relative aspect-square w-full cursor-pointer select-none will-change-transform"
-              style={{ transformOrigin: '50% 78%' }}
+              className="relative aspect-square w-full cursor-pointer select-none rounded-3xl will-change-transform focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFE4A0]"
+              style={{ transformOrigin: contactOriginCss }}
               onClick={onToggleOpen}
               role="button"
               tabIndex={0}
@@ -480,63 +525,78 @@ export const InteractiveGiftShowcase: React.FC<InteractiveGiftShowcaseProps> = (
                 }
               }}
             >
-              {/* Calibrated Projected Seat Transform Layer (locks base contact across 0..100%, 4 editions & 3D!) */}
+              {/* GIFT-HOVER-FOCUS-01 Contact-Pivoted Enlargement Layer:
+                  Grows upward/outward strictly around `(50%, 84%)` so contact point drift <= 2px & drum is untouched! */}
               <div
-                ref={seatLayerRef}
-                data-gift-seat-layer="true"
+                data-gift-focus-scale-layer="true"
                 className="relative h-full w-full will-change-transform"
-                style={
-                  pedestal
-                    ? {
-                        transform: `translate3d(${initialSeat.seatTranslateXPct}%, ${initialSeat.seatTranslateYPct}%, 0)`,
-                      }
-                    : undefined
-                }
+                style={{
+                  transformOrigin: contactOriginCss,
+                  transform: `scale3d(${appliedFocusScale.toFixed(4)}, ${appliedFocusScale.toFixed(4)}, 1)`,
+                  transition: focusScaleTransition,
+                  filter: showHoverRimEmphasis
+                    ? 'drop-shadow(0 0 14px rgba(255, 220, 132, 0.34))'
+                    : 'none',
+                }}
               >
-                {/* Same-Model Strip always present when not in ready 3D (prevents blank flash during GLB load!) */}
+                {/* Calibrated Projected Seat Transform Layer (locks base contact across 0..100%, 4 editions & 3D!) */}
                 <div
-                  className="absolute inset-0 h-full w-full transition-opacity duration-200"
-                  style={{ opacity: show3D && is3DReady ? 0 : 1 }}
+                  ref={seatLayerRef}
+                  data-gift-seat-layer="true"
+                  className="relative h-full w-full will-change-transform"
+                  style={
+                    pedestal
+                      ? {
+                          transform: `translate3d(${initialSeat.seatTranslateXPct}%, ${initialSeat.seatTranslateYPct}%, 0)`,
+                        }
+                      : undefined
+                  }
                 >
-                  <ContinuousUnboxStripView
-                    closedSrc={presentation.modelClosedSrc}
-                    openedSrc={presentation.modelOpenedSrc}
-                    stripSrc={presentation.modelStripSrc}
-                    alt={presentation.altVi}
-                    progress={unboxing.openProgress}
-                    shouldLoadStrip={shouldLoadStrip || show3D}
-                    subscribeVisualProgress={subscribeVisualProgress}
-                  />
-                </div>
-
-                {show3D && (
+                  {/* Same-Model Strip always present when not in ready 3D (prevents blank flash during GLB load!) */}
                   <div
                     className="absolute inset-0 h-full w-full transition-opacity duration-200"
-                    style={{ opacity: is3DReady ? 1 : 0 }}
+                    style={{ opacity: show3D && is3DReady ? 0 : 1 }}
                   >
-                    <Suspense fallback={null}>
-                      <GiftBox3DCanvas
-                        editionId={edition.id}
-                        openProgress={unboxing.openProgress}
-                        subscribeVisualProgress={subscribeVisualProgress}
-                        tiltRef={tiltPoseRef}
-                        isMotionActive={isMotionActive}
-                        selectedSpecialtyId={inspectedItem?.id ?? null}
-                        onSelectSpecialty={(id) => onInspectItem(id)}
-                        onReady={handle3DReady}
-                        onError={handleWebGLError}
-                      />
-                    </Suspense>
+                    <ContinuousUnboxStripView
+                      closedSrc={presentation.modelClosedSrc}
+                      openedSrc={presentation.modelOpenedSrc}
+                      stripSrc={presentation.modelStripSrc}
+                      alt={presentation.altVi}
+                      progress={unboxing.openProgress}
+                      shouldLoadStrip={shouldLoadStrip}
+                      subscribeVisualProgress={subscribeVisualProgress}
+                    />
                   </div>
-                )}
 
-                {show3D && !is3DReady && (
-                  <div className="pointer-events-none absolute inset-x-0 bottom-[22%] z-20 flex justify-center">
-                    <span className="rounded-full border border-[#E9B84D]/55 bg-[#250305]/92 px-3 py-1 text-[11px] font-medium text-[#FFE4A0] shadow-md">
-                      Đang tải mô hình 3D...
-                    </span>
-                  </div>
-                )}
+                  {show3D && (
+                    <div
+                      className="absolute inset-0 h-full w-full transition-opacity duration-200"
+                      style={{ opacity: is3DReady ? 1 : 0 }}
+                    >
+                      <Suspense fallback={null}>
+                        <GiftBox3DCanvas
+                          editionId={edition.id}
+                          openProgress={unboxing.openProgress}
+                          subscribeVisualProgress={subscribeVisualProgress}
+                          tiltRef={tiltPoseRef}
+                          isMotionActive={isMotionActive}
+                          selectedSpecialtyId={inspectedItem?.id ?? null}
+                          onSelectSpecialty={(id) => onInspectItem(id)}
+                          onReady={handle3DReady}
+                          onError={handleWebGLError}
+                        />
+                      </Suspense>
+                    </div>
+                  )}
+
+                  {show3D && !is3DReady && (
+                    <div className="pointer-events-none absolute inset-x-0 bottom-[22%] z-20 flex justify-center">
+                      <span className="rounded-full border border-[#E9B84D]/55 bg-[#250305]/92 px-3 py-1 text-[11px] font-medium text-[#FFE4A0] shadow-md">
+                        Đang tải mô hình 3D...
+                      </span>
+                    </div>
+                  )}
+                </div>
               </div>
 
               {/* Subtle Metallic Cursor Spotlight */}
@@ -548,7 +608,7 @@ export const InteractiveGiftShowcase: React.FC<InteractiveGiftShowcaseProps> = (
             </div>
           </div>
         </div>
-        {pedestal && <div className="pointer-events-none w-full pt-[33%]" aria-hidden="true" />}
+        {pedestal && <div className="pointer-events-none w-full pt-[19%]" aria-hidden="true" />}
       </div>
 
       {/* Action Controls cleanly BELOW Low Bronze Drum Pedestal (Touch Target >= 44px, zero relief overlap) */}

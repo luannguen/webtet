@@ -80,7 +80,7 @@ export const HeritageNavbar: React.FC<HeritageNavbarProps> = ({
           : 'bg-gradient-to-b from-[#260306]/88 via-[#260306]/40 to-transparent'
       }`}
     >
-      <div className="mx-auto flex h-18 max-w-[1360px] items-center justify-between gap-2 px-3.5 sm:gap-4 sm:px-6 lg:px-10">
+      <div className="mx-auto flex h-18 w-full max-w-[1680px] items-center justify-between gap-2 px-3.5 sm:gap-4 sm:px-6 lg:px-[6.5vw] xl:px-[8.5vw]">
         {/* Brand Monogram & Wordmark */}
         <a
           href="#top"

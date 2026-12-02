@@ -232,23 +232,25 @@ export const GiftBox3DCanvas: React.FC<GiftBox3DCanvasProps> = ({
 
         // 3. Gravity-compensated artisan medallion + damped pendulum inertia responding to lid speed
         if (ctl.charmPivot) {
-          ctl.charmPivot.rotation.x = -pose.lidRad;
+          const charmOnLid = ctl.charmPivot.parent === ctl.lidHinge;
+          ctl.charmPivot.rotation.x = charmOnLid ? -pose.lidRad : 0;
           if (motion && dt > 0) {
-            const driveTorque = -lidAngVelRef.current * 0.28 + Math.sin(ctl.elapsed * 2.0) * 0.14;
+            const driveTorque = -lidAngVelRef.current * (charmOnLid ? 0.28 : 0.14) + Math.sin(ctl.elapsed * 2.0) * 0.10;
             const springK = 22.0;
             const damping = 5.4;
             const acc = driveTorque - springK * ctl.pendulumAngle - damping * ctl.pendulumVel;
             ctl.pendulumVel += acc * dt;
-            ctl.pendulumAngle = Math.max(-0.26, Math.min(0.26, ctl.pendulumAngle + ctl.pendulumVel * dt));
+            ctl.pendulumAngle = Math.max(-0.22, Math.min(0.22, ctl.pendulumAngle + ctl.pendulumVel * dt));
             ctl.charmPivot.rotation.z = ctl.pendulumAngle;
           } else {
             ctl.pendulumAngle = 0;
             ctl.pendulumVel = 0;
-            ctl.charmPivot.rotation.z = Math.sin(pose.lidOpenNorm * Math.PI) * 0.11;
+            ctl.charmPivot.rotation.z = Math.sin(pose.lidOpenNorm * Math.PI) * (charmOnLid ? 0.11 : 0.06);
           }
         }
 
         // 4. Warm interior seam & velvet tray illumination
+        innerTrayLight.position.set(0, ctl.editionId === 'son-son' ? 2.0 : 1.12, ctl.editionId === 'son-son' ? 0.35 : 0.15);
         innerTrayLight.intensity = pose.seamWarmGlow * 1.35;
 
         // 5. Restrained selection highlight on active specialty vessel (no floating tray!)
@@ -271,14 +273,23 @@ export const GiftBox3DCanvas: React.FC<GiftBox3DCanvasProps> = ({
 
         // 6. Matched Blender Cycles camera arc (base strictly stationary at world Y=0!)
         const s = pose.cameraElevate;
-        const dScale = EDITION_DIST_SCALE[ctl.editionId] ?? 1.0;
-        // Map Blender Z-up (x, y, z) -> glTF/Three Y-up (x, z, -y)
-        camera.position.set(
-          (1.32 - s * 0.08) * dScale,
-          (2.15 + s * 1.48) * dScale,
-          (4.55 + s * 0.78) * dScale,
-        );
-        camera.lookAt(0, 0.44 + s * 0.54, 0.06 - s * 0.14);
+        if (ctl.editionId === 'son-son') {
+          // Upright Concept 16 Son Son pilot (`build_son_son_upright_pilot.py`) -> Three.js Y-up (x, z, -y)
+          camera.position.set(
+            0.58 + s * 0.30,
+            1.54 + s * 2.96,
+            5.45 - s * 0.45,
+          );
+          camera.lookAt(0, 1.06 + s * 0.36, -0.04 - s * 0.10);
+        } else {
+          const dScale = EDITION_DIST_SCALE[ctl.editionId] ?? 1.0;
+          camera.position.set(
+            (1.32 - s * 0.08) * dScale,
+            (2.15 + s * 1.48) * dScale,
+            (4.55 + s * 0.78) * dScale,
+          );
+          camera.lookAt(0, 0.44 + s * 0.54, 0.06 - s * 0.14);
+        }
 
         // 7. Gentle restrained pointer tilt (damped toward 0 when open so tray inspection stays crisp)
         const tilt = externalTiltRef?.current;
