@@ -1,0 +1,93 @@
+{
+  "status": "LAYERED_TEXTURED_LIMITED_VIEW_CANDIDATE",
+  "source": "swallow-glide-alpha.png",
+  "sourceSha256": "28e6bee5e52d885e2968e776e1d5ee2d3f399a91ddece8bb16adbf4f10a1d8e5",
+  "candidate": {
+    "amplitudeRad": 1.0,
+    "minAreaRatio": 0.7384850968323674,
+    "maxAreaRatio": 1.0520128300854532,
+    "nonpositiveAreas": 0
+  },
+  "allTests": [
+    {
+      "amplitudeRad": 0.4,
+      "minAreaRatio": 0.7603426866208219,
+      "maxAreaRatio": 1.0193385608600116,
+      "nonpositiveAreas": 0
+    },
+    {
+      "amplitudeRad": 0.55,
+      "minAreaRatio": 0.7576396898028327,
+      "maxAreaRatio": 1.0274734127679042,
+      "nonpositiveAreas": 0
+    },
+    {
+      "amplitudeRad": 0.7,
+      "minAreaRatio": 0.75391592342892,
+      "maxAreaRatio": 1.035630746636231,
+      "nonpositiveAreas": 0
+    },
+    {
+      "amplitudeRad": 0.85,
+      "minAreaRatio": 0.7462754610851721,
+      "maxAreaRatio": 1.043810554928003,
+      "nonpositiveAreas": 0
+    },
+    {
+      "amplitudeRad": 1.0,
+      "minAreaRatio": 0.7384850968323674,
+      "maxAreaRatio": 1.0520128300854532,
+      "nonpositiveAreas": 0
+    }
+  ],
+  "nativeDimensions": [
+    1018,
+    353
+  ],
+  "pivotsPx": {
+    "near-wing": [
+      493.0,
+      151.0
+    ],
+    "far-wing": [
+      626.0,
+      145.0
+    ]
+  },
+  "meshCounts": {
+    "near-wing": [
+      213,
+      338
+    ],
+    "far-wing": [
+      143,
+      216
+    ]
+  },
+  "frameCount": 32,
+  "atlasLayout": [
+    8,
+    4
+  ],
+  "cellPx": [
+    384,
+    384
+  ],
+  "bodyAnchorPx": [
+    207.9570731707317,
+    222.97756097560975
+  ],
+  "unionCrop": [
+    144,
+    164,
+    1169,
+    947
+  ],
+  "sourceToCellScale": 0.3668292682926829,
+  "limitations": [
+    "Single visible camera angle, hidden body and opposing feather surfaces not reconstructed.",
+    "Manual matte contours with overlap at wing roots; inspect seam and occlusion.",
+    "Slowed 20fps motion preview, actual phase uses continuous clock.",
+    "No runtime integration."
+  ]
+}

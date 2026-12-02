@@ -1,0 +1,16 @@
+{
+  "atlasSize": [
+    3072,
+    1536
+  ],
+  "decodedUniqueFrames": 32,
+  "maxCellBorderAlphaNonzero": 0,
+  "adjacentMeanAbsoluteRGBAChange": {
+    "mean": 7.435119840833877,
+    "max": 13.224702623155382,
+    "wrap": 6.845665825737847
+  },
+  "headPatchSampleMeanMaxChange": 1.2997448979591837,
+  "gifFrameCount": 32,
+  "scope": "offline textured candidate, not actual browser flight"
+}
