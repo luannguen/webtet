@@ -1,0 +1,529 @@
+{
+  "viewports": {
+    "1920x1080_high": {
+      "innerWidth": 1920,
+      "innerHeight": 1080,
+      "overflowX": -15,
+      "heroMode": {
+        "landscape": "webgl-3d",
+        "dragon": "webgl-mesh",
+        "phoenix": "webgl-mesh",
+        "goat": "webgl-mesh"
+      },
+      "heroHeight": 1080,
+      "leftLantern": {
+        "left": 32.4,
+        "top": 62,
+        "width": 96,
+        "height": 329,
+        "opacity": "1",
+        "display": "block"
+      },
+      "rightLantern": {
+        "left": 1786.3,
+        "top": 58,
+        "width": 92,
+        "height": 243.9,
+        "opacity": "1",
+        "display": "block"
+      },
+      "leftInnerOpacity": "0.993",
+      "rightInnerOpacity": "0.985",
+      "leftAuraOpacity": "0.953",
+      "leftSpillOpacity": "0.516",
+      "skyRaysOpacity": "0.074",
+      "giftHaloOpacity": "0.815",
+      "cloudRibbon": {
+        "left": 0,
+        "top": 843.9,
+        "width": 1905,
+        "height": 237.6,
+        "opacity": "1",
+        "display": "block"
+      },
+      "sunAnchor": {
+        "normX": 0.6319,
+        "normY": 0.3141,
+        "cssX": 1203.9,
+        "cssY": 339.3,
+        "world": {
+          "x": 11.4,
+          "y": 8.15,
+          "z": -56
+        }
+      },
+      "renderStats": {
+        "drawCalls": 33,
+        "triangles": 6846,
+        "geometries": 33,
+        "textures": 25,
+        "cameraPreset": "default",
+        "wireframe": false,
+        "landscapeReady": true,
+        "dragonReady": true,
+        "phoenixReady": true,
+        "goatReady": true,
+        "entranceState": "AMBIENT",
+        "entranceActiveSec": 8,
+        "entrancePlayCount": 1
+      },
+      "quality": "high",
+      "lightingEnabled": true
+    },
+    "1920x1080_balanced": {
+      "innerWidth": 1920,
+      "innerHeight": 1080,
+      "overflowX": -15,
+      "heroMode": {
+        "landscape": "webgl-3d",
+        "dragon": "webgl-mesh",
+        "phoenix": "webgl-mesh",
+        "goat": "webgl-mesh"
+      },
+      "heroHeight": 1080,
+      "leftLantern": {
+        "left": 32.4,
+        "top": 62,
+        "width": 96,
+        "height": 329,
+        "opacity": "1",
+        "display": "block"
+      },
+      "rightLantern": {
+        "left": 1786.3,
+        "top": 58,
+        "width": 92,
+        "height": 243.9,
+        "opacity": "1",
+        "display": "block"
+      },
+      "leftInnerOpacity": "0.833",
+      "rightInnerOpacity": "0.814",
+      "leftAuraOpacity": "0.8",
+      "leftSpillOpacity": "0.433",
+      "skyRaysOpacity": "0.039",
+      "giftHaloOpacity": "0.747",
+      "cloudRibbon": {
+        "left": 0,
+        "top": 844.6,
+        "width": 1905,
+        "height": 237.6,
+        "opacity": "1",
+        "display": "block"
+      },
+      "sunAnchor": {
+        "normX": 0.6319,
+        "normY": 0.3141,
+        "cssX": 1203.9,
+        "cssY": 339.3,
+        "world": {
+          "x": 11.4,
+          "y": 8.15,
+          "z": -56
+        }
+      },
+      "renderStats": {
+        "drawCalls": 31,
+        "triangles": 6842,
+        "geometries": 33,
+        "textures": 25,
+        "cameraPreset": "default",
+        "wireframe": false,
+        "landscapeReady": true,
+        "dragonReady": true,
+        "phoenixReady": true,
+        "goatReady": true,
+        "entranceState": "AMBIENT",
+        "entranceActiveSec": 8,
+        "entrancePlayCount": 1
+      },
+      "quality": "balanced",
+      "lightingEnabled": true
+    },
+    "1920x1080_static": {
+      "innerWidth": 1920,
+      "innerHeight": 1080,
+      "overflowX": -15,
+      "heroMode": {
+        "landscape": "static-fallback",
+        "dragon": "static-poster",
+        "phoenix": "static-poster",
+        "goat": "static-poster"
+      },
+      "heroHeight": 1080,
+      "leftLantern": {
+        "left": 32.4,
+        "top": 62,
+        "width": 96,
+        "height": 329,
+        "opacity": "1",
+        "display": "block"
+      },
+      "rightLantern": {
+        "left": 1786.3,
+        "top": 58,
+        "width": 92,
+        "height": 243.9,
+        "opacity": "1",
+        "display": "block"
+      },
+      "leftInnerOpacity": "0.705",
+      "rightInnerOpacity": "0.705",
+      "leftAuraOpacity": "0.65",
+      "leftSpillOpacity": "0.352",
+      "skyRaysOpacity": "0.032",
+      "giftHaloOpacity": "0.645",
+      "cloudRibbon": {
+        "left": 0,
+        "top": 842.4,
+        "width": 1905,
+        "height": 237.6,
+        "opacity": "1",
+        "display": "block"
+      },
+      "sunAnchor": null,
+      "renderStats": null,
+      "quality": "static",
+      "lightingEnabled": true
+    },
+    "1024x768_high": {
+      "innerWidth": 1024,
+      "innerHeight": 768,
+      "overflowX": -15,
+      "heroMode": {
+        "landscape": "webgl-3d",
+        "dragon": "webgl-mesh",
+        "phoenix": "webgl-mesh",
+        "goat": "webgl-mesh"
+      },
+      "heroHeight": 768,
+      "leftLantern": {
+        "left": 11.1,
+        "top": 56,
+        "width": 66,
+        "height": 247.5,
+        "opacity": "1",
+        "display": "block"
+      },
+      "rightLantern": {
+        "left": 934.9,
+        "top": 54,
+        "width": 64,
+        "height": 167.8,
+        "opacity": "1",
+        "display": "block"
+      },
+      "leftInnerOpacity": "1",
+      "rightInnerOpacity": "0.938",
+      "leftAuraOpacity": "0.963",
+      "leftSpillOpacity": "0.522",
+      "skyRaysOpacity": "0.083",
+      "giftHaloOpacity": "0.815",
+      "cloudRibbon": {
+        "left": 0,
+        "top": 601.7,
+        "width": 1009,
+        "height": 169,
+        "opacity": "1",
+        "display": "block"
+      },
+      "sunAnchor": {
+        "normX": 0.6771,
+        "normY": 0.3141,
+        "cssX": 683.2,
+        "cssY": 241.2,
+        "world": {
+          "x": 11.4,
+          "y": 8.15,
+          "z": -56
+        }
+      },
+      "renderStats": {
+        "drawCalls": 33,
+        "triangles": 6846,
+        "geometries": 33,
+        "textures": 25,
+        "cameraPreset": "default",
+        "wireframe": false,
+        "landscapeReady": true,
+        "dragonReady": true,
+        "phoenixReady": true,
+        "goatReady": true,
+        "entranceState": "AMBIENT",
+        "entranceActiveSec": 8,
+        "entrancePlayCount": 1
+      },
+      "quality": "high",
+      "lightingEnabled": true
+    },
+    "390x844_mobile": {
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "overflowX": 0,
+      "heroMode": {
+        "landscape": "static-fallback",
+        "dragon": "static-poster",
+        "phoenix": "static-poster",
+        "goat": "static-poster"
+      },
+      "heroHeight": 1070.8,
+      "leftLantern": {
+        "left": 0,
+        "top": 0,
+        "width": 0,
+        "height": 0,
+        "opacity": "1",
+        "display": "none"
+      },
+      "rightLantern": {
+        "left": 0,
+        "top": 0,
+        "width": 0,
+        "height": 0,
+        "opacity": "1",
+        "display": "none"
+      },
+      "leftInnerOpacity": "0.741",
+      "rightInnerOpacity": "0.742",
+      "leftAuraOpacity": "0.616",
+      "leftSpillOpacity": "0.334",
+      "skyRaysOpacity": "0.025",
+      "giftHaloOpacity": "0.645",
+      "cloudRibbon": {
+        "left": 0,
+        "top": 0,
+        "width": 0,
+        "height": 0,
+        "opacity": "1",
+        "display": "none"
+      },
+      "sunAnchor": null,
+      "renderStats": null,
+      "quality": "low",
+      "lightingEnabled": true
+    }
+  },
+  "sameFrameLighting": {
+    "on": {
+      "innerWidth": 1440,
+      "innerHeight": 810,
+      "overflowX": -15,
+      "heroMode": {
+        "landscape": "webgl-3d",
+        "dragon": "webgl-mesh",
+        "phoenix": "webgl-mesh",
+        "goat": "webgl-mesh"
+      },
+      "heroHeight": 810,
+      "leftLantern": {
+        "left": 24.2,
+        "top": 62,
+        "width": 86,
+        "height": 301.9,
+        "opacity": "1",
+        "display": "block"
+      },
+      "rightLantern": {
+        "left": 1323.1,
+        "top": 58,
+        "width": 82,
+        "height": 216.8,
+        "opacity": "1",
+        "display": "block"
+      },
+      "leftInnerOpacity": "0.989",
+      "rightInnerOpacity": "0.966",
+      "leftAuraOpacity": "0.949",
+      "leftSpillOpacity": "0.514",
+      "skyRaysOpacity": "0.04",
+      "giftHaloOpacity": "0.815",
+      "cloudRibbon": {
+        "left": 0,
+        "top": 631.3,
+        "width": 1425,
+        "height": 178.2,
+        "opacity": "1",
+        "display": "block"
+      },
+      "sunAnchor": {
+        "normX": 0.6323,
+        "normY": 0.3141,
+        "cssX": 901,
+        "cssY": 254.4,
+        "world": {
+          "x": 11.4,
+          "y": 8.15,
+          "z": -56
+        }
+      },
+      "renderStats": {
+        "drawCalls": 33,
+        "triangles": 6846,
+        "geometries": 33,
+        "textures": 25,
+        "cameraPreset": "default",
+        "wireframe": false,
+        "landscapeReady": true,
+        "dragonReady": true,
+        "phoenixReady": true,
+        "goatReady": true,
+        "entranceState": "AMBIENT",
+        "entranceActiveSec": 8,
+        "entrancePlayCount": 1
+      },
+      "quality": "high",
+      "lightingEnabled": true
+    },
+    "off": {
+      "innerWidth": 1440,
+      "innerHeight": 810,
+      "overflowX": -15,
+      "heroMode": {
+        "landscape": "webgl-3d",
+        "dragon": "webgl-mesh",
+        "phoenix": "webgl-mesh",
+        "goat": "webgl-mesh"
+      },
+      "heroHeight": 810,
+      "leftLantern": {
+        "left": 24.2,
+        "top": 62,
+        "width": 86,
+        "height": 301.9,
+        "opacity": "1",
+        "display": "block"
+      },
+      "rightLantern": {
+        "left": 1323.1,
+        "top": 58,
+        "width": 82,
+        "height": 216.8,
+        "opacity": "1",
+        "display": "block"
+      },
+      "leftInnerOpacity": "0",
+      "rightInnerOpacity": "0",
+      "leftAuraOpacity": "0",
+      "leftSpillOpacity": "0",
+      "skyRaysOpacity": "0",
+      "giftHaloOpacity": "0",
+      "cloudRibbon": {
+        "left": 0,
+        "top": 631.3,
+        "width": 1425,
+        "height": 178.2,
+        "opacity": "1",
+        "display": "block"
+      },
+      "sunAnchor": {
+        "normX": 0.6323,
+        "normY": 0.3141,
+        "cssX": 901,
+        "cssY": 254.4,
+        "world": {
+          "x": 11.4,
+          "y": 8.15,
+          "z": -56
+        }
+      },
+      "renderStats": {
+        "drawCalls": 32,
+        "triangles": 6844,
+        "geometries": 33,
+        "textures": 25,
+        "cameraPreset": "default",
+        "wireframe": false,
+        "landscapeReady": true,
+        "dragonReady": true,
+        "phoenixReady": true,
+        "goatReady": true,
+        "entranceState": "AMBIENT",
+        "entranceActiveSec": 8,
+        "entrancePlayCount": 1
+      },
+      "quality": "high",
+      "lightingEnabled": false
+    }
+  },
+  "errors": {
+    "console": [],
+    "page": []
+  },
+  "pixelProof": {
+    "sameFrameLighting": {
+      "sha256On": "43c5118d9ac1040bb48a1f97d2be3ceb4ccdcc8ffd551d65371a0c2ba21d3908",
+      "sha256Off": "a4214836f3eacbf589f6cc83bc603d7f306219f41df852071926f2dca5683086",
+      "hashesDistinct": true,
+      "regions": {
+        "fullFrame": {
+          "mae": 6.829,
+          "maxDiff": 169,
+          "pctPixelsOver5": 31.8,
+          "meanLumaOn": 97.67,
+          "meanLumaOff": 90.93,
+          "deltaLuma": 6.74
+        },
+        "leftLanternAndBlossom": {
+          "mae": 18.576,
+          "maxDiff": 140,
+          "pctPixelsOver5": 81.79,
+          "meanLumaOn": 84.8,
+          "meanLumaOff": 66.84,
+          "deltaLuma": 17.96
+        },
+        "rightLanternAndBlossom": {
+          "mae": 17.918,
+          "maxDiff": 131,
+          "pctPixelsOver5": 86.72,
+          "meanLumaOn": 123.52,
+          "meanLumaOff": 105.89,
+          "deltaLuma": 17.63
+        },
+        "sunDiscAndRays": {
+          "mae": 19.529,
+          "maxDiff": 169,
+          "pctPixelsOver5": 54.15,
+          "meanLumaOn": 165.69,
+          "meanLumaOff": 146.17,
+          "deltaLuma": 19.52
+        },
+        "riverAndReflections": {
+          "mae": 3.531,
+          "maxDiff": 99,
+          "pctPixelsOver5": 27.73,
+          "meanLumaOn": 95.0,
+          "meanLumaOff": 91.74,
+          "deltaLuma": 3.26
+        },
+        "pavilionAndRightBank": {
+          "mae": 4.408,
+          "maxDiff": 93,
+          "pctPixelsOver5": 33.79,
+          "meanLumaOn": 129.7,
+          "meanLumaOff": 125.3,
+          "deltaLuma": 4.4
+        },
+        "giftAndDrumHalo": {
+          "mae": 2.969,
+          "maxDiff": 99,
+          "pctPixelsOver5": 25.13,
+          "meanLumaOn": 97.6,
+          "meanLumaOff": 94.91,
+          "deltaLuma": 2.69
+        }
+      }
+    },
+    "sunDiscCheck": {
+      "high1920": {
+        "maxLuma": 255,
+        "p99Luma": 255,
+        "pctBrightOver225": 26.62
+      },
+      "static1920": {
+        "maxLuma": 251,
+        "p99Luma": 247,
+        "pctBrightOver225": 12.8
+      }
+    }
+  }
+}

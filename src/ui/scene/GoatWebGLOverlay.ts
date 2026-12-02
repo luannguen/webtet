@@ -65,10 +65,10 @@ void main() {
   vec3 rgb = texel.rgb;
   vec3 straight = rgb / max(texel.a, 0.006);
 
-  // Restrained upper-left dawn sunlight kiss matching Concept 16 valley horizon sun (zero washout)
+  // Unified upper-left dawn sunlight rim matching Concept 16 valley horizon sun (zero washout)
   if (uSunRim > 0.001) {
-    float sunRim = smoothstep(0.48, 0.02, vArtNorm.x) * smoothstep(0.68, 0.04, vArtNorm.y);
-    straight += vec3(0.072, 0.046, 0.016) * sunRim * uSunRim;
+    float sunRim = smoothstep(0.56, 0.02, vArtNorm.x) * smoothstep(0.74, 0.04, vArtNorm.y);
+    straight += vec3(0.115, 0.072, 0.022) * sunRim * uSunRim;
   }
 
   // Natural brief eyelid blink localized strictly to the calibrated eye ellipse (0.1995, 0.1064)

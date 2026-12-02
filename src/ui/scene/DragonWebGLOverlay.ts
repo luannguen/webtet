@@ -44,10 +44,10 @@ void main() {
   vec3 rgb = texel.rgb;
   vec3 straight = rgb / max(texel.a, 0.004);
   if (uSunRimIntensity > 0.001) {
-    // Subtle localized dawn sunrise warm kiss along Dragon's sun-facing right-lower belly/jaw (no double tone-mapping!)
-    float sunFace = smoothstep(0.35, 0.94, vUv.x) * smoothstep(0.88, 0.16, vUv.y);
-    float goldMask = smoothstep(0.18, 0.72, straight.r);
-    rgb = min(vec3(texel.a), rgb + vec3(0.095, 0.062, 0.018) * sunFace * goldMask * uSunRimIntensity * texel.a);
+    // Unified dawn sunrise warm key & rim along Dragon's sun-facing right jaw, mane & golden scales
+    float sunFace = smoothstep(0.22, 0.94, vUv.x) * smoothstep(0.92, 0.14, vUv.y);
+    float goldMask = smoothstep(0.14, 0.68, straight.r);
+    rgb = min(vec3(texel.a), rgb + vec3(0.155, 0.095, 0.024) * (0.32 + 0.68 * sunFace) * goldMask * uSunRimIntensity * texel.a);
   }
   if (uSweepIntensity > 0.001 && vBodyMask > 0.01) {
     float band = exp(-pow((vSpineU - uSweepPos) / 0.115, 2.0));

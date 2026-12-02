@@ -129,10 +129,15 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
   const leftLanternSwingRef = useRef<HTMLDivElement>(null);
   const leftLanternTasselRef = useRef<HTMLDivElement>(null);
   const leftLanternGlowRef = useRef<HTMLDivElement>(null);
+  const leftLanternInnerRef = useRef<HTMLDivElement>(null);
   const rightLanternPxRef = useRef<HTMLDivElement>(null);
   const rightLanternSwingRef = useRef<HTMLDivElement>(null);
   const rightLanternTasselRef = useRef<HTMLDivElement>(null);
   const rightLanternGlowRef = useRef<HTMLDivElement>(null);
+  const rightLanternInnerRef = useRef<HTMLDivElement>(null);
+  const cloudRibbonRef = useRef<HTMLDivElement>(null);
+  const giftDawnHaloRef = useRef<HTMLDivElement>(null);
+  const apricotMidLeftRef = useRef<HTMLDivElement>(null);
 
   const [activePhase, setActivePhase] = useState<MasterPhase>('awakening');
   const lastPhaseRef = useRef<MasterPhase>('awakening');
@@ -273,9 +278,14 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
       const { layers, lighting } = ctx.config;
 
       if (skyRaysRef.current) {
-        const op = lighting.enabled ? Math.min(0.12, env.skyRayOpacity * lighting.skyRaysIntensity * 0.72) : 0;
+        const op = lighting.enabled ? Math.min(0.22, env.skyRayOpacity * lighting.skyRaysIntensity * 1.18) : 0;
         skyRaysRef.current.style.opacity = op.toFixed(3);
         skyRaysRef.current.style.transform = `rotate(${env.skyRayTiltDeg.toFixed(2)}deg)`;
+      }
+
+      if (giftDawnHaloRef.current) {
+        const haloOp = lighting.enabled ? Math.min(0.88, 0.56 + lighting.bloomIntensity * 0.34) : 0;
+        giftDawnHaloRef.current.style.opacity = haloOp.toFixed(3);
       }
 
       // Single unified transform owner for Gift Box + Bronze Plinth (zero relative slip between box & drum!)
@@ -286,13 +296,21 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
         giftWrapRef.current.style.transform = `translate3d(${giftTx.toFixed(2)}px, ${giftTy.toFixed(2)}px, 0)`;
       }
 
-      // Foreground clouds sit inside giftWrapRef -> apply strictly differential offset (no double parallax!)
+      // Full-width layered foreground ornamental auspicious clouds ribbon (CLOUD-02)
+      if (cloudRibbonRef.current) {
+        const cOff = offsets.foregroundClouds;
+        const exitY = allowScrollPx ? ctx.heroExitProgress * 22 : 0;
+        cloudRibbonRef.current.style.opacity = layers.clouds ? '1' : '0';
+        cloudRibbonRef.current.style.transform = `translate3d(${(cOff.mouseX * 0.65).toFixed(2)}px, ${(cOff.mouseY * 0.45 + exitY + env.productCloudBobY * 0.55).toFixed(2)}px, 0)`;
+      }
+
+      // Foreground clouds seated closely around bronze drum base
       if (cloudLeftRef.current) {
         const o = offsets.foregroundClouds;
         const relX = o.mouseX - giftTx;
         const relY = o.mouseY * 0.65 - gOff.mouseY * 0.65;
         const exitSlide = allowScrollPx ? ctx.heroExitProgress * -36 : 0;
-        cloudLeftRef.current.style.opacity = layers.clouds ? '0.92' : '0';
+        cloudLeftRef.current.style.opacity = layers.clouds ? '0.94' : '0';
         cloudLeftRef.current.style.transform = `translate3d(${(relX + exitSlide).toFixed(2)}px, ${(relY + env.productCloudBobY).toFixed(2)}px, 0)`;
       }
       if (cloudRightRef.current) {
@@ -300,12 +318,16 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
         const relX = o.mouseX - giftTx;
         const relY = o.mouseY * 0.65 - gOff.mouseY * 0.65;
         const exitSlide = allowScrollPx ? ctx.heroExitProgress * 36 : 0;
-        cloudRightRef.current.style.opacity = layers.clouds ? '0.92' : '0';
+        cloudRightRef.current.style.opacity = layers.clouds ? '0.94' : '0';
         cloudRightRef.current.style.transform = `translate3d(${(relX + exitSlide).toFixed(2)}px, ${(relY - env.productCloudBobY * 0.85).toFixed(2)}px, 0) scaleX(-1)`;
       }
 
       const bOff = offsets.foregroundBlossoms;
       const showBlos = layers.blossoms ? '1' : '0';
+      if (apricotMidLeftRef.current) {
+        apricotMidLeftRef.current.style.opacity = showBlos;
+        apricotMidLeftRef.current.style.transform = `translate3d(${(bOff.mouseX * 0.65).toFixed(2)}px, ${(bOff.mouseY * 0.6 + bOff.scrollY * 0.25).toFixed(2)}px, 0) rotate(${(env.peachTopMainDeg * 0.7).toFixed(2)}deg)`;
+      }
       if (peachTopPxRef.current) {
         peachTopPxRef.current.style.opacity = showBlos;
         peachTopPxRef.current.style.transform = `translate3d(${bOff.mouseX}px, ${(bOff.mouseY + bOff.scrollY * 0.35).toFixed(2)}px, 0)`;
@@ -346,20 +368,21 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
       }
       if (leftLanternSwingRef.current) leftLanternSwingRef.current.style.transform = `rotate(${env.leftLanternSwingDeg.toFixed(2)}deg)`;
       if (leftLanternTasselRef.current) leftLanternTasselRef.current.style.transform = `rotate(${env.leftTasselDelayDeg.toFixed(2)}deg)`;
-      if (leftLanternGlowRef.current) leftLanternGlowRef.current.style.opacity = (0.78 * env.leftLanternGlow * spillBase).toFixed(3);
+      if (leftLanternGlowRef.current) leftLanternGlowRef.current.style.opacity = Math.min(1, 0.96 * env.leftLanternGlow * spillBase).toFixed(3);
+      if (leftLanternInnerRef.current) leftLanternInnerRef.current.style.opacity = Math.min(1, 1.0 * env.leftLanternGlow * (spillBase > 0 ? Math.max(0.75, spillBase) : 0)).toFixed(3);
 
       // Localized receiving-surface light spill tracks exact pendulum displacement (crimson lacquer backdrop + adjacent peach flowers)
       if (leftSpillRef.current) {
         const sx = lOff.mouseX * 0.75 + env.leftLightShiftPx.x;
         const sy = lOff.mouseY * 0.75 + env.leftLightShiftPx.y;
         leftSpillRef.current.style.transform = `translate3d(${sx.toFixed(2)}px, ${sy.toFixed(2)}px, 0)`;
-        leftSpillRef.current.style.opacity = Math.min(0.42, 0.28 * env.leftLanternGlow * spillBase).toFixed(3);
+        leftSpillRef.current.style.opacity = Math.min(0.68, 0.52 * env.leftLanternGlow * spillBase).toFixed(3);
       }
       if (peachTopWarmRimRef.current) {
         const rx = env.leftLightShiftPx.x * 1.15;
         const ry = env.leftLightShiftPx.y * 1.15;
         peachTopWarmRimRef.current.style.transform = `translate3d(${rx.toFixed(2)}px, ${ry.toFixed(2)}px, 0)`;
-        peachTopWarmRimRef.current.style.opacity = Math.min(0.62, 0.44 * env.leftLanternGlow * spillBase).toFixed(3);
+        peachTopWarmRimRef.current.style.opacity = Math.min(0.84, 0.68 * env.leftLanternGlow * spillBase).toFixed(3);
       }
 
       if (rightLanternPxRef.current) {
@@ -368,19 +391,20 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
       }
       if (rightLanternSwingRef.current) rightLanternSwingRef.current.style.transform = `rotate(${env.rightLanternSwingDeg.toFixed(2)}deg)`;
       if (rightLanternTasselRef.current) rightLanternTasselRef.current.style.transform = `rotate(${env.rightTasselDelayDeg.toFixed(2)}deg)`;
-      if (rightLanternGlowRef.current) rightLanternGlowRef.current.style.opacity = (0.78 * env.rightLanternGlow * spillBase).toFixed(3);
+      if (rightLanternGlowRef.current) rightLanternGlowRef.current.style.opacity = Math.min(1, 0.96 * env.rightLanternGlow * spillBase).toFixed(3);
+      if (rightLanternInnerRef.current) rightLanternInnerRef.current.style.opacity = Math.min(1, 1.0 * env.rightLanternGlow * (spillBase > 0 ? Math.max(0.75, spillBase) : 0)).toFixed(3);
 
       if (rightSpillRef.current) {
         const sx = lOff.mouseX * 0.75 + env.rightLightShiftPx.x;
         const sy = lOff.mouseY * 0.75 + env.rightLightShiftPx.y;
         rightSpillRef.current.style.transform = `translate3d(${sx.toFixed(2)}px, ${sy.toFixed(2)}px, 0)`;
-        rightSpillRef.current.style.opacity = Math.min(0.38, 0.25 * env.rightLanternGlow * spillBase).toFixed(3);
+        rightSpillRef.current.style.opacity = Math.min(0.62, 0.48 * env.rightLanternGlow * spillBase).toFixed(3);
       }
       if (apricotTopWarmRimRef.current) {
         const rx = env.rightLightShiftPx.x * 1.15;
         const ry = env.rightLightShiftPx.y * 1.15;
         apricotTopWarmRimRef.current.style.transform = `translate3d(${rx.toFixed(2)}px, ${ry.toFixed(2)}px, 0)`;
-        apricotTopWarmRimRef.current.style.opacity = Math.min(0.58, 0.40 * env.rightLanternGlow * spillBase).toFixed(3);
+        apricotTopWarmRimRef.current.style.opacity = Math.min(0.82, 0.64 * env.rightLanternGlow * spillBase).toFixed(3);
       }
 
       if (reunionArcRef.current) {
@@ -522,50 +546,56 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
         )}
       </div>
 
-      {/* LAYER 3 (z-3): Left Crimson-Lacquer Readability Gradient (~36–40% left corridor) + Dawn Sun Rays + Lantern Spill */}
+      {/* LAYER 3 (z-3): Left Crimson-Lacquer Readability Gradient (~35-56% smooth feather) + Unified Dawn Rays + Lantern Spill */}
       <div
         className="pointer-events-none absolute inset-0 z-[3] hidden lg:block"
         style={{
           background: [
-            'linear-gradient(96deg, rgba(42, 4, 8, 0.96) 0%, rgba(62, 6, 11, 0.90) 25%, rgba(68, 8, 13, 0.66) 39%, rgba(64, 10, 14, 0.22) 51%, transparent 63%)',
-            'linear-gradient(180deg, rgba(32, 3, 6, 0.78) 0%, transparent 14%, transparent 87%, rgba(24, 3, 5, 0.64) 100%)',
+            'linear-gradient(96deg, rgba(46, 4, 9, 0.96) 0%, rgba(68, 7, 13, 0.88) 24%, rgba(74, 9, 15, 0.62) 37%, rgba(68, 10, 15, 0.20) 49%, transparent 61%)',
+            'linear-gradient(180deg, rgba(32, 3, 6, 0.74) 0%, transparent 13%, transparent 89%, rgba(28, 4, 6, 0.46) 100%)',
           ].join(', '),
         }}
         aria-hidden="true"
       />
 
-      {/* Restrained Volumetric Dawn Sun Rays radiating from Valley Horizon Sun */}
-      <div
-        ref={skyRaysRef}
-        className="pointer-events-none absolute -inset-x-12 -top-12 bottom-0 z-[4] hidden opacity-[0.07] mix-blend-screen will-change-transform lg:block"
-        style={{
-          transformOrigin: '60% 31%',
-          background:
-            'conic-gradient(from 148deg at 60% 31%, transparent 0deg, rgba(255, 224, 142, 0.44) 10deg, transparent 24deg, rgba(255, 206, 114, 0.36) 38deg, transparent 52deg, rgba(255, 224, 142, 0.38) 66deg, transparent 82deg)',
-          WebkitMaskImage: 'radial-gradient(ellipse 62% 58% at 60% 31%, black 10%, transparent 68%)',
-          maskImage: 'radial-gradient(ellipse 62% 58% at 60% 31%, black 10%, transparent 68%)',
-        }}
-        aria-hidden="true"
-      />
+      {/* Restrained Volumetric Dawn Sun Rays strictly coaxial with HERO_WORLD_ANCHORS.sunHorizon */}
+      {(() => {
+        const sunX = `${((resolvedAnchors?.points.sunHorizon.normX ?? 0.631) * 100).toFixed(2)}%`;
+        const sunY = `${((resolvedAnchors?.points.sunHorizon.normY ?? 0.314) * 100).toFixed(2)}%`;
+        return (
+          <div
+            ref={skyRaysRef}
+            data-dawn-sky-rays="true"
+            className="pointer-events-none absolute -inset-x-12 -top-12 bottom-0 z-[4] hidden opacity-[0.14] mix-blend-screen will-change-transform lg:block"
+            style={{
+              transformOrigin: `${sunX} ${sunY}`,
+              background: `conic-gradient(from 144deg at ${sunX} ${sunY}, transparent 0deg, rgba(255, 232, 148, 0.56) 9deg, transparent 22deg, rgba(255, 212, 118, 0.44) 36deg, transparent 50deg, rgba(255, 232, 152, 0.48) 64deg, transparent 80deg, rgba(255, 206, 112, 0.36) 96deg, transparent 114deg)`,
+              WebkitMaskImage: `radial-gradient(ellipse 68% 62% at ${sunX} ${sunY}, black 8%, transparent 72%)`,
+              maskImage: `radial-gradient(ellipse 68% 62% at ${sunX} ${sunY}, black 8%, transparent 72%)`,
+            }}
+            aria-hidden="true"
+          />
+        );
+      })()}
 
-      {/* Localized Dynamic Lantern Warm Light Spill (strictly bounded radius on near lacquer backdrop, no full-screen bloom) */}
+      {/* Localized Dynamic Lantern Warm Light Spill (active across 1024px+ lg/xl/2xl, tracks swing + parallax) */}
       <div
         ref={leftSpillRef}
         data-lantern-spill="left"
-        className="pointer-events-none absolute -left-20 top-6 z-[4] hidden h-[340px] w-[340px] rounded-full mix-blend-screen will-change-transform xl:block"
+        className="pointer-events-none absolute -left-20 top-6 z-[4] hidden h-[340px] w-[340px] rounded-full mix-blend-screen will-change-transform lg:block xl:h-[390px] xl:w-[390px]"
         style={{
           background:
-            'radial-gradient(circle at 46% 46%, rgba(255, 204, 108, 0.50) 0%, rgba(255, 138, 52, 0.22) 36%, transparent 72%)',
+            'radial-gradient(circle at 46% 46%, rgba(255, 216, 112, 0.64) 0%, rgba(255, 134, 42, 0.32) 38%, rgba(220, 68, 18, 0.10) 60%, transparent 76%)',
         }}
         aria-hidden="true"
       />
       <div
         ref={rightSpillRef}
         data-lantern-spill="right"
-        className="pointer-events-none absolute -right-20 top-4 z-[4] hidden h-[320px] w-[320px] rounded-full mix-blend-screen will-change-transform xl:block"
+        className="pointer-events-none absolute -right-20 top-4 z-[4] hidden h-[320px] w-[320px] rounded-full mix-blend-screen will-change-transform lg:block xl:h-[370px] xl:w-[370px]"
         style={{
           background:
-            'radial-gradient(circle at 54% 46%, rgba(255, 204, 108, 0.46) 0%, rgba(255, 138, 52, 0.18) 36%, transparent 72%)',
+            'radial-gradient(circle at 54% 46%, rgba(255, 214, 108, 0.58) 0%, rgba(255, 128, 38, 0.28) 38%, rgba(220, 68, 18, 0.08) 60%, transparent 76%)',
         }}
         aria-hidden="true"
       />
@@ -657,7 +687,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
         <BirdsAndPetalsLayer entranceVfxRef={entranceVfxRef} />
       </div>
 
-      {/* LAYER 12 (z-12): Outer Corner Framing Peach/Apricot Blossoms & Articulated Palace Lanterns */}
+      {/* LAYER 12 (z-12): Outer Corner Framing Peach/Apricot Blossoms & Incandescent Palace Lanterns (1024px+ adapted!) */}
       <div className="pointer-events-none absolute inset-0 z-[12] overflow-hidden" aria-hidden="true">
         <SwayingBlossomBranch
           src={ASSET_REGISTRY.blossoms.peachTopLeft}
@@ -667,15 +697,30 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
           twigLayerRef={peachTopTwigRef}
           clusterLayerRef={peachTopClusterRef}
           warmRimRef={peachTopWarmRimRef}
-          className="absolute -left-8 top-11 hidden w-[150px] sm:block lg:-left-11 lg:-top-5 lg:w-[218px]"
+          className="absolute -left-10 top-10 hidden w-[150px] sm:block lg:-left-16 lg:-top-7 lg:w-[200px] xl:-left-12 xl:-top-6 xl:w-[238px]"
         />
+        {/* Mid-Left Golden Apricot Accent (rooted outside left edge between lantern & lower peach blossoms, matching Concept 16) */}
+        <div
+          ref={apricotMidLeftRef}
+          data-blossom-accent="mid-left-mai"
+          className="pointer-events-none absolute -left-8 top-[47%] hidden w-[104px] will-change-transform lg:block xl:-left-7 xl:w-[132px]"
+          style={{ transformOrigin: '0% 50%' }}
+        >
+          <img
+            src={ASSET_REGISTRY.blossoms.apricotBottomRight}
+            alt=""
+            className="block w-full -scale-x-100 select-none opacity-92 drop-shadow-[0_10px_18px_rgba(24,4,6,0.58)]"
+            style={{ filter: 'saturate(1.18) brightness(1.06)' }}
+            draggable={false}
+          />
+        </div>
         <SwayingBlossomBranch
           src={ASSET_REGISTRY.blossoms.peachBottomLeft}
           corner="bottom-left"
           parallaxRef={peachBotPxRef}
           mainBranchRef={peachBotMainRef}
           twigLayerRef={peachBotTwigRef}
-          className="absolute -bottom-8 -left-8 hidden w-[210px] lg:block xl:w-[248px]"
+          className="absolute -bottom-8 -left-9 hidden w-[235px] lg:block xl:-bottom-9 xl:-left-10 xl:w-[308px] 2xl:w-[355px]"
         />
         <SwayingBlossomBranch
           src={ASSET_REGISTRY.blossoms.apricotTopRight}
@@ -685,7 +730,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
           twigLayerRef={apricotTopTwigRef}
           clusterLayerRef={apricotTopClusterRef}
           warmRimRef={apricotTopWarmRimRef}
-          className="absolute -right-6 top-11 hidden w-[150px] sm:block lg:-right-6 lg:-top-3 lg:w-[228px]"
+          className="absolute -right-6 top-10 hidden w-[155px] sm:block lg:-right-6 lg:-top-3 lg:w-[228px] xl:w-[262px]"
         />
         <SwayingBlossomBranch
           src={ASSET_REGISTRY.blossoms.apricotBottomRight}
@@ -693,7 +738,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
           parallaxRef={apricotBotPxRef}
           mainBranchRef={apricotBotMainRef}
           twigLayerRef={apricotBotTwigRef}
-          className="absolute -bottom-8 -right-8 hidden w-[195px] lg:block xl:w-[228px]"
+          className="absolute -bottom-7 -right-8 hidden w-[215px] lg:block xl:-bottom-8 xl:-right-9 xl:w-[278px] 2xl:w-[318px]"
         />
 
         <PalaceLanternRig
@@ -702,8 +747,9 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
           swingRef={leftLanternSwingRef}
           tasselRef={leftLanternTasselRef}
           glowRef={leftLanternGlowRef}
+          innerGlowRef={leftLanternInnerRef}
           showPlaque
-          className="absolute left-1 top-18 hidden w-[72px] xl:left-4 xl:block xl:w-[82px]"
+          className="absolute left-[1.1%] top-[56px] hidden w-[66px] lg:block xl:left-[1.7%] xl:top-[62px] xl:w-[86px] 2xl:w-[96px]"
         />
         <PalaceLanternRig
           side="right"
@@ -711,7 +757,61 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
           swingRef={rightLanternSwingRef}
           tasselRef={rightLanternTasselRef}
           glowRef={rightLanternGlowRef}
-          className="absolute right-2 top-16 hidden w-[70px] xl:right-5 xl:block xl:w-[80px]"
+          innerGlowRef={rightLanternInnerRef}
+          className="absolute right-[1.0%] top-[54px] hidden w-[64px] lg:block xl:right-[1.4%] xl:top-[58px] xl:w-[82px] 2xl:w-[92px]"
+        />
+      </div>
+
+      {/* LAYER 13 (z-13): Full-Width Layered Lower Ornamental Auspicious Cloud Ribbon (CLOUD-02)
+          Uses native-scale crisp supplement-256 RGBA cloud plates (<= 1.0x natural width, zero stretching!)
+          connecting left foreground blossoms -> bronze drum base -> right goat rock without blocking H1/CTA/Gift/Hooves. */}
+      <div
+        ref={cloudRibbonRef}
+        data-foreground-cloud-ribbon="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[13] hidden h-[22%] overflow-hidden will-change-transform lg:block"
+        aria-hidden="true"
+      >
+        <img
+          src={ATMOSPHERE_ASSETS.cloudAuspiciousWide}
+          alt=""
+          className="absolute -bottom-4 left-[4%] w-[260px] max-w-[344px] opacity-86 drop-shadow-[0_-6px_18px_rgba(255,212,132,0.18)] xl:w-[318px]"
+          style={{ filter: 'sepia(0.14) saturate(1.12) brightness(1.03)' }}
+          draggable={false}
+        />
+        <img
+          src={ATMOSPHERE_ASSETS.cloudAuspiciousLarge}
+          alt=""
+          className="absolute -bottom-5 left-[18%] w-[290px] max-w-[389px] opacity-94 drop-shadow-[0_-8px_20px_rgba(255,212,132,0.22)] xl:w-[348px]"
+          style={{ filter: 'sepia(0.12) saturate(1.16) brightness(1.04)' }}
+          draggable={false}
+        />
+        <img
+          src={ATMOSPHERE_ASSETS.cloudAuspiciousWide}
+          alt=""
+          className="absolute -bottom-3 left-[34%] w-[265px] max-w-[344px] -scale-x-100 opacity-88 drop-shadow-[0_-6px_16px_rgba(255,212,132,0.18)] xl:w-[315px]"
+          style={{ filter: 'sepia(0.15) saturate(1.14) brightness(1.02)' }}
+          draggable={false}
+        />
+        <img
+          src={ATMOSPHERE_ASSETS.cloudAuspiciousLarge}
+          alt=""
+          className="absolute -bottom-6 left-[49%] w-[295px] max-w-[389px] opacity-92 drop-shadow-[0_-8px_20px_rgba(255,208,118,0.24)] xl:w-[355px]"
+          style={{ filter: 'sepia(0.16) saturate(1.18) brightness(1.04)' }}
+          draggable={false}
+        />
+        <img
+          src={ATMOSPHERE_ASSETS.cloudAuspiciousWide}
+          alt=""
+          className="absolute -bottom-5 left-[66%] w-[250px] max-w-[344px] opacity-86 drop-shadow-[0_-6px_16px_rgba(255,206,112,0.18)] xl:w-[305px]"
+          style={{ filter: 'sepia(0.14) saturate(1.14) brightness(1.02)' }}
+          draggable={false}
+        />
+        <img
+          src={ATMOSPHERE_ASSETS.cloudAuspiciousLarge}
+          alt=""
+          className="absolute -bottom-7 left-[78%] w-[240px] max-w-[389px] -scale-x-100 opacity-78 xl:w-[290px]"
+          style={{ filter: 'sepia(0.12) saturate(1.10) brightness(0.98)' }}
+          draggable={false}
         />
       </div>
 
@@ -900,6 +1000,17 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
               data-hero-gift-pedestal="true"
               className="relative w-full will-change-transform"
             >
+              {/* Unified Dawn Rim Halo framing Gift Box & Bronze Drum top surface (responds directly to lighting.enabled!) */}
+              <div
+                ref={giftDawnHaloRef}
+                data-gift-dawn-halo="true"
+                className="pointer-events-none absolute -inset-x-[14%] top-[8%] bottom-[16%] z-[1] rounded-full mix-blend-screen"
+                style={{
+                  background:
+                    'radial-gradient(ellipse 68% 58% at 50% 54%, rgba(255, 224, 128, 0.34) 0%, rgba(255, 178, 66, 0.16) 44%, transparent 74%)',
+                }}
+                aria-hidden="true"
+              />
               <InteractiveGiftShowcase
                 edition={edition}
                 specialties={specialties}
@@ -917,7 +1028,8 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
                       src={ATMOSPHERE_ASSETS.cloudAuspiciousLarge}
                       alt=""
                       aria-hidden="true"
-                      className="pointer-events-none absolute -bottom-[10%] -left-12 z-[14] w-[42%] max-w-[215px] opacity-92 drop-shadow-[0_12px_22px_rgba(20,2,4,0.42)] will-change-transform"
+                      className="pointer-events-none absolute -bottom-[22%] -left-20 z-[14] w-[46%] max-w-[235px] opacity-94 drop-shadow-[0_10px_20px_rgba(20,2,4,0.40)] will-change-transform"
+                      style={{ filter: 'sepia(0.14) saturate(1.15) brightness(1.03)' }}
                       draggable={false}
                     />
                     <img
@@ -925,7 +1037,8 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
                       src={ATMOSPHERE_ASSETS.cloudAuspiciousWide}
                       alt=""
                       aria-hidden="true"
-                      className="pointer-events-none absolute -bottom-[9%] -right-12 z-[14] w-[40%] max-w-[205px] opacity-92 drop-shadow-[0_12px_22px_rgba(20,2,4,0.42)] will-change-transform"
+                      className="pointer-events-none absolute -bottom-[20%] -right-16 z-[14] w-[44%] max-w-[225px] opacity-94 drop-shadow-[0_10px_20px_rgba(20,2,4,0.40)] will-change-transform"
+                      style={{ filter: 'sepia(0.14) saturate(1.15) brightness(1.03)' }}
                       draggable={false}
                     />
                   </div>

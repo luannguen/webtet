@@ -44,10 +44,10 @@ void main() {
   vec3 rgb = texel.rgb;
   vec3 straight = rgb / max(texel.a, 0.004);
   if (uSunRimIntensity > 0.001) {
-    // Subtle localized dawn sunrise warm rim along Phoenix's sun-facing left breast & underwing (no double tone-mapping!)
-    float sunFace = smoothstep(0.68, 0.08, vUv.x) * smoothstep(0.92, 0.18, vUv.y);
-    float warmMask = smoothstep(0.22, 0.75, straight.r);
-    rgb = min(vec3(texel.a), rgb + vec3(0.095, 0.058, 0.016) * sunFace * warmMask * uSunRimIntensity * texel.a);
+    // Unified dawn sunrise warm rim along Phoenix's sun-facing left breast, wingtips & golden plumes
+    float sunFace = smoothstep(0.74, 0.06, vUv.x) * smoothstep(0.94, 0.14, vUv.y);
+    float warmMask = smoothstep(0.18, 0.74, straight.r);
+    rgb = min(vec3(texel.a), rgb + vec3(0.145, 0.088, 0.022) * (0.28 + 0.72 * sunFace) * warmMask * uSunRimIntensity * texel.a);
   }
   if (uSweepIntensity > 0.001 && vShimmerMask > 0.01) {
     float band = exp(-pow((vSweepU - uSweepPos) / 0.13, 2.0));

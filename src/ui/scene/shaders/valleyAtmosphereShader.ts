@@ -45,26 +45,27 @@ uniform vec2 uSunUv;
 varying vec2 vUv;
 
 void main() {
-  float rightCorridor = smoothstep(0.24, 0.46, vUv.x);
+  float rightCorridor = smoothstep(0.18, 0.40, vUv.x);
   if (rightCorridor < 0.004 || uIntensity < 0.002) discard;
 
   vec2 delta = vUv - uSunUv;
-  float distSq = dot(delta * vec2(1.25, 1.0), delta * vec2(1.25, 1.0));
-  if (distSq > 0.62) discard;
+  vec2 scaled = delta * vec2(1.45, 1.0);
+  float distSq = dot(scaled, scaled);
+  if (distSq > 0.72) discard;
 
-  // Slope-projected crepuscular ray modulation (avoids costly per-pixel atan/pow while fanning cleanly from sun)
-  float rayCoord = delta.x / (abs(delta.y) + 0.22);
-  float r1 = sin(rayCoord * 5.8 + uTime * 0.14) * 0.5 + 0.5;
-  float r2 = sin(rayCoord * 11.2 - uTime * 0.09 + 1.4) * 0.5 + 0.5;
-  float s = r1 * 0.65 + r2 * 0.35;
+  // Slope-projected crepuscular ray modulation fanning radially from the exact projected sun anchor
+  float rayCoord = delta.x / (abs(delta.y) + 0.18);
+  float r1 = sin(rayCoord * 6.2 + uTime * 0.12) * 0.5 + 0.5;
+  float r2 = sin(rayCoord * 12.4 - uTime * 0.08 + 1.4) * 0.5 + 0.5;
+  float s = r1 * 0.64 + r2 * 0.36;
   float shafts = s * s;
 
-  float radial = exp(-distSq * 5.6) * smoothstep(0.001, 0.022, distSq);
-  float verticalFade = smoothstep(0.02, 0.22, vUv.y) * smoothstep(0.98, 0.72, vUv.y);
+  float radial = exp(-distSq * 4.4) * smoothstep(0.0008, 0.014, distSq);
+  float verticalFade = smoothstep(0.02, 0.18, vUv.y) * smoothstep(0.98, 0.76, vUv.y);
   float energy = shafts * radial * rightCorridor * verticalFade * uIntensity;
   if (energy < 0.002) discard;
 
-  vec3 goldLight = vec3(1.0, 0.87, 0.56);
+  vec3 goldLight = vec3(1.0, 0.89, 0.58);
   gl_FragColor = vec4(goldLight * energy, energy);
 }
 `;

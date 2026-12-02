@@ -22,39 +22,64 @@ export const HeroLandscapeStatic: React.FC<HeroLandscapeStaticProps> = React.mem
         data-landscape-static-layer="true"
         aria-hidden="true"
       >
-        {/* 1. Controlled Warm Sunrise & Deep Crimson-Plum Sky matching WebGL HeroLandscapePass & Concept 16 */}
+        {/* 1. Unified Warm Dawn Sunrise & Deep Crimson-Plum Sky matching WebGL HeroLandscapePass & Concept 16 */}
         <div
           className="absolute inset-0"
           style={{
             background: [
-              'radial-gradient(circle at 62% 35%, rgba(255, 240, 186, 0.92) 0%, rgba(255, 206, 120, 0.62) 6%, rgba(218, 114, 64, 0.36) 17%, transparent 40%)',
-              'radial-gradient(ellipse 46% 32% at 88% 58%, rgba(24, 52, 46, 0.92) 0%, rgba(26, 48, 44, 0.55) 55%, transparent 90%)',
-              'linear-gradient(180deg, #2b060d 0%, #4b121e 18%, #983e31 34%, #e29950 46%, #2a4945 56%, #1a2d2b 74%, #18100f 100%)',
+              'radial-gradient(circle at 63.1% 31.4%, rgba(255, 252, 232, 0.98) 0%, rgba(255, 240, 178, 0.92) 1.5%, rgba(255, 206, 114, 0.62) 6.5%, rgba(226, 122, 62, 0.34) 19%, transparent 44%)',
+              'radial-gradient(ellipse 46% 32% at 88% 58%, rgba(28, 62, 54, 0.92) 0%, rgba(28, 56, 48, 0.55) 55%, transparent 90%)',
+              'linear-gradient(180deg, #2e060e 0%, #521322 18%, #a84233 34%, #f2a956 46%, #2b534d 56%, #1a302d 74%, #18100f 100%)',
             ].join(', '),
           }}
         />
 
-        {/* 2. Far Layered Jade-Blue Mountain Ridges & Golden Sunrise */}
+        {/* 2. Far Layered Jade-Blue Mountain Ridges aligned to unified sunrise saddle */}
         <img
           src={LANDSCAPE_ASSETS.farMountainsDawn}
           alt=""
-          className="absolute left-[14%] top-[21%] w-[94%] max-w-none object-contain opacity-95"
+          className="absolute left-[13%] top-[20%] w-[96%] max-w-none object-contain opacity-95"
           draggable={false}
           decoding="sync"
         />
 
-        {/* 3. Mid Forested Limestone Ridges + Valley Haze */}
+        {/* 2b. Crisp Soft-Edge Visible Sunrise Solar Disc above Ridge Saddle (retains clear dawn sun in Static / Effects-Off!) */}
+        <div
+          data-static-sun-disc="true"
+          className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full mix-blend-screen"
+          style={{
+            left: '63.1%',
+            top: '31.4%',
+            width: 'clamp(160px, 14vw, 260px)',
+            height: 'clamp(160px, 14vw, 260px)',
+            background:
+              'radial-gradient(circle at 50% 50%, rgba(255, 254, 238, 0.98) 0%, rgba(255, 244, 198, 0.94) 11%, rgba(255, 214, 118, 0.56) 26%, rgba(255, 168, 72, 0.22) 50%, transparent 74%)',
+          }}
+        />
+
+        {/* 3. Mid Forested Limestone Ridges + Right-Edge Continuity + Low Valley Haze */}
         <img
           src={ATMOSPHERE_ASSETS.mistValleyLow}
           alt=""
-          className="absolute left-[32%] top-[33%] w-[44%] object-contain opacity-45"
+          className="absolute left-[32%] top-[36%] w-[44%] object-contain opacity-40"
           draggable={false}
           decoding="sync"
         />
         <img
           src={LANDSCAPE_ASSETS.midLimestoneHills}
           alt=""
-          className="absolute left-[18%] top-[33%] w-[88%] max-w-none object-contain"
+          className="absolute left-[17%] top-[36%] w-[88%] max-w-none object-contain"
+          draggable={false}
+          decoding="sync"
+        />
+        <img
+          src={LANDSCAPE_ASSETS.midLimestoneHills}
+          alt=""
+          className="absolute right-[-8%] top-[37%] w-[42%] max-w-none object-contain opacity-92"
+          style={{
+            WebkitMaskImage: 'linear-gradient(90deg, transparent 0%, black 26%, black 100%)',
+            maskImage: 'linear-gradient(90deg, transparent 0%, black 26%, black 100%)',
+          }}
           draggable={false}
           decoding="sync"
         />
@@ -66,7 +91,7 @@ export const HeroLandscapeStatic: React.FC<HeroLandscapeStaticProps> = React.mem
           decoding="sync"
         />
 
-        {/* 4. Winding Dawn River Water Plane with feathered right-bank integration */}
+        {/* 4. Winding Dawn River Water Plane with turquoise-gold sunrise reflection & feathered banks */}
         <div
           className="absolute left-[26%] right-0 top-[46%] h-[42%] overflow-hidden"
           style={{
@@ -79,13 +104,21 @@ export const HeroLandscapeStatic: React.FC<HeroLandscapeStaticProps> = React.mem
           <img
             src={LANDSCAPE_ASSETS.waterReflectionSample}
             alt=""
-            className="h-full w-full object-cover opacity-88"
+            className="h-full w-full object-cover opacity-90"
+            style={{ filter: 'saturate(1.25) brightness(1.06)' }}
             draggable={false}
             decoding="sync"
           />
+          <div
+            className="pointer-events-none absolute inset-0 mix-blend-screen"
+            style={{
+              background:
+                'radial-gradient(ellipse 18% 72% at 55% 22%, rgba(255, 224, 134, 0.52) 0%, rgba(255, 178, 76, 0.24) 48%, transparent 80%)',
+            }}
+          />
         </div>
 
-        {/* 5. Sunlit Vietnamese Village & Terraced Fields (Left-Mid + Right-Bank Continuity) */}
+        {/* 5. Sunlit Vietnamese Village & Terraced Fields (Left-Mid + Right-Bank Foliage Continuity) */}
         <img
           src={LANDSCAPE_ASSETS.villageTerracesBank}
           alt=""
@@ -96,10 +129,10 @@ export const HeroLandscapeStatic: React.FC<HeroLandscapeStaticProps> = React.mem
         <img
           src={LANDSCAPE_ASSETS.villageTerracesBank}
           alt=""
-          className="absolute right-[-4%] top-[43%] w-[32%] object-contain opacity-90"
+          className="absolute right-[-4%] top-[43%] w-[34%] object-contain opacity-92"
           style={{
-            WebkitMaskImage: 'linear-gradient(90deg, transparent 0%, black 28%, black 100%)',
-            maskImage: 'linear-gradient(90deg, transparent 0%, black 28%, black 100%)',
+            WebkitMaskImage: 'linear-gradient(90deg, transparent 0%, black 26%, black 100%)',
+            maskImage: 'linear-gradient(90deg, transparent 0%, black 26%, black 100%)',
           }}
           draggable={false}
           decoding="sync"
@@ -108,6 +141,13 @@ export const HeroLandscapeStatic: React.FC<HeroLandscapeStaticProps> = React.mem
           src={LANDSCAPE_ASSETS.peachTree}
           alt=""
           className="absolute right-[19%] top-[38%] w-[16%] min-w-[110px] object-contain"
+          draggable={false}
+          decoding="sync"
+        />
+        <img
+          src={LANDSCAPE_ASSETS.peachTree}
+          alt=""
+          className="absolute right-[-2%] top-[43%] w-[15%] min-w-[100px] object-contain opacity-95"
           draggable={false}
           decoding="sync"
         />
