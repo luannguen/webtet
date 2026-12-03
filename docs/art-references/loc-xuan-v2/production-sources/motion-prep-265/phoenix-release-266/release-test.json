@@ -1,0 +1,426 @@
+{
+  "status": "RELEASE_PROFILE_NUMERIC_SWEEP_VISUAL_HOLD",
+  "trials": [
+    {
+      "profile": {
+        "amplitude": 0.1,
+        "rise": 0.09
+      },
+      "overlapEvents": 153,
+      "maxBelowPx": 5.580336781163453,
+      "insideSamples": 0,
+      "margin": 0.007293445001312349,
+      "maxAngleStep": 0.11366549657016983,
+      "lastOverlapSec": 1.4958332777023315,
+      "eligible": true
+    },
+    {
+      "profile": {
+        "amplitude": 0.07,
+        "rise": 0.065
+      },
+      "overlapEvents": 145,
+      "maxBelowPx": 5.578569487274478,
+      "insideSamples": 0,
+      "margin": 0.0077939187696889345,
+      "maxAngleStep": 0.11396773537171619,
+      "lastOverlapSec": 1.4958332777023315,
+      "eligible": true
+    },
+    {
+      "profile": {
+        "amplitude": 0.1,
+        "rise": 0.065
+      },
+      "overlapEvents": 131,
+      "maxBelowPx": 5.576873827366853,
+      "insideSamples": 0,
+      "margin": 0.007877111928338398,
+      "maxAngleStep": 0.12784220462200244,
+      "lastOverlapSec": 1.4916666746139526,
+      "eligible": false
+    },
+    {
+      "profile": {
+        "amplitude": 0.13,
+        "rise": 0.09
+      },
+      "overlapEvents": 146,
+      "maxBelowPx": 5.579680007522256,
+      "insideSamples": 0,
+      "margin": 0.007492654135404009,
+      "maxAngleStep": 0.12165770480733301,
+      "lastOverlapSec": 1.4958332777023315,
+      "eligible": false
+    },
+    {
+      "profile": {
+        "amplitude": 0.15,
+        "rise": 0.11
+      },
+      "overlapEvents": 154,
+      "maxBelowPx": 5.58070387408759,
+      "insideSamples": 0,
+      "margin": 0.0071897879880936655,
+      "maxAngleStep": 0.11674994573972139,
+      "lastOverlapSec": 1.4958332777023315,
+      "eligible": true
+    },
+    {
+      "profile": {
+        "amplitude": 0.13,
+        "rise": 0.075
+      },
+      "overlapEvents": 131,
+      "maxBelowPx": 5.577678419381925,
+      "insideSamples": 0,
+      "margin": 0.00784428331877085,
+      "maxAngleStep": 0.13138832938094785,
+      "lastOverlapSec": 1.4916666746139526,
+      "eligible": false
+    },
+    {
+      "profile": {
+        "amplitude": 0.08,
+        "rise": 0.11
+      },
+      "overlapEvents": 170,
+      "maxBelowPx": 5.581554211887976,
+      "insideSamples": 0,
+      "margin": 0.006928270143925053,
+      "maxAngleStep": 0.10251897145925526,
+      "lastOverlapSec": 1.5041667222976685,
+      "eligible": true
+    }
+  ],
+  "selected": {
+    "profile": {
+      "amplitude": 0.07,
+      "rise": 0.065
+    },
+    "overlapEvents": 145,
+    "maxBelowPx": 5.578569487274478,
+    "insideSamples": 0,
+    "margin": 0.0077939187696889345,
+    "maxAngleStep": 0.11396773537171619,
+    "lastOverlapSec": 1.4958332777023315,
+    "eligible": true
+  },
+  "scope": "157 FK samples (release key and 156 post-release keys), rigid actual claw vertices, 4 camera projections. No swept or full skin collision in search.",
+  "decoded": {
+    "stats": {
+      "fps": 240,
+      "frames": 1921,
+      "channels": 34,
+      "minimumReachMargin": 0.02889362608537871
+    },
+    "fittedMinReachMargin": 0.0077939187696889345,
+    "overlapEvents": 145,
+    "contact": {
+      "status": "MEASURED_CLAW_CONTACT_PROXY_VISUAL_HOLD",
+      "samples": 505,
+      "planted": 349,
+      "post": 156,
+      "sampleHz": 240,
+      "dimensions": {
+        "halfDepth": 0.24,
+        "eaveDrop": 0.16,
+        "thickness": 0.08
+      },
+      "contactTolerance": 0.005,
+      "claws": {
+        "Toe1.R": {
+          "plantedSamples": 349,
+          "plantedNearTopSamples": 349,
+          "plantedPenetrationSamples": 0,
+          "plantedOutsideFootprintSamples": 0,
+          "plantedMinTopClearance": 0.002053283722185828,
+          "plantedMaxTopPenetration": 0,
+          "plantedMaxDrift": 3.9854043426448397e-8,
+          "postReleaseInsideSamples": 0,
+          "postReleaseSweptSamples": 0,
+          "postReleaseMaxTopPenetration": 0,
+          "firstPostReleaseInside": null,
+          "lastPostReleaseInside": null,
+          "views": {
+            "center": {
+              "overlapSamples": 0,
+              "maxBelowPx": 1.7169272586443753
+            },
+            "left": {
+              "overlapSamples": 0,
+              "maxBelowPx": 1.6523134106541306
+            },
+            "right": {
+              "overlapSamples": 0,
+              "maxBelowPx": 1.7738023840113897
+            },
+            "elevated": {
+              "overlapSamples": 0,
+              "maxBelowPx": 1.53642349987922
+            }
+          }
+        },
+        "Toe2.R": {
+          "plantedSamples": 349,
+          "plantedNearTopSamples": 349,
+          "plantedPenetrationSamples": 0,
+          "plantedOutsideFootprintSamples": 0,
+          "plantedMinTopClearance": 0.001773856906682969,
+          "plantedMaxTopPenetration": 0,
+          "plantedMaxDrift": 3.892012882254722e-8,
+          "postReleaseInsideSamples": 0,
+          "postReleaseSweptSamples": 0,
+          "postReleaseMaxTopPenetration": 0,
+          "firstPostReleaseInside": null,
+          "lastPostReleaseInside": null,
+          "views": {
+            "center": {
+              "overlapSamples": 5,
+              "maxBelowPx": 2.6609407065420783
+            },
+            "left": {
+              "overlapSamples": 4,
+              "maxBelowPx": 2.5055576454738
+            },
+            "right": {
+              "overlapSamples": 5,
+              "maxBelowPx": 2.7990566753862254
+            },
+            "elevated": {
+              "overlapSamples": 3,
+              "maxBelowPx": 2.3133055092107497
+            }
+          }
+        },
+        "Toe3.R": {
+          "plantedSamples": 349,
+          "plantedNearTopSamples": 349,
+          "plantedPenetrationSamples": 0,
+          "plantedOutsideFootprintSamples": 0,
+          "plantedMinTopClearance": 0.002251774927988226,
+          "plantedMaxTopPenetration": 0,
+          "plantedMaxDrift": 3.998369455886674e-8,
+          "postReleaseInsideSamples": 0,
+          "postReleaseSweptSamples": 0,
+          "postReleaseMaxTopPenetration": 0,
+          "firstPostReleaseInside": null,
+          "lastPostReleaseInside": null,
+          "views": {
+            "center": {
+              "overlapSamples": 0,
+              "maxBelowPx": 1.8126953032098072
+            },
+            "left": {
+              "overlapSamples": 0,
+              "maxBelowPx": 1.8318114621519044
+            },
+            "right": {
+              "overlapSamples": 0,
+              "maxBelowPx": 1.7937435623804276
+            },
+            "elevated": {
+              "overlapSamples": 0,
+              "maxBelowPx": 1.7295787702998382
+            }
+          }
+        },
+        "Toe4.R": {
+          "plantedSamples": 349,
+          "plantedNearTopSamples": 349,
+          "plantedPenetrationSamples": 0,
+          "plantedOutsideFootprintSamples": 0,
+          "plantedMinTopClearance": 0.0022227885858328023,
+          "plantedMaxTopPenetration": 0,
+          "plantedMaxDrift": 3.4612310416004925e-8,
+          "postReleaseInsideSamples": 0,
+          "postReleaseSweptSamples": 0,
+          "postReleaseMaxTopPenetration": 0,
+          "firstPostReleaseInside": null,
+          "lastPostReleaseInside": null,
+          "views": {
+            "center": {
+              "overlapSamples": 7,
+              "maxBelowPx": 3.742652772282554
+            },
+            "left": {
+              "overlapSamples": 7,
+              "maxBelowPx": 3.644114480662836
+            },
+            "right": {
+              "overlapSamples": 8,
+              "maxBelowPx": 3.828408998243958
+            },
+            "elevated": {
+              "overlapSamples": 7,
+              "maxBelowPx": 3.402480741995305
+            }
+          }
+        },
+        "Toe1.L": {
+          "plantedSamples": 349,
+          "plantedNearTopSamples": 349,
+          "plantedPenetrationSamples": 0,
+          "plantedOutsideFootprintSamples": 0,
+          "plantedMinTopClearance": 0.0022776153007866284,
+          "plantedMaxTopPenetration": 0,
+          "plantedMaxDrift": 4.029294703524636e-8,
+          "postReleaseInsideSamples": 0,
+          "postReleaseSweptSamples": 0,
+          "postReleaseMaxTopPenetration": 0,
+          "firstPostReleaseInside": null,
+          "lastPostReleaseInside": null,
+          "views": {
+            "center": {
+              "overlapSamples": 5,
+              "maxBelowPx": 2.6266917320731977
+            },
+            "left": {
+              "overlapSamples": 5,
+              "maxBelowPx": 2.7029223180560393
+            },
+            "right": {
+              "overlapSamples": 4,
+              "maxBelowPx": 2.555316999235515
+            },
+            "elevated": {
+              "overlapSamples": 5,
+              "maxBelowPx": 2.565633371772094
+            }
+          }
+        },
+        "Toe2.L": {
+          "plantedSamples": 349,
+          "plantedNearTopSamples": 349,
+          "plantedPenetrationSamples": 0,
+          "plantedOutsideFootprintSamples": 0,
+          "plantedMinTopClearance": 0.001862418818578515,
+          "plantedMaxTopPenetration": 0,
+          "plantedMaxDrift": 3.6082156224907684e-8,
+          "postReleaseInsideSamples": 0,
+          "postReleaseSweptSamples": 0,
+          "postReleaseMaxTopPenetration": 0,
+          "firstPostReleaseInside": null,
+          "lastPostReleaseInside": null,
+          "views": {
+            "center": {
+              "overlapSamples": 0,
+              "maxBelowPx": 1.3148892397801433
+            },
+            "left": {
+              "overlapSamples": 0,
+              "maxBelowPx": 1.3141788680852073
+            },
+            "right": {
+              "overlapSamples": 0,
+              "maxBelowPx": 1.314328086086448
+            },
+            "elevated": {
+              "overlapSamples": 0,
+              "maxBelowPx": 1.2366638224818303
+            }
+          }
+        },
+        "Toe3.L": {
+          "plantedSamples": 349,
+          "plantedNearTopSamples": 349,
+          "plantedPenetrationSamples": 0,
+          "plantedOutsideFootprintSamples": 0,
+          "plantedMinTopClearance": 0.0024382256036736827,
+          "plantedMaxTopPenetration": 0,
+          "plantedMaxDrift": 4.295676298466822e-8,
+          "postReleaseInsideSamples": 0,
+          "postReleaseSweptSamples": 0,
+          "postReleaseMaxTopPenetration": 0,
+          "firstPostReleaseInside": null,
+          "lastPostReleaseInside": null,
+          "views": {
+            "center": {
+              "overlapSamples": 9,
+              "maxBelowPx": 4.4658984482015285
+            },
+            "left": {
+              "overlapSamples": 9,
+              "maxBelowPx": 4.6273529414048085
+            },
+            "right": {
+              "overlapSamples": 9,
+              "maxBelowPx": 4.315731215196706
+            },
+            "elevated": {
+              "overlapSamples": 9,
+              "maxBelowPx": 4.400990080083716
+            }
+          }
+        },
+        "Toe4.L": {
+          "plantedSamples": 349,
+          "plantedNearTopSamples": 349,
+          "plantedPenetrationSamples": 0,
+          "plantedOutsideFootprintSamples": 0,
+          "plantedMinTopClearance": 0.0017705915229013769,
+          "plantedMaxTopPenetration": 0,
+          "plantedMaxDrift": 3.913300182170995e-8,
+          "postReleaseInsideSamples": 0,
+          "postReleaseSweptSamples": 0,
+          "postReleaseMaxTopPenetration": 0,
+          "firstPostReleaseInside": null,
+          "lastPostReleaseInside": null,
+          "views": {
+            "center": {
+              "overlapSamples": 11,
+              "maxBelowPx": 5.447090266403336
+            },
+            "left": {
+              "overlapSamples": 11,
+              "maxBelowPx": 5.578569441238415
+            },
+            "right": {
+              "overlapSamples": 11,
+              "maxBelowPx": 5.323205082545769
+            },
+            "elevated": {
+              "overlapSamples": 11,
+              "maxBelowPx": 5.289151191827671
+            }
+          }
+        }
+      },
+      "summary": {
+        "plantedClawsNearTop": [
+          "Toe1.R",
+          "Toe2.R",
+          "Toe3.R",
+          "Toe4.R",
+          "Toe1.L",
+          "Toe2.L",
+          "Toe3.L",
+          "Toe4.L"
+        ],
+        "plantedClawsPenetrating": [],
+        "postReleaseClawsInside": [],
+        "postReleaseClawsSwept": [],
+        "maxPlantedDrift": 4.295676298466822e-8,
+        "maxPostReleasePenetration": 0
+      },
+      "scope": "Actual decoded GLB indexed talon vertices, provisional closed ridge, sampled 240Hz and vertex trajectory chords. Boundary contact counts as inside; first post-release chord includes the previous planted point. Not full triangle CCD, not force/grip or visual acceptance."
+    }
+  },
+  "inputBlobs": {
+    "motion-reference.mjs": "b3a108cd00ff904f0807bba6e047b4ece1a99b95",
+    "phoenix-takeoff-265/takeoff-reference.mjs": "cbd161b8ba55f7a24b3989c4a12cc5365b324875",
+    "phoenix-legs-265/extend-phoenix-legs.mjs": "e8233801ac6c3d335b130a0a7de2259de7da2b14",
+    "phoenix-ik-265/bake-leg-clip.mjs": "58ec305c680a444bd5d62408305bd4872b85c33b",
+    "phoenix-full-motion-265/full-motion.mjs": "cdb9eb62020213bb617f5b395dd4c0929771d77f",
+    "phoenix-roof-registration-265/roof-registration.mjs": "0bca759f4068162b7d2149b3866f60841da1315c",
+    "phoenix-roof-solid-266/ridge-solid.mjs": "d05681b7b09107f21013bb13819a3005a718d6d2",
+    "phoenix-claw-solid-266/claw-solid.mjs": "ca1c602d6353ae921dbbf607fc2eac727a833c90",
+    "phoenix-legs-265/rest-joints.json": "6b85d5fb5ef2e068ffffc8ce301fad14fe245db7",
+    "phoenix-ankle-clearance-265/fit.json": "84130d4cca5def5824e2e2e8a01943ad39728a04",
+    "phoenix-ik-265/phoenix-takeoff-legs.glb": "22d6a03d5a4ddd5a9b0ef09180fe1ef8ffda4f9b",
+    "phoenix-grip-fit-266/grip-fit.mjs": "cf665d3f8632a0bc2cf2bb3d68e716e30bcc0e59",
+    "phoenix-grip-fit-266/grip-test.json": "80668d35a19ac21efaeb3d936d2a8468c9fb5f45"
+  },
+  "execution": "Exact module bodies executed in JS isolate using remote GLB; Node CLI/browser not run.",
+  "sourceComplete": false
+}
