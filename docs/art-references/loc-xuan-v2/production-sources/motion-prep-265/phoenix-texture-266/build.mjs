@@ -1,0 +1,25 @@
+import fs from 'node:fs';
+import {createHash} from 'node:crypto';
+import {bakeRelease} from '../phoenix-release-266/release-profile.mjs';
+import {fitClimb} from '../phoenix-dynamic-tail-266/climb-fit.mjs';
+import {animateWings} from '../phoenix-dynamic-wing-266/dynamic-wing.mjs';
+import {materialCandidate,verifyMaterial} from '../phoenix-material-266/material.mjs';
+import {textureCandidate,verifyTexture} from './embed-textures.mjs';
+import {verifyPNG} from './textures.mjs';
+const read=p=>fs.readFileSync(new URL(p,import.meta.url));
+const hash=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
+const e=JSON.parse(read('./embed-test.json')),r=JSON.parse(read('./texture-test.json'));
+for(const [p,sha] of Object.entries(e.inputBlobs))if(hash(read('../'+p))!==sha)throw Error('input drift '+p);
+const maps={};for(const m of r.maps){const bytes=read('./'+m.path);if(hash(bytes)!==m.sha)throw Error('map blob drift '+m.name);verifyPNG(bytes,m.name);maps[m.name]=bytes;}
+const rest=JSON.parse(read('../phoenix-legs-265/rest-joints.json')),fit=JSON.parse(read('../phoenix-ankle-clearance-265/fit.json')),grips=JSON.parse(read('../phoenix-grip-fit-266/grip-test.json')).grips,profile=JSON.parse(read('../phoenix-release-266/release-test.json')).selected.profile,amp=JSON.parse(read('../phoenix-dynamic-tail-266/dense-test.json')).amp,options=JSON.parse(read('../phoenix-dynamic-wing-266/dense-test.json')).options;
+const selected={grips:grips.map(({side,parameters})=>({side,parameters})),profile,amp,options};
+for(const k of Object.keys(selected))if(JSON.stringify(selected[k])!==JSON.stringify(e[k]))throw Error('selected parameter drift '+k);
+const wing=animateWings(fitClimb(bakeRelease(read('../phoenix-ik-265/phoenix-takeoff-legs.glb'),rest,fit,grips,profile).bytes,rest,amp).bytes,rest,options),baseline=materialCandidate(wing.bytes);
+verifyMaterial(wing.bytes,baseline.bytes);
+const c=textureCandidate(baseline.bytes,rest,maps),proof=verifyTexture(baseline.bytes,c.bytes,rest,c.stats);
+if(JSON.stringify(proof)!==JSON.stringify(e.proof))throw Error('proof drift');
+const expected='09ca44deba8f89aa65e029b012f9f2613c57c169';
+if(hash(c.bytes)!==expected||hash(read('./phoenix-textured-266.glb'))!==expected)throw Error('candidate GLB drift');
+if(process.argv.length>3)throw Error('usage: node build.mjs [OUTPUT.glb]');
+if(process.argv[2])fs.writeFileSync(process.argv[2],c.bytes,{flag:'wx'});
+console.log(JSON.stringify({proof,outputBlob:expected,gate:'HOLD'},null,2));

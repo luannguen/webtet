@@ -472,6 +472,66 @@
           "generated binary not committed",
           "browser and Node CLI not run"
         ]
+      },
+      "texture266": {
+        "status": "TEXTURE_EMBED_AND_UNDERSIDE_STRUCTURE_PASS_VISUAL_HOLD",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-texture-266/textures.mjs",
+        "embed": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-texture-266/embed-textures.mjs",
+        "build": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-texture-266/build.mjs",
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-texture-266/embed-test.json",
+        "mapReport": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-texture-266/texture-test.json",
+        "candidate": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-texture-266/phoenix-textured-266.glb",
+        "candidateBlob": "09ca44deba8f89aa65e029b012f9f2613c57c169",
+        "proof": {
+          "maps": 6,
+          "wingComponents": 70,
+          "coverts": 49,
+          "frontTriangles": 2896,
+          "backWingTriangles": 1960,
+          "backCovertTriangles": 936,
+          "addedPrimitives": 2,
+          "addedMaterials": 1,
+          "originalBinaryBytes": 2317076,
+          "outputBinaryBytes": 2956616,
+          "outputBytes": 2999908,
+          "originalPrefixExact": true,
+          "originalAnimationsExact": true,
+          "originalGeometryExact": true,
+          "reversedFacesExact": true,
+          "embeddedMapsVerified": 6
+        },
+        "maps": [
+          {
+            "path": "maps/wing-albedo.png",
+            "sha": "0936340abc7a60427c57e572ad809145c9dcc764"
+          },
+          {
+            "path": "maps/underside-albedo.png",
+            "sha": "81a9ad580e967d32dd6df5eea1cf08045ebc1ace"
+          },
+          {
+            "path": "maps/tail-albedo.png",
+            "sha": "c480920daa23213726e7aeeba2a18f4ab593b7be"
+          },
+          {
+            "path": "maps/body-albedo.png",
+            "sha": "59c6d46c59ea0da9998046b0e3d8633183929b90"
+          },
+          {
+            "path": "maps/feather-normal.png",
+            "sha": "ae13605917d50df312db1d0595106de3c3d0fb15"
+          },
+          {
+            "path": "maps/feather-metalrough.png",
+            "sha": "35b727130184c81de7aa1de2b04c41fe4a0e27f4"
+          }
+        ],
+        "remaining": [
+          "procedural technical textures not approved painterly artwork",
+          "browser/GPU underside render and mobile performance",
+          "recheck added primitives in collision lab",
+          "ART-07 prune unused embedded textures"
+        ]
       }
     },
     {
