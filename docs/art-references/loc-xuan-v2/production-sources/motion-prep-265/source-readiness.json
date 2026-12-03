@@ -573,7 +573,56 @@
             "browser A/B and mobile decode",
             "art approval and collision QA",
             "no runtime promotion"
-          ]
+          ],
+          "browserAB": {
+            "status": "HARNESS_COMMITTED_EXECUTION_HOLD",
+            "lab": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+            "runner": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-prune-266/qa_browser_ab.py",
+            "variants": [
+              "textured266",
+              "pruned266"
+            ],
+            "assetBlobs": [
+              "09ca44deba8f89aa65e029b012f9f2613c57c169",
+              "0d387155d5f304411d768294d07cfb6a8cd4d17b"
+            ],
+            "plannedPairs": 80,
+            "plannedScreenshots": 160,
+            "viewports": [
+              [
+                1440,
+                900
+              ],
+              [
+                390,
+                844
+              ]
+            ],
+            "times": [
+              0,
+              0.65,
+              1.45,
+              1.5,
+              2,
+              4.5,
+              8,
+              10.5
+            ],
+            "views": [
+              "side",
+              "underside",
+              "rear",
+              "talons",
+              "roof"
+            ],
+            "gate": "HOLD",
+            "evidence": "NOT_RUN",
+            "verification": "Both remote GLB headers and animation metadata inspected; lab module body parsed; synthetic pixel comparator and local Chromium launch tested separately. Local WebGL2 context unavailable and repository/dependencies not mounted; no actual candidate A/B render.",
+            "notes": [
+              "Default legacy lab unchanged; query selects embedded PBR with no external lookdev override.",
+              "Physical mobile and art/collision approval remain separate gates."
+            ]
+          }
         }
       }
     },
