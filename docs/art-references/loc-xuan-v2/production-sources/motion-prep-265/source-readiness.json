@@ -761,6 +761,50 @@
           "rerun full collision/contact/roof regressions and browser visual QA"
         ],
         "execution": "Actual GLB diagnostics executed in JS isolate; Node CLI runner added but not executed; no model modification or art approval."
+      },
+      "correctiveSkinning266": {
+        "status": "BODY_TAIL_STRAIN_REDUCED_PROXY_ROOF_PASS_VISUAL_HOLD",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-corrective-skinning-266/corrective-skinning.mjs",
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-corrective-skinning-266/corrective-test.json",
+        "roofReport": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-corrective-skinning-266/dense-roof-test.json",
+        "verify": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-corrective-skinning-266/verify.mjs",
+        "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-corrective-skinning-266/phoenix-corrected-266.glb",
+        "gitBlob": "dbc7e8cad6027c09f1a0f34c2239a5464f523d4a",
+        "publicationCommit": "c448f8ae8218cc4c6e310423409b213eb39415a3",
+        "remoteBlobVerified": true,
+        "parameters": {
+          "start": 0.3,
+          "end": 0.65,
+          "rigidBody": true
+        },
+        "modifiedVertices": 117,
+        "poseSamples": 41,
+        "severeSamples": [
+          1285,
+          424
+        ],
+        "bodyDominantSevereSamples": [
+          960,
+          99
+        ],
+        "everSevereFaces": [
+          92,
+          24
+        ],
+        "roofSamples": 253,
+        "projectedNonLegOverlapSamples": 0,
+        "foldSamples": 22,
+        "wingTailPeak": 0,
+        "oppositeLegPeak": 0,
+        "nearContactClaws": 8,
+        "remaining": [
+          "leg deformation remains unchanged (260 severe face-samples)",
+          "body residual deformation, wing root and tail-tip weights",
+          "full-clip dense self-intersection and between-sample audit",
+          "actual roof registration, projected toe overlap and WebGL visual approval",
+          "Node CLI verification not executed"
+        ],
+        "execution": "Actual candidate generated and remote binary re-read; numerical sampled regression only. Runtime untouched."
       }
     },
     {
