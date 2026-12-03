@@ -1015,7 +1015,7 @@
         "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-junction-correction-266/phoenix-junction-corrected-266.glb",
         "gitBlob": "3555e91150ac94ece0b6d8e888fb2a3d6996a62b",
         "outputBytes": 2326376,
-        "remoteBlobVerified": false,
+        "remoteBlobVerified": true,
         "modifiedVertices": 1,
         "strength": 0.5,
         "sparseSevereSamples": [
@@ -1029,7 +1029,9 @@
         "remaining": [
           "Full between-key strain and self collision",
           "Browser visual review and actual roof calibration"
-        ]
+        ],
+        "publicationCommit": "d72f3cf0401d6968f16d25d73a61fdd7e8f2c151",
+        "execution": "Remote GLB read back through base64 contents API; Git blob SHA and decoded size verified. Node CLI and browser visual QA pending."
       }
     },
     {
