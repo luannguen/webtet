@@ -1,0 +1,21 @@
+// Rebuild the exact selected candidate; never replace production files.
+import {readFileSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {optimize,patchLegTracks,verifyPatch} from './bilateral-grip.mjs';
+import {measureClaws} from '../phoenix-claw-solid-266/claw-solid.mjs';
+import {triangleAudit} from '../phoenix-triangle-audit-266/triangle-audit.mjs';
+import {selfCollisionAudit} from '../phoenix-self-collision-266/self-collision.mjs';
+const read=p=>readFileSync(new URL(p,import.meta.url)),json=p=>JSON.parse(read(p).toString('utf8')),hash=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
+const e=json('./bilateral-test.json');
+if(!e.eligible)throw Error('candidate not eligible');
+for(const [p,h] of Object.entries(e.inputBlobs))if(hash(read('../'+p))!==h)throw Error('input drift '+p);
+const b=read('../phoenix-prune-266/phoenix-pruned-266.glb'),rest=json('../phoenix-legs-265/rest-joints.json'),fit=json('../phoenix-ankle-clearance-265/fit.json'),original=json('../phoenix-grip-fit-266/grip-test.json').grips;
+const s=optimize(b,rest,fit,original);
+if(JSON.stringify(s.grips)!==JSON.stringify(e.search.grips))throw Error('optimizer drift');
+const c=patchLegTracks(b,rest,fit,s.grips,e.profile),r=verifyPatch(b,c.bytes,rest);
+const contact=measureClaws(c.bytes,rest,fit).summary,roof=triangleAudit(c.bytes,rest,fit,{keyStride:2,timeRange:[0,2.1]}),self=selfCollisionAudit(c.bytes,rest,{keyStride:12,timeRange:[0,2.1]});
+const key='leg.L|leg.R / cross-component';
+if(c.minMargin<.006||contact.plantedClawsNearTop.length!==8||contact.plantedClawsPenetrating.length||contact.postReleaseClawsInside.length||contact.postReleaseClawsSwept.length||roof.postReleaseHitGroups.length||Object.values(roof.groups).some(g=>g.plantedHitSamples)||self.byRegion[key]?.hitSamples)throw Error('regression');
+if(process.argv.length>3)throw Error('usage: node build.mjs [OUTPUT.glb]');
+if(process.argv[2])writeFileSync(process.argv[2],c.bytes,{flag:'wx'});
+console.log(JSON.stringify({blob:hash(c.bytes),margin:c.minMargin,contact,changed:r.changed,gate:'HOLD'},null,2));
