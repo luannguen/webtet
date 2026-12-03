@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import {createHash} from 'node:crypto';
+import {testRidge,buildRidgeSolid} from './ridge-solid.mjs';
+const read=p=>fs.readFileSync(new URL(p,import.meta.url));
+const blob=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
+const fit=read('../phoenix-ankle-clearance-265/fit.json'),reg=read('../phoenix-roof-registration-265/roof-registration.mjs'),expected=JSON.parse(read('./ridge-test.json')),mesh=JSON.parse(read('./ridge-solid-candidate.json'));
+if(blob(fit)!==expected.inputFitBlob||blob(reg)!==expected.inputRegistrationBlob)throw Error('pinned source drift');
+const config=JSON.parse(fit),r=testRidge(config),s=buildRidgeSolid(config);
+for(const k of ['vertices','triangles','crest','dimensions'])if(JSON.stringify(s[k])!==JSON.stringify(mesh[k]))throw Error('candidate drift: '+k);
+console.log(JSON.stringify(r,null,2));
