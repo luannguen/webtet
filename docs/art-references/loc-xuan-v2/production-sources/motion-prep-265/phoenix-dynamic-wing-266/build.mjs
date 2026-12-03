@@ -1,0 +1,22 @@
+import fs from 'node:fs';
+import {createHash} from 'node:crypto';
+import {prepare} from '../phoenix-full-motion-265/full-motion.mjs';
+import {bakeRelease} from '../phoenix-release-266/release-profile.mjs';
+import {fitClimb} from '../phoenix-dynamic-tail-266/climb-fit.mjs';
+import {animateWings,checkWing} from './dynamic-wing.mjs';
+const read=p=>fs.readFileSync(new URL(p,import.meta.url));
+const hash=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
+const e=JSON.parse(read('./dense-test.json'));
+for(const [p,sha] of Object.entries(e.inputBlobs))if(hash(read('../'+p))!==sha)throw Error('input drift '+p);
+const rest=JSON.parse(read('../phoenix-legs-265/rest-joints.json')),fit=JSON.parse(read('../phoenix-ankle-clearance-265/fit.json')),grips=JSON.parse(read('../phoenix-grip-fit-266/grip-test.json')).grips,profile=JSON.parse(read('../phoenix-release-266/release-test.json')).selected.profile;
+const baseline=fitClimb(bakeRelease(read('../phoenix-ik-265/phoenix-takeoff-legs.glb'),rest,fit,grips,profile).bytes,rest,JSON.parse(read('../phoenix-dynamic-tail-266/dense-test.json')).amp),c=animateWings(baseline.bytes,rest,e.options);
+const a=prepare(baseline.bytes,rest),b=prepare(c.bytes,rest);
+const tracks=x=>new Map(x.g.animations.at(-1).channels.map(ch=>[x.g.nodes[ch.target.node].name+':'+ch.target.path,JSON.stringify(x.read(x.g.animations.at(-1).samplers[ch.sampler].output))]));
+const A=tracks(a),B=tracks(b),changed=[...A].filter(([k,v])=>B.get(k)!==v).map(([k])=>k),unchanged=[...A].filter(([k,v])=>B.get(k)===v).map(([k])=>k);
+if(A.size!==B.size||changed.length!==4)throw Error('track regression');
+function compare(a,b,p){if(typeof a==='number'){if(typeof b!=='number'||Math.abs(a-b)>1e-7)throw Error('numeric drift '+p);return;}if(a&&typeof a==='object'){if(!b||Object.keys(a).length!==Object.keys(b).length)throw Error('shape drift '+p);for(const k of Object.keys(a))compare(a[k],b[k],p+'.'+k);return;}if(a!==b)throw Error('value drift '+p);}
+compare(changed,e.changed,'changed');compare(unchanged,e.unchanged,'unchanged');compare(c.bytes.length,e.bytes,'bytes');
+const coarse=checkWing(c.bytes,rest,fit,{keyStride:8}),dense=checkWing(c.bytes,rest,fit,{keyStride:2,timeRange:[.75,2.1]});compare(coarse,e.coarse,'coarse');compare(dense,e.dense,'dense');
+if(e.status!=='WING_SAMPLED_PASS_VISUAL_HOLD')throw Error('numeric candidate not accepted');
+if(process.argv.length>3)throw Error('usage: node build.mjs [OUTPUT.glb]');if(process.argv[2])fs.writeFileSync(process.argv[2],c.bytes,{flag:'wx'});
+console.log(JSON.stringify({coarse,dense,outputBlob:hash(c.bytes),gate:'HOLD'},null,2));
