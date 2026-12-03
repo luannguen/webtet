@@ -365,6 +365,27 @@
           "refit release motion and retest",
           "full triangle collision and browser visual approval"
         ]
+      },
+      "gripFit266": {
+        "status": "BOUNDED_GRIP_PROXY_NUMERIC_PASS_PROJECTED_VISUAL_HOLD",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-grip-fit-266/grip-fit.mjs",
+        "build": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-grip-fit-266/build.mjs",
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-grip-fit-266/grip-test.json",
+        "regression": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-grip-fit-266/regression-test.json",
+        "nearContactClaws": 8,
+        "plantedSamples": 349,
+        "denseSamples": 505,
+        "postReleaseClawsInside": 0,
+        "postReleaseClawsSwept": 0,
+        "fittedMinReachMargin": 0.007293445001312349,
+        "unchangedTracks": 20,
+        "changedTracks": 14,
+        "remaining": [
+          "generated GLB not committed; reproducible source build",
+          "dense camera projection overlap including forward toes",
+          "calibrate ridge art/depth and verify physical contact",
+          "triangle/self collision and browser visual approval"
+        ]
       }
     },
     {
