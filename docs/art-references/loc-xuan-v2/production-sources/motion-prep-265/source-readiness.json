@@ -854,6 +854,63 @@
           "Node CLI verifier not executed"
         ],
         "execution": "Selected GLB rebuilt from committed source and sampled in JS isolate; remote binary verified. Runtime untouched."
+      },
+      "wingRootCorrection266": {
+        "status": "SHOULDER_STRAIN_REDUCED_SAMPLED_PROXY_PASS_VISUAL_HOLD",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-wing-root-correction-266/wing-root.mjs",
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-wing-root-correction-266/wing-root-test.json",
+        "verify": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-wing-root-correction-266/verify.mjs",
+        "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-wing-root-correction-266/phoenix-wing-root-corrected-266.glb",
+        "gitBlob": "ddf93525fd8e7a79fb02a4ed0e32a4ab0e6bc80e",
+        "publicationCommit": "ea55b0ecdb7c9f65760e506eeffadc849427636b",
+        "remoteBlobVerified": true,
+        "outputBytes": 2326376,
+        "modifiedVertices": 347,
+        "parameters": {
+          "start": 0.18,
+          "end": 0.4,
+          "strength": 0.75
+        },
+        "poseSamples": 41,
+        "severeSamples": [
+          226,
+          85
+        ],
+        "bodySevereSamples": [
+          99,
+          10
+        ],
+        "wingUpperSevereSamples": [
+          47,
+          0
+        ],
+        "neckSevereSamples": [
+          5,
+          0
+        ],
+        "legSevereSamples": [
+          62,
+          62
+        ],
+        "tailSevereSamples": [
+          13,
+          13
+        ],
+        "everSevereFaces": [
+          18,
+          5
+        ],
+        "roofSamples": 253,
+        "foldSamples": 22,
+        "wingTailPeak": 0,
+        "oppositeLegPeak": 0,
+        "nearContactClaws": 8,
+        "remaining": [
+          "62 knee samples, 13 tail samples, 10 body samples",
+          "Dense and between-key collision/strain audit",
+          "Actual browser visual approval and independent Node CLI"
+        ],
+        "execution": "Actual GLB candidate rebuilt from committed source, published and remote base64 size/blob checked. Sampled proxy regression only; runtime untouched."
       }
     },
     {
