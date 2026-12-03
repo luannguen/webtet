@@ -1,0 +1,165 @@
+{
+  "gate": "HOLD",
+  "sourceComplete": false,
+  "inputBlobs": {
+    "motion-reference.mjs": "b3a108cd00ff904f0807bba6e047b4ece1a99b95",
+    "phoenix-takeoff-265/takeoff-reference.mjs": "cbd161b8ba55f7a24b3989c4a12cc5365b324875",
+    "phoenix-legs-265/extend-phoenix-legs.mjs": "e8233801ac6c3d335b130a0a7de2259de7da2b14",
+    "phoenix-ik-265/bake-leg-clip.mjs": "58ec305c680a444bd5d62408305bd4872b85c33b",
+    "phoenix-full-motion-265/full-motion.mjs": "cdb9eb62020213bb617f5b395dd4c0929771d77f",
+    "phoenix-self-collision-266/self-collision.mjs": "4575e018a6414af70358495f43a8ad9cb81ecba7",
+    "phoenix-roof-registration-265/roof-registration.mjs": "0bca759f4068162b7d2149b3866f60841da1315c",
+    "phoenix-roof-solid-266/ridge-solid.mjs": "d05681b7b09107f21013bb13819a3005a718d6d2",
+    "phoenix-triangle-audit-266/triangle-audit.mjs": "4cc008e0eb71c8c80c99fbe494853a7a89b33d7e",
+    "phoenix-feather-deformation-266/deformation-audit.mjs": "5f382aa7d755994370203b547c677e748c5f5e50",
+    "phoenix-wing-tail-separation-266/fold-separation.mjs": "85046f24c7c07d49d5326cc73dd52b54b8c9f7db",
+    "phoenix-corrective-skinning-266/corrective-skinning.mjs": "cabcd2154ea988159af7d20a6977b9b6d7a227b0",
+    "phoenix-legs-265/rest-joints.json": "6b85d5fb5ef2e068ffffc8ce301fad14fe245db7",
+    "phoenix-ankle-clearance-265/fit.json": "84130d4cca5def5824e2e2e8a01943ad39728a04",
+    "phoenix-wing-tail-separation-266/phoenix-fold-grip-266.glb": "8f03bf557dd39019b961c7c95a491db77f39da7d"
+  },
+  "trials": [
+    {
+      "p": {
+        "start": 0.25,
+        "end": 0.55,
+        "rigidBody": true
+      },
+      "modified": 91,
+      "roof": {
+        "samples": 43,
+        "plantedHitGroups": [],
+        "postReleaseHitGroups": [],
+        "maxAngleStep": 0.11541538314867952,
+        "nonLegOverlap": [
+          {
+            "preset": "center",
+            "samples": 0,
+            "maxPx": 0
+          },
+          {
+            "preset": "left",
+            "samples": 0,
+            "maxPx": 0
+          },
+          {
+            "preset": "right",
+            "samples": 0,
+            "maxPx": 0
+          },
+          {
+            "preset": "elevated",
+            "samples": 0,
+            "maxPx": 0
+          }
+        ]
+      },
+      "metrics": {
+        "severe": 238,
+        "body": 71,
+        "ever": 27,
+        "peak": 17,
+        "collapse": 0,
+        "maxArea": 3.144250363551656,
+        "maxEdge": 2.9242724852066315,
+        "leg": 132
+      },
+      "roofPass": true
+    },
+    {
+      "p": {
+        "start": 0.3,
+        "end": 0.65,
+        "rigidBody": true
+      },
+      "modified": 117,
+      "roof": {
+        "samples": 43,
+        "plantedHitGroups": [],
+        "postReleaseHitGroups": [],
+        "maxAngleStep": 0.11541538314867952,
+        "nonLegOverlap": [
+          {
+            "preset": "center",
+            "samples": 0,
+            "maxPx": 0
+          },
+          {
+            "preset": "left",
+            "samples": 0,
+            "maxPx": 0
+          },
+          {
+            "preset": "right",
+            "samples": 0,
+            "maxPx": 0
+          },
+          {
+            "preset": "elevated",
+            "samples": 0,
+            "maxPx": 0
+          }
+        ]
+      },
+      "metrics": {
+        "severe": 221,
+        "body": 54,
+        "ever": 24,
+        "peak": 14,
+        "collapse": 0,
+        "maxArea": 2.3733955657456236,
+        "maxEdge": 2.2885332886610685,
+        "leg": 132
+      },
+      "roofPass": true
+    },
+    {
+      "p": {
+        "start": 0.3,
+        "end": 0.65,
+        "rigidBody": false
+      },
+      "modified": 117,
+      "roof": {
+        "samples": 43,
+        "plantedHitGroups": [],
+        "postReleaseHitGroups": [],
+        "maxAngleStep": 0.11541538314867952,
+        "nonLegOverlap": [
+          {
+            "preset": "center",
+            "samples": 0,
+            "maxPx": 0
+          },
+          {
+            "preset": "left",
+            "samples": 0,
+            "maxPx": 0
+          },
+          {
+            "preset": "right",
+            "samples": 0,
+            "maxPx": 0
+          },
+          {
+            "preset": "elevated",
+            "samples": 0,
+            "maxPx": 0
+          }
+        ]
+      },
+      "metrics": {
+        "severe": 238,
+        "body": 71,
+        "ever": 27,
+        "peak": 17,
+        "collapse": 0,
+        "maxArea": 2.3733955657456236,
+        "maxEdge": 2.2885332886610685,
+        "leg": 132
+      },
+      "roofPass": true
+    }
+  ],
+  "execution": "Actual GLB coarse strain and projected roof screening; no full collision audit."
+}
