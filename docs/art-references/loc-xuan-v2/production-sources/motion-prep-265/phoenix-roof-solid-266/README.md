@@ -1,0 +1,5 @@
+# ART-03A — closed ridge support candidate
+
+PREP-only, based on the pinned relief trace and exact perch registration. This is a closed, depth-bearing collision proxy, not a replacement for the visual pavilion art. Its half-depth, eave drop and thickness are explicit provisional scene-unit parameters. The previous tail remodel remains rejected. No runtime or HANDOFF-07 changes.
+
+Run `node docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-roof-solid-266/test.mjs` from the repository root. The candidate mesh contains indexed vertices and outward-wound triangles; the module supplies point containment, vertical clearance and exact segment clipping against its convex cells. The skin audit adapter is ready for the existing full-motion decoded pose callback; it has not been executed against the GLB in this checkpoint. It reports vertex and swept-chord diagnostics, not full triangle collision or physical grip acceptance. Next: calibrate support depth and actual claw contact, rerender all four cameras, then refit release and tail motion. Keep execution HOLD.
