@@ -408,6 +408,27 @@
           "binary generated in memory; source build only",
           "triangle/self collision and final render approval"
         ]
+      },
+      "dynamicTail266": {
+        "status": "TAIL_CLIMB_SAMPLED_PASS_VISUAL_HOLD",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-dynamic-tail-266/dynamic-tail.mjs",
+        "climbFit": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-dynamic-tail-266/climb-fit.mjs",
+        "build": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-dynamic-tail-266/build.mjs",
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-dynamic-tail-266/dense-test.json",
+        "initialTrials": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-dynamic-tail-266/tail-test.json",
+        "climbTrials": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-dynamic-tail-266/climb-test.json",
+        "feathers": 7,
+        "changedTracks": 9,
+        "unchangedTracks": 25,
+        "fullIntroSamples": 241,
+        "denseClimbSamples": 121,
+        "climbBiasRad": 0.12,
+        "remaining": [
+          "browser visual proof and self-intersection",
+          "seven plumes share three chains",
+          "generated GLB not committed; reproducible source",
+          "ambient appearance and Concept 16 approval"
+        ]
       }
     },
     {
