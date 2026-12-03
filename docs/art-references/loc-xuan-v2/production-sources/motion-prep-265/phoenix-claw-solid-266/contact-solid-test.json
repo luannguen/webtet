@@ -1,0 +1,304 @@
+{
+  "status": "MEASURED_CLAW_CONTACT_PROXY_VISUAL_HOLD",
+  "samples": 505,
+  "planted": 349,
+  "post": 156,
+  "sampleHz": 240,
+  "dimensions": {
+    "halfDepth": 0.24,
+    "eaveDrop": 0.16,
+    "thickness": 0.08
+  },
+  "contactTolerance": 0.005,
+  "claws": {
+    "Toe1.R": {
+      "plantedSamples": 349,
+      "plantedNearTopSamples": 0,
+      "plantedPenetrationSamples": 0,
+      "plantedOutsideFootprintSamples": 0,
+      "plantedMinTopClearance": 0.11585699163337893,
+      "plantedMaxTopPenetration": 0,
+      "plantedMaxDrift": 3.020761943018305e-8,
+      "postReleaseInsideSamples": 0,
+      "postReleaseSweptSamples": 0,
+      "postReleaseMaxTopPenetration": 0,
+      "firstPostReleaseInside": null,
+      "lastPostReleaseInside": null,
+      "views": {
+        "center": {
+          "overlapSamples": 0,
+          "maxBelowPx": 0
+        },
+        "left": {
+          "overlapSamples": 0,
+          "maxBelowPx": 0
+        },
+        "right": {
+          "overlapSamples": 0,
+          "maxBelowPx": 0
+        },
+        "elevated": {
+          "overlapSamples": 0,
+          "maxBelowPx": 0
+        }
+      }
+    },
+    "Toe2.R": {
+      "plantedSamples": 349,
+      "plantedNearTopSamples": 0,
+      "plantedPenetrationSamples": 0,
+      "plantedOutsideFootprintSamples": 0,
+      "plantedMinTopClearance": 0.13386119183024903,
+      "plantedMaxTopPenetration": 0,
+      "plantedMaxDrift": 2.9300037039034408e-8,
+      "postReleaseInsideSamples": 0,
+      "postReleaseSweptSamples": 0,
+      "postReleaseMaxTopPenetration": 0,
+      "firstPostReleaseInside": null,
+      "lastPostReleaseInside": null,
+      "views": {
+        "center": {
+          "overlapSamples": 0,
+          "maxBelowPx": 0
+        },
+        "left": {
+          "overlapSamples": 0,
+          "maxBelowPx": 0
+        },
+        "right": {
+          "overlapSamples": 0,
+          "maxBelowPx": 0
+        },
+        "elevated": {
+          "overlapSamples": 0,
+          "maxBelowPx": 0
+        }
+      }
+    },
+    "Toe3.R": {
+      "plantedSamples": 349,
+      "plantedNearTopSamples": 0,
+      "plantedPenetrationSamples": 0,
+      "plantedOutsideFootprintSamples": 0,
+      "plantedMinTopClearance": 0.07943913345839837,
+      "plantedMaxTopPenetration": 0,
+      "plantedMaxDrift": 3.019450691728715e-8,
+      "postReleaseInsideSamples": 0,
+      "postReleaseSweptSamples": 0,
+      "postReleaseMaxTopPenetration": 0,
+      "firstPostReleaseInside": null,
+      "lastPostReleaseInside": null,
+      "views": {
+        "center": {
+          "overlapSamples": 0,
+          "maxBelowPx": 0
+        },
+        "left": {
+          "overlapSamples": 0,
+          "maxBelowPx": 0
+        },
+        "right": {
+          "overlapSamples": 0,
+          "maxBelowPx": 0
+        },
+        "elevated": {
+          "overlapSamples": 0,
+          "maxBelowPx": 0
+        }
+      }
+    },
+    "Toe4.R": {
+      "plantedSamples": 349,
+      "plantedNearTopSamples": 349,
+      "plantedPenetrationSamples": 349,
+      "plantedOutsideFootprintSamples": 0,
+      "plantedMinTopClearance": -0.010433169611037574,
+      "plantedMaxTopPenetration": 0.010433169611037574,
+      "plantedMaxDrift": 3.019361540090234e-8,
+      "postReleaseInsideSamples": 5,
+      "postReleaseSweptSamples": 6,
+      "postReleaseMaxTopPenetration": 0.010285047068852915,
+      "firstPostReleaseInside": 1.4541666507720947,
+      "lastPostReleaseInside": 1.4708333015441895,
+      "views": {
+        "center": {
+          "overlapSamples": 12,
+          "maxBelowPx": 4.495311579751274
+        },
+        "left": {
+          "overlapSamples": 12,
+          "maxBelowPx": 4.344834862210291
+        },
+        "right": {
+          "overlapSamples": 12,
+          "maxBelowPx": 4.627349580469058
+        },
+        "elevated": {
+          "overlapSamples": 11,
+          "maxBelowPx": 4.04689820972402
+        }
+      }
+    },
+    "Toe1.L": {
+      "plantedSamples": 349,
+      "plantedNearTopSamples": 0,
+      "plantedPenetrationSamples": 0,
+      "plantedOutsideFootprintSamples": 0,
+      "plantedMinTopClearance": 0.1149430494668211,
+      "plantedMaxTopPenetration": 0,
+      "plantedMaxDrift": 3.020761943018305e-8,
+      "postReleaseInsideSamples": 0,
+      "postReleaseSweptSamples": 0,
+      "postReleaseMaxTopPenetration": 0,
+      "firstPostReleaseInside": null,
+      "lastPostReleaseInside": null,
+      "views": {
+        "center": {
+          "overlapSamples": 0,
+          "maxBelowPx": 0
+        },
+        "left": {
+          "overlapSamples": 0,
+          "maxBelowPx": 0
+        },
+        "right": {
+          "overlapSamples": 0,
+          "maxBelowPx": 0
+        },
+        "elevated": {
+          "overlapSamples": 0,
+          "maxBelowPx": 0
+        }
+      }
+    },
+    "Toe2.L": {
+      "plantedSamples": 349,
+      "plantedNearTopSamples": 0,
+      "plantedPenetrationSamples": 0,
+      "plantedOutsideFootprintSamples": 0,
+      "plantedMinTopClearance": 0.07863784089512249,
+      "plantedMaxTopPenetration": 0,
+      "plantedMaxDrift": 2.930003817359931e-8,
+      "postReleaseInsideSamples": 0,
+      "postReleaseSweptSamples": 0,
+      "postReleaseMaxTopPenetration": 0,
+      "firstPostReleaseInside": null,
+      "lastPostReleaseInside": null,
+      "views": {
+        "center": {
+          "overlapSamples": 0,
+          "maxBelowPx": 0
+        },
+        "left": {
+          "overlapSamples": 0,
+          "maxBelowPx": 0
+        },
+        "right": {
+          "overlapSamples": 0,
+          "maxBelowPx": 0
+        },
+        "elevated": {
+          "overlapSamples": 0,
+          "maxBelowPx": 0
+        }
+      }
+    },
+    "Toe3.L": {
+      "plantedSamples": 349,
+      "plantedNearTopSamples": 0,
+      "plantedPenetrationSamples": 0,
+      "plantedOutsideFootprintSamples": 0,
+      "plantedMinTopClearance": 0.13309052732341708,
+      "plantedMaxTopPenetration": 0,
+      "plantedMaxDrift": 3.019450581720576e-8,
+      "postReleaseInsideSamples": 0,
+      "postReleaseSweptSamples": 0,
+      "postReleaseMaxTopPenetration": 0,
+      "firstPostReleaseInside": null,
+      "lastPostReleaseInside": null,
+      "views": {
+        "center": {
+          "overlapSamples": 0,
+          "maxBelowPx": 0.29851391177226105
+        },
+        "left": {
+          "overlapSamples": 0,
+          "maxBelowPx": 0.553360687010013
+        },
+        "right": {
+          "overlapSamples": 0,
+          "maxBelowPx": 0.06770232316000602
+        },
+        "elevated": {
+          "overlapSamples": 0,
+          "maxBelowPx": 0.5944703562169025
+        }
+      }
+    },
+    "Toe4.L": {
+      "plantedSamples": 349,
+      "plantedNearTopSamples": 349,
+      "plantedPenetrationSamples": 0,
+      "plantedOutsideFootprintSamples": 0,
+      "plantedMinTopClearance": 0.004641697509822684,
+      "plantedMaxTopPenetration": 0,
+      "plantedMaxDrift": 3.0193616777283346e-8,
+      "postReleaseInsideSamples": 0,
+      "postReleaseSweptSamples": 0,
+      "postReleaseMaxTopPenetration": 0,
+      "firstPostReleaseInside": null,
+      "lastPostReleaseInside": null,
+      "views": {
+        "center": {
+          "overlapSamples": 15,
+          "maxBelowPx": 6.018308081871737
+        },
+        "left": {
+          "overlapSamples": 16,
+          "maxBelowPx": 6.186625703245852
+        },
+        "right": {
+          "overlapSamples": 15,
+          "maxBelowPx": 5.86057270441205
+        },
+        "elevated": {
+          "overlapSamples": 16,
+          "maxBelowPx": 5.871926077021897
+        }
+      }
+    }
+  },
+  "summary": {
+    "plantedClawsNearTop": [
+      "Toe4.R",
+      "Toe4.L"
+    ],
+    "plantedClawsPenetrating": [
+      "Toe4.R"
+    ],
+    "postReleaseClawsInside": [
+      "Toe4.R"
+    ],
+    "postReleaseClawsSwept": [
+      "Toe4.R"
+    ],
+    "maxPlantedDrift": 3.020761943018305e-8,
+    "maxPostReleasePenetration": 0.010285047068852915
+  },
+  "scope": "Actual decoded GLB indexed talon vertices, provisional closed ridge, sampled 240Hz and vertex trajectory chords. Boundary contact counts as inside; first post-release chord includes the previous planted point. Not full triangle CCD, not force/grip or visual acceptance.",
+  "inputBlobs": {
+    "motion-reference.mjs": "b3a108cd00ff904f0807bba6e047b4ece1a99b95",
+    "phoenix-takeoff-265/takeoff-reference.mjs": "cbd161b8ba55f7a24b3989c4a12cc5365b324875",
+    "phoenix-legs-265/extend-phoenix-legs.mjs": "e8233801ac6c3d335b130a0a7de2259de7da2b14",
+    "phoenix-ik-265/bake-leg-clip.mjs": "58ec305c680a444bd5d62408305bd4872b85c33b",
+    "phoenix-full-motion-265/full-motion.mjs": "cdb9eb62020213bb617f5b395dd4c0929771d77f",
+    "phoenix-roof-registration-265/roof-registration.mjs": "0bca759f4068162b7d2149b3866f60841da1315c",
+    "phoenix-roof-solid-266/ridge-solid.mjs": "d05681b7b09107f21013bb13819a3005a718d6d2",
+    "phoenix-legs-265/rest-joints.json": "6b85d5fb5ef2e068ffffc8ce301fad14fe245db7",
+    "phoenix-ankle-clearance-265/fit.json": "84130d4cca5def5824e2e2e8a01943ad39728a04",
+    "phoenix-ankle-clearance-265/phoenix-ankle-clearance.glb": "56eadf52a1a483c60228e7705afc9168bb46221a"
+  },
+  "execution": "Decoded actual remote GLB bytes and executed exact ES module bodies in JS isolate; Node CLI/browser not run.",
+  "sourceComplete": false,
+  "executionGate": "HOLD"
+}
