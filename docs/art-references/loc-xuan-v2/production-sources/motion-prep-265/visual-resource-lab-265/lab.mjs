@@ -9,7 +9,9 @@ import {reliefPoint} from '../phoenix-roof-registration-265/roof-registration.mj
 import {worldAtUV,shorelineMask} from '../river-occlusion-reference.mjs';
 import {contactShadow,wakeAt,moteAt,atmosphereAt} from '../effects-resource-265/effect-motion.mjs';
 import cfg from '../phoenix-ankle-clearance-265/fit.json';
-import glbURL from '../phoenix-ankle-clearance-265/phoenix-ankle-clearance.glb?url';
+import baselineURL from '../phoenix-ankle-clearance-265/phoenix-ankle-clearance.glb?url';
+import texturedURL from '../phoenix-texture-266/phoenix-textured-266.glb?url';
+import prunedURL from '../phoenix-prune-266/phoenix-pruned-266.glb?url';
 import wingA from '../phoenix-lookdev-265/wing-albedo.png?url';
 import wingN from '../phoenix-lookdev-265/wing-normal.png?url';
 import wingO from '../phoenix-lookdev-265/wing-orm.png?url';
@@ -27,9 +29,26 @@ import wakeURL from '../effects-resource-265/wing-wake-512x128.png?url';
 import shadowURL from '../effects-resource-265/contact-shadow-256.png?url';
 import referenceURL from '@asset/seasonal/spring-2027/phoenix/phoenix-artwork-v255-hero.webp?url';
 
+// ART-07B: same scene, camera, clock and lighting; only the embedded GLB changes.
+const variant=new URLSearchParams(location.search).get('phoenix')??'baseline';
+const variants=new Map([['baseline',baselineURL],['textured266',texturedURL],['pruned266',prunedURL]]);
+if(!variants.has(variant))throw Error('Unknown phoenix lab variant: '+variant);
+const embedded=variant!=='baseline',glbURL=variants.get(variant);
+let assetLoadMs=null;
+async function loadPhoenix(){
+ const t=performance.now();
+ const gltf=await new GLTFLoader().loadAsync(glbURL);
+ assetLoadMs=performance.now()-t;
+ return gltf;
+}
 const MAX_TIME=12;
 const $=id=>document.getElementById(id),status=$('status'),stage=$('stage'),fx=$('fx'),ctx=fx.getContext('2d');
 $('ref').src=referenceURL;
+if(embedded){
+ const selector=$('material');
+ selector.replaceChildren(new Option('Embedded PBR · '+variant,'embedded'));
+ selector.disabled=true;
+}
 $('reduce').checked=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 let renderer,landscape,mixer,action,model,clip,rootNode,closeScene,closeCamera,clawCamera;
@@ -320,10 +339,10 @@ function draw(){
  const phaseTag=t<=8?'INTRO (0–8s)':'AMBIENT (8–12s C1)';
  const calls=renderer.info.render.calls,tris=renderer.info.render.triangles;
  const speed=Number($('speed').value);
- status.textContent=`CANDIDATE | ${phaseTag} | ${speed}× | clip ${clip.name} (${clip.tracks.length} tracks) | ${W}×${H} | draw calls ${calls} | triangles ${tris} | t=${t.toFixed(3)}s\nNo physical roof/production acceptance implied; see PASS/HOLD matrix.`;
+ status.textContent=`CANDIDATE ${variant} | ${phaseTag} | ${speed}× | clip ${clip.name} (${clip.tracks.length} tracks) | ${W}×${H} | draw calls ${calls} | triangles ${tris} | t=${t.toFixed(3)}s\nNo physical roof/production acceptance implied; see PASS/HOLD matrix.`;
 
  window.__LAB_QA__={
-  ready,t,phaseTag,speed,view,closeAngle:$('closeAngle').value,camera:$('camera').value,
+  ready,t,phaseTag,speed,view,phoenixVariant:variant,assetLoadMs,textureCount:renderer.info.memory.textures,closeAngle:$('closeAngle').value,camera:$('camera').value,
   material:$('material').value,cloudMode:$('cloudMode').value,
   width:W,height:H,drawCalls:calls,triangles:tris,
   phoenixAmbient:ph.isAmbient,phoenixClipTime:+ph.clipTime.toFixed(4),
@@ -356,8 +375,8 @@ async function init(){
  initLighting(closeScene);initLighting(landscape.scene);
 
  const [gltf,table,fxImages,_,creatures]=await Promise.all([
-  new GLTFLoader().loadAsync(glbURL),
-  maps(),
+  loadPhoenix(),
+  embedded?Promise.resolve(null):maps(),
   Promise.all([cloud265URL,cloud264URL,mistURL,moteURL,wakeURL,shadowURL].map(loadImage)),
   landscapeReady,
   createCombinedCreatures(landscape.scene),
@@ -371,7 +390,7 @@ async function init(){
  if(!clip||clip.tracks.length!==34)throw Error('wrong motion clip');
  mixer=new THREE.AnimationMixer(model);action=mixer.clipAction(clip);
  action.setLoop(THREE.LoopOnce,1);action.clampWhenFinished=true;action.play();
- assignMaterials(table);
+ if(!embedded)assignMaterials(table);
 
  ready=true;$('play').disabled=false;
  resize();ro=new ResizeObserver(resize);ro.observe(stage);draw();
