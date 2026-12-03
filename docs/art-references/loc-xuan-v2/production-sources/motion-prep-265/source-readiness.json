@@ -698,7 +698,44 @@
           "publish generated candidate and verify browser",
           "actual roof contact calibration"
         ],
-        "execution": "Actual remote GLB patched and audited in JS isolate; source committed, Node CLI and browser not run."
+        "execution": "Actual remote GLB patched and audited in JS isolate; source committed, Node CLI and browser not run.",
+        "cumulativeOutput": {
+          "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-wing-tail-separation-266/phoenix-fold-grip-266.glb",
+          "gitBlob": "8f03bf557dd39019b961c7c95a491db77f39da7d",
+          "scope": "Includes subsequent wing-tail patch; not standalone bilateral candidate."
+        }
+      },
+      "wingTailSeparation266": {
+        "status": "FOLD_SEPARATION_SAMPLED_PASS_VISUAL_HOLD",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-wing-tail-separation-266/fold-separation.mjs",
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-wing-tail-separation-266/fold-test.json",
+        "build": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-wing-tail-separation-266/build.mjs",
+        "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-wing-tail-separation-266/phoenix-fold-grip-266.glb",
+        "gitBlob": "8f03bf557dd39019b961c7c95a491db77f39da7d",
+        "publicationCommit": "7555ba00f845bda016abb67a7cf0c70627a8d07b",
+        "outputBytes": 2326376,
+        "remoteBlobVerified": true,
+        "baselineFoldPairs": 541,
+        "selectedYawRad": 0.5,
+        "wingTailPeak": 0,
+        "oppositeLegPeak": 0,
+        "foldSamples": 43,
+        "roofSamples": 253,
+        "nearContactClaws": 8,
+        "changedTracks": [
+          "WingUpper.L",
+          "WingUpper.R",
+          "TailR_0"
+        ],
+        "flightSuffixExact": true,
+        "remaining": [
+          "folded wing silhouette may be too open; visual approval required",
+          "TailR_0 normalized even with zero requested pitch; tiny numerical track difference disclosed",
+          "remaining body/feather/joint crossings, full-clip and between-sample collision",
+          "projected toe overlap and real roof calibration",
+          "Node CLI and WebGL2 QA not run"
+        ],
+        "execution": "Actual cumulative GLB rebuilt and sampled in JS isolate, binary committed and remote blob verified."
       }
     },
     {
