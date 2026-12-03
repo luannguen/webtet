@@ -1,0 +1,3 @@
+import fs from 'node:fs';import {createHash} from 'node:crypto';import {remodelTail} from './remodel-tail.mjs';
+const report=JSON.parse(fs.readFileSync(new URL('./art-test.json',import.meta.url),'utf8')),input=fs.readFileSync(new URL('../phoenix-ankle-clearance-265/phoenix-ankle-clearance.glb',import.meta.url)),hash=b=>createHash('sha1').update('blob '+b.length+String.fromCharCode(0)).update(b).digest('hex');
+if(hash(input)!==report.inputBlob)throw Error('input drift');const r=remodelTail(input,report.options);if(hash(r.bytes)!==report.outputBlob)throw Error('generator drift');if(hash(fs.readFileSync(new URL('./phoenix-tail-art.glb',import.meta.url)))!==report.outputBlob)throw Error('candidate drift');console.log(JSON.stringify(r.metrics,null,2));

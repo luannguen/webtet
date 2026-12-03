@@ -1,0 +1,228 @@
+{
+  "status": "TAIL_ART_CANDIDATE_VISUAL_HOLD",
+  "inputBlob": "56eadf52a1a483c60228e7705afc9168bb46221a",
+  "outputBlob": "0b349c2bf7c8dd2fde382fc0f6988abded5e605a",
+  "bytes": 2358596,
+  "options": {
+    "lengthGain": 0.38,
+    "spread": 0.18,
+    "widthGain": 0.64
+  },
+  "metrics": {
+    "feathers": 7,
+    "vertices": 357,
+    "triangles": 448,
+    "minArea": 0.00042726617187155945,
+    "maxWeightError": 0,
+    "featherMetrics": [
+      {
+        "rank": 0,
+        "chain": "TailR",
+        "originalArc": 1.3809116712916938,
+        "newArc": 1.8743693741118521,
+        "originalTip": [
+          1.240153114000956,
+          -1.199177344640096,
+          -0.4024930000305176
+        ],
+        "newTip": [
+          1.462950261167685,
+          -1.4723159034689266,
+          -0.7293405235022306
+        ],
+        "rootDrift": 0
+      },
+      {
+        "rank": 1,
+        "chain": "TailR",
+        "originalArc": 1.49419910019089,
+        "newArc": 2.0616432474424347,
+        "originalTip": [
+          1.2531105677286782,
+          -1.4791610638300576,
+          -0.2823227842648824
+        ],
+        "newTip": [
+          1.482000458272298,
+          -1.868702589607239,
+          -0.5184258542060852
+        ],
+        "rootDrift": 0
+      },
+      {
+        "rank": 2,
+        "chain": "TailC",
+        "originalArc": 1.588520390470305,
+        "newArc": 2.156952877405968,
+        "originalTip": [
+          1.7876550753911336,
+          -0.9590412974357605,
+          -0.0768420398235321
+        ],
+        "newTip": [
+          2.2737815117054514,
+          -1.1993146744132042,
+          -0.17322580022422804
+        ],
+        "rootDrift": 0
+      },
+      {
+        "rank": 3,
+        "chain": "TailC",
+        "originalArc": 1.6849191350470019,
+        "newArc": 2.400827972341834,
+        "originalTip": [
+          1.2879807154337564,
+          -1.7391503651936848,
+          -0.067378597954909
+        ],
+        "newTip": [
+          1.5636146374543505,
+          -2.2948959016799924,
+          -0.08798173444966474
+        ],
+        "rootDrift": 0
+      },
+      {
+        "rank": 4,
+        "chain": "TailC",
+        "originalArc": 1.688520215862737,
+        "newArc": 2.3535181004855037,
+        "originalTip": [
+          1.3854990005493164,
+          -1.659148852030436,
+          0.14353473981221515
+        ],
+        "newTip": [
+          1.6853691886636948,
+          -2.1462389078246225,
+          0.2859539333273967
+        ],
+        "rootDrift": 0
+      },
+      {
+        "rank": 5,
+        "chain": "TailL",
+        "originalArc": 1.5143801476207568,
+        "newArc": 2.066870523396154,
+        "originalTip": [
+          1.2609148025512695,
+          -1.4192994832992554,
+          0.29700158039728797
+        ],
+        "newTip": [
+          1.5180092741224502,
+          -1.79001418293847,
+          0.54057961880366
+        ],
+        "rootDrift": 0
+      },
+      {
+        "rank": 6,
+        "chain": "TailL",
+        "originalArc": 1.3050039053279563,
+        "newArc": 1.7135904038902845,
+        "originalTip": [
+          1.1400567690531411,
+          -1.0993332862854004,
+          0.3715099195639292
+        ],
+        "newTip": [
+          1.3649876848975815,
+          -1.3432667244076728,
+          0.6616260646038926
+        ],
+        "rootDrift": 0
+      }
+    ],
+    "animationCount": 3
+  },
+  "baseline": {
+    "roofHitSamples": 0,
+    "samples": 241,
+    "tailMinClearance": 0.21554389224159487,
+    "views": [
+      {
+        "preset": "center",
+        "tail": {
+          "maxBelowPx": 0,
+          "overlapSamples": 0
+        },
+        "nonLeg": 0,
+        "leg": 0
+      },
+      {
+        "preset": "left",
+        "tail": {
+          "maxBelowPx": 0,
+          "overlapSamples": 0
+        },
+        "nonLeg": 0,
+        "leg": 0
+      },
+      {
+        "preset": "right",
+        "tail": {
+          "maxBelowPx": 0,
+          "overlapSamples": 0
+        },
+        "nonLeg": 0,
+        "leg": 0
+      },
+      {
+        "preset": "elevated",
+        "tail": {
+          "maxBelowPx": 0,
+          "overlapSamples": 0
+        },
+        "nonLeg": 0,
+        "leg": 0
+      }
+    ]
+  },
+  "candidate": {
+    "roofHitSamples": 3,
+    "samples": 241,
+    "tailMinClearance": -0.08751015230139347,
+    "views": [
+      {
+        "preset": "center",
+        "tail": {
+          "maxBelowPx": 6.224152698730734,
+          "overlapSamples": 9
+        },
+        "nonLeg": 9,
+        "leg": 0
+      },
+      {
+        "preset": "left",
+        "tail": {
+          "maxBelowPx": 8.413505044067335,
+          "overlapSamples": 10
+        },
+        "nonLeg": 10,
+        "leg": 0
+      },
+      {
+        "preset": "right",
+        "tail": {
+          "maxBelowPx": 6.21734554587016,
+          "overlapSamples": 9
+        },
+        "nonLeg": 9,
+        "leg": 0
+      },
+      {
+        "preset": "elevated",
+        "tail": {
+          "maxBelowPx": 5.60021702765448,
+          "overlapSamples": 9
+        },
+        "nonLeg": 9,
+        "leg": 0
+      }
+    ]
+  },
+  "unchangedRigAndAnimations": true,
+  "execution": "Exact module bodies executed in JS isolate, no browser render. Proxy vertex and projected silhouette audits at 30 Hz, not physical contact/self-collision proof."
+}

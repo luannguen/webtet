@@ -303,6 +303,18 @@
           "high-detail geometry and matching hidden surface art",
           "final release motion and integration"
         ]
+      },
+      "tailArt266": {
+        "status": "TAIL_ART_CANDIDATE_VISUAL_HOLD",
+        "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-tail-art-266/phoenix-tail-art.glb",
+        "gitBlob": "0b349c2bf7c8dd2fde382fc0f6988abded5e605a",
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-tail-art-266/art-test.json",
+        "remaining": [
+          "browser comparison",
+          "folded wing silhouette redesign",
+          "physical ridge and claws",
+          "feather self intersection"
+        ]
       }
     },
     {
@@ -461,7 +473,7 @@
         "triangles": 13090,
         "p50Ms": 16.7,
         "p95Ms": 16.8,
-        "meanFps": 60.0
+        "meanFps": 60
       },
       "consoleErrors": 0,
       "pageErrors": 0,
