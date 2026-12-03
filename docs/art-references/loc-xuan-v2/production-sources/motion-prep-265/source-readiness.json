@@ -736,6 +736,31 @@
           "Node CLI and WebGL2 QA not run"
         ],
         "execution": "Actual cumulative GLB rebuilt and sampled in JS isolate, binary committed and remote blob verified."
+      },
+      "featherDeformation266": {
+        "status": "DEFORMATION_LOCALIZED_REPAIR_OPEN",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-feather-deformation-266/deformation-audit.mjs",
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-feather-deformation-266/deformation-test.json",
+        "verify": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-feather-deformation-266/verify.mjs",
+        "baselineBlob": "8f03bf557dd39019b961c7c95a491db77f39da7d",
+        "reportBlob": "0a20c6d35e689232d4359a88111d24caf99ae156",
+        "sourceBlob": "5f382aa7d755994370203b547c677e748c5f5e50",
+        "poseSamples": 41,
+        "uniqueRestFaces": 7830,
+        "faceSamples": 321030,
+        "firstSevereFaces": 80,
+        "everSevereFaces": 92,
+        "peakNearCollapse": 0,
+        "crossingSamples": 17,
+        "peakCrossings": 5084,
+        "peakNovelCrossings": 690,
+        "remaining": [
+          "repair mixed-weight Body faces first, especially PhoenixMesh:0 indices 400,401,404",
+          "evaluate bilateral leg joint, wing root and tail deformation without changing approved contact or geometry unnecessarily",
+          "distinguish intentional feather layering from visible defects using rendered candidate",
+          "rerun full collision/contact/roof regressions and browser visual QA"
+        ],
+        "execution": "Actual GLB diagnostics executed in JS isolate; Node CLI runner added but not executed; no model modification or art approval."
       }
     },
     {
