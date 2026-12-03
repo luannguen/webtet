@@ -1002,7 +1002,10 @@
           "Full between-key strain and self collision",
           "Browser visual review, actual scene roof calibration"
         ],
-        "remoteBlobVerified": false
+        "remoteBlobVerified": true,
+        "publicationCommit": "2622d2e1d521317fdb63adfc0662ea4cbca6795a",
+        "outputBytes": 2326376,
+        "execution": "Actual remote GLB regenerated with existing leg correction source, numerical samples and proxy regressions run in JS isolate; remote blob SHA and decoded size checked. Node CLI and browser visual QA not run."
       }
     },
     {
