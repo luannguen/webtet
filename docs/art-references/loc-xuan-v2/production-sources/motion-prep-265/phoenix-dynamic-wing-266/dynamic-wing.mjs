@@ -27,7 +27,7 @@ export function shapeWings(bytes,rest,options){
   must(hi-lo>.9,'uv blade span');
   const e0=avg(ids.filter(i=>Math.abs(U[i][1]-lo)<1e-5)),e1=avg(ids.filter(i=>Math.abs(U[i][1]-hi)<1e-5));
   // Determine root by proximity to the weighted wing joint origins, not UV convention.
-  const joints=[...influence].filter(([n])=>/^Wing/.test(n)).map(([n,w])=>({p:ctx.bind.get(ctx.names.get(n)).p,w}));
+  const joints=[...influence].filter(([n])=>/^Wing/.test(n)).map(([n,w])=>({p:ctx.bind.get(g.nodes.findIndex(node=>node.name===n)).p,w}));
   const distance=p=>joints.reduce((s,j)=>s+j.w*len(sub(p,j.p)),0)/wing;
   const reverse=distance(e1)<distance(e0),base=reverse?e1:e0,tip=reverse?e0:e1,L=len(sub(tip,base));
   must(L>1e-6,'degenerate blade');
