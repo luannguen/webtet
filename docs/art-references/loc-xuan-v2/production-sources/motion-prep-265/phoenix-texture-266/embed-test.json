@@ -1,0 +1,83 @@
+{
+  "status": "TEXTURE_EMBED_AND_UNDERSIDE_STRUCTURE_PASS_VISUAL_HOLD",
+  "proof": {
+    "maps": 6,
+    "wingComponents": 70,
+    "coverts": 49,
+    "frontTriangles": 2896,
+    "backWingTriangles": 1960,
+    "backCovertTriangles": 936,
+    "addedPrimitives": 2,
+    "addedMaterials": 1,
+    "originalBinaryBytes": 2317076,
+    "outputBinaryBytes": 2956616,
+    "outputBytes": 2999908,
+    "originalPrefixExact": true,
+    "originalAnimationsExact": true,
+    "originalGeometryExact": true,
+    "reversedFacesExact": true,
+    "embeddedMapsVerified": 6
+  },
+  "grips": [
+    {
+      "side": "R",
+      "parameters": [
+        0.0075,
+        -0.019999999999999997,
+        0.0375,
+        0.25,
+        -0.25,
+        0.2578125,
+        0.4140625,
+        0.25,
+        0.21875
+      ]
+    },
+    {
+      "side": "L",
+      "parameters": [
+        -0.01875,
+        -0.019999999999999997,
+        -0.02,
+        0.25,
+        0.2109375,
+        0.375,
+        0.25,
+        0.5859375,
+        -0.0390625
+      ]
+    }
+  ],
+  "profile": {
+    "amplitude": 0.07,
+    "rise": 0.065
+  },
+  "amp": 0.12,
+  "options": {
+    "curl": 0.095,
+    "lag": 0.075
+  },
+  "inputBlobs": {
+    "motion-reference.mjs": "b3a108cd00ff904f0807bba6e047b4ece1a99b95",
+    "phoenix-takeoff-265/takeoff-reference.mjs": "cbd161b8ba55f7a24b3989c4a12cc5365b324875",
+    "phoenix-legs-265/extend-phoenix-legs.mjs": "e8233801ac6c3d335b130a0a7de2259de7da2b14",
+    "phoenix-ik-265/bake-leg-clip.mjs": "58ec305c680a444bd5d62408305bd4872b85c33b",
+    "phoenix-full-motion-265/full-motion.mjs": "cdb9eb62020213bb617f5b395dd4c0929771d77f",
+    "phoenix-roof-registration-265/roof-registration.mjs": "0bca759f4068162b7d2149b3866f60841da1315c",
+    "phoenix-roof-solid-266/ridge-solid.mjs": "d05681b7b09107f21013bb13819a3005a718d6d2",
+    "phoenix-legs-265/rest-joints.json": "6b85d5fb5ef2e068ffffc8ce301fad14fe245db7",
+    "phoenix-ankle-clearance-265/fit.json": "84130d4cca5def5824e2e2e8a01943ad39728a04",
+    "phoenix-ik-265/phoenix-takeoff-legs.glb": "22d6a03d5a4ddd5a9b0ef09180fe1ef8ffda4f9b",
+    "phoenix-grip-fit-266/grip-fit.mjs": "cf665d3f8632a0bc2cf2bb3d68e716e30bcc0e59",
+    "phoenix-release-266/release-profile.mjs": "43b41c11dccdf499a6f8ee54369fea36f02767fa",
+    "phoenix-tail-art-266/remodel-tail.mjs": "bc8d7b3df60ad6d431d0327e373a6e14a14e0fd8",
+    "phoenix-dynamic-tail-266/dynamic-tail.mjs": "75a3d1ab7a9fdd4a5735db86c99b07fd20dbd9bb",
+    "phoenix-dynamic-tail-266/climb-fit.mjs": "249316f910010fefb7dd941afc2db7dbf6a28e29",
+    "phoenix-dynamic-wing-266/dynamic-wing.mjs": "6c1dc07c4ef467a62701e2502ea7f74002078de4",
+    "phoenix-material-266/material.mjs": "7986558920217c85057b1eb722033f870b234d1d",
+    "phoenix-texture-266/textures.mjs": "1e5049d91e4d3fed2b9fa3846aedd84dca16bb74",
+    "phoenix-texture-266/embed-textures.mjs": "f6afc04d0109c852751a2ae2c9deae8d1b2edd6c"
+  },
+  "execution": "Actual cumulative GLB rebuilt from source using pinned chosen parameters. PNG bytes generated, embedded, decoded and verified in JS isolate. No Node CLI/browser.",
+  "sourceComplete": false
+}
