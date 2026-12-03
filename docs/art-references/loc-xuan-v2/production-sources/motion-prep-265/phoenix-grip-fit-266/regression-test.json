@@ -1,0 +1,191 @@
+{
+  "changed": [
+    "LegUpper.R:rotation",
+    "LegLower.R:rotation",
+    "Foot.R:rotation",
+    "Toe1.R:rotation",
+    "Toe2.R:rotation",
+    "Toe3.R:rotation",
+    "Toe4.R:rotation",
+    "LegUpper.L:rotation",
+    "LegLower.L:rotation",
+    "Foot.L:rotation",
+    "Toe1.L:rotation",
+    "Toe2.L:rotation",
+    "Toe3.L:rotation",
+    "Toe4.L:rotation"
+  ],
+  "unchanged": [
+    "Root:translation",
+    "Body:rotation",
+    "Body:translation",
+    "WingUpper.L:rotation",
+    "WingFore.L:rotation",
+    "WingTip.L:rotation",
+    "WingUpper.R:rotation",
+    "WingFore.R:rotation",
+    "WingTip.R:rotation",
+    "TailL_0:rotation",
+    "TailL_1:rotation",
+    "TailL_2:rotation",
+    "TailC_0:rotation",
+    "TailC_1:rotation",
+    "TailC_2:rotation",
+    "TailR_0:rotation",
+    "TailR_1:rotation",
+    "TailR_2:rotation",
+    "Neck:rotation",
+    "Head:rotation"
+  ],
+  "baseline": {
+    "globalSamples": 241,
+    "denseSamples": 505,
+    "maxAngleStep": 0.07093487068174348,
+    "roof": {
+      "PhoenixMesh:0": {
+        "insideVertexSamples": 0,
+        "sweptChordHitSamples": 0,
+        "maxVerticalPenetration": 0
+      },
+      "PhoenixMesh:1": {
+        "insideVertexSamples": 0,
+        "sweptChordHitSamples": 0,
+        "maxVerticalPenetration": 0
+      },
+      "PhoenixMesh:2": {
+        "insideVertexSamples": 0,
+        "sweptChordHitSamples": 0,
+        "maxVerticalPenetration": 0
+      },
+      "PhoenixMesh:3": {
+        "insideVertexSamples": 0,
+        "sweptChordHitSamples": 0,
+        "maxVerticalPenetration": 0
+      },
+      "PhoenixMesh:4": {
+        "insideVertexSamples": 0,
+        "sweptChordHitSamples": 0,
+        "maxVerticalPenetration": 0
+      },
+      "PhoenixMesh:5": {
+        "insideVertexSamples": 0,
+        "sweptChordHitSamples": 0,
+        "maxVerticalPenetration": 0
+      },
+      "Phoenix_ProceduralLegs_Candidate:0": {
+        "insideVertexSamples": 0,
+        "sweptChordHitSamples": 0,
+        "maxVerticalPenetration": 0
+      },
+      "Phoenix_ProceduralLegs_Candidate:1": {
+        "insideVertexSamples": 354,
+        "sweptChordHitSamples": 354,
+        "maxVerticalPenetration": 0.010433169611037574
+      }
+    },
+    "views": [
+      {
+        "preset": "center",
+        "nonLegOverlapSamples": 0,
+        "legOverlapAfterReleaseSamples": 0,
+        "maxNonLegOverlapPx": 0
+      },
+      {
+        "preset": "left",
+        "nonLegOverlapSamples": 0,
+        "legOverlapAfterReleaseSamples": 0,
+        "maxNonLegOverlapPx": 0
+      },
+      {
+        "preset": "right",
+        "nonLegOverlapSamples": 0,
+        "legOverlapAfterReleaseSamples": 0,
+        "maxNonLegOverlapPx": 0
+      },
+      {
+        "preset": "elevated",
+        "nonLegOverlapSamples": 0,
+        "legOverlapAfterReleaseSamples": 0,
+        "maxNonLegOverlapPx": 0
+      }
+    ]
+  },
+  "candidate": {
+    "globalSamples": 241,
+    "denseSamples": 505,
+    "maxAngleStep": 0.11366550163828595,
+    "roof": {
+      "PhoenixMesh:0": {
+        "insideVertexSamples": 0,
+        "sweptChordHitSamples": 0,
+        "maxVerticalPenetration": 0
+      },
+      "PhoenixMesh:1": {
+        "insideVertexSamples": 0,
+        "sweptChordHitSamples": 0,
+        "maxVerticalPenetration": 0
+      },
+      "PhoenixMesh:2": {
+        "insideVertexSamples": 0,
+        "sweptChordHitSamples": 0,
+        "maxVerticalPenetration": 0
+      },
+      "PhoenixMesh:3": {
+        "insideVertexSamples": 0,
+        "sweptChordHitSamples": 0,
+        "maxVerticalPenetration": 0
+      },
+      "PhoenixMesh:4": {
+        "insideVertexSamples": 0,
+        "sweptChordHitSamples": 0,
+        "maxVerticalPenetration": 0
+      },
+      "PhoenixMesh:5": {
+        "insideVertexSamples": 0,
+        "sweptChordHitSamples": 0,
+        "maxVerticalPenetration": 0
+      },
+      "Phoenix_ProceduralLegs_Candidate:0": {
+        "insideVertexSamples": 0,
+        "sweptChordHitSamples": 0,
+        "maxVerticalPenetration": 0
+      },
+      "Phoenix_ProceduralLegs_Candidate:1": {
+        "insideVertexSamples": 0,
+        "sweptChordHitSamples": 0,
+        "maxVerticalPenetration": 0
+      }
+    },
+    "views": [
+      {
+        "preset": "center",
+        "nonLegOverlapSamples": 0,
+        "legOverlapAfterReleaseSamples": 0,
+        "maxNonLegOverlapPx": 0
+      },
+      {
+        "preset": "left",
+        "nonLegOverlapSamples": 0,
+        "legOverlapAfterReleaseSamples": 0,
+        "maxNonLegOverlapPx": 0
+      },
+      {
+        "preset": "right",
+        "nonLegOverlapSamples": 0,
+        "legOverlapAfterReleaseSamples": 0,
+        "maxNonLegOverlapPx": 0
+      },
+      {
+        "preset": "elevated",
+        "nonLegOverlapSamples": 0,
+        "legOverlapAfterReleaseSamples": 0,
+        "maxNonLegOverlapPx": 0
+      }
+    ]
+  },
+  "scope": "Actual decoded tracks, 30Hz full intro projected regression, 240Hz vertex/chord roof audit through 2.1s. Not triangle CCD or browser.",
+  "baselineBlob": "56eadf52a1a483c60228e7705afc9168bb46221a",
+  "solverBlob": "cf665d3f8632a0bc2cf2bb3d68e716e30bcc0e59",
+  "fitReportBlob": "80668d35a19ac21efaeb3d936d2a8468c9fb5f45",
+  "execution": "Actual GLBs decoded and exact module bodies executed in JS isolate. Node CLI/browser not run."
+}
