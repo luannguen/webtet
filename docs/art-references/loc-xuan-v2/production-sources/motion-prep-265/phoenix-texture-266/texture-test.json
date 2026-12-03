@@ -1,0 +1,122 @@
+{
+  "status": "TECHNICAL_TEXTURE_PNG_PASS_VISUAL_HOLD",
+  "sourceBlob": "1e5049d91e4d3fed2b9fa3846aedd84dca16bb74",
+  "maps": [
+    {
+      "name": "wing-albedo",
+      "width": 128,
+      "height": 256,
+      "bytes": 98633,
+      "min": [
+        154,
+        66,
+        17
+      ],
+      "max": [
+        236,
+        167,
+        68
+      ],
+      "pixelsExact": true,
+      "sha": "0936340abc7a60427c57e572ad809145c9dcc764",
+      "path": "maps/wing-albedo.png"
+    },
+    {
+      "name": "underside-albedo",
+      "width": 128,
+      "height": 256,
+      "bytes": 98633,
+      "min": [
+        166,
+        74,
+        28
+      ],
+      "max": [
+        241,
+        178,
+        99
+      ],
+      "pixelsExact": true,
+      "sha": "81a9ad580e967d32dd6df5eea1cf08045ebc1ace",
+      "path": "maps/underside-albedo.png"
+    },
+    {
+      "name": "tail-albedo",
+      "width": 128,
+      "height": 256,
+      "bytes": 98633,
+      "min": [
+        138,
+        48,
+        10
+      ],
+      "max": [
+        229,
+        142,
+        49
+      ],
+      "pixelsExact": true,
+      "sha": "c480920daa23213726e7aeeba2a18f4ab593b7be",
+      "path": "maps/tail-albedo.png"
+    },
+    {
+      "name": "body-albedo",
+      "width": 128,
+      "height": 256,
+      "bytes": 98633,
+      "min": [
+        134,
+        47,
+        11
+      ],
+      "max": [
+        217,
+        128,
+        47
+      ],
+      "pixelsExact": true,
+      "sha": "59c6d46c59ea0da9998046b0e3d8633183929b90",
+      "path": "maps/body-albedo.png"
+    },
+    {
+      "name": "feather-normal",
+      "width": 128,
+      "height": 256,
+      "bytes": 98633,
+      "min": [
+        98,
+        116,
+        251
+      ],
+      "max": [
+        156,
+        140,
+        255
+      ],
+      "pixelsExact": true,
+      "sha": "ae13605917d50df312db1d0595106de3c3d0fb15",
+      "path": "maps/feather-normal.png"
+    },
+    {
+      "name": "feather-metalrough",
+      "width": 128,
+      "height": 256,
+      "bytes": 98633,
+      "min": [
+        255,
+        153,
+        31
+      ],
+      "max": [
+        255,
+        224,
+        64
+      ],
+      "pixelsExact": true,
+      "sha": "35b727130184c81de7aa1de2b04c41fe4a0e27f4",
+      "path": "maps/feather-metalrough.png"
+    }
+  ],
+  "execution": "Generated and decoded deterministic RGB PNG bytes; independent subset parser checked CRC, Adler and every pixel. No browser or external PNG decoder used.",
+  "sourceComplete": false
+}
