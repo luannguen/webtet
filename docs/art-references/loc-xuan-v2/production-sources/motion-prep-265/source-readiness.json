@@ -670,6 +670,35 @@
           "continuous collision and actual visual verification"
         ],
         "execution": "Actual remote GLB decoded in JS isolate; Node CLI and browser not run."
+      },
+      "bilateralGrip266": {
+        "status": "BILATERAL_SAMPLED_PASS_VISUAL_HOLD",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-bilateral-grip-266/bilateral-grip.mjs",
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-bilateral-grip-266/bilateral-test.json",
+        "build": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-bilateral-grip-266/build.mjs",
+        "inputBlob": "0d387155d5f304411d768294d07cfb6a8cd4d17b",
+        "outputBytes": 2326376,
+        "outputPublished": false,
+        "searchEvaluations": 1480,
+        "baselineLateralSeparation": -0.023967282339796253,
+        "fittedLateralSeparation": 0.012079358731463916,
+        "minimumReachMargin": 0.006638147695540497,
+        "oppositeLegHitSamples": 0,
+        "bilateralSamples": 43,
+        "roofSamples": 253,
+        "roofHitGroups": 0,
+        "nearContactClaws": 8,
+        "maxPlantedDrift": 3.5191676295661526e-8,
+        "changedTracks": 11,
+        "unchangedTracks": 23,
+        "remaining": [
+          "projected toe overlap max 6.338646403584846 px; no visual approval",
+          "full clip and between-sample self collision",
+          "wing-tail folded pose and feather layering repair",
+          "publish generated candidate and verify browser",
+          "actual roof contact calibration"
+        ],
+        "execution": "Actual remote GLB patched and audited in JS isolate; source committed, Node CLI and browser not run."
       }
     },
     {
