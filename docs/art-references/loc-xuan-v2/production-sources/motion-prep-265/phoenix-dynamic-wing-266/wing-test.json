@@ -1,0 +1,53 @@
+{
+  "status": "WING_SEARCH_REJECTED",
+  "trials": [
+    {
+      "options": {
+        "curl": 0.035,
+        "lag": 0.035
+      },
+      "error": "TypeError: Cannot read properties of undefined (reading 'get')",
+      "eligible": false
+    },
+    {
+      "options": {
+        "curl": 0.065,
+        "lag": 0.055
+      },
+      "error": "TypeError: Cannot read properties of undefined (reading 'get')",
+      "eligible": false
+    },
+    {
+      "options": {
+        "curl": 0.095,
+        "lag": 0.075
+      },
+      "error": "TypeError: Cannot read properties of undefined (reading 'get')",
+      "eligible": false
+    }
+  ],
+  "selected": null,
+  "inputBlobs": {
+    "motion-reference.mjs": "b3a108cd00ff904f0807bba6e047b4ece1a99b95",
+    "phoenix-takeoff-265/takeoff-reference.mjs": "cbd161b8ba55f7a24b3989c4a12cc5365b324875",
+    "phoenix-legs-265/extend-phoenix-legs.mjs": "e8233801ac6c3d335b130a0a7de2259de7da2b14",
+    "phoenix-ik-265/bake-leg-clip.mjs": "58ec305c680a444bd5d62408305bd4872b85c33b",
+    "phoenix-full-motion-265/full-motion.mjs": "cdb9eb62020213bb617f5b395dd4c0929771d77f",
+    "phoenix-roof-registration-265/roof-registration.mjs": "0bca759f4068162b7d2149b3866f60841da1315c",
+    "phoenix-roof-solid-266/ridge-solid.mjs": "d05681b7b09107f21013bb13819a3005a718d6d2",
+    "phoenix-legs-265/rest-joints.json": "6b85d5fb5ef2e068ffffc8ce301fad14fe245db7",
+    "phoenix-ankle-clearance-265/fit.json": "84130d4cca5def5824e2e2e8a01943ad39728a04",
+    "phoenix-ik-265/phoenix-takeoff-legs.glb": "22d6a03d5a4ddd5a9b0ef09180fe1ef8ffda4f9b",
+    "phoenix-grip-fit-266/grip-fit.mjs": "cf665d3f8632a0bc2cf2bb3d68e716e30bcc0e59",
+    "phoenix-grip-fit-266/grip-test.json": "80668d35a19ac21efaeb3d936d2a8468c9fb5f45",
+    "phoenix-release-266/release-profile.mjs": "43b41c11dccdf499a6f8ee54369fea36f02767fa",
+    "phoenix-release-266/release-test.json": "41d1e2b949a30877a3ee7a0da98a9fa28f5c4866",
+    "phoenix-tail-art-266/remodel-tail.mjs": "bc8d7b3df60ad6d431d0327e373a6e14a14e0fd8",
+    "phoenix-dynamic-tail-266/dynamic-tail.mjs": "75a3d1ab7a9fdd4a5735db86c99b07fd20dbd9bb",
+    "phoenix-dynamic-tail-266/climb-fit.mjs": "249316f910010fefb7dd941afc2db7dbf6a28e29",
+    "phoenix-dynamic-tail-266/dense-test.json": "e396f0398006cd94c676e4cf8a0843fcb7ee8159",
+    "phoenix-dynamic-wing-266/dynamic-wing.mjs": "82f8c09ff96b01765d17ec9b29a9a77a56cbc686"
+  },
+  "execution": "Actual cumulative GLB generated and exact module bodies evaluated in JS isolate; Node CLI/browser not run.",
+  "sourceComplete": false
+}
