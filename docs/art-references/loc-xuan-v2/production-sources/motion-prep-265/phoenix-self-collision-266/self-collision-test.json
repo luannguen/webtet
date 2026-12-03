@@ -1,0 +1,1727 @@
+{
+  "baseline": "b097693b970aeefb04c67da29c8fd0b60fb18de8",
+  "gate": "HOLD",
+  "sourceComplete": false,
+  "status": "SELF_COLLISION_PROPER_CROSSINGS_MEASURED_VISUAL_HOLD",
+  "synthetic": {
+    "proper": true,
+    "symmetric": true,
+    "coplanarExcluded": true,
+    "parallel": true,
+    "edgeOnly": true,
+    "disjoint": true,
+    "degenerate": true,
+    "broadphase": true
+  },
+  "decodedBytes": 2326376,
+  "coarse": {
+    "samples": 25,
+    "keyStride": 80,
+    "substeps": 1,
+    "timeRange": null,
+    "inputTriangles": 10726,
+    "duplicateFacesExcluded": 2896,
+    "uniqueTriangles": 7830,
+    "components": 162,
+    "regions": {
+      "body": 47,
+      "wing.L": 45,
+      "wing.R": 45,
+      "tail": 7,
+      "leg.R": 9,
+      "leg.L": 9
+    },
+    "testedPairs": 1656009,
+    "adjacentExcluded": 933175,
+    "firstPosePairs": 5633,
+    "hitSamples": 25,
+    "peakPairs": 5633,
+    "byRegion": {
+      "body|wing.L / cross-component": {
+        "hitSamples": 25,
+        "totalPairs": 1857,
+        "peakPairs": 77,
+        "maxLength": 0.04712820408809548,
+        "example": {
+          "t": 7.333333492279053,
+          "a": "PhoenixMesh:2",
+          "b": "PhoenixMesh:2",
+          "indicesA": [
+            316,
+            317,
+            339
+          ],
+          "indicesB": [
+            793,
+            782,
+            795
+          ],
+          "componentA": "19:12:15:16:42",
+          "componentB": "19:12:15:16:781"
+        }
+      },
+      "body|body / cross-component": {
+        "hitSamples": 25,
+        "totalPairs": 12501,
+        "peakPairs": 561,
+        "maxLength": 0.08746745707481013,
+        "example": {
+          "t": 1.6666666269302368,
+          "a": "PhoenixMesh:0",
+          "b": "PhoenixMesh:2",
+          "indicesA": [
+            400,
+            401,
+            404
+          ],
+          "indicesB": [
+            82,
+            83,
+            106
+          ],
+          "componentA": "19:0:3:4:390",
+          "componentB": "19:12:15:16:42"
+        }
+      },
+      "body|wing.R / cross-component": {
+        "hitSamples": 25,
+        "totalPairs": 1690,
+        "peakPairs": 70,
+        "maxLength": 0.05149725883228323,
+        "example": {
+          "t": 0,
+          "a": "PhoenixMesh:2",
+          "b": "PhoenixMesh:2",
+          "indicesA": [
+            300,
+            301,
+            323
+          ],
+          "indicesB": [
+            911,
+            913,
+            926
+          ],
+          "componentA": "19:12:15:16:42",
+          "componentB": "19:12:15:16:911"
+        }
+      },
+      "body|leg.L / cross-component": {
+        "hitSamples": 25,
+        "totalPairs": 2014,
+        "peakPairs": 157,
+        "maxLength": 0.04431975287147227,
+        "example": {
+          "t": 3.3333332538604736,
+          "a": "PhoenixMesh:2",
+          "b": "Phoenix_ProceduralLegs_Candidate:0",
+          "indicesA": [
+            82,
+            83,
+            106
+          ],
+          "indicesB": [
+            530,
+            531,
+            542
+          ],
+          "componentA": "19:12:15:16:42",
+          "componentB": "35:93:95:96:555"
+        }
+      },
+      "body|leg.R / cross-component": {
+        "hitSamples": 25,
+        "totalPairs": 2371,
+        "peakPairs": 151,
+        "maxLength": 0.03937268197731264,
+        "example": {
+          "t": 0,
+          "a": "PhoenixMesh:0",
+          "b": "Phoenix_ProceduralLegs_Candidate:0",
+          "indicesA": [
+            336,
+            340,
+            339
+          ],
+          "indicesB": [
+            108,
+            0,
+            11
+          ],
+          "componentA": "19:0:3:4:330",
+          "componentB": "35:93:95:96:109"
+        }
+      },
+      "body|body / same-component": {
+        "hitSamples": 6,
+        "totalPairs": 20,
+        "peakPairs": 10,
+        "maxLength": 0.04630161604090552,
+        "example": {
+          "t": 1,
+          "a": "PhoenixMesh:2",
+          "b": "PhoenixMesh:2",
+          "indicesA": [
+            299,
+            322,
+            320
+          ],
+          "indicesB": [
+            298,
+            321,
+            342
+          ],
+          "componentA": "19:12:15:16:42",
+          "componentB": "19:12:15:16:42"
+        }
+      },
+      "body|tail / cross-component": {
+        "hitSamples": 25,
+        "totalPairs": 3088,
+        "peakPairs": 155,
+        "maxLength": 0.16463798669918772,
+        "example": {
+          "t": 1,
+          "a": "PhoenixMesh:0",
+          "b": "PhoenixMesh:1",
+          "indicesA": [
+            415,
+            416,
+            419
+          ],
+          "indicesB": [
+            258,
+            262,
+            261
+          ],
+          "componentA": "19:0:3:4:405",
+          "componentB": "19:6:9:10:255"
+        }
+      },
+      "wing.L|wing.L / cross-component": {
+        "hitSamples": 25,
+        "totalPairs": 40483,
+        "peakPairs": 1629,
+        "maxLength": 0.1290513493341401,
+        "example": {
+          "t": 1.6666666269302368,
+          "a": "PhoenixMesh:0",
+          "b": "PhoenixMesh:2",
+          "indicesA": [
+            1230,
+            1234,
+            1233
+          ],
+          "indicesB": [
+            883,
+            897,
+            896
+          ],
+          "componentA": "19:0:3:4:1227",
+          "componentB": "19:12:15:16:781"
+        }
+      },
+      "tail|wing.L / cross-component": {
+        "hitSamples": 4,
+        "totalPairs": 768,
+        "peakPairs": 253,
+        "maxLength": 0.13654493523571776,
+        "example": {
+          "t": 0.6666666865348816,
+          "a": "PhoenixMesh:0",
+          "b": "PhoenixMesh:1",
+          "indicesA": [
+            1236,
+            1237,
+            1240
+          ],
+          "indicesB": [
+            91,
+            92,
+            95
+          ],
+          "componentA": "19:0:3:4:1227",
+          "componentB": "19:6:9:10:51"
+        }
+      },
+      "wing.R|wing.R / cross-component": {
+        "hitSamples": 25,
+        "totalPairs": 40901,
+        "peakPairs": 1649,
+        "maxLength": 0.11221310078046787,
+        "example": {
+          "t": 5.666666507720947,
+          "a": "PhoenixMesh:0",
+          "b": "PhoenixMesh:2",
+          "indicesA": [
+            1767,
+            1771,
+            1770
+          ],
+          "indicesB": [
+            998,
+            999,
+            1012
+          ],
+          "componentA": "19:0:3:4:1767",
+          "componentB": "19:12:15:16:911"
+        }
+      },
+      "tail|wing.R / cross-component": {
+        "hitSamples": 4,
+        "totalPairs": 1095,
+        "peakPairs": 288,
+        "maxLength": 0.09921365159314749,
+        "example": {
+          "t": 0,
+          "a": "PhoenixMesh:0",
+          "b": "PhoenixMesh:1",
+          "indicesA": [
+            2106,
+            2107,
+            2110
+          ],
+          "indicesB": [
+            295,
+            296,
+            299
+          ],
+          "componentA": "19:0:3:4:2097",
+          "componentB": "19:6:9:10:255"
+        }
+      },
+      "tail|tail / cross-component": {
+        "hitSamples": 25,
+        "totalPairs": 4089,
+        "peakPairs": 206,
+        "maxLength": 0.1368828812510805,
+        "example": {
+          "t": 2.6666667461395264,
+          "a": "PhoenixMesh:1",
+          "b": "PhoenixMesh:1",
+          "indicesA": [
+            66,
+            67,
+            70
+          ],
+          "indicesB": [
+            114,
+            118,
+            117
+          ],
+          "componentA": "19:6:9:10:51",
+          "componentB": "19:6:9:10:102"
+        }
+      },
+      "leg.R|leg.R / cross-component": {
+        "hitSamples": 25,
+        "totalPairs": 7475,
+        "peakPairs": 313,
+        "maxLength": 0.018906838739199266,
+        "example": {
+          "t": 2,
+          "a": "Phoenix_ProceduralLegs_Candidate:0",
+          "b": "Phoenix_ProceduralLegs_Candidate:0",
+          "indicesA": [
+            121,
+            122,
+            131
+          ],
+          "indicesB": [
+            296,
+            297,
+            306
+          ],
+          "componentA": "35:93:95:96:151",
+          "componentB": "35:93:95:96:319"
+        }
+      },
+      "leg.L|leg.L / cross-component": {
+        "hitSamples": 25,
+        "totalPairs": 7393,
+        "peakPairs": 310,
+        "maxLength": 0.018906843815263433,
+        "example": {
+          "t": 6.333333492279053,
+          "a": "Phoenix_ProceduralLegs_Candidate:0",
+          "b": "Phoenix_ProceduralLegs_Candidate:0",
+          "indicesA": [
+            567,
+            568,
+            577
+          ],
+          "indicesB": [
+            742,
+            743,
+            752
+          ],
+          "componentA": "35:93:95:96:597",
+          "componentB": "35:93:95:96:765"
+        }
+      },
+      "leg.L|leg.R / cross-component": {
+        "hitSamples": 5,
+        "totalPairs": 340,
+        "peakPairs": 68,
+        "maxLength": 0.009265293599319602,
+        "example": {
+          "t": 0.3333333432674408,
+          "a": "Phoenix_ProceduralLegs_Candidate:1",
+          "b": "Phoenix_ProceduralLegs_Candidate:1",
+          "indicesA": [
+            336,
+            337,
+            346
+          ],
+          "indicesB": [
+            701,
+            692,
+            711
+          ],
+          "componentA": "35:93:95:96:361",
+          "componentB": "35:93:95:96:723"
+        }
+      },
+      "leg.R|leg.R / same-component": {
+        "hitSamples": 20,
+        "totalPairs": 314,
+        "peakPairs": 16,
+        "maxLength": 0.01816222337039329,
+        "example": {
+          "t": 1.6666666269302368,
+          "a": "Phoenix_ProceduralLegs_Candidate:0",
+          "b": "Phoenix_ProceduralLegs_Candidate:0",
+          "indicesA": [
+            13,
+            25,
+            24
+          ],
+          "indicesB": [
+            37,
+            49,
+            48
+          ],
+          "componentA": "35:93:95:96:109",
+          "componentB": "35:93:95:96:109"
+        }
+      },
+      "leg.L|leg.L / same-component": {
+        "hitSamples": 20,
+        "totalPairs": 317,
+        "peakPairs": 16,
+        "maxLength": 0.016389115706357704,
+        "example": {
+          "t": 5.333333492279053,
+          "a": "Phoenix_ProceduralLegs_Candidate:0",
+          "b": "Phoenix_ProceduralLegs_Candidate:0",
+          "indicesA": [
+            458,
+            470,
+            481
+          ],
+          "indicesB": [
+            505,
+            494,
+            517
+          ],
+          "componentA": "35:93:95:96:555",
+          "componentB": "35:93:95:96:555"
+        }
+      },
+      "leg.R|tail / cross-component": {
+        "hitSamples": 5,
+        "totalPairs": 33,
+        "peakPairs": 11,
+        "maxLength": 0.0016054649176186486,
+        "example": {
+          "t": 2.6666667461395264,
+          "a": "PhoenixMesh:1",
+          "b": "Phoenix_ProceduralLegs_Candidate:1",
+          "indicesA": [
+            267,
+            271,
+            270
+          ],
+          "indicesB": [
+            426,
+            436,
+            435
+          ],
+          "componentA": "19:6:9:10:255",
+          "componentB": "35:93:95:96:445"
+        }
+      }
+    },
+    "byPose": [
+      {
+        "t": 0,
+        "hits": 5633,
+        "newComparedToFirstPose": 0,
+        "maxLength": 0.16463567807313395,
+        "counts": {
+          "body|wing.L / cross-component": 77,
+          "body|body / cross-component": 561,
+          "body|wing.R / cross-component": 68,
+          "body|leg.L / cross-component": 50,
+          "body|leg.R / cross-component": 48,
+          "body|body / same-component": 2,
+          "body|tail / cross-component": 155,
+          "wing.L|wing.L / cross-component": 1608,
+          "tail|wing.L / cross-component": 253,
+          "wing.R|wing.R / cross-component": 1640,
+          "tail|wing.R / cross-component": 288,
+          "tail|tail / cross-component": 206,
+          "leg.R|leg.R / cross-component": 313,
+          "leg.L|leg.L / cross-component": 296,
+          "leg.L|leg.R / cross-component": 68
+        }
+      },
+      {
+        "t": 0.3333333432674408,
+        "hits": 5618,
+        "newComparedToFirstPose": 49,
+        "maxLength": 0.16463567807313406,
+        "counts": {
+          "body|wing.L / cross-component": 77,
+          "body|body / cross-component": 561,
+          "body|wing.R / cross-component": 68,
+          "body|leg.L / cross-component": 44,
+          "body|body / same-component": 2,
+          "body|tail / cross-component": 155,
+          "body|leg.R / cross-component": 41,
+          "wing.L|wing.L / cross-component": 1608,
+          "tail|wing.L / cross-component": 253,
+          "wing.R|wing.R / cross-component": 1640,
+          "tail|wing.R / cross-component": 288,
+          "tail|tail / cross-component": 206,
+          "leg.R|leg.R / cross-component": 311,
+          "leg.L|leg.L / cross-component": 296,
+          "leg.L|leg.R / cross-component": 68
+        }
+      },
+      {
+        "t": 0.6666666865348816,
+        "hits": 5617,
+        "newComparedToFirstPose": 73,
+        "maxLength": 0.16463567807313423,
+        "counts": {
+          "body|wing.L / cross-component": 77,
+          "body|body / cross-component": 561,
+          "body|wing.R / cross-component": 68,
+          "body|leg.L / cross-component": 44,
+          "body|body / same-component": 2,
+          "body|tail / cross-component": 155,
+          "body|leg.R / cross-component": 41,
+          "wing.L|wing.L / cross-component": 1608,
+          "tail|wing.L / cross-component": 253,
+          "wing.R|wing.R / cross-component": 1640,
+          "tail|wing.R / cross-component": 288,
+          "tail|tail / cross-component": 206,
+          "leg.R|leg.R / cross-component": 311,
+          "leg.L|leg.L / cross-component": 295,
+          "leg.L|leg.R / cross-component": 68
+        }
+      },
+      {
+        "t": 1,
+        "hits": 5298,
+        "newComparedToFirstPose": 338,
+        "maxLength": 0.16463798669918772,
+        "counts": {
+          "body|wing.L / cross-component": 76,
+          "body|body / cross-component": 533,
+          "body|wing.R / cross-component": 68,
+          "body|leg.L / cross-component": 44,
+          "body|body / same-component": 10,
+          "body|tail / cross-component": 155,
+          "body|leg.R / cross-component": 41,
+          "wing.L|wing.L / cross-component": 1608,
+          "tail|wing.L / cross-component": 9,
+          "wing.R|wing.R / cross-component": 1643,
+          "tail|wing.R / cross-component": 231,
+          "tail|tail / cross-component": 206,
+          "leg.R|leg.R / cross-component": 311,
+          "leg.L|leg.L / cross-component": 295,
+          "leg.L|leg.R / cross-component": 68
+        }
+      },
+      {
+        "t": 1.3333333730697632,
+        "hits": 5042,
+        "newComparedToFirstPose": 252,
+        "maxLength": 0.16462648848266176,
+        "counts": {
+          "body|wing.L / cross-component": 74,
+          "body|body / cross-component": 494,
+          "body|wing.R / cross-component": 66,
+          "body|leg.L / cross-component": 58,
+          "body|leg.R / cross-component": 54,
+          "body|body / same-component": 2,
+          "body|tail / cross-component": 155,
+          "wing.L|wing.L / cross-component": 1619,
+          "wing.R|wing.R / cross-component": 1637,
+          "tail|tail / cross-component": 206,
+          "leg.R|leg.R / cross-component": 313,
+          "leg.L|leg.L / cross-component": 296,
+          "leg.L|leg.R / cross-component": 68
+        }
+      },
+      {
+        "t": 1.6666666269302368,
+        "hits": 5006,
+        "newComparedToFirstPose": 425,
+        "maxLength": 0.16356943652483824,
+        "counts": {
+          "body|wing.L / cross-component": 73,
+          "body|body / cross-component": 505,
+          "body|wing.R / cross-component": 68,
+          "body|leg.L / cross-component": 49,
+          "body|body / same-component": 2,
+          "body|tail / cross-component": 155,
+          "body|leg.R / cross-component": 41,
+          "wing.L|wing.L / cross-component": 1626,
+          "wing.R|wing.R / cross-component": 1637,
+          "tail|tail / cross-component": 206,
+          "leg.R|leg.R / same-component": 10,
+          "leg.R|leg.R / cross-component": 311,
+          "leg.L|leg.L / same-component": 13,
+          "leg.L|leg.L / cross-component": 310
+        }
+      },
+      {
+        "t": 2,
+        "hits": 5053,
+        "newComparedToFirstPose": 590,
+        "maxLength": 0.14629247902363882,
+        "counts": {
+          "body|wing.L / cross-component": 76,
+          "body|body / cross-component": 491,
+          "body|wing.R / cross-component": 66,
+          "body|leg.L / cross-component": 99,
+          "body|tail / cross-component": 145,
+          "body|leg.R / cross-component": 99,
+          "wing.L|wing.L / cross-component": 1625,
+          "wing.R|wing.R / cross-component": 1641,
+          "tail|tail / cross-component": 189,
+          "leg.R|leg.R / same-component": 16,
+          "leg.R|leg.R / cross-component": 295,
+          "leg.L|leg.L / same-component": 16,
+          "leg.L|leg.L / cross-component": 295
+        }
+      },
+      {
+        "t": 2.3333332538604736,
+        "hits": 5051,
+        "newComparedToFirstPose": 718,
+        "maxLength": 0.1269717238444008,
+        "counts": {
+          "body|wing.L / cross-component": 74,
+          "body|body / cross-component": 496,
+          "body|wing.R / cross-component": 68,
+          "body|leg.L / cross-component": 157,
+          "body|tail / cross-component": 127,
+          "body|leg.R / cross-component": 123,
+          "wing.L|wing.L / cross-component": 1614,
+          "wing.R|wing.R / cross-component": 1615,
+          "tail|tail / cross-component": 155,
+          "leg.R|leg.R / same-component": 16,
+          "leg.R|leg.R / cross-component": 295,
+          "leg.L|leg.L / same-component": 16,
+          "leg.L|leg.L / cross-component": 295
+        }
+      },
+      {
+        "t": 2.6666667461395264,
+        "hits": 5053,
+        "newComparedToFirstPose": 687,
+        "maxLength": 0.1368828812510805,
+        "counts": {
+          "body|wing.L / cross-component": 72,
+          "body|body / cross-component": 488,
+          "body|wing.R / cross-component": 67,
+          "body|leg.L / cross-component": 113,
+          "body|tail / cross-component": 119,
+          "body|leg.R / cross-component": 151,
+          "wing.L|wing.L / cross-component": 1629,
+          "wing.R|wing.R / cross-component": 1637,
+          "tail|tail / cross-component": 148,
+          "leg.R|tail / cross-component": 7,
+          "leg.R|leg.R / same-component": 16,
+          "leg.R|leg.R / cross-component": 295,
+          "leg.L|leg.L / same-component": 16,
+          "leg.L|leg.L / cross-component": 295
+        }
+      },
+      {
+        "t": 3,
+        "hits": 5005,
+        "newComparedToFirstPose": 689,
+        "maxLength": 0.12626824078151433,
+        "counts": {
+          "body|wing.L / cross-component": 74,
+          "body|body / cross-component": 485,
+          "body|wing.R / cross-component": 69,
+          "body|leg.L / cross-component": 121,
+          "body|tail / cross-component": 116,
+          "body|leg.R / cross-component": 132,
+          "wing.L|wing.L / cross-component": 1619,
+          "wing.R|wing.R / cross-component": 1632,
+          "tail|tail / cross-component": 135,
+          "leg.R|leg.R / same-component": 16,
+          "leg.R|leg.R / cross-component": 295,
+          "leg.L|leg.L / same-component": 16,
+          "leg.L|leg.L / cross-component": 295
+        }
+      },
+      {
+        "t": 3.3333332538604736,
+        "hits": 5050,
+        "newComparedToFirstPose": 702,
+        "maxLength": 0.12895642628644932,
+        "counts": {
+          "body|wing.L / cross-component": 75,
+          "body|body / cross-component": 498,
+          "body|wing.R / cross-component": 68,
+          "body|leg.L / cross-component": 118,
+          "body|tail / cross-component": 114,
+          "body|leg.R / cross-component": 145,
+          "wing.L|wing.L / cross-component": 1620,
+          "wing.R|wing.R / cross-component": 1640,
+          "tail|tail / cross-component": 145,
+          "leg.R|tail / cross-component": 5,
+          "leg.R|leg.R / same-component": 16,
+          "leg.R|leg.R / cross-component": 295,
+          "leg.L|leg.L / same-component": 16,
+          "leg.L|leg.L / cross-component": 295
+        }
+      },
+      {
+        "t": 3.6666667461395264,
+        "hits": 4973,
+        "newComparedToFirstPose": 625,
+        "maxLength": 0.1264106729136827,
+        "counts": {
+          "body|wing.L / cross-component": 72,
+          "body|body / cross-component": 485,
+          "body|wing.R / cross-component": 67,
+          "body|leg.L / cross-component": 78,
+          "body|tail / cross-component": 110,
+          "body|leg.R / cross-component": 123,
+          "wing.L|wing.L / cross-component": 1628,
+          "wing.R|wing.R / cross-component": 1640,
+          "tail|tail / cross-component": 148,
+          "leg.R|leg.R / same-component": 16,
+          "leg.R|leg.R / cross-component": 295,
+          "leg.L|leg.L / same-component": 16,
+          "leg.L|leg.L / cross-component": 295
+        }
+      },
+      {
+        "t": 4,
+        "hits": 4926,
+        "newComparedToFirstPose": 608,
+        "maxLength": 0.1261947322451269,
+        "counts": {
+          "body|wing.L / cross-component": 76,
+          "body|body / cross-component": 482,
+          "body|wing.R / cross-component": 68,
+          "body|leg.L / cross-component": 77,
+          "body|tail / cross-component": 110,
+          "body|leg.R / cross-component": 99,
+          "wing.L|wing.L / cross-component": 1618,
+          "wing.R|wing.R / cross-component": 1637,
+          "tail|tail / cross-component": 137,
+          "leg.R|leg.R / same-component": 16,
+          "leg.R|leg.R / cross-component": 295,
+          "leg.L|leg.L / same-component": 16,
+          "leg.L|leg.L / cross-component": 295
+        }
+      },
+      {
+        "t": 4.333333492279053,
+        "hits": 4956,
+        "newComparedToFirstPose": 673,
+        "maxLength": 0.12786072774622914,
+        "counts": {
+          "body|wing.L / cross-component": 74,
+          "body|body / cross-component": 493,
+          "body|wing.R / cross-component": 68,
+          "body|leg.L / cross-component": 98,
+          "body|tail / cross-component": 109,
+          "body|leg.R / cross-component": 118,
+          "wing.L|wing.L / cross-component": 1609,
+          "wing.R|wing.R / cross-component": 1622,
+          "tail|tail / cross-component": 138,
+          "leg.R|tail / cross-component": 5,
+          "leg.R|leg.R / same-component": 16,
+          "leg.R|leg.R / cross-component": 295,
+          "leg.L|leg.L / same-component": 16,
+          "leg.L|leg.L / cross-component": 295
+        }
+      },
+      {
+        "t": 4.666666507720947,
+        "hits": 4987,
+        "newComparedToFirstPose": 617,
+        "maxLength": 0.12647982895576337,
+        "counts": {
+          "body|wing.L / cross-component": 73,
+          "body|body / cross-component": 494,
+          "body|wing.R / cross-component": 68,
+          "body|leg.L / cross-component": 78,
+          "body|tail / cross-component": 110,
+          "body|leg.R / cross-component": 114,
+          "wing.L|wing.L / cross-component": 1620,
+          "wing.R|wing.R / cross-component": 1634,
+          "tail|tail / cross-component": 169,
+          "leg.R|tail / cross-component": 5,
+          "leg.R|leg.R / same-component": 16,
+          "leg.R|leg.R / cross-component": 295,
+          "leg.L|leg.L / same-component": 16,
+          "leg.L|leg.L / cross-component": 295
+        }
+      },
+      {
+        "t": 5,
+        "hits": 4911,
+        "newComparedToFirstPose": 593,
+        "maxLength": 0.13679188980065865,
+        "counts": {
+          "body|wing.L / cross-component": 72,
+          "body|body / cross-component": 485,
+          "body|wing.R / cross-component": 66,
+          "body|leg.L / cross-component": 66,
+          "body|tail / cross-component": 110,
+          "body|leg.R / cross-component": 81,
+          "wing.L|wing.L / cross-component": 1618,
+          "wing.R|wing.R / cross-component": 1640,
+          "tail|tail / cross-component": 151,
+          "leg.R|leg.R / same-component": 16,
+          "leg.R|leg.R / cross-component": 295,
+          "leg.L|leg.L / same-component": 16,
+          "leg.L|leg.L / cross-component": 295
+        }
+      },
+      {
+        "t": 5.333333492279053,
+        "hits": 4915,
+        "newComparedToFirstPose": 589,
+        "maxLength": 0.12618948738213076,
+        "counts": {
+          "body|wing.L / cross-component": 76,
+          "body|body / cross-component": 482,
+          "body|wing.R / cross-component": 68,
+          "body|leg.L / cross-component": 73,
+          "body|tail / cross-component": 110,
+          "body|leg.R / cross-component": 84,
+          "wing.L|wing.L / cross-component": 1617,
+          "wing.R|wing.R / cross-component": 1646,
+          "tail|tail / cross-component": 137,
+          "leg.R|leg.R / same-component": 16,
+          "leg.R|leg.R / cross-component": 295,
+          "leg.L|leg.L / same-component": 16,
+          "leg.L|leg.L / cross-component": 295
+        }
+      },
+      {
+        "t": 5.666666507720947,
+        "hits": 4955,
+        "newComparedToFirstPose": 697,
+        "maxLength": 0.12669746689847283,
+        "counts": {
+          "body|wing.L / cross-component": 74,
+          "body|body / cross-component": 491,
+          "body|wing.R / cross-component": 67,
+          "body|leg.L / cross-component": 95,
+          "body|tail / cross-component": 109,
+          "body|leg.R / cross-component": 114,
+          "wing.L|wing.L / cross-component": 1622,
+          "wing.R|wing.R / cross-component": 1620,
+          "tail|tail / cross-component": 141,
+          "leg.R|leg.R / same-component": 16,
+          "leg.R|leg.R / cross-component": 295,
+          "leg.L|leg.L / same-component": 16,
+          "leg.L|leg.L / cross-component": 295
+        }
+      },
+      {
+        "t": 6,
+        "hits": 5023,
+        "newComparedToFirstPose": 661,
+        "maxLength": 0.12809006244190568,
+        "counts": {
+          "body|wing.L / cross-component": 73,
+          "body|body / cross-component": 495,
+          "body|wing.R / cross-component": 70,
+          "body|leg.L / cross-component": 87,
+          "body|tail / cross-component": 110,
+          "body|leg.R / cross-component": 123,
+          "wing.L|wing.L / cross-component": 1625,
+          "wing.R|wing.R / cross-component": 1649,
+          "tail|tail / cross-component": 158,
+          "leg.R|tail / cross-component": 11,
+          "leg.R|leg.R / same-component": 16,
+          "leg.R|leg.R / cross-component": 295,
+          "leg.L|leg.L / same-component": 16,
+          "leg.L|leg.L / cross-component": 295
+        }
+      },
+      {
+        "t": 6.333333492279053,
+        "hits": 4953,
+        "newComparedToFirstPose": 594,
+        "maxLength": 0.12653469048651123,
+        "counts": {
+          "body|wing.L / cross-component": 72,
+          "body|body / cross-component": 487,
+          "body|wing.R / cross-component": 67,
+          "body|leg.L / cross-component": 68,
+          "body|tail / cross-component": 110,
+          "body|leg.R / cross-component": 102,
+          "wing.L|wing.L / cross-component": 1629,
+          "wing.R|wing.R / cross-component": 1636,
+          "tail|tail / cross-component": 160,
+          "leg.R|leg.R / same-component": 16,
+          "leg.R|leg.R / cross-component": 295,
+          "leg.L|leg.L / same-component": 16,
+          "leg.L|leg.L / cross-component": 295
+        }
+      },
+      {
+        "t": 6.666666507720947,
+        "hits": 4909,
+        "newComparedToFirstPose": 565,
+        "maxLength": 0.12630846867070988,
+        "counts": {
+          "body|wing.L / cross-component": 76,
+          "body|body / cross-component": 487,
+          "body|wing.R / cross-component": 66,
+          "body|leg.L / cross-component": 66,
+          "body|tail / cross-component": 110,
+          "body|leg.R / cross-component": 76,
+          "wing.L|wing.L / cross-component": 1625,
+          "wing.R|wing.R / cross-component": 1642,
+          "tail|tail / cross-component": 139,
+          "leg.R|leg.R / same-component": 16,
+          "leg.R|leg.R / cross-component": 295,
+          "leg.L|leg.L / same-component": 16,
+          "leg.L|leg.L / cross-component": 295
+        }
+      },
+      {
+        "t": 7,
+        "hits": 4902,
+        "newComparedToFirstPose": 598,
+        "maxLength": 0.12636467431149123,
+        "counts": {
+          "body|wing.L / cross-component": 76,
+          "body|body / cross-component": 478,
+          "body|wing.R / cross-component": 68,
+          "body|leg.L / cross-component": 77,
+          "body|tail / cross-component": 110,
+          "body|leg.R / cross-component": 84,
+          "wing.L|wing.L / cross-component": 1615,
+          "wing.R|wing.R / cross-component": 1635,
+          "tail|tail / cross-component": 137,
+          "leg.R|leg.R / same-component": 16,
+          "leg.R|leg.R / cross-component": 295,
+          "leg.L|leg.L / same-component": 16,
+          "leg.L|leg.L / cross-component": 295
+        }
+      },
+      {
+        "t": 7.333333492279053,
+        "hits": 4940,
+        "newComparedToFirstPose": 677,
+        "maxLength": 0.1271095915387208,
+        "counts": {
+          "body|wing.L / cross-component": 74,
+          "body|body / cross-component": 488,
+          "body|wing.R / cross-component": 67,
+          "body|leg.L / cross-component": 95,
+          "body|tail / cross-component": 109,
+          "body|leg.R / cross-component": 114,
+          "wing.L|wing.L / cross-component": 1617,
+          "wing.R|wing.R / cross-component": 1614,
+          "tail|tail / cross-component": 140,
+          "leg.R|leg.R / same-component": 16,
+          "leg.R|leg.R / cross-component": 295,
+          "leg.L|leg.L / same-component": 16,
+          "leg.L|leg.L / cross-component": 295
+        }
+      },
+      {
+        "t": 7.666666507720947,
+        "hits": 5010,
+        "newComparedToFirstPose": 625,
+        "maxLength": 0.12754062313363201,
+        "counts": {
+          "body|wing.L / cross-component": 73,
+          "body|body / cross-component": 495,
+          "body|wing.R / cross-component": 70,
+          "body|leg.L / cross-component": 87,
+          "body|tail / cross-component": 110,
+          "body|leg.R / cross-component": 117,
+          "wing.L|wing.L / cross-component": 1629,
+          "wing.R|wing.R / cross-component": 1649,
+          "tail|tail / cross-component": 158,
+          "leg.R|leg.R / same-component": 16,
+          "leg.R|leg.R / cross-component": 295,
+          "leg.L|leg.L / same-component": 16,
+          "leg.L|leg.L / cross-component": 295
+        }
+      },
+      {
+        "t": 8,
+        "hits": 4963,
+        "newComparedToFirstPose": 604,
+        "maxLength": 0.1265166823550763,
+        "counts": {
+          "body|wing.L / cross-component": 71,
+          "body|body / cross-component": 486,
+          "body|wing.R / cross-component": 66,
+          "body|leg.L / cross-component": 72,
+          "body|tail / cross-component": 110,
+          "body|leg.R / cross-component": 106,
+          "wing.L|wing.L / cross-component": 1627,
+          "wing.R|wing.R / cross-component": 1635,
+          "tail|tail / cross-component": 168,
+          "leg.R|leg.R / same-component": 16,
+          "leg.R|leg.R / cross-component": 295,
+          "leg.L|leg.L / same-component": 16,
+          "leg.L|leg.L / cross-component": 295
+        }
+      }
+    ],
+    "scope": "Proper noncoplanar triangle crossing only. Same-vertex adjacency and exact reversed duplicate faces excluded. Coplanar, tangent, enclosed-volume, CCD and visual interpretation not covered. New pairs relative to first sampled pose are diagnostics, not automatically art defects."
+  },
+  "release": {
+    "samples": 16,
+    "keyStride": 12,
+    "substeps": 1,
+    "timeRange": [
+      1.35,
+      2.1
+    ],
+    "inputTriangles": 10726,
+    "duplicateFacesExcluded": 2896,
+    "uniqueTriangles": 7830,
+    "components": 162,
+    "regions": {
+      "body": 47,
+      "wing.L": 45,
+      "wing.R": 45,
+      "tail": 7,
+      "leg.R": 9,
+      "leg.L": 9
+    },
+    "testedPairs": 1104287,
+    "adjacentExcluded": 597232,
+    "firstPosePairs": 5045,
+    "hitSamples": 16,
+    "peakPairs": 5081,
+    "byRegion": {
+      "body|wing.L / cross-component": {
+        "hitSamples": 16,
+        "totalPairs": 1185,
+        "peakPairs": 76,
+        "maxLength": 0.04706828753394937,
+        "example": {
+          "t": 1.7000000476837158,
+          "a": "PhoenixMesh:2",
+          "b": "PhoenixMesh:2",
+          "indicesA": [
+            316,
+            317,
+            339
+          ],
+          "indicesB": [
+            793,
+            782,
+            795
+          ],
+          "componentA": "19:12:15:16:42",
+          "componentB": "19:12:15:16:781"
+        }
+      },
+      "body|body / cross-component": {
+        "hitSamples": 16,
+        "totalPairs": 7939,
+        "peakPairs": 506,
+        "maxLength": 0.08758676652795958,
+        "example": {
+          "t": 1.75,
+          "a": "PhoenixMesh:0",
+          "b": "PhoenixMesh:2",
+          "indicesA": [
+            400,
+            401,
+            404
+          ],
+          "indicesB": [
+            82,
+            83,
+            106
+          ],
+          "componentA": "19:0:3:4:390",
+          "componentB": "19:12:15:16:42"
+        }
+      },
+      "body|wing.R / cross-component": {
+        "hitSamples": 16,
+        "totalPairs": 1079,
+        "peakPairs": 69,
+        "maxLength": 0.0509725802411691,
+        "example": {
+          "t": 1.5,
+          "a": "PhoenixMesh:2",
+          "b": "PhoenixMesh:2",
+          "indicesA": [
+            300,
+            301,
+            323
+          ],
+          "indicesB": [
+            911,
+            913,
+            926
+          ],
+          "componentA": "19:12:15:16:42",
+          "componentB": "19:12:15:16:911"
+        }
+      },
+      "body|leg.L / cross-component": {
+        "hitSamples": 16,
+        "totalPairs": 1131,
+        "peakPairs": 155,
+        "maxLength": 0.042551758405470264,
+        "example": {
+          "t": 1.5,
+          "a": "PhoenixMesh:0",
+          "b": "Phoenix_ProceduralLegs_Candidate:0",
+          "indicesA": [
+            307,
+            308,
+            311
+          ],
+          "indicesB": [
+            554,
+            447,
+            446
+          ],
+          "componentA": "19:0:3:4:300",
+          "componentB": "35:93:95:96:555"
+        }
+      },
+      "body|leg.R / cross-component": {
+        "hitSamples": 16,
+        "totalPairs": 1156,
+        "peakPairs": 134,
+        "maxLength": 0.03784549493613354,
+        "example": {
+          "t": 1.899999976158142,
+          "a": "PhoenixMesh:2",
+          "b": "Phoenix_ProceduralLegs_Candidate:0",
+          "indicesA": [
+            76,
+            77,
+            100
+          ],
+          "indicesB": [
+            390,
+            391,
+            400
+          ],
+          "componentA": "19:12:15:16:42",
+          "componentB": "35:93:95:96:403"
+        }
+      },
+      "body|body / same-component": {
+        "hitSamples": 11,
+        "totalPairs": 22,
+        "peakPairs": 2,
+        "maxLength": 0.02281348902448499,
+        "example": {
+          "t": 1.5,
+          "a": "PhoenixMesh:0",
+          "b": "PhoenixMesh:0",
+          "indicesA": [
+            382,
+            383,
+            386
+          ],
+          "indicesB": [
+            384,
+            385,
+            388
+          ],
+          "componentA": "19:0:3:4:375",
+          "componentB": "19:0:3:4:375"
+        }
+      },
+      "body|tail / cross-component": {
+        "hitSamples": 16,
+        "totalPairs": 2400,
+        "peakPairs": 155,
+        "maxLength": 0.1646215219525507,
+        "example": {
+          "t": 1.350000023841858,
+          "a": "PhoenixMesh:0",
+          "b": "PhoenixMesh:1",
+          "indicesA": [
+            415,
+            416,
+            419
+          ],
+          "indicesB": [
+            258,
+            262,
+            261
+          ],
+          "componentA": "19:0:3:4:405",
+          "componentB": "19:6:9:10:255"
+        }
+      },
+      "wing.L|wing.L / cross-component": {
+        "hitSamples": 16,
+        "totalPairs": 25953,
+        "peakPairs": 1631,
+        "maxLength": 0.1289856160107261,
+        "example": {
+          "t": 1.649999976158142,
+          "a": "PhoenixMesh:0",
+          "b": "PhoenixMesh:2",
+          "indicesA": [
+            1230,
+            1234,
+            1233
+          ],
+          "indicesB": [
+            883,
+            897,
+            896
+          ],
+          "componentA": "19:0:3:4:1227",
+          "componentB": "19:12:15:16:781"
+        }
+      },
+      "wing.R|wing.R / cross-component": {
+        "hitSamples": 16,
+        "totalPairs": 26171,
+        "peakPairs": 1645,
+        "maxLength": 0.11241747824664428,
+        "example": {
+          "t": 1.5499999523162842,
+          "a": "PhoenixMesh:0",
+          "b": "PhoenixMesh:2",
+          "indicesA": [
+            1767,
+            1771,
+            1770
+          ],
+          "indicesB": [
+            998,
+            999,
+            1012
+          ],
+          "componentA": "19:0:3:4:1767",
+          "componentB": "19:12:15:16:911"
+        }
+      },
+      "tail|tail / cross-component": {
+        "hitSamples": 16,
+        "totalPairs": 3195,
+        "peakPairs": 208,
+        "maxLength": 0.09591273582220095,
+        "example": {
+          "t": 1.899999976158142,
+          "a": "PhoenixMesh:1",
+          "b": "PhoenixMesh:1",
+          "indicesA": [
+            54,
+            55,
+            58
+          ],
+          "indicesB": [
+            315,
+            316,
+            319
+          ],
+          "componentA": "19:6:9:10:51",
+          "componentB": "19:6:9:10:306"
+        }
+      },
+      "leg.R|leg.R / cross-component": {
+        "hitSamples": 16,
+        "totalPairs": 4884,
+        "peakPairs": 315,
+        "maxLength": 0.018906838739199322,
+        "example": {
+          "t": 1.9500000476837158,
+          "a": "Phoenix_ProceduralLegs_Candidate:0",
+          "b": "Phoenix_ProceduralLegs_Candidate:0",
+          "indicesA": [
+            121,
+            122,
+            131
+          ],
+          "indicesB": [
+            296,
+            297,
+            306
+          ],
+          "componentA": "35:93:95:96:151",
+          "componentB": "35:93:95:96:319"
+        }
+      },
+      "leg.L|leg.L / cross-component": {
+        "hitSamples": 16,
+        "totalPairs": 4774,
+        "peakPairs": 307,
+        "maxLength": 0.019889513000307585,
+        "example": {
+          "t": 1.600000023841858,
+          "a": "Phoenix_ProceduralLegs_Candidate:0",
+          "b": "Phoenix_ProceduralLegs_Candidate:0",
+          "indicesA": [
+            572,
+            573,
+            582
+          ],
+          "indicesB": [
+            653,
+            654,
+            663
+          ],
+          "componentA": "35:93:95:96:597",
+          "componentB": "35:93:95:96:681"
+        }
+      },
+      "leg.L|leg.R / cross-component": {
+        "hitSamples": 5,
+        "totalPairs": 326,
+        "peakPairs": 68,
+        "maxLength": 0.009377370673723906,
+        "example": {
+          "t": 1.5,
+          "a": "Phoenix_ProceduralLegs_Candidate:0",
+          "b": "Phoenix_ProceduralLegs_Candidate:1",
+          "indicesA": [
+            668,
+            678,
+            677
+          ],
+          "indicesB": [
+            334,
+            335,
+            344
+          ],
+          "componentA": "35:93:95:96:681",
+          "componentB": "35:93:95:96:361"
+        }
+      },
+      "leg.L|leg.L / same-component": {
+        "hitSamples": 12,
+        "totalPairs": 172,
+        "peakPairs": 17,
+        "maxLength": 0.01684027664198609,
+        "example": {
+          "t": 1.75,
+          "a": "Phoenix_ProceduralLegs_Candidate:0",
+          "b": "Phoenix_ProceduralLegs_Candidate:0",
+          "indicesA": [
+            459,
+            471,
+            470
+          ],
+          "indicesB": [
+            483,
+            495,
+            494
+          ],
+          "componentA": "35:93:95:96:555",
+          "componentB": "35:93:95:96:555"
+        }
+      },
+      "leg.R|leg.R / same-component": {
+        "hitSamples": 11,
+        "totalPairs": 154,
+        "peakPairs": 17,
+        "maxLength": 0.017962749490591498,
+        "example": {
+          "t": 1.75,
+          "a": "Phoenix_ProceduralLegs_Candidate:0",
+          "b": "Phoenix_ProceduralLegs_Candidate:0",
+          "indicesA": [
+            13,
+            25,
+            24
+          ],
+          "indicesB": [
+            37,
+            49,
+            48
+          ],
+          "componentA": "35:93:95:96:109",
+          "componentB": "35:93:95:96:109"
+        }
+      }
+    },
+    "byPose": [
+      {
+        "t": 1.350000023841858,
+        "hits": 5045,
+        "newComparedToFirstPose": 0,
+        "maxLength": 0.1646215219525507,
+        "counts": {
+          "body|wing.L / cross-component": 76,
+          "body|body / cross-component": 494,
+          "body|wing.R / cross-component": 66,
+          "body|leg.L / cross-component": 58,
+          "body|leg.R / cross-component": 54,
+          "body|body / same-component": 2,
+          "body|tail / cross-component": 155,
+          "wing.L|wing.L / cross-component": 1616,
+          "wing.R|wing.R / cross-component": 1641,
+          "tail|tail / cross-component": 206,
+          "leg.R|leg.R / cross-component": 313,
+          "leg.L|leg.L / cross-component": 296,
+          "leg.L|leg.R / cross-component": 68
+        }
+      },
+      {
+        "t": 1.399999976158142,
+        "hits": 5044,
+        "newComparedToFirstPose": 88,
+        "maxLength": 0.16460574872873412,
+        "counts": {
+          "body|wing.L / cross-component": 76,
+          "body|body / cross-component": 494,
+          "body|wing.R / cross-component": 69,
+          "body|leg.L / cross-component": 56,
+          "body|leg.R / cross-component": 56,
+          "body|body / same-component": 2,
+          "body|tail / cross-component": 154,
+          "wing.L|wing.L / cross-component": 1615,
+          "wing.R|wing.R / cross-component": 1639,
+          "tail|tail / cross-component": 206,
+          "leg.R|leg.R / cross-component": 313,
+          "leg.L|leg.L / cross-component": 296,
+          "leg.L|leg.R / cross-component": 68
+        }
+      },
+      {
+        "t": 1.4500000476837158,
+        "hits": 5055,
+        "newComparedToFirstPose": 169,
+        "maxLength": 0.16459383054316162,
+        "counts": {
+          "body|wing.L / cross-component": 74,
+          "body|body / cross-component": 502,
+          "body|wing.R / cross-component": 68,
+          "body|leg.L / cross-component": 64,
+          "body|leg.R / cross-component": 59,
+          "body|body / same-component": 2,
+          "body|tail / cross-component": 154,
+          "wing.L|wing.L / cross-component": 1615,
+          "wing.R|wing.R / cross-component": 1632,
+          "tail|tail / cross-component": 208,
+          "leg.R|leg.R / cross-component": 313,
+          "leg.L|leg.L / cross-component": 296,
+          "leg.L|leg.R / cross-component": 68
+        }
+      },
+      {
+        "t": 1.5,
+        "hits": 5041,
+        "newComparedToFirstPose": 218,
+        "maxLength": 0.16457718274951466,
+        "counts": {
+          "body|wing.L / cross-component": 75,
+          "body|body / cross-component": 506,
+          "body|wing.R / cross-component": 67,
+          "body|leg.L / cross-component": 53,
+          "body|leg.R / cross-component": 52,
+          "body|body / same-component": 2,
+          "body|tail / cross-component": 152,
+          "wing.L|wing.L / cross-component": 1626,
+          "wing.R|wing.R / cross-component": 1624,
+          "tail|tail / cross-component": 208,
+          "leg.R|leg.R / cross-component": 313,
+          "leg.L|leg.L / cross-component": 295,
+          "leg.L|leg.R / cross-component": 68
+        }
+      },
+      {
+        "t": 1.5499999523162842,
+        "hits": 5010,
+        "newComparedToFirstPose": 385,
+        "maxLength": 0.16449362722023086,
+        "counts": {
+          "body|wing.L / cross-component": 76,
+          "body|body / cross-component": 501,
+          "body|wing.R / cross-component": 67,
+          "body|leg.L / cross-component": 47,
+          "body|leg.R / cross-component": 45,
+          "body|body / same-component": 2,
+          "body|tail / cross-component": 152,
+          "wing.L|wing.L / cross-component": 1621,
+          "wing.R|wing.R / cross-component": 1618,
+          "tail|tail / cross-component": 206,
+          "leg.R|leg.R / cross-component": 315,
+          "leg.L|leg.L / same-component": 5,
+          "leg.L|leg.L / cross-component": 301,
+          "leg.L|leg.R / cross-component": 54
+        }
+      },
+      {
+        "t": 1.600000023841858,
+        "hits": 4966,
+        "newComparedToFirstPose": 394,
+        "maxLength": 0.1642670772462953,
+        "counts": {
+          "body|wing.L / cross-component": 72,
+          "body|body / cross-component": 506,
+          "body|wing.R / cross-component": 68,
+          "body|leg.L / cross-component": 47,
+          "body|body / same-component": 2,
+          "body|tail / cross-component": 152,
+          "body|leg.R / cross-component": 41,
+          "wing.L|wing.L / cross-component": 1615,
+          "wing.R|wing.R / cross-component": 1618,
+          "tail|tail / cross-component": 206,
+          "leg.R|leg.R / same-component": 8,
+          "leg.R|leg.R / cross-component": 315,
+          "leg.L|leg.L / same-component": 13,
+          "leg.L|leg.L / cross-component": 303
+        }
+      },
+      {
+        "t": 1.649999976158142,
+        "hits": 5006,
+        "newComparedToFirstPose": 428,
+        "maxLength": 0.16379929805630242,
+        "counts": {
+          "body|wing.L / cross-component": 75,
+          "body|body / cross-component": 505,
+          "body|wing.R / cross-component": 68,
+          "body|leg.L / cross-component": 49,
+          "body|body / same-component": 2,
+          "body|tail / cross-component": 152,
+          "body|leg.R / cross-component": 43,
+          "wing.L|wing.L / cross-component": 1628,
+          "wing.R|wing.R / cross-component": 1633,
+          "tail|tail / cross-component": 206,
+          "leg.R|leg.R / same-component": 10,
+          "leg.R|leg.R / cross-component": 313,
+          "leg.L|leg.L / same-component": 15,
+          "leg.L|leg.L / cross-component": 307
+        }
+      },
+      {
+        "t": 1.7000000476837158,
+        "hits": 5011,
+        "newComparedToFirstPose": 458,
+        "maxLength": 0.1629703775420718,
+        "counts": {
+          "body|wing.L / cross-component": 73,
+          "body|body / cross-component": 504,
+          "body|wing.R / cross-component": 69,
+          "body|leg.L / cross-component": 51,
+          "body|body / same-component": 2,
+          "body|tail / cross-component": 154,
+          "body|leg.R / cross-component": 44,
+          "wing.L|wing.L / cross-component": 1626,
+          "wing.R|wing.R / cross-component": 1645,
+          "tail|tail / cross-component": 204,
+          "leg.R|leg.R / same-component": 10,
+          "leg.R|leg.R / cross-component": 310,
+          "leg.L|leg.L / same-component": 13,
+          "leg.L|leg.L / cross-component": 306
+        }
+      },
+      {
+        "t": 1.75,
+        "hits": 4995,
+        "newComparedToFirstPose": 409,
+        "maxLength": 0.16165006002649596,
+        "counts": {
+          "body|wing.L / cross-component": 73,
+          "body|body / cross-component": 503,
+          "body|wing.R / cross-component": 68,
+          "body|leg.L / cross-component": 51,
+          "body|body / same-component": 2,
+          "body|tail / cross-component": 149,
+          "body|leg.R / cross-component": 44,
+          "wing.L|wing.L / cross-component": 1625,
+          "wing.R|wing.R / cross-component": 1645,
+          "tail|tail / cross-component": 204,
+          "leg.R|leg.R / same-component": 13,
+          "leg.R|leg.R / cross-component": 305,
+          "leg.L|leg.L / same-component": 13,
+          "leg.L|leg.L / cross-component": 300
+        }
+      },
+      {
+        "t": 1.7999999523162842,
+        "hits": 4976,
+        "newComparedToFirstPose": 393,
+        "maxLength": 0.15970862659057022,
+        "counts": {
+          "body|wing.L / cross-component": 71,
+          "body|body / cross-component": 491,
+          "body|wing.R / cross-component": 67,
+          "body|leg.L / cross-component": 52,
+          "body|body / same-component": 2,
+          "body|tail / cross-component": 148,
+          "body|leg.R / cross-component": 50,
+          "wing.L|wing.L / cross-component": 1620,
+          "wing.R|wing.R / cross-component": 1631,
+          "tail|tail / cross-component": 202,
+          "leg.R|leg.R / same-component": 17,
+          "leg.R|leg.R / cross-component": 304,
+          "leg.L|leg.L / same-component": 17,
+          "leg.L|leg.L / cross-component": 304
+        }
+      },
+      {
+        "t": 1.850000023841858,
+        "hits": 5059,
+        "newComparedToFirstPose": 469,
+        "maxLength": 0.15706567609573374,
+        "counts": {
+          "body|wing.L / cross-component": 72,
+          "body|body / cross-component": 492,
+          "body|wing.R / cross-component": 67,
+          "body|leg.L / cross-component": 70,
+          "body|body / same-component": 2,
+          "body|tail / cross-component": 149,
+          "body|leg.R / cross-component": 117,
+          "wing.L|wing.L / cross-component": 1626,
+          "wing.R|wing.R / cross-component": 1639,
+          "tail|tail / cross-component": 203,
+          "leg.R|leg.R / same-component": 16,
+          "leg.R|leg.R / cross-component": 295,
+          "leg.L|leg.L / same-component": 16,
+          "leg.L|leg.L / cross-component": 295
+        }
+      },
+      {
+        "t": 1.899999976158142,
+        "hits": 5062,
+        "newComparedToFirstPose": 455,
+        "maxLength": 0.1538109772658448,
+        "counts": {
+          "body|wing.L / cross-component": 72,
+          "body|body / cross-component": 485,
+          "body|wing.R / cross-component": 67,
+          "body|leg.L / cross-component": 72,
+          "body|tail / cross-component": 149,
+          "body|leg.R / cross-component": 124,
+          "wing.L|wing.L / cross-component": 1631,
+          "wing.R|wing.R / cross-component": 1642,
+          "tail|tail / cross-component": 198,
+          "leg.R|leg.R / same-component": 16,
+          "leg.R|leg.R / cross-component": 295,
+          "leg.L|leg.L / same-component": 16,
+          "leg.L|leg.L / cross-component": 295
+        }
+      },
+      {
+        "t": 1.9500000476837158,
+        "hits": 5059,
+        "newComparedToFirstPose": 479,
+        "maxLength": 0.15013735546859613,
+        "counts": {
+          "body|wing.L / cross-component": 72,
+          "body|body / cross-component": 489,
+          "body|wing.R / cross-component": 66,
+          "body|leg.L / cross-component": 75,
+          "body|tail / cross-component": 146,
+          "body|leg.R / cross-component": 134,
+          "wing.L|wing.L / cross-component": 1621,
+          "wing.R|wing.R / cross-component": 1641,
+          "tail|tail / cross-component": 193,
+          "leg.R|leg.R / same-component": 16,
+          "leg.R|leg.R / cross-component": 295,
+          "leg.L|leg.L / same-component": 16,
+          "leg.L|leg.L / cross-component": 295
+        }
+      },
+      {
+        "t": 2,
+        "hits": 5053,
+        "newComparedToFirstPose": 463,
+        "maxLength": 0.14629247902363882,
+        "counts": {
+          "body|wing.L / cross-component": 76,
+          "body|body / cross-component": 491,
+          "body|wing.R / cross-component": 66,
+          "body|leg.L / cross-component": 99,
+          "body|tail / cross-component": 145,
+          "body|leg.R / cross-component": 99,
+          "wing.L|wing.L / cross-component": 1625,
+          "wing.R|wing.R / cross-component": 1641,
+          "tail|tail / cross-component": 189,
+          "leg.R|leg.R / same-component": 16,
+          "leg.R|leg.R / cross-component": 295,
+          "leg.L|leg.L / same-component": 16,
+          "leg.L|leg.L / cross-component": 295
+        }
+      },
+      {
+        "t": 2.049999952316284,
+        "hits": 5081,
+        "newComparedToFirstPose": 467,
+        "maxLength": 0.14250413558882274,
+        "counts": {
+          "body|wing.L / cross-component": 76,
+          "body|body / cross-component": 491,
+          "body|wing.R / cross-component": 68,
+          "body|leg.L / cross-component": 132,
+          "body|tail / cross-component": 146,
+          "body|leg.R / cross-component": 99,
+          "wing.L|wing.L / cross-component": 1628,
+          "wing.R|wing.R / cross-component": 1640,
+          "tail|tail / cross-component": 179,
+          "leg.R|leg.R / same-component": 16,
+          "leg.R|leg.R / cross-component": 295,
+          "leg.L|leg.L / same-component": 16,
+          "leg.L|leg.L / cross-component": 295
+        }
+      },
+      {
+        "t": 2.0999999046325684,
+        "hits": 5078,
+        "newComparedToFirstPose": 476,
+        "maxLength": 0.1388927832723714,
+        "counts": {
+          "body|wing.L / cross-component": 76,
+          "body|body / cross-component": 485,
+          "body|wing.R / cross-component": 68,
+          "body|leg.L / cross-component": 155,
+          "body|tail / cross-component": 143,
+          "body|leg.R / cross-component": 95,
+          "wing.L|wing.L / cross-component": 1615,
+          "wing.R|wing.R / cross-component": 1642,
+          "tail|tail / cross-component": 177,
+          "leg.R|leg.R / same-component": 16,
+          "leg.R|leg.R / cross-component": 295,
+          "leg.L|leg.L / same-component": 16,
+          "leg.L|leg.L / cross-component": 295
+        }
+      }
+    ],
+    "scope": "Proper noncoplanar triangle crossing only. Same-vertex adjacency and exact reversed duplicate faces excluded. Coplanar, tangent, enclosed-volume, CCD and visual interpretation not covered. New pairs relative to first sampled pose are diagnostics, not automatically art defects."
+  },
+  "inputBlobs": {
+    "motion-reference.mjs": "b3a108cd00ff904f0807bba6e047b4ece1a99b95",
+    "phoenix-takeoff-265/takeoff-reference.mjs": "cbd161b8ba55f7a24b3989c4a12cc5365b324875",
+    "phoenix-legs-265/extend-phoenix-legs.mjs": "e8233801ac6c3d335b130a0a7de2259de7da2b14",
+    "phoenix-ik-265/bake-leg-clip.mjs": "58ec305c680a444bd5d62408305bd4872b85c33b",
+    "phoenix-full-motion-265/full-motion.mjs": "cdb9eb62020213bb617f5b395dd4c0929771d77f",
+    "phoenix-legs-265/rest-joints.json": "6b85d5fb5ef2e068ffffc8ce301fad14fe245db7",
+    "phoenix-prune-266/phoenix-pruned-266.glb": "0d387155d5f304411d768294d07cfb6a8cd4d17b"
+  },
+  "execution": "Actual remote GLB decoded in JS isolate; Node CLI and browser not run."
+}
