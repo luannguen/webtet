@@ -536,6 +536,44 @@
           "status": "EXPERIMENT_ONLY_NOT_IN_CANONICAL_BUILD",
           "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-texture-266/feather-maps.mjs",
           "reason": "Existing six-map textured GLB already committed on branch; keep the existing integrated underside and albedo candidate instead of replacing its maps. Alternative two-map test on leg GLB passed binary prefix and decoded pixel checks only."
+        },
+        "prune266": {
+          "status": "LOSSLESS_TEXTURE_PRUNE_STRUCTURAL_PASS_VISUAL_HOLD",
+          "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-prune-266/prune-textures.mjs",
+          "build": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-prune-266/build.mjs",
+          "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-prune-266/prune-test.json",
+          "candidate": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-prune-266/phoenix-pruned-266.glb",
+          "candidateBlob": "0d387155d5f304411d768294d07cfb6a8cd4d17b",
+          "proof": {
+            "inputBytes": 2999908,
+            "outputBytes": 2326376,
+            "savedBytes": 673532,
+            "texturesBefore": 14,
+            "texturesAfter": 6,
+            "imagesBefore": 11,
+            "imagesAfter": 6,
+            "removedImages": [
+              "phoenix_feather_normal",
+              "phoenix_feather_albedo",
+              "phoenix_feather_rough",
+              "phoenix_tail_albedo",
+              "phoenix_body_albedo"
+            ],
+            "viewsBefore": 167,
+            "viewsAfter": 162,
+            "retainedViewBytes": 2283938,
+            "accessors": 156,
+            "animations": 3,
+            "materialBindingsExact": true,
+            "retainedViewBytesExact": true,
+            "accessorSemanticsExact": true,
+            "sceneAndAnimationJSONExact": true
+          },
+          "remaining": [
+            "browser A/B and mobile decode",
+            "art approval and collision QA",
+            "no runtime promotion"
+          ]
         }
       }
     },

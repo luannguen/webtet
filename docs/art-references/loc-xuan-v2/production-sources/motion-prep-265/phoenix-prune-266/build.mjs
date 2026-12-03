@@ -1,0 +1,13 @@
+import fs from 'node:fs';
+import {createHash} from 'node:crypto';
+import {pruneTextures} from './prune-textures.mjs';
+const hash=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
+const read=p=>fs.readFileSync(new URL(p,import.meta.url));
+const report=JSON.parse(read('./prune-test.json'));
+const input=read('../phoenix-texture-266/phoenix-textured-266.glb');
+if(hash(input)!==report.inputBlob)throw Error('input drift');
+const c=pruneTextures(input);
+if(hash(c.bytes)!==report.outputBlob||hash(read('./phoenix-pruned-266.glb'))!==report.outputBlob||JSON.stringify(c.proof)!==JSON.stringify(report.proof))throw Error('output drift');
+if(process.argv.length>3)throw Error('usage: node build.mjs [OUTPUT.glb]');
+if(process.argv[2])fs.writeFileSync(process.argv[2],c.bytes,{flag:'wx'});
+console.log(JSON.stringify(report,null,2));

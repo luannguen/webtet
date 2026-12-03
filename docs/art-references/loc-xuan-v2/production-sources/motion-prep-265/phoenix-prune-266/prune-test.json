@@ -1,0 +1,36 @@
+{
+  "status": "LOSSLESS_TEXTURE_PRUNE_STRUCTURAL_PASS_VISUAL_HOLD",
+  "inputBlob": "09ca44deba8f89aa65e029b012f9f2613c57c169",
+  "outputBlob": "0d387155d5f304411d768294d07cfb6a8cd4d17b",
+  "proof": {
+    "inputBytes": 2999908,
+    "outputBytes": 2326376,
+    "savedBytes": 673532,
+    "texturesBefore": 14,
+    "texturesAfter": 6,
+    "imagesBefore": 11,
+    "imagesAfter": 6,
+    "removedImages": [
+      "phoenix_feather_normal",
+      "phoenix_feather_albedo",
+      "phoenix_feather_rough",
+      "phoenix_tail_albedo",
+      "phoenix_body_albedo"
+    ],
+    "viewsBefore": 167,
+    "viewsAfter": 162,
+    "retainedViewBytes": 2283938,
+    "accessors": 156,
+    "animations": 3,
+    "materialBindingsExact": true,
+    "retainedViewBytesExact": true,
+    "accessorSemanticsExact": true,
+    "sceneAndAnimationJSONExact": true
+  },
+  "idempotent": true,
+  "remoteBinaryExact": true,
+  "malformedHeadersRejected": 4,
+  "execution": "Actual pinned GLB and committed candidate compared byte-for-byte in JavaScript isolate; no Node CLI or browser test.",
+  "sourceComplete": false,
+  "gate": "HOLD"
+}
