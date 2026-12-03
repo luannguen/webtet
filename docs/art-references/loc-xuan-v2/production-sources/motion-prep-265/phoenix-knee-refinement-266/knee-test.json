@@ -1,0 +1,127 @@
+{
+  "checkpoint": "ART-08B3f",
+  "gate": "HOLD",
+  "sourceComplete": false,
+  "artComplete": false,
+  "inputBlobs": {
+    "phoenix-feather-deformation-266/deformation-audit.mjs": "5f382aa7d755994370203b547c677e748c5f5e50",
+    "phoenix-full-motion-265/full-motion.mjs": "cdb9eb62020213bb617f5b395dd4c0929771d77f",
+    "motion-reference.mjs": "b3a108cd00ff904f0807bba6e047b4ece1a99b95",
+    "phoenix-takeoff-265/takeoff-reference.mjs": "cbd161b8ba55f7a24b3989c4a12cc5365b324875",
+    "phoenix-legs-265/extend-phoenix-legs.mjs": "e8233801ac6c3d335b130a0a7de2259de7da2b14",
+    "phoenix-ik-265/bake-leg-clip.mjs": "58ec305c680a444bd5d62408305bd4872b85c33b",
+    "phoenix-self-collision-266/self-collision.mjs": "4575e018a6414af70358495f43a8ad9cb81ecba7",
+    "phoenix-corrective-skinning-266/corrective-skinning.mjs": "cabcd2154ea988159af7d20a6977b9b6d7a227b0",
+    "phoenix-leg-correction-266/leg-correction.mjs": "e8f57005328536076715077238529f4e90f095d5",
+    "phoenix-wing-tail-separation-266/fold-separation.mjs": "85046f24c7c07d49d5326cc73dd52b54b8c9f7db",
+    "phoenix-triangle-audit-266/triangle-audit.mjs": "4cc008e0eb71c8c80c99fbe494853a7a89b33d7e",
+    "phoenix-roof-solid-266/ridge-solid.mjs": "d05681b7b09107f21013bb13819a3005a718d6d2",
+    "phoenix-roof-registration-265/roof-registration.mjs": "0bca759f4068162b7d2149b3866f60841da1315c",
+    "phoenix-claw-solid-266/claw-solid.mjs": "ca1c602d6353ae921dbbf607fc2eac727a833c90",
+    "phoenix-legs-265/rest-joints.json": "6b85d5fb5ef2e068ffffc8ce301fad14fe245db7",
+    "phoenix-ankle-clearance-265/fit.json": "84130d4cca5def5824e2e2e8a01943ad39728a04",
+    "phoenix-tail-correction-266/phoenix-tail-corrected-266.glb": "93a84361993bd3589612f62728497e06a7ac3dc0",
+    "source-readiness.json": "03dd91693869f88830648dcb4561271ad603e092"
+  },
+  "outputBlob": "274892b078f38308786dd25f75f2e771d8658ef3",
+  "outputBytes": 2326376,
+  "params": {
+    "knee": [
+      0.42,
+      0.5,
+      0.58
+    ],
+    "ankle": [
+      0.35,
+      0.65,
+      1
+    ]
+  },
+  "modified": 48,
+  "baseline": {
+    "severe": 72,
+    "body": 10,
+    "ever": 3,
+    "peak": 2,
+    "collapse": 0,
+    "maxArea": 2.244414832504621,
+    "maxEdge": 1.8576136555866134,
+    "leg": 62
+  },
+  "selected": {
+    "severe": 10,
+    "body": 10,
+    "ever": 1,
+    "peak": 1,
+    "collapse": 0,
+    "maxArea": 2.244414832504621,
+    "maxEdge": 1.8576136555866134,
+    "leg": 0
+  },
+  "denseBaseline": {
+    "severe": 287,
+    "body": 39,
+    "ever": 3,
+    "peak": 3,
+    "collapse": 0,
+    "maxArea": 2.244414832504621,
+    "maxEdge": 1.8576136555866134,
+    "leg": 248
+  },
+  "denseSelected": {
+    "severe": 39,
+    "body": 39,
+    "ever": 1,
+    "peak": 1,
+    "collapse": 0,
+    "maxArea": 2.244414832504621,
+    "maxEdge": 1.8576136555866134,
+    "leg": 0
+  },
+  "denseSamples": 161,
+  "regression": {
+    "roofSamples": 253,
+    "plantedHits": 0,
+    "postReleaseHits": 0,
+    "nonLegOverlap": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "foldSamples": 22,
+    "wingTailPeak": 0,
+    "oppositeLegPeak": 0,
+    "nearContactClaws": 8,
+    "clawPenetration": 0,
+    "clawInside": 0,
+    "clawSwept": 0,
+    "maxPlantedDrift": 3.5191676295661526e-8
+  },
+  "residual": [
+    {
+      "bone": "Body",
+      "severe": 39,
+      "worst": {
+        "t": 1.2000000476837158,
+        "primitive": "PhoenixMesh:1",
+        "indices": [
+          54,
+          55,
+          58
+        ],
+        "bone": "Body",
+        "mixed": true,
+        "area": 2.244414832504621,
+        "minEdge": 1.0124581254320506,
+        "maxEdge": 1.8576136555866134
+      }
+    }
+  ],
+  "execution": "Actual remote GLB and pinned modules evaluated in JS isolate; full clip sampled at key strides 48 and 12; roof and fold sampled proxy. Node CLI and WebGL not run.",
+  "remaining": [
+    "Body/tail junction residual face PhoenixMesh:1 indices 54,55,58",
+    "Full between-key strain and self collision",
+    "Browser visual review, actual scene roof calibration"
+  ]
+}

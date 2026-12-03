@@ -963,6 +963,46 @@
           "Actual browser visual approval and independent Node CLI"
         ],
         "execution": "Actual GLB rebuilt from committed source and published; remote base64 size/blob checked. Sampled proxy only; runtime untouched."
+      },
+      "kneeRefinement266": {
+        "status": "KNEE_STRAIN_REDUCED_SAMPLED_PROXY_PASS_VISUAL_HOLD",
+        "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-knee-refinement-266/phoenix-knee-refined-266.glb",
+        "gitBlob": "274892b078f38308786dd25f75f2e771d8658ef3",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-leg-correction-266/leg-correction.mjs",
+        "verify": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-knee-refinement-266/verify.mjs",
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-knee-refinement-266/knee-test.json",
+        "parameters": {
+          "knee": [
+            0.42,
+            0.5,
+            0.58
+          ],
+          "ankle": [
+            0.35,
+            0.65,
+            1
+          ]
+        },
+        "modifiedVertices": 48,
+        "severeSamples": [
+          72,
+          10
+        ],
+        "legSevereSamples": [
+          62,
+          0
+        ],
+        "densePoseSamples": 161,
+        "denseSevereSamples": [
+          287,
+          39
+        ],
+        "remaining": [
+          "Body/tail junction residual face PhoenixMesh:1 indices 54,55,58",
+          "Full between-key strain and self collision",
+          "Browser visual review, actual scene roof calibration"
+        ],
+        "remoteBlobVerified": false
       }
     },
     {
