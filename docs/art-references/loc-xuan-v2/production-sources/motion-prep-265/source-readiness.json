@@ -429,6 +429,25 @@
           "generated GLB not committed; reproducible source",
           "ambient appearance and Concept 16 approval"
         ]
+      },
+      "dynamicWing266": {
+        "status": "WING_SAMPLED_PASS_VISUAL_HOLD",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-dynamic-wing-266/dynamic-wing.mjs",
+        "build": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-dynamic-wing-266/build.mjs",
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-dynamic-wing-266/dense-test.json",
+        "sweep": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-dynamic-wing-266/wing-test.json",
+        "curvedBlades": 70,
+        "changedVertices": 1470,
+        "unchangedTracks": 30,
+        "changedTracks": 4,
+        "fullIntroSamples": 241,
+        "denseSamples": 163,
+        "remaining": [
+          "folded wing art and visual verification",
+          "independent feather motion and self-intersection",
+          "generated GLB not committed",
+          "browser and Node CLI not run"
+        ]
       }
     },
     {
