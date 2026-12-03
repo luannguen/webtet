@@ -316,6 +316,23 @@
           "physical ridge and claws",
           "feather self intersection"
         ]
+      },
+      "ridgeSolid266": {
+        "status": "CLOSED_RIDGE_PROXY_NUMERIC_PASS_VISUAL_HOLD",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-roof-solid-266/ridge-solid.mjs",
+        "mesh": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-roof-solid-266/ridge-solid-candidate.json",
+        "test": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-roof-solid-266/ridge-test.json",
+        "vertices": 45,
+        "triangles": 86,
+        "badEdges": 0,
+        "checksPassed": 11,
+        "physicalSupport": "PROVISIONAL_GEOMETRY_NOT_CALIBRATED",
+        "remaining": [
+          "actual decoded GLB claw and swept-chord audit",
+          "roof depth and appearance calibration",
+          "toe release and tail refit",
+          "triangle-level collision and visual approval"
+        ]
       }
     },
     {
