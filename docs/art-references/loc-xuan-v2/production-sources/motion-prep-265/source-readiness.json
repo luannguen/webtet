@@ -448,6 +448,30 @@
           "generated GLB not committed",
           "browser and Node CLI not run"
         ]
+      },
+      "material266": {
+        "status": "MATERIAL_STRUCTURE_PASS_VISUAL_HOLD",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-material-266/material.mjs",
+        "build": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-material-266/build.mjs",
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-material-266/material-test.json",
+        "proof": {
+          "materials": 8,
+          "embeddedImages": 5,
+          "textures": 8,
+          "animationClips": 3,
+          "binaryBytes": 2317076,
+          "binaryIdentical": true,
+          "nonMaterialJSONIdentical": true,
+          "textureReferencesIdentical": true,
+          "inputBytes": 2358592,
+          "outputBytes": 2358400
+        },
+        "remaining": [
+          "new painterly texture art and warm underside",
+          "calibrated lighting and visual comparisons",
+          "generated binary not committed",
+          "browser and Node CLI not run"
+        ]
       }
     },
     {
