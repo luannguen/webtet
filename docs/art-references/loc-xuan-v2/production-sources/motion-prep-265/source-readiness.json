@@ -333,6 +333,38 @@
           "toe release and tail refit",
           "triangle-level collision and visual approval"
         ]
+      },
+      "clawSolid266": {
+        "status": "ACTUAL_GLB_PROXY_CONTACT_FAILED_FIT_REQUIRED",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-claw-solid-266/claw-solid.mjs",
+        "test": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-claw-solid-266/contact-solid-test.json",
+        "inputBlob": "56eadf52a1a483c60228e7705afc9168bb46221a",
+        "samples": 505,
+        "claws": 8,
+        "sampleHz": 240,
+        "summary": {
+          "plantedClawsNearTop": [
+            "Toe4.R",
+            "Toe4.L"
+          ],
+          "plantedClawsPenetrating": [
+            "Toe4.R"
+          ],
+          "postReleaseClawsInside": [
+            "Toe4.R"
+          ],
+          "postReleaseClawsSwept": [
+            "Toe4.R"
+          ],
+          "maxPlantedDrift": 3.020761943018305e-8,
+          "maxPostReleasePenetration": 0.010285047068852915
+        },
+        "remaining": [
+          "calibrate actual roof shape and grip targets",
+          "fit foot orientation and toe articulation with bounded IK",
+          "refit release motion and retest",
+          "full triangle collision and browser visual approval"
+        ]
       }
     },
     {
