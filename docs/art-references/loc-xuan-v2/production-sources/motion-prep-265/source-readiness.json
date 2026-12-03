@@ -531,7 +531,12 @@
           "browser/GPU underside render and mobile performance",
           "recheck added primitives in collision lab",
           "ART-07 prune unused embedded textures"
-        ]
+        ],
+        "alternativeMicrotexture": {
+          "status": "EXPERIMENT_ONLY_NOT_IN_CANONICAL_BUILD",
+          "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-texture-266/feather-maps.mjs",
+          "reason": "Existing six-map textured GLB already committed on branch; keep the existing integrated underside and albedo candidate instead of replacing its maps. Alternative two-map test on leg GLB passed binary prefix and decoded pixel checks only."
+        }
       }
     },
     {
