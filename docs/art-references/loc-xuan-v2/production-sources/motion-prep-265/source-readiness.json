@@ -805,6 +805,55 @@
           "Node CLI verification not executed"
         ],
         "execution": "Actual candidate generated and remote binary re-read; numerical sampled regression only. Runtime untouched."
+      },
+      "legCorrection266": {
+        "status": "LEG_STRAIN_REDUCED_SAMPLED_PROXY_PASS_VISUAL_HOLD",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-leg-correction-266/leg-correction.mjs",
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-leg-correction-266/leg-test.json",
+        "verify": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-leg-correction-266/verify.mjs",
+        "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-leg-correction-266/phoenix-leg-corrected-266.glb",
+        "gitBlob": "f23f7fe14392e73cf55b2b63b9b24833c04faf83",
+        "publicationCommit": "48c7e72e9db3359fc96eac614a88f594b90d040a",
+        "remoteBlobVerified": true,
+        "outputBytes": 2326376,
+        "modifiedVertices": 96,
+        "parameters": {
+          "knee": [
+            0.35,
+            0.5,
+            0.65
+          ],
+          "ankle": [
+            0.35,
+            0.65,
+            1
+          ]
+        },
+        "poseSamples": 41,
+        "severeSamples": [
+          424,
+          226
+        ],
+        "legSevereSamples": [
+          260,
+          62
+        ],
+        "everSevereFaces": [
+          24,
+          18
+        ],
+        "roofSamples": 253,
+        "foldSamples": 22,
+        "wingTailPeak": 0,
+        "oppositeLegPeak": 0,
+        "nearContactClaws": 8,
+        "remaining": [
+          "62 severe leg face-samples; 164 non-leg severe face-samples",
+          "full clip dense self collision and between-sample audit",
+          "physical roof calibration, actual rendered normals and WebGL2 visual approval",
+          "Node CLI verifier not executed"
+        ],
+        "execution": "Selected GLB rebuilt from committed source and sampled in JS isolate; remote binary verified. Runtime untouched."
       }
     },
     {
