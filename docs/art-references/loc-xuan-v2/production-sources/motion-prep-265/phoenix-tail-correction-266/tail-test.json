@@ -1,0 +1,150 @@
+{
+  "checkpoint": "ART-08B3e",
+  "gate": "HOLD",
+  "sourceComplete": false,
+  "artComplete": false,
+  "inputBlobs": {
+    "phoenix-tail-correction-266/tail-correction.mjs": "7ce961f6175c62868dedc9e8635d8633aceba82a",
+    "phoenix-legs-265/extend-phoenix-legs.mjs": "e8233801ac6c3d335b130a0a7de2259de7da2b14",
+    "phoenix-takeoff-265/takeoff-reference.mjs": "cbd161b8ba55f7a24b3989c4a12cc5365b324875",
+    "phoenix-full-motion-265/full-motion.mjs": "cdb9eb62020213bb617f5b395dd4c0929771d77f",
+    "motion-reference.mjs": "b3a108cd00ff904f0807bba6e047b4ece1a99b95",
+    "phoenix-ik-265/bake-leg-clip.mjs": "58ec305c680a444bd5d62408305bd4872b85c33b",
+    "phoenix-wing-root-correction-266/phoenix-wing-root-corrected-266.glb": "ddf93525fd8e7a79fb02a4ed0e32a4ab0e6bc80e",
+    "phoenix-legs-265/rest-joints.json": "6b85d5fb5ef2e068ffffc8ce301fad14fe245db7",
+    "phoenix-corrective-skinning-266/corrective-skinning.mjs": "cabcd2154ea988159af7d20a6977b9b6d7a227b0",
+    "phoenix-feather-deformation-266/deformation-audit.mjs": "5f382aa7d755994370203b547c677e748c5f5e50",
+    "phoenix-self-collision-266/self-collision.mjs": "4575e018a6414af70358495f43a8ad9cb81ecba7",
+    "phoenix-wing-tail-separation-266/fold-separation.mjs": "85046f24c7c07d49d5326cc73dd52b54b8c9f7db",
+    "phoenix-triangle-audit-266/triangle-audit.mjs": "4cc008e0eb71c8c80c99fbe494853a7a89b33d7e",
+    "phoenix-roof-solid-266/ridge-solid.mjs": "d05681b7b09107f21013bb13819a3005a718d6d2",
+    "phoenix-roof-registration-265/roof-registration.mjs": "0bca759f4068162b7d2149b3866f60841da1315c",
+    "phoenix-claw-solid-266/claw-solid.mjs": "ca1c602d6353ae921dbbf607fc2eac727a833c90",
+    "phoenix-ankle-clearance-265/fit.json": "84130d4cca5def5824e2e2e8a01943ad39728a04"
+  },
+  "execution": "Actual remote GLB and committed modules evaluated in JS isolate; 41 pose samples; candidate rebuilt from committed source. Independent Node CLI and WebGL2 not run.",
+  "baseline": {
+    "severe": 85,
+    "body": 10,
+    "ever": 5,
+    "peak": 4,
+    "collapse": 0,
+    "leg": 62,
+    "tail": 13,
+    "maxArea": 2.520767737076995,
+    "maxEdge": 2.393791795439405
+  },
+  "trials": [
+    {
+      "p": {
+        "start": 1.2,
+        "end": 1.65,
+        "strength": 1,
+        "lateral": 0
+      },
+      "modified": 74,
+      "severe": 79,
+      "maxDiscarded": 0.13752222698652017
+    },
+    {
+      "p": {
+        "start": 1.2,
+        "end": 1.65,
+        "strength": 1,
+        "lateral": 1
+      },
+      "modified": 74,
+      "severe": 72,
+      "maxDiscarded": 0.06042356782242009
+    },
+    {
+      "p": {
+        "start": 1.35,
+        "end": 1.75,
+        "strength": 1,
+        "lateral": 0.5
+      },
+      "modified": 45,
+      "severe": 72,
+      "maxDiscarded": 0.07807063660027613
+    },
+    {
+      "p": {
+        "start": 1.4,
+        "end": 1.8,
+        "strength": 1,
+        "lateral": 1
+      },
+      "modified": 34,
+      "severe": 72,
+      "maxDiscarded": 0.07762433737116858
+    },
+    {
+      "p": {
+        "start": 1.05,
+        "end": 1.55,
+        "strength": 1,
+        "lateral": 1
+      },
+      "modified": 112,
+      "severe": 72,
+      "maxDiscarded": 0.11415440611900818
+    },
+    {
+      "p": {
+        "start": 1.2,
+        "end": 1.7,
+        "strength": 0.8,
+        "lateral": 0.75
+      },
+      "modified": 74,
+      "severe": 72,
+      "maxDiscarded": 0.12373660418561427
+    }
+  ],
+  "selected": {
+    "p": {
+      "start": 1.2,
+      "end": 1.65,
+      "strength": 1,
+      "lateral": 1
+    },
+    "modified": 74,
+    "maxDiscarded": 0.06042356782242009,
+    "severe": 72,
+    "body": 10,
+    "ever": 3,
+    "peak": 2,
+    "collapse": 0,
+    "leg": 62,
+    "tail": 0,
+    "maxArea": 2.244414832504621,
+    "maxEdge": 1.8576136555866134
+  },
+  "regression": {
+    "roofSamples": 253,
+    "plantedHits": 0,
+    "postReleaseHits": 0,
+    "nonLegOverlapByPreset": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "foldSamples": 22,
+    "wingTailPeak": 0,
+    "oppositeLegPeak": 0,
+    "nearContactClaws": 8,
+    "clawPenetration": 0,
+    "clawSwept": 0,
+    "maxPlantedDrift": 3.5191676295661526e-8
+  },
+  "outputBlob": "93a84361993bd3589612f62728497e06a7ac3dc0",
+  "outputBytes": 2326376,
+  "remaining": [
+    "62 leg and 10 body severe face-samples",
+    "Maximum discarded weight before renormalization 6.04%; verify tail fan motion visually",
+    "Dense and between-key collision/strain audit",
+    "Actual browser visual approval and independent Node CLI"
+  ]
+}
