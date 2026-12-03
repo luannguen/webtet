@@ -1,0 +1,122 @@
+{
+  "checkpoint": "ART-08B3d",
+  "gate": "HOLD",
+  "sourceComplete": false,
+  "artComplete": false,
+  "inputBlobs": {
+    "phoenix-wing-root-correction-266/wing-root.mjs": "58e164eb3c61170f843b6beaa21b855ecb08dc9e",
+    "phoenix-takeoff-265/takeoff-reference.mjs": "cbd161b8ba55f7a24b3989c4a12cc5365b324875",
+    "phoenix-legs-265/extend-phoenix-legs.mjs": "e8233801ac6c3d335b130a0a7de2259de7da2b14",
+    "phoenix-full-motion-265/full-motion.mjs": "cdb9eb62020213bb617f5b395dd4c0929771d77f",
+    "phoenix-ik-265/bake-leg-clip.mjs": "58ec305c680a444bd5d62408305bd4872b85c33b",
+    "motion-reference.mjs": "b3a108cd00ff904f0807bba6e047b4ece1a99b95",
+    "phoenix-leg-correction-266/phoenix-leg-corrected-266.glb": "f23f7fe14392e73cf55b2b63b9b24833c04faf83",
+    "phoenix-legs-265/rest-joints.json": "6b85d5fb5ef2e068ffffc8ce301fad14fe245db7"
+  },
+  "execution": "Actual remote GLB and pinned modules evaluated in JavaScript isolate; 41 sampled poses, 253 roof samples and 22 fold samples. Candidate rebuilt from committed source. No independent Node CLI or WebGL2.",
+  "baseline": {
+    "severe": 226,
+    "body": 99,
+    "ever": 18,
+    "peak": 14,
+    "collapse": 0,
+    "leg": 62,
+    "wingUpper": 47,
+    "neck": 5,
+    "tail": 13
+  },
+  "trials": [
+    {
+      "p": {
+        "start": 0.18,
+        "end": 0.4,
+        "strength": 0.75
+      },
+      "modified": 347,
+      "severe": 85,
+      "body": 10,
+      "ever": 5,
+      "peak": 4
+    },
+    {
+      "p": {
+        "start": 0.22,
+        "end": 0.48,
+        "strength": 1
+      },
+      "modified": 479,
+      "severe": 107,
+      "body": 19,
+      "ever": 15,
+      "peak": 12
+    },
+    {
+      "p": {
+        "start": 0.25,
+        "end": 0.55,
+        "strength": 1
+      },
+      "modified": 609,
+      "severe": 190,
+      "body": 85,
+      "ever": 43,
+      "peak": 34
+    },
+    {
+      "p": {
+        "start": 0.2,
+        "end": 0.65,
+        "strength": 1
+      },
+      "modified": 704,
+      "severe": 100,
+      "body": 21,
+      "ever": 14,
+      "peak": 10
+    }
+  ],
+  "selected": {
+    "p": {
+      "start": 0.18,
+      "end": 0.4,
+      "strength": 0.75
+    },
+    "modified": 347,
+    "severe": 85,
+    "body": 10,
+    "ever": 5,
+    "peak": 4,
+    "collapse": 0,
+    "leg": 62,
+    "wingUpper": 0,
+    "neck": 0,
+    "tail": 13,
+    "maxArea": 2.520767737076995,
+    "maxEdge": 2.393791795439405
+  },
+  "regression": {
+    "roofSamples": 253,
+    "plantedHits": 0,
+    "postReleaseHits": 0,
+    "nonLegOverlapByPreset": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "foldSamples": 22,
+    "wingTailPeak": 0,
+    "oppositeLegPeak": 0,
+    "nearContactClaws": 8,
+    "clawPenetration": 0,
+    "clawSwept": 0,
+    "maxPlantedDrift": 3.5191676295661526e-8
+  },
+  "outputBlob": "ddf93525fd8e7a79fb02a4ed0e32a4ab0e6bc80e",
+  "outputBytes": 2326376,
+  "remaining": [
+    "62 knee samples, 13 tail samples, 10 body samples",
+    "Dense and between-key collision/strain audit",
+    "Actual browser visual approval and independent Node CLI"
+  ]
+}
