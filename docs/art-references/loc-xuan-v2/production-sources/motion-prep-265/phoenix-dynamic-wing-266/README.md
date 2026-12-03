@@ -1,0 +1,5 @@
+# ART-03E — wing curvature and articulation candidate
+
+Run `node docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-dynamic-wing-266/build.mjs OUTPUT.glb` from repo root. Omit output for regression only. Reuses selected grip, release and tail candidates; source build only, binary not committed.
+
+Of 119 connected components sharing the wing material, 70 wing-weighted blades are curved; 49 mixed/body components are preserved. 1470 vertices changed, UV/skin weights retained. Selected curl 0.095 (relative to blade length) and distal lag 75 ms; forewing 41.25 ms. Rest triangle area ratios 0.9836–1.0905, no rest orientation reversal in checked triangles. Four distal tracks changed, 30 preserved. 241 intro keys at 30 Hz and 163 keys at 120 Hz (0.75–2.1 s), four cameras: zero sampled wing vertex/chord hits and zero non-leg projected overlaps. Earlier failed lookup fixed before sweep. No Node/browser execution in this checkpoint. Static curvature and delayed skeletal articulation are not independent feather physics, verified folded pose or self-collision approval. Original dense claw silhouette overlap remains. Production HOLD.
