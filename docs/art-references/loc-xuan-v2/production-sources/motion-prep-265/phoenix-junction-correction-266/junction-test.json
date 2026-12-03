@@ -1,0 +1,114 @@
+{
+  "checkpoint": "ART-08B3g",
+  "gate": "HOLD",
+  "sourceComplete": false,
+  "artComplete": false,
+  "inputBlobs": {
+    "phoenix-knee-refinement-266/phoenix-knee-refined-266.glb": "274892b078f38308786dd25f75f2e771d8658ef3",
+    "phoenix-legs-265/rest-joints.json": "6b85d5fb5ef2e068ffffc8ce301fad14fe245db7",
+    "phoenix-full-motion-265/full-motion.mjs": "cdb9eb62020213bb617f5b395dd4c0929771d77f",
+    "motion-reference.mjs": "b3a108cd00ff904f0807bba6e047b4ece1a99b95",
+    "phoenix-takeoff-265/takeoff-reference.mjs": "cbd161b8ba55f7a24b3989c4a12cc5365b324875",
+    "phoenix-legs-265/extend-phoenix-legs.mjs": "e8233801ac6c3d335b130a0a7de2259de7da2b14",
+    "phoenix-ik-265/bake-leg-clip.mjs": "58ec305c680a444bd5d62408305bd4872b85c33b",
+    "phoenix-corrective-skinning-266/corrective-skinning.mjs": "cabcd2154ea988159af7d20a6977b9b6d7a227b0",
+    "phoenix-feather-deformation-266/deformation-audit.mjs": "5f382aa7d755994370203b547c677e748c5f5e50",
+    "phoenix-self-collision-266/self-collision.mjs": "4575e018a6414af70358495f43a8ad9cb81ecba7",
+    "phoenix-ankle-clearance-265/fit.json": "84130d4cca5def5824e2e2e8a01943ad39728a04",
+    "phoenix-wing-tail-separation-266/fold-separation.mjs": "85046f24c7c07d49d5326cc73dd52b54b8c9f7db",
+    "phoenix-triangle-audit-266/triangle-audit.mjs": "4cc008e0eb71c8c80c99fbe494853a7a89b33d7e",
+    "phoenix-roof-solid-266/ridge-solid.mjs": "d05681b7b09107f21013bb13819a3005a718d6d2",
+    "phoenix-roof-registration-265/roof-registration.mjs": "0bca759f4068162b7d2149b3866f60841da1315c",
+    "phoenix-claw-solid-266/claw-solid.mjs": "ca1c602d6353ae921dbbf607fc2eac727a833c90"
+  },
+  "outputBlob": "3555e91150ac94ece0b6d8e888fb2a3d6996a62b",
+  "outputBytes": 2326376,
+  "strength": 0.5,
+  "vertex": 55,
+  "weights": [
+    {
+      "bone": "Body",
+      "w": 0.5178828228215753
+    },
+    {
+      "bone": "TailL_0",
+      "w": 0.1687949750777217
+    },
+    {
+      "bone": "TailR_0",
+      "w": 0.16005815602852533
+    },
+    {
+      "bone": "TailC_0",
+      "w": 0.1532640460721777
+    }
+  ],
+  "screen": {
+    "stride": 96,
+    "baselineSevere": 5,
+    "globalCollarRejectedSevere": [
+      96,
+      134,
+      210,
+      237,
+      176
+    ],
+    "localStrengths": [
+      0.25,
+      0.5,
+      0.75,
+      1
+    ],
+    "localSevere": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "localMaxArea": [
+      1.8931072420145854,
+      1.8679217638140964,
+      1.8679217638140964,
+      1.8679217638140964
+    ]
+  },
+  "sparse": {
+    "severe": 0,
+    "body": 0,
+    "ever": 0,
+    "peak": 0,
+    "collapse": 0,
+    "maxArea": 1.8679217638140964,
+    "maxEdge": 1.8224791000537028,
+    "leg": 0
+  },
+  "dense": {
+    "severe": 0,
+    "body": 0,
+    "ever": 0,
+    "peak": 0,
+    "collapse": 0,
+    "maxArea": 1.8679217638140964,
+    "maxEdge": 1.8224791000537028,
+    "leg": 0
+  },
+  "regression": {
+    "roofSamples": 253,
+    "plantedHits": 0,
+    "postReleaseHits": 0,
+    "nonLegOverlap": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "foldSamples": 22,
+    "wingTailPeak": 0,
+    "oppositeLegPeak": 0,
+    "nearContactClaws": 8,
+    "clawPenetration": 0,
+    "clawInside": 0,
+    "clawSwept": 0
+  },
+  "execution": "Actual pinned remote modules executed in JS isolate; Node CLI, browser and full between-key checks not run."
+}

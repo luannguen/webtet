@@ -1006,6 +1006,30 @@
         "publicationCommit": "2622d2e1d521317fdb63adfc0662ea4cbca6795a",
         "outputBytes": 2326376,
         "execution": "Actual remote GLB regenerated with existing leg correction source, numerical samples and proxy regressions run in JS isolate; remote blob SHA and decoded size checked. Node CLI and browser visual QA not run."
+      },
+      "junctionCorrection266": {
+        "status": "ZERO_SEVERE_SAMPLED_STRAIN_PROXY_PASS_VISUAL_HOLD",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-junction-correction-266/junction-correction.mjs",
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-junction-correction-266/junction-test.json",
+        "verify": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-junction-correction-266/verify.mjs",
+        "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-junction-correction-266/phoenix-junction-corrected-266.glb",
+        "gitBlob": "3555e91150ac94ece0b6d8e888fb2a3d6996a62b",
+        "outputBytes": 2326376,
+        "remoteBlobVerified": false,
+        "modifiedVertices": 1,
+        "strength": 0.5,
+        "sparseSevereSamples": [
+          10,
+          0
+        ],
+        "denseSevereSamples": [
+          39,
+          0
+        ],
+        "remaining": [
+          "Full between-key strain and self collision",
+          "Browser visual review and actual roof calibration"
+        ]
       }
     },
     {
