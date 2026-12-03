@@ -1,0 +1,158 @@
+{
+  "tests": [
+    {
+      "options": {
+        "lengthGain": 0.38,
+        "spread": 0.18,
+        "widthGain": 0.64,
+        "reweight": false
+      },
+      "a": {
+        "roofHitSamples": 3,
+        "samples": 241,
+        "tailMinClearance": -0.08217312375210584,
+        "views": [
+          {
+            "preset": "center",
+            "tail": {
+              "maxBelowPx": 5.581261263604802,
+              "overlapSamples": 7
+            },
+            "nonLeg": 7,
+            "leg": 0
+          },
+          {
+            "preset": "left",
+            "tail": {
+              "maxBelowPx": 6.51741342717429,
+              "overlapSamples": 7
+            },
+            "nonLeg": 7,
+            "leg": 0
+          },
+          {
+            "preset": "right",
+            "tail": {
+              "maxBelowPx": 5.5743096425973135,
+              "overlapSamples": 7
+            },
+            "nonLeg": 7,
+            "leg": 0
+          },
+          {
+            "preset": "elevated",
+            "tail": {
+              "maxBelowPx": 5.056492844473098,
+              "overlapSamples": 8
+            },
+            "nonLeg": 8,
+            "leg": 0
+          }
+        ]
+      }
+    },
+    {
+      "options": {
+        "lengthGain": 0.28,
+        "spread": 0.18,
+        "widthGain": 0.64,
+        "reweight": false
+      },
+      "a": {
+        "roofHitSamples": 0,
+        "samples": 241,
+        "tailMinClearance": 0.04738079209847723,
+        "views": [
+          {
+            "preset": "center",
+            "tail": {
+              "maxBelowPx": 5.5392844908747065,
+              "overlapSamples": 8
+            },
+            "nonLeg": 8,
+            "leg": 0
+          },
+          {
+            "preset": "left",
+            "tail": {
+              "maxBelowPx": 5.878482783095933,
+              "overlapSamples": 8
+            },
+            "nonLeg": 8,
+            "leg": 0
+          },
+          {
+            "preset": "right",
+            "tail": {
+              "maxBelowPx": 5.535224553578701,
+              "overlapSamples": 8
+            },
+            "nonLeg": 8,
+            "leg": 0
+          },
+          {
+            "preset": "elevated",
+            "tail": {
+              "maxBelowPx": 5.394672696252599,
+              "overlapSamples": 7
+            },
+            "nonLeg": 7,
+            "leg": 0
+          }
+        ]
+      }
+    },
+    {
+      "options": {
+        "lengthGain": 0.18,
+        "spread": 0.18,
+        "widthGain": 0.64,
+        "reweight": false
+      },
+      "a": {
+        "roofHitSamples": 0,
+        "samples": 241,
+        "tailMinClearance": 0.18112210770104376,
+        "views": [
+          {
+            "preset": "center",
+            "tail": {
+              "maxBelowPx": 2.674958332614949,
+              "overlapSamples": 3
+            },
+            "nonLeg": 3,
+            "leg": 0
+          },
+          {
+            "preset": "left",
+            "tail": {
+              "maxBelowPx": 2.666708812938566,
+              "overlapSamples": 3
+            },
+            "nonLeg": 3,
+            "leg": 0
+          },
+          {
+            "preset": "right",
+            "tail": {
+              "maxBelowPx": 2.670377995070112,
+              "overlapSamples": 3
+            },
+            "nonLeg": 3,
+            "leg": 0
+          },
+          {
+            "preset": "elevated",
+            "tail": {
+              "maxBelowPx": 2.351426349349879,
+              "overlapSamples": 2
+            },
+            "nonLeg": 2,
+            "leg": 0
+          }
+        ]
+      }
+    }
+  ],
+  "scope": "30Hz vertex/projected checks; no visual approval"
+}

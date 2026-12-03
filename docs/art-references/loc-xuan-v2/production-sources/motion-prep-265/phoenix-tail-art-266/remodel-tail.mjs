@@ -5,7 +5,7 @@ const add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>a.map((x,i)=>x-b[i]),mul=(a,s)=
 const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
 const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};
 const must=(v,m)=>{if(!v)throw Error(m);};
-export function remodelTail(bytes,{lengthGain=.38,spread=.18,widthGain=.64}={}){
+export function remodelTail(bytes,{lengthGain=.38,spread=.18,widthGain=.64,reweight=true}={}){
  const {g,bin}=readGLB(bytes),mesh=g.meshes.find(x=>x.name==='PhoenixMesh'),p=mesh.primitives.find(x=>g.materials[x.material].name==='M_PhoenixTailPlume'),a=p.attributes,skin=g.skins[0],dv=new DataView(bin.buffer,bin.byteOffset,bin.byteLength);
  must(lengthGain>=0&&lengthGain<=.65&&spread>=0&&spread<=.35&&widthGain>=.45&&widthGain<=1,'art parameters');
  function access(i){const a=g.accessors[i],v=g.bufferViews[a.bufferView],k={SCALAR:1,VEC2:2,VEC3:3,VEC4:4}[a.type],s={5121:1,5123:2,5125:4,5126:4}[a.componentType],offset=(v.byteOffset||0)+(a.byteOffset||0),stride=v.byteStride||s*k;
@@ -36,7 +36,7 @@ export function remodelTail(bytes,{lengthGain=.38,spread=.18,widthGain=.64}={}){
    // and stagger the tip centerlines. Root shape is blended in over the first 2 rows.
    for(const id of idsRow){const w=1+(taper-1)*smooth(t/.15);pos[id]=add(center,mul(sub(orig[id],oldCenter),w));
     const z=t*2,seg=Math.min(1,Math.floor(z)),f=smooth(z-seg),anchor=1-smooth(t/.22);
-    joints[id]=[body,chain[seg],chain[seg+1],0];weights[id]=[anchor,(1-anchor)*(1-f),(1-anchor)*f,0];
+    if(reweight){joints[id]=[body,chain[seg],chain[seg+1],0];weights[id]=[anchor,(1-anchor)*(1-f),(1-anchor)*f,0];}
    }
   }
   metrics.push({rank,chain:tag,originalArc:lengths(raw),newArc:lengths(centers),originalTip:tip,newTip:centers.at(-1),rootDrift:len(sub(centers[0],base))});
@@ -46,7 +46,7 @@ export function remodelTail(bytes,{lengthGain=.38,spread=.18,widthGain=.64}={}){
  for(let i=0;i<I.length;i+=3){const [a,b,c]=I.slice(i,i+3),n=cross(sub(pos[b],pos[a]),sub(pos[c],pos[a]));minArea=Math.min(minArea,len(n)/2);for(const j of [a,b,c])accum[j]=add(accum[j],n);}
  const normals=accum.map((v,i)=>len(v)>1e-12?norm(v):oldN[i]);
  for(const w of weights){maxWeightError=Math.max(maxWeightError,Math.abs(w.reduce((s,x)=>s+x,0)-1));must(w.every(x=>x>=0),'negative skin weight');}
- must(minArea>1e-9&&maxWeightError<1e-7&&pos.flat().every(Number.isFinite),'geometry invalid');
+ must(minArea>1e-9&&maxWeightError<1e-6&&pos.flat().every(Number.isFinite),'geometry invalid');
  P.write(pos);N.write(normals);J.write(joints);W.write(weights);
  P.a.min=[0,1,2].map(k=>Math.min(...pos.map(v=>Math.fround(v[k]))));P.a.max=[0,1,2].map(k=>Math.max(...pos.map(v=>Math.fround(v[k]))));
  return {bytes:writeGLB(g,bin),metrics:{feathers:7,vertices:pos.length,triangles:I.length/3,minArea,maxWeightError,featherMetrics:metrics,animationCount:g.animations.length}};

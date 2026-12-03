@@ -305,11 +305,12 @@
         ]
       },
       "tailArt266": {
-        "status": "TAIL_ART_CANDIDATE_VISUAL_HOLD",
+        "status": "REJECTED_ROOF_CLEARANCE_REGRESSION_VISUAL_NOT_RUN",
         "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-tail-art-266/phoenix-tail-art.glb",
         "gitBlob": "0b349c2bf7c8dd2fde382fc0f6988abded5e605a",
         "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-tail-art-266/art-test.json",
         "remaining": [
+          "reject initial remodel for roof overlap; do not integrate",
           "browser comparison",
           "folded wing silhouette redesign",
           "physical ridge and claws",
