@@ -386,6 +386,28 @@
           "calibrate ridge art/depth and verify physical contact",
           "triangle/self collision and browser visual approval"
         ]
+      },
+      "releaseProfile266": {
+        "status": "RELEASE_NUMERIC_PASS_MODEST_IMPROVEMENT_VISUAL_HOLD",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-release-266/release-profile.mjs",
+        "build": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-release-266/build.mjs",
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-release-266/release-test.json",
+        "regression": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-release-266/regression-test.json",
+        "selected": {
+          "amplitude": 0.07,
+          "rise": 0.065
+        },
+        "overlapEventsBefore": 153,
+        "overlapEventsAfter": 145,
+        "maxProjectedOverlapPx": 5.578569487274478,
+        "unchangedTracks": 28,
+        "changedTracks": 6,
+        "remaining": [
+          "calibrated roof art and depth-aware visual inspection",
+          "dense projected overlap remains",
+          "binary generated in memory; source build only",
+          "triangle/self collision and final render approval"
+        ]
       }
     },
     {
