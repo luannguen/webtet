@@ -1,0 +1,280 @@
+{
+  "status": "TAIL_CLIMB_SAMPLED_PASS_VISUAL_HOLD",
+  "amp": 0.12,
+  "coarse": {
+    "samples": 241,
+    "proxyRoofHits": 0,
+    "tailMinPlaneClearance": 0.3684906863222619,
+    "tailInsideSamples": 0,
+    "tailSweptSamples": 0,
+    "minVerticalGap": 0.1526140785256942,
+    "maxAngleStep": 0.11396772298592399,
+    "views": [
+      {
+        "preset": "center",
+        "nonLegOverlap": 0,
+        "tail": {
+          "maxBelowPx": 0,
+          "overlapSamples": 0
+        }
+      },
+      {
+        "preset": "left",
+        "nonLegOverlap": 0,
+        "tail": {
+          "maxBelowPx": 0,
+          "overlapSamples": 0
+        }
+      },
+      {
+        "preset": "right",
+        "nonLegOverlap": 0,
+        "tail": {
+          "maxBelowPx": 0,
+          "overlapSamples": 0
+        }
+      },
+      {
+        "preset": "elevated",
+        "nonLegOverlap": 0,
+        "tail": {
+          "maxBelowPx": 0,
+          "overlapSamples": 0
+        }
+      }
+    ]
+  },
+  "dense": {
+    "samples": 121,
+    "proxyRoofHits": 0,
+    "tailMinPlaneClearance": 0.4988353499504588,
+    "tailInsideSamples": 0,
+    "tailSweptSamples": 0,
+    "minVerticalGap": 0.33331664692029994,
+    "maxAngleStep": 0.11396772298592399,
+    "views": [
+      {
+        "preset": "center",
+        "nonLegOverlap": 0,
+        "tail": {
+          "maxBelowPx": 0,
+          "overlapSamples": 0
+        }
+      },
+      {
+        "preset": "left",
+        "nonLegOverlap": 0,
+        "tail": {
+          "maxBelowPx": 0,
+          "overlapSamples": 0
+        }
+      },
+      {
+        "preset": "right",
+        "nonLegOverlap": 0,
+        "tail": {
+          "maxBelowPx": 0,
+          "overlapSamples": 0
+        }
+      },
+      {
+        "preset": "elevated",
+        "nonLegOverlap": 0,
+        "tail": {
+          "maxBelowPx": 0,
+          "overlapSamples": 0
+        }
+      }
+    ]
+  },
+  "changed": [
+    "TailL_0:rotation",
+    "TailL_1:rotation",
+    "TailL_2:rotation",
+    "TailC_0:rotation",
+    "TailC_1:rotation",
+    "TailC_2:rotation",
+    "TailR_0:rotation",
+    "TailR_1:rotation",
+    "TailR_2:rotation"
+  ],
+  "unchanged": [
+    "Root:translation",
+    "Body:rotation",
+    "Body:translation",
+    "LegUpper.R:rotation",
+    "LegLower.R:rotation",
+    "Foot.R:rotation",
+    "Toe1.R:rotation",
+    "Toe2.R:rotation",
+    "Toe3.R:rotation",
+    "Toe4.R:rotation",
+    "LegUpper.L:rotation",
+    "LegLower.L:rotation",
+    "Foot.L:rotation",
+    "Toe1.L:rotation",
+    "Toe2.L:rotation",
+    "Toe3.L:rotation",
+    "Toe4.L:rotation",
+    "WingUpper.L:rotation",
+    "WingFore.L:rotation",
+    "WingTip.L:rotation",
+    "WingUpper.R:rotation",
+    "WingFore.R:rotation",
+    "WingTip.R:rotation",
+    "Neck:rotation",
+    "Head:rotation"
+  ],
+  "geometry": {
+    "feathers": 7,
+    "vertices": 357,
+    "triangles": 448,
+    "minArea": 0.00045881712431330404,
+    "maxWeightError": 8.940696716308594e-8,
+    "featherMetrics": [
+      {
+        "rank": 0,
+        "chain": "TailR",
+        "originalArc": 1.3809116712916938,
+        "newArc": 1.7620885071698913,
+        "originalTip": [
+          1.240153114000956,
+          -1.199177344640096,
+          -0.4024930000305176
+        ],
+        "newTip": [
+          1.4043194329659143,
+          -1.4004373353560764,
+          -0.6706964383780957
+        ],
+        "rootDrift": 0
+      },
+      {
+        "rank": 1,
+        "chain": "TailR",
+        "originalArc": 1.49419910019089,
+        "newArc": 1.9353088091363297,
+        "originalTip": [
+          1.2531105677286782,
+          -1.4791610638300576,
+          -0.2823227842648824
+        ],
+        "newTip": [
+          1.4217662765502928,
+          -1.7661916617711384,
+          -0.4745390814145407
+        ],
+        "rootDrift": 0
+      },
+      {
+        "rank": 2,
+        "chain": "TailC",
+        "originalArc": 1.588520390470305,
+        "newArc": 2.0124588972197603,
+        "originalTip": [
+          1.7876550753911336,
+          -0.9590412974357605,
+          -0.0768420398235321
+        ],
+        "newTip": [
+          2.145853502149052,
+          -1.1360848383665085,
+          -0.15698445976790457
+        ],
+        "rootDrift": 0
+      },
+      {
+        "rank": 3,
+        "chain": "TailC",
+        "originalArc": 1.6849191350470019,
+        "newArc": 2.240068172510691,
+        "originalTip": [
+          1.2879807154337564,
+          -1.7391503651936848,
+          -0.067378597954909
+        ],
+        "newTip": [
+          1.4910793948173522,
+          -2.148647076288859,
+          -0.08255985642472903
+        ],
+        "rootDrift": 0
+      },
+      {
+        "rank": 4,
+        "chain": "TailC",
+        "originalArc": 1.688520215862737,
+        "newArc": 2.204297126312975,
+        "originalTip": [
+          1.3854990005493164,
+          -1.659148852030436,
+          0.14353473981221515
+        ],
+        "newTip": [
+          1.6064559812651742,
+          -2.0180573141945732,
+          0.2575980052093665
+        ],
+        "rootDrift": 0
+      },
+      {
+        "rank": 5,
+        "chain": "TailL",
+        "originalArc": 1.5143801476207568,
+        "newArc": 1.9448059133018056,
+        "originalTip": [
+          1.2609148025512695,
+          -1.4192994832992554,
+          0.29700158039728797
+        ],
+        "newTip": [
+          1.4503528342352974,
+          -1.6924576830334135,
+          0.4947257490475972
+        ],
+        "rootDrift": 0
+      },
+      {
+        "rank": 6,
+        "chain": "TailL",
+        "originalArc": 1.3050039053279563,
+        "newArc": 1.6161967104330592,
+        "originalTip": [
+          1.1400567690531411,
+          -1.0993332862854004,
+          0.3715099195639292
+        ],
+        "newTip": [
+          1.3057953386227288,
+          -1.279073714375496,
+          0.6126481316986391
+        ],
+        "rootDrift": 0
+      }
+    ],
+    "animationCount": 3
+  },
+  "bytes": 2358596,
+  "inputBlobs": {
+    "motion-reference.mjs": "b3a108cd00ff904f0807bba6e047b4ece1a99b95",
+    "phoenix-takeoff-265/takeoff-reference.mjs": "cbd161b8ba55f7a24b3989c4a12cc5365b324875",
+    "phoenix-legs-265/extend-phoenix-legs.mjs": "e8233801ac6c3d335b130a0a7de2259de7da2b14",
+    "phoenix-ik-265/bake-leg-clip.mjs": "58ec305c680a444bd5d62408305bd4872b85c33b",
+    "phoenix-full-motion-265/full-motion.mjs": "cdb9eb62020213bb617f5b395dd4c0929771d77f",
+    "phoenix-roof-registration-265/roof-registration.mjs": "0bca759f4068162b7d2149b3866f60841da1315c",
+    "phoenix-roof-solid-266/ridge-solid.mjs": "d05681b7b09107f21013bb13819a3005a718d6d2",
+    "phoenix-legs-265/rest-joints.json": "6b85d5fb5ef2e068ffffc8ce301fad14fe245db7",
+    "phoenix-ankle-clearance-265/fit.json": "84130d4cca5def5824e2e2e8a01943ad39728a04",
+    "phoenix-ik-265/phoenix-takeoff-legs.glb": "22d6a03d5a4ddd5a9b0ef09180fe1ef8ffda4f9b",
+    "phoenix-grip-fit-266/grip-fit.mjs": "cf665d3f8632a0bc2cf2bb3d68e716e30bcc0e59",
+    "phoenix-grip-fit-266/grip-test.json": "80668d35a19ac21efaeb3d936d2a8468c9fb5f45",
+    "phoenix-release-266/release-profile.mjs": "43b41c11dccdf499a6f8ee54369fea36f02767fa",
+    "phoenix-release-266/release-test.json": "41d1e2b949a30877a3ee7a0da98a9fa28f5c4866",
+    "phoenix-tail-art-266/remodel-tail.mjs": "bc8d7b3df60ad6d431d0327e373a6e14a14e0fd8",
+    "phoenix-dynamic-tail-266/dynamic-tail.mjs": "75a3d1ab7a9fdd4a5735db86c99b07fd20dbd9bb",
+    "phoenix-dynamic-tail-266/climb-fit.mjs": "249316f910010fefb7dd941afc2db7dbf6a28e29",
+    "phoenix-dynamic-tail-266/climb-test.json": "8a5805cbd7f221abec72e0baea9464870762e52f"
+  },
+  "execution": "Actual GLB generated and decoded; exact module bodies in JS isolate. Node CLI/browser not run.",
+  "sourceComplete": false
+}
