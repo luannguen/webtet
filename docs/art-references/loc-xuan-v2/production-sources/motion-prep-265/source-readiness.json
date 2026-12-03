@@ -624,6 +624,27 @@
             ]
           }
         }
+      },
+      "triangleAudit266": {
+        "status": "SAMPLED_PROXY_TRIANGLE_CLEARANCE_PASS_VISUAL_HOLD",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-triangle-audit-266/triangle-audit.mjs",
+        "runner": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-triangle-audit-266/run.mjs",
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-triangle-audit-266/triangle-test.json",
+        "inputBlob": "0d387155d5f304411d768294d07cfb6a8cd4d17b",
+        "trianglesPerPose": 10726,
+        "primitiveGroups": 10,
+        "fullClipSamples": 241,
+        "releaseSamples": 91,
+        "releaseHz": 120,
+        "hitGroups": 0,
+        "syntheticChecks": 7,
+        "remaining": [
+          "continuous between-pose triangle collision",
+          "self collision and feather seam classification",
+          "final roof art depth calibration and rendered contact",
+          "browser A/B visual and physical mobile QA"
+        ],
+        "execution": "Actual remote GLB decoded and audited in JS isolate; Node runner added but not executed."
       }
     },
     {
