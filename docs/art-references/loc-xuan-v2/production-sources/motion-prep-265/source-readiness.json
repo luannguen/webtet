@@ -911,6 +911,58 @@
           "Actual browser visual approval and independent Node CLI"
         ],
         "execution": "Actual GLB candidate rebuilt from committed source, published and remote base64 size/blob checked. Sampled proxy regression only; runtime untouched."
+      },
+      "tailCorrection266": {
+        "status": "DISTAL_TAIL_STRAIN_REDUCED_SAMPLED_PROXY_PASS_VISUAL_HOLD",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-tail-correction-266/tail-correction.mjs",
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-tail-correction-266/tail-test.json",
+        "verify": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-tail-correction-266/verify.mjs",
+        "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-tail-correction-266/phoenix-tail-corrected-266.glb",
+        "gitBlob": "93a84361993bd3589612f62728497e06a7ac3dc0",
+        "publicationCommit": "a7b7805f2aee88ae31dadb73970b2b628f67fd15",
+        "remoteBlobVerified": true,
+        "outputBytes": 2326376,
+        "modifiedVertices": 74,
+        "parameters": {
+          "start": 1.2,
+          "end": 1.65,
+          "strength": 1,
+          "lateral": 1
+        },
+        "maxDiscardedWeight": 0.06042356782242009,
+        "poseSamples": 41,
+        "severeSamples": [
+          85,
+          72
+        ],
+        "bodySevereSamples": [
+          10,
+          10
+        ],
+        "legSevereSamples": [
+          62,
+          62
+        ],
+        "tailSevereSamples": [
+          13,
+          0
+        ],
+        "everSevereFaces": [
+          5,
+          3
+        ],
+        "roofSamples": 253,
+        "foldSamples": 22,
+        "wingTailPeak": 0,
+        "oppositeLegPeak": 0,
+        "nearContactClaws": 8,
+        "remaining": [
+          "62 leg and 10 body severe face-samples",
+          "Maximum discarded weight before renormalization 6.04%; verify tail fan motion visually",
+          "Dense and between-key collision/strain audit",
+          "Actual browser visual approval and independent Node CLI"
+        ],
+        "execution": "Actual GLB rebuilt from committed source and published; remote base64 size/blob checked. Sampled proxy only; runtime untouched."
       }
     },
     {
