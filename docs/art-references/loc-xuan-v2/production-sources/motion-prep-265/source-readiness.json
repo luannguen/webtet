@@ -645,6 +645,31 @@
           "browser A/B visual and physical mobile QA"
         ],
         "execution": "Actual remote GLB decoded and audited in JS isolate; Node runner added but not executed."
+      },
+      "selfCollision266": {
+        "status": "SELF_COLLISION_PROPER_CROSSINGS_MEASURED_REPAIR_REQUIRED",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-self-collision-266/self-collision.mjs",
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-self-collision-266/self-collision-test.json",
+        "runner": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-self-collision-266/run.mjs",
+        "triage": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-self-collision-266/README.md",
+        "inputBlob": "0d387155d5f304411d768294d07cfb6a8cd4d17b",
+        "inputTriangles": 10726,
+        "uniqueTriangles": 7830,
+        "duplicateFacesExcluded": 2896,
+        "components": 162,
+        "coarseSamples": 25,
+        "releaseSamples": 16,
+        "syntheticChecks": 8,
+        "coarseHitSamples": 25,
+        "releaseHitSamples": 16,
+        "peakPairs": 5633,
+        "remaining": [
+          "bilateral grip repair without regressing planted/roof constraints",
+          "folded wing-tail geometry separation",
+          "same-component deformation and feather layering classification",
+          "continuous collision and actual visual verification"
+        ],
+        "execution": "Actual remote GLB decoded in JS isolate; Node CLI and browser not run."
       }
     },
     {
