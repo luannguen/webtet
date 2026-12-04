@@ -21,6 +21,8 @@ import type { OrderLetterDialogProps } from '@/ui/letter/OrderLetterDialog';
 
 // Strictly Lazy-Loaded Interactive Order Letter Dialog (0 letter fonts/assets loaded in Hero!)
 // Retryable wrapper guarantees failed dynamic imports can genuinely re-fetch on user Retry.
+const AlbumExperience = lazy(() => import('@/ui/album/AlbumExperience').then(m => ({default:m.AlbumExperience})));
+
 const lazyOrderLetter = createRetryableLazy<OrderLetterDialogProps>(() =>
   import('@/ui/letter/OrderLetterDialog').then((m) => ({ default: m.OrderLetterDialog })),
 );
@@ -52,7 +54,8 @@ export const App: React.FC = () => {
     [catalog.activeEdition.id, orderFlow.form.orderType, orderFlow.form.quantity],
   );
 
-  useScrollReveal(isMotionActive);
+  const albumMode = new URLSearchParams(window.location.search).get('album') === '1';
+  useScrollReveal(isMotionActive && !albumMode);
 
   // Reset error flag whenever the dialog closes so next open starts fresh
   useEffect(() => {
@@ -94,6 +97,11 @@ export const App: React.FC = () => {
         Chuyển tới nội dung chính
       </a>
 
+      {albumMode ? (
+        <Suspense fallback={<main id="main-content" className="p-12 text-center">Đang mở album Lộc Xuân… <a href="/">Xem trang thường</a></main>}>
+          <AlbumExperience catalog={catalog} motion={isMotionActive && config.quality !== 'static'} onToggleMotion={toggleMotion} onOrder={orderFlow.startOrderFor} modalOpen={orderFlow.isDialogOpen} />
+        </Suspense>
+      ) : <>
       <HeritageNavbar
         isMotionActive={isMotionActive}
         quality={config.quality}
@@ -172,6 +180,7 @@ export const App: React.FC = () => {
           onOpenCorporateLetter={(id) => orderFlow.startOrderFor(id, 'corporate')}
         />
       </main>
+      </>}
 
       {/* Single Lazy-Loaded Order Letter Dialog with accessible loading/error/retry boundary (0 Hero preload!) */}
       {orderFlow.isDialogOpen && LazyOrderLetterDialog && (
