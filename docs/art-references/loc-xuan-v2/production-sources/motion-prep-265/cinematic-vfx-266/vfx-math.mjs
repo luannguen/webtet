@@ -36,3 +36,13 @@ export function buildSunLook(source){
  s=replace(s,'outerCorona * 0.24, 0.0, 1.0)','outerCorona * 0.24 + aureole * 0.15, 0.0, 1.0)');
  return s;
 }
+
+// ART-14C: keep the canonical sky composition, remove undefined GLSL edge ordering and negative-base pow.
+export function buildSkyLook(source){
+ const replace=(s,a,b)=>{if(s.split(a).length!==2)throw Error('Sky source drift: '+a);return s.replace(a,b)};
+ let s=replace(source,'smoothstep(0.00058, 0.00018, distSq)','(1.0 - smoothstep(0.00018, 0.00058, distSq))');
+ s=replace(s,'exp(-pow((y - uSunUv.y) / 0.14, 2.0))','exp(-((y - uSunUv.y) / 0.14) * ((y - uSunUv.y) / 0.14))');
+ s=replace(s,'smoothstep(0.98, 0.68, x)','(1.0 - smoothstep(0.68, 0.98, x))');
+ s=replace(s,'smoothstep(0.54, 0.32, y)','(1.0 - smoothstep(0.32, 0.54, y))');
+ return s;
+}

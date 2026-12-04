@@ -1488,6 +1488,12 @@
           "prepBytesAtBaseline": 67825767
         },
         "gate": "HOLD"
+      },
+      "art14Build266": {
+        "checkpoint": "ART-14C",
+        "status": "LOCAL_BUILD_RUNNER_PREPARED_BUILD_BLOCKED",
+        "runner": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/art14-handoff-266/run-local-verification.mjs",
+        "gate": "HOLD"
       }
     }
   ],

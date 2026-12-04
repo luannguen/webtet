@@ -1,10 +1,13 @@
 import * as THREE from 'three';
-import {trailAt,buildSunLook} from './vfx-math.mjs';
+import {trailAt,buildSunLook,buildSkyLook} from './vfx-math.mjs';
 // Two persistent strips, world-space vertices; no history buffer or additional animation clock.
 export function createCinematicVfx(scene){
  const matches=scene.children.filter(o=>o.material?.isShaderMaterial&&o.material.fragmentShader.includes('float coreDisc = smoothstep(0.165, 0.105, r);'));
  if(matches.length!==1)throw Error('Sun disc signature changed');
  const sun=matches[0].material,base=sun.fragmentShader,candidate=buildSunLook(base);
+ const skies=scene.children.filter(o=>o.material?.isShaderMaterial&&o.material.fragmentShader.includes('float sunDisc = smoothstep(0.00058, 0.00018, distSq);'));
+ if(skies.length!==1)throw Error('Sky signature changed');
+ const sky=skies[0].material,skyBase=sky.fragmentShader,skyCandidate=buildSkyLook(skyBase);
  const mat=new THREE.ShaderMaterial({vertexShader:`
  attribute float aOpacity;
  varying vec2 vUv;
@@ -24,7 +27,7 @@ export function createCinematicVfx(scene){
  let mode='baseline';const p=new THREE.Vector3(),prev=new THREE.Vector3(),next=new THREE.Vector3(),tangent=new THREE.Vector3(),eye=new THREE.Vector3(),side=new THREE.Vector3(),camPos=new THREE.Vector3();
  return {get mode(){return mode;},update({enabled,t,model,camera,samples,mobile,reduced,release}){
   const desired=enabled?'cinematic266':'baseline';
-  if(desired!==mode){sun.fragmentShader=enabled?candidate:base;sun.needsUpdate=true;mode=desired;}
+  if(desired!==mode){sun.fragmentShader=enabled?candidate:base;sun.needsUpdate=true;sky.fragmentShader=enabled?skyCandidate:skyBase;sky.needsUpdate=true;mode=desired;}
   let visible=0;camera.getWorldPosition(camPos);
   meshes.forEach((mesh,k)=>{
    const points=enabled?trailAt(samples[k]??[],t,{mobile,reduced,release}):[];
@@ -43,5 +46,5 @@ export function createCinematicVfx(scene){
    a.needsUpdate=true;b.needsUpdate=true;mesh.visible=true;visible++;
   });
   return visible;
- },dispose(){sun.fragmentShader=base;sun.needsUpdate=true;for(const m of meshes){m.removeFromParent();m.geometry.dispose()}mat.dispose();}};
+ },dispose(){sun.fragmentShader=base;sun.needsUpdate=true;sky.fragmentShader=skyBase;sky.needsUpdate=true;for(const m of meshes){m.removeFromParent();m.geometry.dispose()}mat.dispose();}};
 }
