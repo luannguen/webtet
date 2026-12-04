@@ -15,9 +15,7 @@ function Corner({className}:{className:string}){
 export function AlbumCraft({cover,page}:{cover:boolean;page:number}){
  return <div className={'album-craft '+(cover?'craft-cover':'craft-spread')} aria-hidden="true" data-theme={themes[page]}>
  <div className="craft-paper-grain"/>
- {cover?<><div className="craft-cover-spine"/><div className="craft-cover-medallion"><img src={A.bronzeDrum.full} alt=""/></div>
- <img className="craft-cover-blossom peach" src={A.blossoms.peachTopLeft} alt=""/><img className="craft-cover-blossom mai" src={A.blossoms.apricotBottomRight} alt=""/>
- <img className="craft-monogram" src={A.icons.monogram} alt=""/><div className="craft-clasp"><i/></div><div className="craft-bookmark"/></>:<>
+ {cover?<><div className="craft-cover-spine"/></>:<>
  <div className="craft-page-light left"/><div className="craft-page-light right"/>
  <svg className="craft-book-lines" viewBox="0 0 1600 800" preserveAspectRatio="none"><g fill="none" strokeLinecap="round">
  <path d="M20 27Q400 6 800 39Q1200 6 1580 27M20 773Q400 751 800 790Q1200 751 1580 773" stroke="#986631" strokeOpacity=".45" strokeWidth="2"/>
@@ -27,7 +25,7 @@ export function AlbumCraft({cover,page}:{cover:boolean;page:number}){
  <img className="craft-page-bloom" src={page===1||page===5?A.blossoms.peachTopLeft:A.blossoms.apricotTopRight} alt=""/>
  <img className="craft-page-watermark" src={A.bronzeDrum.full} alt=""/>
  </>}
- <Corner className="craft-corner tl"/><Corner className="craft-corner tr"/><Corner className="craft-corner bl"/><Corner className="craft-corner br"/>
+ {!cover&&<><Corner className="craft-corner tl"/><Corner className="craft-corner tr"/><Corner className="craft-corner bl"/><Corner className="craft-corner br"/></>}
  </div>;
 }
 // A single articulated strip chain approximates a curling leaf. No WebGL or animation loop.

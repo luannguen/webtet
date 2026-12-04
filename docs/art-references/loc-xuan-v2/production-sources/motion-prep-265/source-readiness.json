@@ -1877,33 +1877,35 @@
     "productionRuntimeGate": "HOLD"
   },
   "albumExperience": {
-    "checkpoint": "ALBUM-02",
+    "checkpoint": "ALBUM-02F",
     "designApproval": "APPROVED_BY_OWNER",
     "designCommit": "55a427af9dc11c5d9354ad9cd08b8f623199f965",
-    "implementation": "CRAFT_FINISH_CANDIDATE",
+    "implementation": "SCULPTED_FOLIO_CANDIDATE",
     "route": "/?album=1",
     "defaultRuntime": "UNCHANGED",
     "scenePriority": "whole scene, proportions, paths, artwork last",
     "remaining": [
-      "Browser screenshot and Vietnamese glyph verification",
-      "Visual acceptance of craft finish, page turn and weather",
-      "ALBUM-03 scene composition",
-      "ALBUM-04 scene lighting",
-      "ALBUM-05 scale and placement",
-      "ALBUM-07 integrated physical pop-up",
+      "Real browser regression: one book after 0→1→0 and forward/back repeated",
+      "Cover and interior visual acceptance",
+      "ALBUM-03 landscape art composition and spatial coherence",
+      "ALBUM-04 lighting and color",
+      "ALBUM-05 model scale and placement",
+      "ALBUM-06/07 continuous paper and pop-up",
       "ALBUM-08 trajectories",
-      "ALBUM-09 mobile QA",
-      "ALBUM-10 performance QA",
-      "ALBUM-11 artwork deferred"
+      "ALBUM-09/10 mobile and performance",
+      "ALBUM-11 individual models deferred"
     ],
     "productionRuntimeGate": "HOLD",
-    "ownerFeedback": "ALBUM-01 cover and book flat; ornamentation and Vietnamese typography insufficient; request weather and page curl before scene/model work",
+    "ownerFeedback": "ALBUM-02 rejected: flat cover and duplicated cover during chapter switch, poor composition and isolated roof",
     "craftFinish": {
       "cover": "textured lacquer, foil corner linework, embossed drum motif, clasp, spine and page stack",
       "spread": "do-paper texture, gutter shading, page-stack thickness, curved contour lines",
       "type": "canonical Noto Serif Display and Be Vietnam Pro; normal tracking",
       "turn": "12 articulated CSS strips, 960ms, midpoint swap",
       "weather": "bounded theme-specific peach, apricot, snow, mist and gold, wind on turn; reduced motion and modal gating"
-    }
+    },
+    "bookSculpture": "authored SVG curved book relief, 12 leaf-edge contours, unified gold botanical engraving, responsive one-book stage",
+    "transitionFix": "stable book key, distinct weather/copy/visual keys; cover opening and closing distinct from leaf curl; no detached roof overlay",
+    "visualApproved": false
   }
 }

@@ -83,3 +83,63 @@
 @media(max-width:1023px),(max-height:599px){.album-book-area{padding:12px 12px 24px}.album-book{border-radius:10px}.album-copy{padding:38px 27px;gap:12px}.album-copy h1,.album-copy h2{font-size:clamp(32px,7vw,52px)}.album-cover{width:94%;transform:none}.album-cover h1{font-size:clamp(47px,12vw,85px)}.album-cover .album-copy{padding:65px 35px}.craft-cover .craft-corner{width:78px}.craft-cover .craft-corner.tl{top:20px;left:20px}.craft-cover .craft-corner.tr{top:20px;right:20px}.craft-cover .craft-corner.bl{bottom:20px;left:20px}.craft-cover .craft-corner.br{bottom:20px;right:20px}.craft-gutter,.craft-book-lines{display:none}.craft-page-light{width:100%}.craft-page-light.right{display:none}.album-curl{inset:12px 12px 24px}.curl-hinge{left:0;width:100%}.album-curl.prev .curl-hinge{left:0}.album-weather .weather-particle:nth-child(n+13){display:none}}
 .album-no-motion .album-curl,.album-no-motion .album-weather{display:none}
 @media(prefers-reduced-motion:reduce){.album-curl,.album-weather{display:none!important}.album-visual{animation:none!important}}
+
+/* ALBUM-02F: one sculpted folio, independent of live chapter layout. */
+.album-book-area{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);place-items:center;overflow:clip;isolation:isolate}
+.album-book-area>.album-book{grid-area:1/1;min-width:0;flex:none}
+.book-sculpture,.cover-engraving{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.book-sculpture{z-index:0;filter:drop-shadow(0 18px 18px #160704a0)}
+.cover-engraving{inset:1.4% 3.1% 6.4% 1.4%;width:95.5%;height:92.2%;z-index:2;filter:drop-shadow(0 1px 0 #3a100b);opacity:.94}
+.album-copy{z-index:3}
+.album-root{background:radial-gradient(ellipse at 46% 24%,#b7824e39,transparent 52%),linear-gradient(165deg,#28140fe5,#140808f2),url('@asset/materials/natural-wood/albedo.webp');background-size:auto,auto,660px}
+.album-cover{border:0;box-shadow:none;background:none;border-radius:0;overflow:visible;transform:rotateX(3deg) rotateY(-6deg);width:min(850px,76%);aspect-ratio:860/760}
+.album-cover:before{display:none}
+.craft-cover{inset:1.5% 5.15% 7.1% 1%;border-radius:17px;opacity:.55;z-index:1}
+.craft-cover .craft-paper-grain{opacity:.46}
+.craft-cover-spine{width:5%;background:linear-gradient(90deg,#2c090a,#a151354d,#2b0a0c44,transparent)}
+.album-cover .album-copy{padding:20% 14% 12% 10%;gap:clamp(8px,1.2vh,15px);justify-content:center}
+.album-cover h1{font-size:clamp(43px,6.05vw,96px);white-space:nowrap;line-height:1.19;letter-spacing:0}
+.album-cover .album-lead{font-size:clamp(18px,1.7vw,27px)}
+.album-cover .album-kicker{font-size:11px;letter-spacing:.14em}
+.album-cover .album-page-number{display:none}
+.album-cover .album-copy>p:not(.album-kicker):not(.album-lead){font-size:clamp(12px,.95vw,16px);max-width:34ch}
+.album-cover .album-primary{min-height:46px;padding-inline:24px}
+.album-header-title{letter-spacing:.15em}
+.album-spread{background:none;box-shadow:none;border:none;overflow:visible;border-radius:0}
+.album-spread:before{display:none}
+.craft-spread{inset:5.2% 2.8% 10.9%;border-radius:2%;opacity:.68;z-index:1}
+.craft-spread .craft-book-lines,.craft-spread .craft-bookmark,.craft-spread .craft-gutter,.craft-spread .craft-page-light{display:none}
+.craft-spread .craft-paper-grain{opacity:.21}
+.craft-spread .craft-corner{width:clamp(52px,5vw,84px);opacity:.5;filter:none}
+.craft-spread .craft-page-bloom{width:15%;height:22%;opacity:.13}
+.album-spread .album-copy{margin:5.5% 5% 12% 5%;padding:clamp(20px,3vw,50px);gap:clamp(10px,1.4vh,18px)}
+.album-spread .album-copy h1,.album-spread .album-copy h2{font-size:clamp(33px,3.55vw,62px);line-height:1.24}
+.album-spread .album-visual{margin:6% 6% 13% 4%;z-index:2;overflow:hidden;transform-origin:center 90%}
+.album-page-number{right:5.6%;bottom:12.1%}
+.album-landscape{width:96%;height:91%;border-radius:48% 48% 6% 6% / 15% 15% 5% 5%;background:linear-gradient(#bd936e,#f8ddaa 38%,#d8d8b5 65%,#89a69a);box-shadow:0 9px 0 #b58a584d,0 19px 30px #77533635;isolation:isolate}
+.album-landscape:after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 45px #e6c58c65;pointer-events:none}
+.album-landscape .album-mountain{height:62%;opacity:.69;filter:saturate(.73)}
+.album-landscape .album-village{bottom:15%;height:50%;filter:saturate(.6) sepia(.08);mask-image:linear-gradient(#000 0 78%,transparent 100%)}
+.album-landscape .album-foreground{height:32%;bottom:-8%;filter:saturate(.57);mask-image:linear-gradient(transparent,#000 30%)}
+.album-landscape .album-river{height:43%;background:radial-gradient(ellipse at 63% 6%,#ffe9aa99,transparent 60%),repeating-linear-gradient(0deg,#d3d6ac18 0 1px,transparent 1px 16px),linear-gradient(#d5d4ab,#86aca1 44%,#678e80);box-shadow:none}
+.album-landscape .album-sun{width:11%;top:17%;left:60%;box-shadow:0 0 55px 25px #ffe7ab88}
+.album-landscape .album-flower{width:26%;right:-4%;top:-1%}
+.album-landscape .album-dragon{width:32%;top:19%;left:9%}.album-landscape .album-phoenix{width:24%;top:23%;right:8%}
+.album-landscape .album-model-label{bottom:4%;right:5%;font-size:10px}
+.album-curl{inset:7.2% 5.3% 15%;z-index:5;overflow:visible}
+.album-opening .album-cover{animation:book-open-away .41s ease-in both}
+.album-opening .album-spread{animation:book-open-reveal .55s cubic-bezier(.16,.7,.25,1) both}
+.album-closing .album-spread{animation:book-close-away .41s ease-in both}
+.album-closing .album-cover{animation:book-close-reveal .55s cubic-bezier(.16,.7,.25,1) both}
+@keyframes book-open-away{from{transform:rotateX(3deg) rotateY(-6deg)}to{transform:rotateY(-76deg) translateX(-8%);opacity:.25}}
+@keyframes book-open-reveal{from{transform:perspective(1600px) rotateX(14deg) scaleX(.79);opacity:.55}to{transform:none;opacity:1}}
+@keyframes book-close-away{to{transform:perspective(1600px) rotateX(12deg) scaleX(.65);opacity:.2}}
+@keyframes book-close-reveal{from{transform:rotateY(65deg);opacity:.2}to{transform:rotateX(3deg) rotateY(-6deg);opacity:1}}
+/* The gust layer uses a separate finite animation, so ambient petals never need their phase reset. */
+.album-weather.gust .weather-particle{animation-duration:var(--time)}
+.album-weather.gust .album-wind{color:#f6dca0;filter:blur(.5px)}
+.weather-particle.peach,.weather-particle.mai{border-radius:58% 42% 68% 28% / 69% 52% 48% 31%;box-shadow:inset -1px -1px 2px #8e492f44,0 1px 2px #43191420}
+@media(min-width:1024px) and (min-height:600px){.album-book-area{height:calc(100svh - 131px);padding:10px 2.8vw 8px}.album-cover{height:min(96%,calc(76vw * .884));max-height:100%;width:auto;max-width:92%;aspect-ratio:860/760}.album-spread{height:100%;width:100%}}
+@media(max-width:1023px),(max-height:599px){.album-book-area{display:block;overflow:clip;padding:10px 12px 22px}.album-cover{width:96%;height:auto;min-height:0;aspect-ratio:860/760;margin:auto;transform:none}.album-cover .album-copy{padding:22% 11% 17% 9%;gap:8px}.album-cover h1{font-size:clamp(32px,9.4vw,65px)}.album-cover .album-primary{min-height:38px;font-size:12px}.album-cover .album-kicker{font-size:9px}.album-cover .album-lead{font-size:16px}.album-cover .album-copy>p:not(.album-kicker):not(.album-lead){font-size:11px}.album-cover-divider{width:85px}.spread-sculpture{display:none}.album-spread{background:linear-gradient(100deg,#f0d8ac,#fff5dc 12%,#f6e5c2 88%,#d4b586);box-shadow:0 3px 0 #d9b77d,0 7px 0 #99713f,0 11px 0 #e9c791,0 15px 0 #7c271e,0 24px 32px #15050488;border-radius:10px}.album-spread .album-copy{margin:0;padding:35px 27px 12px}.album-spread .album-visual{margin:0 14px 30px}.album-spread .album-copy h1,.album-spread .album-copy h2{font-size:clamp(32px,7vw,52px)}.craft-spread{inset:0}.album-page-number{bottom:12px;right:22px}.album-opening .album-cover,.album-opening .album-spread,.album-closing .album-cover,.album-closing .album-spread{animation:none}.album-curl{inset:10px 12px 22px}}
+.album-no-motion .album-book{animation:none!important}
+@media(prefers-reduced-motion:reduce){.album-book{animation:none!important}}
