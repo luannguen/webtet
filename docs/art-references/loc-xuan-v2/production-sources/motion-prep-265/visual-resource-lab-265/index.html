@@ -11,7 +11,9 @@ button,select{background:#463022;color:#f6dfb4;border:1px solid #946b45;border-r
 .stamps button{padding:4px 8px;font-size:12px;background:#332219}
 .stamps button:hover{background:#523727}
 #stage{position:relative;aspect-ratio:16/9;width:100%;background:#3f2b26;overflow:hidden;border:1px solid #795a3e;border-radius:4px}
-#stage.mobile-portrait{max-width:390px;aspect-ratio:9/14;margin:0 auto}
+#stage.mobile-fit{max-width:600px;aspect-ratio:16/9;margin:0 auto}
+#fallbackArt{display:none;width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+#stage.fallback canvas{visibility:hidden}#stage.fallback #fallbackArt{display:block}
 #stage canvas{position:absolute;width:100%;height:100%;inset:0;display:block}
 #stage.cinematic-grade canvas{filter:saturate(1.035) contrast(1.025)}
 #fx{pointer-events:none}
@@ -24,7 +26,7 @@ label{display:inline-flex;gap:6px;align-items:center;font-size:13px}
 @media (max-width:520px){
  main{padding:10px}
  h1{font-size:19px}
- #stage{min-height:240px}
+ #stage:not(.mobile-fit){min-height:180px}
 }
 </style></head><body><main>
 <h1>Lộc Xuân · Visual Resource Lab 2.6.5 (PREP Verification)</h1>
@@ -45,6 +47,7 @@ label{display:inline-flex;gap:6px;align-items:center;font-size:13px}
  <label><input id="riverMaskDebug" type="checkbox"> Hiện mask mặt sông</label>
  <label><input id="reduce" type="checkbox"> Reduced motion</label>
  <label><input id="mobile" type="checkbox"> Mobile budget</label>
+ <label>Quality <select id="quality"><option value="auto">Auto</option><option value="high">High</option><option value="balanced">Balanced</option><option value="low">Low</option></select></label>
 </div>
 <div class="controls"><label>Kỹ xảo <select id="vfxMode"><option value="baseline">Gốc</option><option value="cinematic266">Cinematic 266 · vệt cánh &amp; tách sương</option></select></label></div>
 <div class="stamps" aria-label="Mốc kiểm thử nhanh">
@@ -59,9 +62,12 @@ label{display:inline-flex;gap:6px;align-items:center;font-size:13px}
  <button type="button" data-t="8">8.00s (Cuối intro)</button>
  <button type="button" data-t="10.5">10.50s (Ambient)</button>
 </div>
-<div id="stage"><canvas id="gl"></canvas><canvas id="fx"></canvas></div>
+<div id="stage"><canvas id="gl"></canvas><canvas id="fx"></canvas><img id="fallbackArt" alt="Artwork tham chiếu Lộc Xuân, không phải ảnh render"></div>
 <p id="status">Loading…</p>
 <div class="links">
+ <a href="?scene=cinematic266&amp;quality=auto">ART-13 · tự thích ứng</a>
+ <a href="?scene=cinematic266&amp;quality=high">ART-13 · high cố định</a>
+ <a href="?scene=cinematic266&amp;mobile=1">ART-13 · mobile giữ bố cục ngang</a>
  <a href="?scene=cinematic266&amp;vfxMode=cinematic266&amp;t=2.2">ART-12 · kỹ xảo cất cánh</a>
  <a href="?scene=cinematic266&amp;vfxMode=baseline&amp;t=2.2">ART-12 · A/B không kỹ xảo mới</a>
  <a href="?scene=cinematic266&amp;t=0">ART-11 · toàn cảnh điện ảnh (nhấn Phát)</a>

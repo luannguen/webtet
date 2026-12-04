@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import {layoutBudget,createFrameBudget,textureSlots,waitForTextures} from '../scene-performance-266/performance.mjs';
+import fallbackURL from '../../../16-zodiac-hero-concept.png?url';
 import {createCinematicVfx} from '../cinematic-vfx-266/vfx-runtime.mjs';
 import {splitMistAt} from '../cinematic-vfx-266/vfx-math.mjs';
 import {RELEASE} from '../phoenix-takeoff-265/takeoff-reference.mjs';
@@ -50,6 +52,8 @@ import referenceURL from '@asset/seasonal/spring-2027/phoenix/phoenix-artwork-v2
 // ART-07B: same scene, camera, clock and lighting; only the embedded GLB changes.
 const params=applyDirectorPreset(new URLSearchParams(location.search));
 const directedScene=params.get('scene')==='cinematic266';
+const requestedQuality=['auto','high','balanced','low'].includes(params.get('quality'))?params.get('quality'):(directedScene?'auto':'high');
+const governor=createFrameBudget('high');let budget=null,textureLoad=null,maskBuilds=0,maskWorld=null;
 const variant=params.get('phoenix')??'baseline';
 const dragonVariant=params.get('dragon')??SELECTED_DRAGON;
 if(!['baseline','inertial266','relief266','articulated266'].includes(dragonVariant))throw Error('Unknown dragon lab variant');
@@ -66,6 +70,8 @@ async function loadPhoenix(){
 const MAX_TIME=12;
 const $=id=>document.getElementById(id),status=$('status'),stage=$('stage'),fx=$('fx'),ctx=fx.getContext('2d');
 $('ref').src=referenceURL;
+$('fallbackArt').src=fallbackURL;
+$('quality').value=requestedQuality;
 if(embedded){
  const selector=$('material');
  selector.replaceChildren(new Option('Embedded PBR · '+variant,'embedded'));
@@ -97,10 +103,11 @@ const dragonLabel=document.createElement('label');dragonLabel.append(dragonSelec
 dragonSelector.onchange=()=>{const url=new URL(location.href);url.searchParams.set('dragon',dragonSelector.value);url.searchParams.set('t',clock.toFixed(3));location.assign(url.href);};
 $('time').value=clock;
 for(const id of ['view','closeAngle','camera','speed','fxMode','cloudMode','vfxMode']){const v=params.get(id);if([...$(id).options].some(o=>o.value===v))$(id).value=v;}
+if(directedScene&&!params.has('mobile'))$('mobile').checked=matchMedia('(max-width: 600px)').matches;
 for(const id of ['mobile','combined','effects','reduce']){if(params.has(id)&&['0','1'].includes(params.get(id)))$(id).checked=params.get(id)==='1';}
 variantSelector.onchange=()=>{
  const url=new URL(location.href);url.searchParams.set('phoenix',variantSelector.value);url.searchParams.set('t',clock.toFixed(3));
- for(const id of ['view','closeAngle','camera','speed','roofMode','fxMode','terrainMode','waterMode','depthMode','atmosphereMode','cloudMode','vfxMode'])url.searchParams.set(id,$(id).value);
+ for(const id of ['view','closeAngle','camera','speed','roofMode','fxMode','terrainMode','waterMode','depthMode','atmosphereMode','cloudMode','vfxMode','quality'])url.searchParams.set(id,$(id).value);
  for(const id of ['mobile','combined','effects','reduce'])url.searchParams.set(id,$(id).checked?'1':'0');
  location.assign(url.href);
 };
@@ -141,11 +148,12 @@ const tmpV=new THREE.Vector3();
 let cachedRiverKey='',cachedRiverPoly=null;
 
 const loadImage=url=>new Promise((ok,fail)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>fail(Error('FX image load failed: '+url));i.src=url;});
-function fail(e){loadError=String(e?.message??e);stop();status.textContent='ERROR: '+loadError;}
+function fail(e){if(disposed)return;loadError=String(e?.message??e);stop();$('play').disabled=true;stage.classList.add('fallback');status.textContent='ERROR: '+loadError+'\nCảnh tham chiếu tĩnh (không phải ảnh nghiệm thu render).';window.__LAB_QA__={ready:false,loadError,fallback:true,textureLoad};}
 function stop(){playing=false;cancelAnimationFrame(raf);$('play').textContent='Phát';last=0;}
 
+function qualityTier(){return $('mobile').checked?'low':$('quality').value==='auto'?governor.tier:$('quality').value;}
 function frameContext(t,shot){
- const reduced=$('reduce').checked,mobile=$('mobile').checked,config=createSceneConfig(mobile?'low':'high',true);
+ const reduced=$('reduce').checked,mobile=$('mobile').checked,config=createSceneConfig(qualityTier(),true);
  config.parallax.mouseEnabled=shot.directed;config.parallax.scrollEnabled=false;
  if(shot.directed)config.parallax.intensity=1;
  // Suppress legacy HeroLandscapePass ornamental cloud plates whenever evaluating candidate cloud strip
@@ -198,16 +206,17 @@ function assignMaterials(table){
  switchMaterials();
 }
 
-function resize(){
- stage.classList.toggle('mobile-portrait',$('mobile').checked);
+function resize(redraw=true){
+ stage.classList.toggle('mobile-fit',$('mobile').checked);
  const r=stage.getBoundingClientRect();
- W=Math.max(320,Math.round(r.width));H=Math.max(180,Math.round(r.height));
- renderer.setPixelRatio(1);renderer.setSize(W,H,false);
+ W=Math.max(1,Math.round(stage.clientWidth));H=Math.max(1,Math.round(stage.clientHeight));
+ budget=layoutBudget(W,H,qualityTier());
+ renderer.setPixelRatio(budget.pixelRatio);renderer.setSize(W,H,false);
  fx.width=W;fx.height=H;
- landscape.setSize(W,H);
+ landscape.setSize(budget.sceneW,budget.sceneH);
  closeCamera.aspect=W/H;closeCamera.updateProjectionMatrix();
  clawCamera.aspect=W/H;clawCamera.updateProjectionMatrix();
- if(ready)draw();
+ if(ready&&redraw)draw();
 }
 
 function imageAt(img,x,y,w,h,alpha,rotation=0){
@@ -224,13 +233,15 @@ function projected(p,camera){
 // Build real camera-projected river surface exclusion polygon from river-occlusion-reference.mjs.
 // Cache by actual camera matrices. Directed camera invalidates the cache while moving.
 function drawProjectedRiverMask(cam){
- const key=`${W}x${H}:${cam.matrixWorld.elements.join(',')}:${cam.projectionMatrix.elements.join(',')}`;
+ const scale=budget?.maskScale??.5,mw=Math.max(1,Math.round(W*scale)),mh=Math.max(1,Math.round(H*scale));
+ const key=`${W}x${H}:${mw}x${mh}:${cam.matrixWorld.elements.join(',')}:${cam.projectionMatrix.elements.join(',')}`;
  if(key===cachedRiverKey&&cachedRiverPoly)return cachedRiverPoly;
- if(riverMaskCanvas.width!==W||riverMaskCanvas.height!==H){riverMaskCanvas.width=W;riverMaskCanvas.height=H;}
+ if(riverMaskCanvas.width!==mw||riverMaskCanvas.height!==mh){riverMaskCanvas.width=mw;riverMaskCanvas.height=mh;}
  const g=riverMaskCanvas.getContext('2d');
- g.clearRect(0,0,W,H);
+ g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,mw,mh);g.setTransform(mw/W,0,0,mh/H,0,0);maskBuilds++;
  const leftPts=[],rightPts=[];
  const steps=24;
+ if(!maskWorld){maskWorld=[];
  for(let i=0;i<=steps;i++){
   const v=0.02+0.90*(i/steps);
   // Conservative water bank span where shorelineMask(u,v) >= 0.01
@@ -238,12 +249,11 @@ function drawProjectedRiverMask(cam){
   for(let u=0.04;u<=0.45;u+=0.02){if(shorelineMask(u,v)>=0.01){uL=Math.max(0.04,u-0.02);break;}}
   for(let u=0.96;u>=0.55;u-=0.02){if(shorelineMask(u,v)>=0.01){uR=Math.min(0.96,u+0.02);break;}}
   const pL=worldAtUV(uL,v),pR=worldAtUV(uR,v);
-  const sL=projected(new THREE.Vector3(...pL),cam);
-  const sR=projected(new THREE.Vector3(...pR),cam);
-  leftPts.push(sL);rightPts.push(sR);
- }
+  maskWorld.push([new THREE.Vector3(...pL),new THREE.Vector3(...pR)]);
+ }}
+ for(const [pL,pR] of maskWorld){leftPts.push(projected(pL,cam));rightPts.push(projected(pR,cam));}
  g.save();
- g.filter='blur(14px)';
+ g.filter='blur('+Math.max(1,14*scale)+'px)';
  g.fillStyle='rgba(0,0,0,1)';
  g.beginPath();
  leftPts.forEach((p,i)=>i===0?g.moveTo(p[0],p[1]):g.lineTo(p[0],p[1]));
@@ -319,7 +329,7 @@ function drawSceneFx(t,cam,{mobile,reduced,dragon}){
   sceneFxStats.wisps++;sceneFxStats[w.kind]++;
  }
  drawProjectedRiverMask(cam);
- g.save();g.globalCompositeOperation='destination-out';g.globalAlpha=1;g.drawImage(riverMaskCanvas,0,0);g.restore();
+ g.save();g.globalCompositeOperation='destination-out';g.globalAlpha=1;g.drawImage(riverMaskCanvas,0,0,W,H);g.restore();
  ctx.drawImage(groundFxCanvas,0,0);
 }
 
@@ -398,7 +408,7 @@ function drawFX(t,cam,creatureState){
    // Cut out the exact 3D camera-projected river surface so ornamental clouds NEVER appear over water.
    g.globalAlpha=1;
    g.globalCompositeOperation='destination-out';
-   g.drawImage(riverMaskCanvas,0,0);
+   g.drawImage(riverMaskCanvas,0,0,W,H);
    g.globalCompositeOperation='source-over';
    ctx.drawImage(cloudCanvas,0,0);
   }
@@ -594,7 +604,7 @@ function draw(){
   waterMode:waterSelector.value,waterAppliedMode:riverLook?.mode??'baseline',waterError,
   terrainMode:terrainSelector.value,terrainLoaded:!!terrainModel,terrainVisible:!!terrainModel?.visible,terrainError,
   roofMode:roofSelector.value,roofLoaded:!!roofModel,roofAssetMode,roofVisible:!!roofModel?.visible,roofError,roofParts:roofParts.map(p=>p.mesh.name),
-  width:W,height:H,drawCalls:calls,triangles:tris,
+  width:W,height:H,drawCalls:calls,triangles:tris,quality:qualityTier(),pixelRatio:budget?.pixelRatio,maskPixels:riverMaskCanvas.width*riverMaskCanvas.height,maskBuilds,textureLoad,
   phoenixAmbient:ph.isAmbient,phoenixClipTime:+ph.clipTime.toFixed(4),
   phoenixRootModel:rootNode.position.toArray().map(v=>+v.toFixed(4)),
   dragon:creatureState?.dragon?{p:creatureState.dragon.p.map(v=>+v.toFixed(3)),width:+creatureState.dragon.width.toFixed(3),pitch:+creatureState.dragon.headingPitch.toFixed(4),worldRevealY:creatureState.dragon.worldRevealY??null,waterMask:creatureState.dragon.waterMask??null}:null,
@@ -605,7 +615,7 @@ function draw(){
 function tick(now){
  if(!playing||disposed)return;
  const speed=Number($('speed').value)||1;
- if(last)clock=Math.min(MAX_TIME,clock+Math.min(0.1,(now-last)/1000)*speed);
+ if(last){const ms=now-last;if(!$('mobile').checked&&$('quality').value==='auto'&&governor.record(ms))resize(false);clock=Math.min(MAX_TIME,clock+Math.min(0.1,ms/1000)*speed);}
  last=now;$('time').value=clock;draw();
  if(clock>=MAX_TIME){stop();return;}
  if(playing)raf=requestAnimationFrame(tick);
@@ -618,7 +628,10 @@ async function init(){
  renderer.toneMapping=THREE.ACESFilmicToneMapping;
  renderer.toneMappingExposure=1.0;
 
- const landscapeReady=new Promise((resolve,reject)=>{landscape=new HeroLandscapePass(renderer,960,540,resolve,reject);});
+ const legacyReady=new Promise((resolve,reject)=>{landscape=new HeroLandscapePass(renderer,960,540,resolve,reject);});
+ const slots=textureSlots(landscape.scene);
+ const landscapeReady=directedScene?waitForTextures(slots,{isDisposed:()=>disposed,onProgress:p=>{textureLoad=p;status.textContent='Loading landscape '+p.loaded+'/'+p.total;}}):legacyReady;
+ if(directedScene)legacyReady.catch(()=>{});
  try{riverLook=createRiverLook(landscape.getRiverMesh().material);}catch(e){waterError=String(e?.message??e);}
  closeScene=new THREE.Scene();closeScene.background=new THREE.Color(0x392a27);
  closeCamera=new THREE.PerspectiveCamera(40,16/9,0.01,100);
@@ -661,14 +674,14 @@ $('play').onclick=()=>{
  if(playing){stop();return;}
  if($('reduce').checked)return;
  if(clock>=MAX_TIME)clock=0;
- playing=true;last=0;$('play').textContent='Dừng';raf=requestAnimationFrame(tick);
+ playing=true;last=0;governor.reset();$('play').textContent='Dừng';raf=requestAnimationFrame(tick);
 };
 $('time').oninput=()=>{stop();clock=Number($('time').value);draw();};
 for(const btn of document.querySelectorAll('.stamps button')){
  btn.onclick=()=>{stop();clock=Number(btn.dataset.t);$('time').value=clock;draw();};
 }
-for(const k of ['view','closeAngle','camera','material','cloudMode','speed','effects','riverMaskDebug','reduce','mobile','combined','fxMode','vfxMode']){
- $(k).onchange=()=>{if(k==='reduce'&&$('reduce').checked)stop();if(k==='mobile')resize();else draw();};
+for(const k of ['view','closeAngle','camera','material','cloudMode','speed','effects','riverMaskDebug','reduce','mobile','combined','fxMode','vfxMode','quality']){
+ $(k).onchange=()=>{if(k==='reduce'&&$('reduce').checked)stop();if(k==='mobile'||k==='quality'){if(ready)resize();}else draw();};
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
 $('gl').addEventListener('webglcontextlost',e=>{e.preventDefault();fail('WebGL context lost — reload lab');});

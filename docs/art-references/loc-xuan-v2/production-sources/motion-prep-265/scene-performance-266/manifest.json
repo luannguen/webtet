@@ -1,0 +1,18 @@
+{
+  "checkpoint": "ART-13",
+  "status": "PERFORMANCE_RESPONSIVE_SOURCE_BROWSER_HOLD",
+  "baselineRef": "4919dddb23ab86b58ec0a50c37ebdce2023942d8",
+  "scope": "Lab-only. Texture slot barrier with 20s timeout for integrated preset; uses actual canonical uMap slots. Mobile intentionally retains 16:9 framing rather than cropping into portrait; no independent portrait artwork. Render pixel caps 1.6M/850k/400k; automatic quality downgrade based on two 45-frame windows p90>29ms, no upshift during session. Reduced river mask backing resolution with same full-size destination, precomputed world edges. Fallback uses existing Concept 16 artwork, explicitly not render evidence.",
+  "checks": {
+    "layoutCases": 15,
+    "syntheticDowngradeHighToBalancedToLow": true,
+    "syntheticNoUpshift": true
+  },
+  "remaining": [
+    "Browser tests for full texture readiness, alpha masks, fallback, device performance",
+    "No measured FPS or memory savings",
+    "Static concept fallback is not final rendered scene; not production implementation",
+    "Node test not yet run in checkout"
+  ],
+  "gate": "HOLD"
+}
