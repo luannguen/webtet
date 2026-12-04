@@ -1,0 +1,93 @@
+{
+  "checkpoint": "ART-08B4b",
+  "status": "FULL_KEY_AND_MIDPOINT_STRAIN_PASS",
+  "gate": "HOLD",
+  "sourceComplete": false,
+  "artComplete": false,
+  "productionReady": false,
+  "inputBlob": "3555e91150ac94ece0b6d8e888fb2a3d6996a62b",
+  "fastStrainBlob": "2da3fdfd9b5445b53884b393c37629ec51f3c889",
+  "sourceCommit": "8dc7d142497a584816493d6e91e9a5b0c18a6812",
+  "durationSeconds": 8,
+  "keyframes": 1921,
+  "midpoints": 1920,
+  "samples": 3841,
+  "faces": 7830,
+  "faceSamples": 30075030,
+  "severe": 0,
+  "collapse": 0,
+  "minArea": 0.5361722077738841,
+  "maxArea": 1.8679675434190774,
+  "minEdge": 0.6311071857939489,
+  "maxEdge": 1.8228017218967438,
+  "parity": {
+    "timeRange": [
+      0,
+      0.25
+    ],
+    "samples": 121,
+    "faceSamples": 947430,
+    "scope": "Canonical deformationAudit matched fastStrain counts, extrema within 1e-10, and per-pose counts exactly."
+  },
+  "parts": [
+    {
+      "path": "strain-part-0.json",
+      "blob": "a6662faacc466f5dadcb081239dfbfa883d550a0",
+      "range": {
+        "firstIndex": 0,
+        "lastIndex": 960,
+        "firstTime": 0,
+        "lastTime": 2
+      },
+      "samples": 961,
+      "severe": 0,
+      "collapse": 0
+    },
+    {
+      "path": "strain-part-1.json",
+      "blob": "d7fa61ae45e14202ca9400a72690a2606cbb0173",
+      "range": {
+        "firstIndex": 961,
+        "lastIndex": 1920,
+        "firstTime": 2.0020833015441895,
+        "lastTime": 4
+      },
+      "samples": 960,
+      "severe": 0,
+      "collapse": 0
+    },
+    {
+      "path": "strain-part-2.json",
+      "blob": "8d782ae618d6c9147582082173c89905e12a1db8",
+      "range": {
+        "firstIndex": 1921,
+        "lastIndex": 2880,
+        "firstTime": 4.0020833015441895,
+        "lastTime": 6
+      },
+      "samples": 960,
+      "severe": 0,
+      "collapse": 0
+    },
+    {
+      "path": "strain-part-3.json",
+      "blob": "9265b2545c5baed5f3cb0f0aaf47ac1c9f9ef39e",
+      "range": {
+        "firstIndex": 2881,
+        "lastIndex": 3840,
+        "firstTime": 6.0020833015441895,
+        "lastTime": 8
+      },
+      "samples": 960,
+      "severe": 0,
+      "collapse": 0
+    }
+  ],
+  "execution": "All four bounded partitions executed against remote GLB using canonical FK and optimized scalar reduction in JS isolate; exact ordered timeline verified per partition. Node CLI and browser not run.",
+  "remaining": [
+    "sampled self-crossing classification",
+    "continuous collision and normal inversion not covered",
+    "actual roof registration and render QA",
+    "art acceptance and runtime integration"
+  ]
+}
