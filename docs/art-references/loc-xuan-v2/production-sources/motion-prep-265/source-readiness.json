@@ -1318,6 +1318,19 @@
           "Browser A/B at perch, crouch, unfold and first wing beat",
           "Actual roof and alpha/wing-body intersection review"
         ]
+      },
+      "anticipation266": {
+        "checkpoint": "ART-14E4",
+        "status": "PRELAUNCH_ANTICIPATION_CANDIDATE",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-anticipation-266/phoenix-anticipation-266.glb",
+        "manifest": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-anticipation-266/manifest.json",
+        "outputBlob": "49cedf8e9b8fe5dde250573207320cade6e75750",
+        "gate": "HOLD",
+        "remaining": [
+          "Browser A/B and gaze direction/neck skinning review",
+          "Independent folded-perch artwork and hidden surfaces",
+          "Actual roof/alpha intersection review"
+        ]
       }
     },
     {
