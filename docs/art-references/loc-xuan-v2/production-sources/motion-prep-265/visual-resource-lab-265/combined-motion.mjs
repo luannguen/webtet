@@ -81,7 +81,7 @@ export function dragonAt(t,launch,variant='baseline'){
   phase:phaseIntegral([[0,0.42],[1.2,0.72],[3.2,0.88],[8,0.46]],t),
   amplitude:0.06+0.10*smoother(t/1.55),
   opacity:smoother(t/0.75),
-  width:variant==='inertial266'?7.6:lerp(5.8,8.2,smoother(t/4.2)),
+  width:variant!=='baseline'?7.6:lerp(5.8,8.2,smoother(t/4.2)),
  };
 }
 

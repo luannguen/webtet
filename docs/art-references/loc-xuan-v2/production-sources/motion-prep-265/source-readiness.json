@@ -63,6 +63,23 @@
           "browser A/B comparison and projected left-bank anchor",
           "alpha-aware overlap and final art approval"
         ]
+      },
+      "relief266": {
+        "checkpoint": "ART-09A",
+        "status": "TEXTURED_ANIMATED_RELIEF_RESOURCE_EXPORTED_BROWSER_HOLD",
+        "asset": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-relief-266/dragon-relief-266.glb",
+        "gitBlob": "b749e0211df76a8195c14877b1e2a2742869fe80",
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-relief-266/publication-test.json",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-relief-266/build-glb.mjs",
+        "regionMap": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-relief-266/dragon-region-map.svg",
+        "preview": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-relief-266/preview.html",
+        "lab": "?dragon=relief266&phoenix=tail266&fxMode=reactive266",
+        "gate": "HOLD",
+        "remaining": [
+          "Browser GLB import and scene A/B",
+          "Artist-authored independent part masks and hidden surfaces",
+          "No full 3D turn before art approval"
+        ]
       }
     },
     {
@@ -1435,6 +1452,23 @@
       "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/scene-fx-test.json",
       "preview": "?phoenix=tail266&dragon=inertial266&fxMode=reactive266&t=0&view=roof&reduce=0",
       "gate": "HOLD"
+    },
+    "dragonRelief266": {
+      "checkpoint": "ART-09A",
+      "status": "TEXTURED_ANIMATED_RELIEF_RESOURCE_EXPORTED_BROWSER_HOLD",
+      "asset": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-relief-266/dragon-relief-266.glb",
+      "gitBlob": "b749e0211df76a8195c14877b1e2a2742869fe80",
+      "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-relief-266/publication-test.json",
+      "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-relief-266/build-glb.mjs",
+      "regionMap": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-relief-266/dragon-region-map.svg",
+      "preview": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-relief-266/preview.html",
+      "lab": "?dragon=relief266&phoenix=tail266&fxMode=reactive266",
+      "gate": "HOLD",
+      "remaining": [
+        "Browser GLB import and scene A/B",
+        "Artist-authored independent part masks and hidden surfaces",
+        "No full 3D turn before art approval"
+      ]
     }
   },
   "resourceHandoff": {

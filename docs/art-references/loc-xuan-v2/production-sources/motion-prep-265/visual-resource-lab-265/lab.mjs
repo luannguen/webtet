@@ -41,7 +41,7 @@ import referenceURL from '@asset/seasonal/spring-2027/phoenix/phoenix-artwork-v2
 const params=new URLSearchParams(location.search);
 const variant=params.get('phoenix')??'baseline';
 const dragonVariant=params.get('dragon')??'inertial266';
-if(!['baseline','inertial266'].includes(dragonVariant))throw Error('Unknown dragon lab variant');
+if(!['baseline','inertial266','relief266'].includes(dragonVariant))throw Error('Unknown dragon lab variant');
 const variants=new Map([['baseline',baselineURL],['textured266',texturedURL],['pruned266',prunedURL],['junction266',junctionURL],['flightcurl266',flightCurlURL],['lacquer266',lacquerURL],['tail266',tailURL]]);
 if(!variants.has(variant))throw Error('Unknown phoenix lab variant: '+variant);
 const embedded=variant!=='baseline',glbURL=variants.get(variant);
@@ -80,7 +80,7 @@ roofSelector.value=roofModes.has(initialRoofMode)?initialRoofMode:'off';
 const variantSelector=$('phoenixVariant');
 variantSelector.value=variant;
 const dragonSelector=document.createElement('select');
-for(const [value,label] of [['baseline','Rồng · baseline'],['inertial266','Rồng · sóng quán tính 266']])dragonSelector.add(new Option(label,value));
+for(const [value,label] of [['baseline','Rồng · baseline'],['inertial266','Rồng · sóng quán tính 266'],['relief266','Rồng · relief 266']])dragonSelector.add(new Option(label,value));
 dragonSelector.value=dragonVariant;
 const dragonLabel=document.createElement('label');dragonLabel.append(dragonSelector);variantSelector.closest('label').after(dragonLabel);
 dragonSelector.onchange=()=>{const url=new URL(location.href);url.searchParams.set('dragon',dragonSelector.value);url.searchParams.set('t',clock.toFixed(3));location.assign(url.href);};

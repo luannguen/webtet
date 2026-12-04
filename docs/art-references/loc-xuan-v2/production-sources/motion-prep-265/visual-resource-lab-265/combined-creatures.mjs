@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import {parseDragonRig} from '../dragon-fitted-reference.mjs';
 import {deformDragonWithSecondary} from './dragon-motion.mjs';
+import {reliefDepth,reliefYaw} from '../dragon-relief-266/relief.mjs';
 export {deformDragonWithSecondary} from './dragon-motion.mjs';
 import {dragonAt,flockAt} from './combined-motion.mjs';
 import audit from '../existing-rig-audit.json';
@@ -65,21 +66,24 @@ export async function createCombinedCreatures(scene){
   const m=new THREE.MeshBasicMaterial({map:atlas,transparent:true,depthWrite:false,alphaTest:0.01,toneMapped:false});
   const o=new THREE.Mesh(g,m);o.renderOrder=9;scene.add(o);birds.push(o);
  }
- const q=new THREE.Quaternion(),z=new THREE.Vector3(0,0,1);
+ const q=new THREE.Quaternion(),qy=new THREE.Quaternion(),z=new THREE.Vector3(0,0,1),y=new THREE.Vector3(0,1,0);
+ const depth=Float32Array.from({length:n},(_,i)=>reliefDepth(rig.verts.slice(i*12,i*12+12)));
  let lastState={dragon:null,birds:[]};
 
  function update(t,camera,{mobile=false,reducedMotion=false,visible=true,dragonVariant='inertial266'}={}){
   const clock=reducedMotion?8:t;
   const d=dragonAt(clock,HERO_WORLD_ANCHORS.groundLaunch,dragonVariant);
-  const p=deformDragonWithSecondary(rig,audit.dragon.spinePx,d.phase,d.amplitude,dragonVariant);
+  const relief=dragonVariant==='relief266';
+  const p=deformDragonWithSecondary(rig,audit.dragon.spinePx,d.phase,d.amplitude,relief?'inertial266':dragonVariant);
   for(let i=0;i<n;i++){
    positions[3*i]=(p.vertices[i][0]-600)/1200;
    positions[3*i+1]=(322.5-p.vertices[i][1])/1200;
-   positions[3*i+2]=0;
+   positions[3*i+2]=relief?depth[i]:0;
   }
   geo.attributes.position.needsUpdate=true;
   dragon.position.set(...d.p);
   dragon.quaternion.copy(camera.quaternion).multiply(q.setFromAxisAngle(z,d.headingPitch));
+  if(relief)dragon.quaternion.multiply(qy.setFromAxisAngle(y,reducedMotion?0:reliefYaw(clock,d.phase,d.amplitude)));
   dragon.scale.setScalar(d.width);
   dragonUniforms.uOpacity.value=d.opacity;
   // Softly lifts bottom reveal veil from tail upward as dragon clears the left bank mist (0..1.85s).
