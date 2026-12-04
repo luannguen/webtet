@@ -1,4 +1,4 @@
-import React,{useId} from 'react';
+import {useId} from 'react';
 import {paperFace,paperEdge,paperLighting} from './paperSurface.mjs';
 import paperTexture from '@asset/materials/do-paper/albedo.webp';
 // Book geometry is deliberately separate from live chapter content.

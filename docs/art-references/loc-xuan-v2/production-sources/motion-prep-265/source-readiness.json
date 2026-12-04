@@ -1905,6 +1905,6 @@
     "visualApproved": false,
     "paperSurface": "continuous parametric paper profile, depth-sampled leaf edges, sampled normal-based tonal shading, local fiber texture clipped to page silhouette",
     "pageTurn": "200ms outgoing fold, 960ms articulated printed leaf, swap at 620ms, incoming pop-up after 1160ms, separately gated cover motion",
-    "deployment": "BLOCKED_PREVIOUSLY_BY_VERCEL_DAILY_LIMIT; NOT_RETRIED_FOR_SMALL_INCREMENT"
+    "deployment": "AUTO_DEPLOY_ATTEMPT_073ac89_TYPECHECK_ERROR_TS6133_FIXED_IN_SUCCESSOR; BUILD_VERIFICATION_PENDING"
   }
 }
