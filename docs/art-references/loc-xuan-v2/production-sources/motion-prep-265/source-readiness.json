@@ -1291,6 +1291,19 @@
         "manifest": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-feather-depth-266/manifest.json",
         "outputBlob": "a2d08ace31e06bfb5faa94cf03b34042f46ba399",
         "gate": "HOLD"
+      },
+      "plumage266": {
+        "checkpoint": "ART-14E2",
+        "status": "PLUMAGE_LOOKDEV_CANDIDATE",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-plumage-266/phoenix-plumage-266.glb",
+        "manifest": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-plumage-266/manifest.json",
+        "outputBlob": "c3040f7725e7a3b34a57e9eab7b2503084b7eac6",
+        "gate": "HOLD",
+        "remaining": [
+          "independent folded-perch artwork and hidden painted surfaces",
+          "visual comparison in actual scene",
+          "independent high-resolution valley master"
+        ]
       }
     },
     {
