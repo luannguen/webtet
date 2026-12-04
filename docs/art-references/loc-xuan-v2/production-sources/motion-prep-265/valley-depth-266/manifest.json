@@ -1,0 +1,122 @@
+{
+  "checkpoint": "ART-10C",
+  "status": "REVERSIBLE_CAMERA_RAY_RELIEF_SOURCE_BROWSER_HOLD",
+  "baselineRef": "3a603d68764b29491de5292745332e9a499bdd21",
+  "scope": "Existing five textured relief meshes only; no independent 3D mountain art. Same material, UV, indices, mesh count, layer order and anchors; no added draw calls by adapter.",
+  "profiles": [
+    {
+      "id": "far-ridge",
+      "position": [
+        2.82,
+        5.82,
+        -53.5
+      ],
+      "grid": [
+        28,
+        4
+      ],
+      "size": [
+        82,
+        12.6
+      ],
+      "amplitude": 2,
+      "frequency": 2.3,
+      "phase": 0.25
+    },
+    {
+      "id": "karst-mid",
+      "position": [
+        2.2,
+        1.55,
+        -35.2
+      ],
+      "grid": [
+        36,
+        8
+      ],
+      "size": [
+        58,
+        7.4
+      ],
+      "amplitude": 3.2,
+      "frequency": 3,
+      "phase": 0.7
+    },
+    {
+      "id": "karst-right",
+      "position": [
+        16.2,
+        1.35,
+        -33.4
+      ],
+      "grid": [
+        14,
+        4
+      ],
+      "size": [
+        26,
+        7.2
+      ],
+      "amplitude": 1.5,
+      "frequency": 2.1,
+      "phase": 0.7
+    },
+    {
+      "id": "village-left",
+      "position": [
+        -4.4,
+        -0.22,
+        -24.2
+      ],
+      "grid": [
+        22,
+        10
+      ],
+      "size": [
+        23,
+        6.8
+      ],
+      "amplitude": 1.25,
+      "frequency": 2.4,
+      "phase": 0.35
+    },
+    {
+      "id": "village-right",
+      "position": [
+        14.8,
+        -1.68,
+        -22.2
+      ],
+      "grid": [
+        12,
+        4
+      ],
+      "size": [
+        19.2,
+        6.8
+      ],
+      "amplitude": 0.85,
+      "frequency": 1.8,
+      "phase": 0.35
+    }
+  ],
+  "sourceChecks": {
+    "canonicalMeshSignaturesMatched": 5,
+    "syntheticGridVertices": 871,
+    "changedVertices": 587,
+    "maxNormalizedRayRatioError": 2.5594002250883818e-8,
+    "maxDepthDelta": 3.149390697479248,
+    "perimeterDepthPinned": true
+  },
+  "limitations": [
+    "Synthetic plane sample, not measured WebGL rendering",
+    "Center-camera vertex ray preservation is not pixel-identical texture interpolation inside triangles",
+    "Fixed transparent ordering and alpha edges still require browser review",
+    "Actual depth effect depends on camera angle and artwork"
+  ],
+  "remaining": [
+    "Run checked-in test and actual browser A/B at center/left/right/elevated/mobile",
+    "Check terrain-to-village seam, sun saddle, and creature occlusion"
+  ],
+  "gate": "HOLD"
+}

@@ -1405,6 +1405,15 @@
         "test": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/valley-water-266/river-look.test.mjs",
         "preview": "?phoenix=tail266&dragon=articulated266&terrainMode=textured&waterMode=current266&fxMode=reactive266",
         "gate": "HOLD"
+      },
+      "depth266": {
+        "checkpoint": "ART-10C",
+        "status": "REVERSIBLE_CAMERA_RAY_RELIEF_SOURCE_BROWSER_HOLD",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/valley-depth-266/valley-depth.mjs",
+        "manifest": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/valley-depth-266/manifest.json",
+        "test": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/valley-depth-266/valley-depth.test.mjs",
+        "preview": "?phoenix=tail266&dragon=articulated266&terrainMode=textured&waterMode=current266&depthMode=relief266&camera=camera-left&fxMode=reactive266",
+        "gate": "HOLD"
       }
     },
     {
