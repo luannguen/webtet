@@ -1,0 +1,28 @@
+{
+  "checkpoint": "ART-10D",
+  "status": "DAWN_ATMOSPHERE_SOURCE_CANDIDATE_BROWSER_HOLD",
+  "baselineRef": "b45dfe7813310237b099c5ce45dc71e3c481872c",
+  "scope": "Existing relief, fog and shaft materials; no added draw calls or texture resources. Directional light aims from canonical sun anchor toward scene origin; dragon is a stylized UV warmth approximation, not normal-based relighting. Close-up scene retains its own lights.",
+  "changes": [
+    "Nonlinear distance fog with stronger far-mountain separation",
+    "Two harmonic fog bands within existing pass",
+    "Downward sun shafts with straight additive RGB",
+    "Remove redundant screen-space valley mist in candidate mode",
+    "Warm PBR key and bounded dragon rim tint",
+    "Preserve river shader, reveal alpha, mobile budget, one timeline"
+  ],
+  "sourceChecks": {
+    "shaderKindsPatched": 3,
+    "ascendingNumericSmoothsteps": true,
+    "frameSamples": 721,
+    "reducedMotionDeterministic": true,
+    "farFogGreaterThanNear": true
+  },
+  "remaining": [
+    "Run checked-in Node test and WebGL compile",
+    "Compare actual screenshots at center/left/right and mobile",
+    "Check sun direction versus phoenix shading, alpha, mist/river overlap and brightness",
+    "No measured visual improvement or GPU cost claim"
+  ],
+  "gate": "HOLD"
+}

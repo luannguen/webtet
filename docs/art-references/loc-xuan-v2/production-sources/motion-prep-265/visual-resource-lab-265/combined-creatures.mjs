@@ -30,7 +30,7 @@ export async function createCombinedCreatures(scene){
   uMap:{value:dragonTex},
   uOpacity:{value:1.0},
   uRevealY:{value:-1.0},
-  uWorldReveal:{value:0},uWorldRevealY:{value:-1.8},
+  uWorldReveal:{value:0},uWorldRevealY:{value:-1.8},uDawnWarmth:{value:0},
  };
  const material=new THREE.ShaderMaterial({
   uniforms:dragonUniforms,
@@ -50,6 +50,7 @@ export async function createCombinedCreatures(scene){
    uniform float uRevealY;
    uniform float uWorldReveal;
    uniform float uWorldRevealY;
+   uniform float uDawnWarmth;
    varying vec2 vUv;
    varying float vLocalY;
    varying float vWorldY;
@@ -60,7 +61,9 @@ export async function createCombinedCreatures(scene){
     float worldReveal=smoothstep(uWorldRevealY-0.12,uWorldRevealY+0.20,vWorldY);
     float a=c.a*uOpacity*mix(reveal,worldReveal,uWorldReveal);
     if(a<0.01)discard;
-    gl_FragColor=vec4(c.rgb,a);
+    float rim=smoothstep(0.25,0.94,vUv.y)*smoothstep(0.20,0.90,vUv.x);
+    vec3 lit=mix(c.rgb,min(vec3(1.0),c.rgb*vec3(1.17,1.07,0.92)+vec3(0.08,0.035,0.0)),rim*uDawnWarmth);
+    gl_FragColor=vec4(lit,a);
    }`,
   transparent:true,
   depthWrite:false,
@@ -81,7 +84,7 @@ export async function createCombinedCreatures(scene){
  const articulation=prepareArticulation(rig,contours);
  let lastState={dragon:null,birds:[]};
 
- function update(t,camera,{mobile=false,reducedMotion=false,visible=true,dragonVariant=SELECTED_DRAGON}={}){
+ function update(t,camera,{mobile=false,reducedMotion=false,visible=true,dragonVariant=SELECTED_DRAGON,dawnWarmth=0}={}){
   const clock=reducedMotion?8:t;
   const d=dragonAt(clock,HERO_WORLD_ANCHORS.groundLaunch,dragonVariant);
   const articulated=dragonVariant===SELECTED_DRAGON,relief=dragonVariant==='relief266'||articulated;
@@ -97,6 +100,7 @@ export async function createCombinedCreatures(scene){
   if(relief)dragon.quaternion.multiply(qy.setFromAxisAngle(y,reducedMotion?0:reliefYaw(clock,d.phase,d.amplitude)));
   dragon.scale.setScalar(d.width);
   dragonUniforms.uOpacity.value=d.opacity;
+  dragonUniforms.uDawnWarmth.value=Math.max(0,Math.min(1,dawnWarmth));
   // Softly lifts bottom reveal veil from tail upward as dragon clears the left bank mist (0..1.85s).
   dragonUniforms.uRevealY.value=reducedMotion?-1.0:lerp(0.18,-0.55,d.emergenceProgress);
   dragonUniforms.uWorldReveal.value=articulated&&!reducedMotion?1:0;

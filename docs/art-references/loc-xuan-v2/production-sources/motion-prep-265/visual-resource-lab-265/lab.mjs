@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {createAtmosphereLook} from '../valley-atmosphere-266/atmosphere-look.mjs';
 import {createValleyDepth} from '../valley-depth-266/valley-depth.mjs';
 import {createRiverLook} from '../valley-water-266/river-look.mjs';
 import {createCombinedCreatures} from './combined-creatures.mjs';
@@ -93,13 +94,13 @@ for(const id of ['view','closeAngle','camera','speed','fxMode']){const v=params.
 for(const id of ['mobile','combined','effects','reduce']){if(params.has(id)&&['0','1'].includes(params.get(id)))$(id).checked=params.get(id)==='1';}
 variantSelector.onchange=()=>{
  const url=new URL(location.href);url.searchParams.set('phoenix',variantSelector.value);url.searchParams.set('t',clock.toFixed(3));
- for(const id of ['view','closeAngle','camera','speed','roofMode','fxMode','terrainMode','waterMode','depthMode'])url.searchParams.set(id,$(id).value);
+ for(const id of ['view','closeAngle','camera','speed','roofMode','fxMode','terrainMode','waterMode','depthMode','atmosphereMode'])url.searchParams.set(id,$(id).value);
  for(const id of ['mobile','combined','effects','reduce'])url.searchParams.set(id,$(id).checked?'1':'0');
  location.assign(url.href);
 };
 let originals=[],replacements=[],textures=[],images={},ro,combined;
 let roofModel=null,roofLoading=null,roofError=null,roofAppliedMode=null;
-let terrainModel=null,terrainLoading=null,terrainError=null,riverLook=null,waterError=null,valleyDepth=null,depthError=null;
+let terrainModel=null,terrainLoading=null,terrainError=null,riverLook=null,waterError=null,valleyDepth=null,depthError=null,atmosphereLook=null,atmosphereError=null;
 const terrainSelector=document.createElement('select');terrainSelector.id='terrainMode';
 for(const [v,label] of [['off','Bờ gốc'],['textured','Terrain 266 · texture']])terrainSelector.add(new Option(label,v));
 terrainSelector.value=params.get('terrainMode')==='textured'?'textured':'off';
@@ -115,6 +116,11 @@ for(const [v,label] of [['baseline','Độ sâu gốc'],['relief266','Địa hì
 depthSelector.value=params.get('depthMode')==='relief266'?'relief266':'baseline';
 const depthLabel=document.createElement('label');depthLabel.append('Chiều sâu ',depthSelector);waterLabel.after(depthLabel);
 depthSelector.onchange=()=>{const url=new URL(location.href);url.searchParams.set('depthMode',depthSelector.value);history.replaceState(null,'',url.href);draw();};
+const atmosphereSelector=document.createElement('select');atmosphereSelector.id='atmosphereMode';
+for(const [v,label] of [['baseline','Ánh sáng gốc'],['dawn266','Bình minh 266 · sương phân tầng']])atmosphereSelector.add(new Option(label,v));
+atmosphereSelector.value=params.get('atmosphereMode')==='dawn266'?'dawn266':'baseline';
+const atmosphereLabel=document.createElement('label');atmosphereLabel.append('Khí quyển ',atmosphereSelector);depthLabel.after(atmosphereLabel);
+atmosphereSelector.onchange=()=>{const url=new URL(location.href);url.searchParams.set('atmosphereMode',atmosphereSelector.value);history.replaceState(null,'',url.href);draw();};
 const roofParts=[];
 let wingWakeEvents=[],wingWakeStatus='not sampled',visibleWingWakes=0;
 let sceneFxEvents=[],sceneFxStats={wisps:0,bank:0,roof:0};
@@ -152,6 +158,7 @@ function initLighting(scene){
  const fill=new THREE.DirectionalLight(0xbfd6ef,1.25);
  key.position.set(-4,7,7);fill.position.set(3,2,-4);
  scene.add(hemi,key,fill);
+ return {hemi,key,fill};
 }
 
 const materialName={M_PhoenixWingFeather:'wing',M_PhoenixTailPlume:'tail',M_PhoenixBodyPlumage:'body'};
@@ -316,7 +323,7 @@ function drawFX(t,cam,creatureState){
  const reactive=$('fxMode').value==='reactive266';
 
  // 1. Natural valley mist (distinct from ornamental clouds; stays high behind pavilion & above river water).
- if($('effects').checked&&view==='roof'){
+ if($('effects').checked&&view==='roof'&&atmosphereLook?.mode!=='dawn266'){
   const mistY=H*0.40,mistH=H*0.16,shift=reduced?0:-a.mistOffset*W*0.45;
   ctx.save();
   ctx.globalAlpha=a.mistOpacity*0.58;
@@ -528,6 +535,7 @@ function draw(){
   landscape.update(frameContext(t));
   if(riverLook)riverLook.apply(waterSelector.value);
   if(valleyDepth)valleyDepth.apply(depthSelector.value);
+  const dawnWarmth=atmosphereLook?.apply(atmosphereSelector.value,t,{reduced:$('reduce').checked,mobile:$('mobile').checked})??0;
   if(view==='claws'){
    // Dedicated close-up inspection camera on actual Đình Làng roof perch & rear claws (Toe4.L/Toe4.R).
    const liftY=Math.max(0,(rootNode.position.y+0.035)*cfg.scale);
@@ -538,7 +546,7 @@ function draw(){
   }else{
    cam=landscape.camera;
   }
-  creatureState=combined.update(t,cam,{mobile:$('mobile').checked,reducedMotion:$('reduce').checked,visible:$('combined').checked,dragonVariant});
+  creatureState=combined.update(t,cam,{mobile:$('mobile').checked,reducedMotion:$('reduce').checked,visible:$('combined').checked,dragonVariant,dawnWarmth});
   renderer.render(landscape.scene,cam);
  }
 
@@ -547,13 +555,14 @@ function draw(){
  const phaseTag=t<=8?'INTRO (0–8s)':'AMBIENT (8–12s C1)';
  const calls=renderer.info.render.calls,tris=renderer.info.render.triangles;
  const speed=Number($('speed').value);
- status.textContent=`CANDIDATE ${variant} | ${phaseTag} | ${speed}× | clip ${clip.name} (${clip.tracks.length} tracks) | ${W}×${H} | draw calls ${calls} | triangles ${tris} | t=${t.toFixed(3)}s\nRoof: ${roofSelector.value} | ${roofError?'ERROR '+roofError:roofModel?'GLB loaded':roofLoading?'loading candidate':'not loaded'}\nDepth: ${valleyDepth?.mode??'baseline'} | ${depthError?'ERROR '+depthError:(valleyDepth?.layers.length??0)+' relief layers'}\nWater: ${riverLook?.mode??'baseline'} | ${waterError?'ERROR '+waterError:'source candidate; browser QA pending'}\nForma geometry is provisional; wire view is a diagnostic overlay, not physical occlusion. Production HOLD.`;
+ status.textContent=`CANDIDATE ${variant} | ${phaseTag} | ${speed}× | clip ${clip.name} (${clip.tracks.length} tracks) | ${W}×${H} | draw calls ${calls} | triangles ${tris} | t=${t.toFixed(3)}s\nRoof: ${roofSelector.value} | ${roofError?'ERROR '+roofError:roofModel?'GLB loaded':roofLoading?'loading candidate':'not loaded'}\nAtmosphere: ${atmosphereLook?.mode??'baseline'} | ${atmosphereError?'ERROR '+atmosphereError:(atmosphereLook?.layers??0)+' shader layers'}\nDepth: ${valleyDepth?.mode??'baseline'} | ${depthError?'ERROR '+depthError:(valleyDepth?.layers.length??0)+' relief layers'}\nWater: ${riverLook?.mode??'baseline'} | ${waterError?'ERROR '+waterError:'source candidate; browser QA pending'}\nForma geometry is provisional; wire view is a diagnostic overlay, not physical occlusion. Production HOLD.`;
 
  window.__LAB_QA__={
   ready,t,phaseTag,speed,view,phoenixVariant:variant,dragonVariant,assetLoadMs,textureCount:renderer.info.memory.textures,closeAngle:$('closeAngle').value,camera:$('camera').value,
   material:$('material').value,cloudMode:$('cloudMode').value,
   wingWakeStatus,wingWakeEventCount:wingWakeEvents.length,visibleWingWakes,
   fxMode:$('fxMode').value,sceneFxEvents:sceneFxEvents.length,sceneFxStats:{...sceneFxStats},
+  atmosphereMode:atmosphereSelector.value,atmosphereAppliedMode:atmosphereLook?.mode??'baseline',atmosphereLayers:atmosphereLook?.layers??0,atmosphereError,
   depthMode:depthSelector.value,depthAppliedMode:valleyDepth?.mode??'baseline',depthLayers:valleyDepth?.layers??[],depthError,
   waterMode:waterSelector.value,waterAppliedMode:riverLook?.mode??'baseline',waterError,
   terrainMode:terrainSelector.value,terrainLoaded:!!terrainModel,terrainVisible:!!terrainModel?.visible,terrainError,
@@ -587,7 +596,7 @@ async function init(){
  closeScene=new THREE.Scene();closeScene.background=new THREE.Color(0x392a27);
  closeCamera=new THREE.PerspectiveCamera(40,16/9,0.01,100);
  clawCamera=new THREE.PerspectiveCamera(26,16/9,0.05,120);
- initLighting(closeScene);initLighting(landscape.scene);
+ initLighting(closeScene);const sceneLights=initLighting(landscape.scene);
 
  const [gltf,table,fxImages,_,creatures]=await Promise.all([
   loadPhoenix(),
@@ -597,6 +606,7 @@ async function init(){
   createCombinedCreatures(landscape.scene),
  ]);
  try{valleyDepth=createValleyDepth(landscape.scene,HERO_WORLD_ANCHORS.camera.basePos);}catch(e){depthError=String(e?.message??e);}
+ try{atmosphereLook=createAtmosphereLook(landscape.scene,sceneLights,HERO_WORLD_ANCHORS.sunHorizon);}catch(e){atmosphereError=String(e?.message??e);}
  combined=creatures;model=gltf.scene;
  rootNode=model.getObjectByName('Root');
  if(!rootNode)throw Error('missing Root node');

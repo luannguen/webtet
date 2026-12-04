@@ -1414,6 +1414,15 @@
         "test": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/valley-depth-266/valley-depth.test.mjs",
         "preview": "?phoenix=tail266&dragon=articulated266&terrainMode=textured&waterMode=current266&depthMode=relief266&camera=camera-left&fxMode=reactive266",
         "gate": "HOLD"
+      },
+      "atmosphere266": {
+        "checkpoint": "ART-10D",
+        "status": "DAWN_ATMOSPHERE_SOURCE_CANDIDATE_BROWSER_HOLD",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/valley-atmosphere-266/atmosphere-look.mjs",
+        "manifest": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/valley-atmosphere-266/manifest.json",
+        "test": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/valley-atmosphere-266/atmosphere-look.test.mjs",
+        "preview": "?phoenix=tail266&dragon=articulated266&terrainMode=textured&waterMode=current266&depthMode=relief266&atmosphereMode=dawn266&fxMode=reactive266",
+        "gate": "HOLD"
       }
     },
     {
