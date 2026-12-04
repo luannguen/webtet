@@ -1168,6 +1168,37 @@
           "status": "SOURCE_WIRED_BROWSER_NOT_RUN",
           "query": "?phoenix=flightcurl266&t=2.483333&view=close&closeAngle=talons&reduce=0"
         }
+      },
+      "lacquer266": {
+        "checkpoint": "ART-08C2",
+        "status": "LACQUER_MATERIAL_CANDIDATE_PUBLISHED_BROWSER_PENDING",
+        "inputBlob": "98254d3e9a0e3d6d2d1179bd8f23ec08ab724cea",
+        "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-lacquer-266/phoenix-lacquer-266.glb",
+        "gitBlob": "b40b65e167ab39fcce2b8fe152f684b29564cb4b",
+        "publicationCommit": "300eaa713d4d922964318a336d4b641a2dd4692d",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-lacquer-266/lacquer.mjs",
+        "textures": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-lacquer-266/textures.mjs",
+        "build": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-lacquer-266/build.mjs",
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-lacquer-266/publication-test.json",
+        "bytes": 2326376,
+        "remoteBlobVerified": true,
+        "maps": 6,
+        "changedBytes": 516588,
+        "nonImageBinaryExact": true,
+        "nonMaterialJSONExact": true,
+        "textureBindingsExact": true,
+        "preview": {
+          "variant": "lacquer266",
+          "comparison": "flightcurl266",
+          "query": "?phoenix=lacquer266&t=3.4&view=close&closeAngle=underside&reduce=0",
+          "status": "SOURCE_WIRED_BROWSER_NOT_RUN"
+        },
+        "remaining": [
+          "Actual rendered comparison and painterly art acceptance",
+          "Folded wing and tail silhouette design if visual playback warrants mesh changes",
+          "Full launch and ambient visual review; roof art calibration"
+        ],
+        "gate": "HOLD"
       }
     },
     {
@@ -1310,7 +1341,7 @@
     "sourceComplete": false
   },
   "visualResourceLab": {
-    "status": "ROOF_CANDIDATE_SOURCE_WIRED_BROWSER_PENDING_VISUAL_FINISHING_HOLD",
+    "status": "ROOF_AND_LACQUER_CANDIDATES_SOURCE_WIRED_BROWSER_PENDING_VISUAL_FINISHING_HOLD",
     "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/index.html",
     "evidence": "docs/evidence/loc-xuan-v2/LX-V2-PREP-265-VERIFY/report.md",
     "browserMetrics": {
