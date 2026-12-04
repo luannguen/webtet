@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {applyDirectorPreset,directorFrame,directorGate} from '../scene-director-266/scene-director.mjs';
 import {createAtmosphereLook} from '../valley-atmosphere-266/atmosphere-look.mjs';
 import {createValleyDepth} from '../valley-depth-266/valley-depth.mjs';
 import {createRiverLook} from '../valley-water-266/river-look.mjs';
@@ -44,7 +45,8 @@ import shadowURL from '../effects-resource-265/contact-shadow-256.png?url';
 import referenceURL from '@asset/seasonal/spring-2027/phoenix/phoenix-artwork-v255-hero.webp?url';
 
 // ART-07B: same scene, camera, clock and lighting; only the embedded GLB changes.
-const params=new URLSearchParams(location.search);
+const params=applyDirectorPreset(new URLSearchParams(location.search));
+const directedScene=params.get('scene')==='cinematic266';
 const variant=params.get('phoenix')??'baseline';
 const dragonVariant=params.get('dragon')??SELECTED_DRAGON;
 if(!['baseline','inertial266','relief266','articulated266'].includes(dragonVariant))throw Error('Unknown dragon lab variant');
@@ -91,11 +93,11 @@ dragonSelector.value=dragonVariant;
 const dragonLabel=document.createElement('label');dragonLabel.append(dragonSelector);variantSelector.closest('label').after(dragonLabel);
 dragonSelector.onchange=()=>{const url=new URL(location.href);url.searchParams.set('dragon',dragonSelector.value);url.searchParams.set('t',clock.toFixed(3));location.assign(url.href);};
 $('time').value=clock;
-for(const id of ['view','closeAngle','camera','speed','fxMode']){const v=params.get(id);if([...$(id).options].some(o=>o.value===v))$(id).value=v;}
+for(const id of ['view','closeAngle','camera','speed','fxMode','cloudMode']){const v=params.get(id);if([...$(id).options].some(o=>o.value===v))$(id).value=v;}
 for(const id of ['mobile','combined','effects','reduce']){if(params.has(id)&&['0','1'].includes(params.get(id)))$(id).checked=params.get(id)==='1';}
 variantSelector.onchange=()=>{
  const url=new URL(location.href);url.searchParams.set('phoenix',variantSelector.value);url.searchParams.set('t',clock.toFixed(3));
- for(const id of ['view','closeAngle','camera','speed','roofMode','fxMode','terrainMode','waterMode','depthMode','atmosphereMode'])url.searchParams.set(id,$(id).value);
+ for(const id of ['view','closeAngle','camera','speed','roofMode','fxMode','terrainMode','waterMode','depthMode','atmosphereMode','cloudMode'])url.searchParams.set(id,$(id).value);
  for(const id of ['mobile','combined','effects','reduce'])url.searchParams.set(id,$(id).checked?'1':'0');
  location.assign(url.href);
 };
@@ -139,16 +141,17 @@ const loadImage=url=>new Promise((ok,fail)=>{const i=new Image();i.onload=()=>ok
 function fail(e){loadError=String(e?.message??e);stop();status.textContent='ERROR: '+loadError;}
 function stop(){playing=false;cancelAnimationFrame(raf);$('play').textContent='Phát';last=0;}
 
-function frameContext(t){
+function frameContext(t,shot){
  const reduced=$('reduce').checked,mobile=$('mobile').checked,config=createSceneConfig(mobile?'low':'high',true);
- config.parallax.mouseEnabled=false;config.parallax.scrollEnabled=false;
+ config.parallax.mouseEnabled=shot.directed;config.parallax.scrollEnabled=false;
+ if(shot.directed)config.parallax.intensity=1;
  // Suppress legacy HeroLandscapePass ornamental cloud plates whenever evaluating candidate cloud strip
  // (the legacy ground-launch plate sits over the water surface).
  if($('cloudMode').value!=='off')config.layers.clouds=false;
  return {
   nowMs:t*1000,dtSec:0,wallDtSec:0,elapsedSec:t,timeline:timeline.evaluate(t),
-  pointer:{normalizedX:0,normalizedY:0,viewportX:50,viewportY:50,velocityX:0,velocityY:0,isInsideHero:false,isActive:false},
-  viewport:{width:W,height:H,isMobile:mobile,isTablet:false,hasFinePointer:false,devicePixelRatio:1},
+  pointer:{normalizedX:shot.pointerX,normalizedY:shot.pointerY,viewportX:50,viewportY:50,velocityX:0,velocityY:0,isInsideHero:shot.directed,isActive:shot.directed},
+  viewport:{width:W,height:H,isMobile:mobile,isTablet:false,hasFinePointer:shot.directed,devicePixelRatio:1},
   heroExitProgress:0,config,isReducedMotion:reduced,
  };
 }
@@ -193,6 +196,7 @@ function assignMaterials(table){
 }
 
 function resize(){
+ stage.classList.toggle('mobile-portrait',$('mobile').checked);
  const r=stage.getBoundingClientRect();
  W=Math.max(320,Math.round(r.width));H=Math.max(180,Math.round(r.height));
  renderer.setPixelRatio(1);renderer.setSize(W,H,false);
@@ -215,9 +219,9 @@ function projected(p,camera){
 }
 
 // Build real camera-projected river surface exclusion polygon from river-occlusion-reference.mjs.
-// Cached per (W, H, camera preset, view) so CPU blur never runs on animation frames (keeps 60fps!).
+// Cache by actual camera matrices. Directed camera invalidates the cache while moving.
 function drawProjectedRiverMask(cam){
- const key=`${W}x${H}:${$('camera').value}:${$('view').value}`;
+ const key=`${W}x${H}:${cam.matrixWorld.elements.join(',')}:${cam.projectionMatrix.elements.join(',')}`;
  if(key===cachedRiverKey&&cachedRiverPoly)return cachedRiverPoly;
  if(riverMaskCanvas.width!==W||riverMaskCanvas.height!==H){riverMaskCanvas.width=W;riverMaskCanvas.height=H;}
  const g=riverMaskCanvas.getContext('2d');
@@ -446,7 +450,7 @@ function disposeRoof(scene){
  roofParts.length=0;
 }
 function loadRoof(){
- if(disposed||roofLoading)return;
+ if(disposed||roofLoading)return roofLoading;
  roofError=null;
  const requested=roofSelector.value==='tiled266'?'tiled266':'original';
  roofLoading=new GLTFLoader().loadAsync(requested==='tiled266'?tiledRoofURL:roofURL).then(gltf=>{
@@ -465,6 +469,7 @@ function loadRoof(){
   roofLoading=null;
   if(!disposed)draw();
  });
+ return roofLoading;
 }
 function updateRoof(view){
  const mode=roofSelector.value;
@@ -498,18 +503,21 @@ function disposeTerrain(model){
 function updateTerrain(view){
  const enabled=terrainSelector.value==='textured'&&view!=='close';
  if(terrainModel){terrainModel.visible=enabled;return;}
- if(!enabled||terrainLoading||terrainError)return;
+ if(!enabled||terrainLoading||terrainError)return terrainLoading;
  terrainLoading=new GLTFLoader().loadAsync(terrainURL).then(gltf=>{
   if(disposed){disposeTerrain(gltf.scene);return;}
   terrainModel=gltf.scene;terrainModel.visible=false;
   terrainModel.traverse(o=>{if(o.isMesh){o.renderOrder=0;o.material.toneMapped=false;}});
   landscape.scene.add(terrainModel);
  }).catch(e=>{terrainError=String(e?.message??e);}).finally(()=>{terrainLoading=null;if(!disposed)draw();});
+ return terrainLoading;
 }
 
 function draw(){
  if(!ready||disposed||loadError)return;
- const t=$('reduce').checked?0:clock;
+ const reduced=$('reduce').checked,mobile=$('mobile').checked;
+ const t=reduced?(directedScene?8:0):clock;
+ const shot=directorFrame(t,{reduced,mobile,enabled:$('camera').value==='directed266'&&$('view').value==='roof'});
  const ph=phoenixAmbientAt(t);
  action.paused=false;
  mixer.setTime(ph.clipTime);
@@ -536,8 +544,8 @@ function draw(){
   model.scale.setScalar(cfg.scale);
   model.position.copy(contact).sub(modelContactVec);
   model.updateMatrixWorld(true);
-  landscape.setCameraPreset($('camera').value);
-  landscape.update(frameContext(t));
+  landscape.setCameraPreset($('camera').value==='directed266'?'default':$('camera').value);
+  landscape.update(frameContext(t,shot));
   if(riverLook)riverLook.apply(waterSelector.value);
   if(valleyDepth)valleyDepth.apply(depthSelector.value);
   const dawnWarmth=atmosphereLook?.apply(atmosphereSelector.value,t,{reduced:$('reduce').checked,mobile:$('mobile').checked})??0;
@@ -560,10 +568,13 @@ function draw(){
  const phaseTag=t<=8?'INTRO (0–8s)':'AMBIENT (8–12s C1)';
  const calls=renderer.info.render.calls,tris=renderer.info.render.triangles;
  const speed=Number($('speed').value);
- status.textContent=`CANDIDATE ${variant} | ${phaseTag} | ${speed}× | clip ${clip.name} (${clip.tracks.length} tracks) | ${W}×${H} | draw calls ${calls} | triangles ${tris} | t=${t.toFixed(3)}s\nRoof: ${roofSelector.value} | ${roofError?'ERROR '+roofError:roofModel?'GLB loaded':roofLoading?'loading candidate':'not loaded'}\nAtmosphere: ${atmosphereLook?.mode??'baseline'} | ${atmosphereError?'ERROR '+atmosphereError:(atmosphereLook?.layers??0)+' shader layers'}\nDepth: ${valleyDepth?.mode??'baseline'} | ${depthError?'ERROR '+depthError:(valleyDepth?.layers.length??0)+' relief layers'}\nWater: ${riverLook?.mode??'baseline'} | ${waterError?'ERROR '+waterError:'source candidate; browser QA pending'}\nForma geometry is provisional; wire view is a diagnostic overlay, not physical occlusion. Production HOLD.`;
+ const gate=directorGate({roofRequired:view!=='close'&&roofSelector.value!=='off',roofLoaded:!!roofModel&&roofAssetMode===(roofSelector.value==='tiled266'?'tiled266':'original'),terrainRequired:view!=='close'&&terrainSelector.value==='textured',terrainLoaded:!!terrainModel,errors:[view!=='close'&&roofSelector.value!=='off'&&roofError,view!=='close'&&terrainSelector.value==='textured'&&terrainError,waterSelector.value!=='baseline'&&waterError,depthSelector.value!=='baseline'&&depthError,atmosphereSelector.value!=='baseline'&&atmosphereError]});
+ $('play').disabled=directedScene&&!gate.ready;
+ if($('play').disabled&&playing)stop();
+ status.textContent=`CANDIDATE ${variant} | ${phaseTag} | ${speed}× | clip ${clip.name} (${clip.tracks.length} tracks) | ${W}×${H} | draw calls ${calls} | triangles ${tris} | t=${t.toFixed(3)}s\nDirector: ${shot.phase} | ${gate.ready?'selected GLB/adapter gate ready':gate.problems.join('; ')||'loading '+gate.pending.join(', ')}\nRoof: ${roofSelector.value} | ${roofError?'ERROR '+roofError:roofModel?'GLB loaded':roofLoading?'loading candidate':'not loaded'}\nAtmosphere: ${atmosphereLook?.mode??'baseline'} | ${atmosphereError?'ERROR '+atmosphereError:(atmosphereLook?.layers??0)+' shader layers'}\nDepth: ${valleyDepth?.mode??'baseline'} | ${depthError?'ERROR '+depthError:(valleyDepth?.layers.length??0)+' relief layers'}\nWater: ${riverLook?.mode??'baseline'} | ${waterError?'ERROR '+waterError:'source candidate; browser QA pending'}\nForma geometry is provisional; wire view is a diagnostic overlay, not physical occlusion. Production HOLD.`;
 
  window.__LAB_QA__={
-  ready,t,phaseTag,speed,view,phoenixVariant:variant,dragonVariant,assetLoadMs,textureCount:renderer.info.memory.textures,closeAngle:$('closeAngle').value,camera:$('camera').value,
+  ready,t,phaseTag,speed,view,scene:directedScene?'cinematic266':'manual',director:shot,resourceGate:gate,phoenixVariant:variant,dragonVariant,assetLoadMs,textureCount:renderer.info.memory.textures,closeAngle:$('closeAngle').value,camera:$('camera').value,
   material:$('material').value,cloudMode:$('cloudMode').value,
   wingWakeStatus,wingWakeEventCount:wingWakeEvents.length,visibleWingWakes,
   fxMode:$('fxMode').value,sceneFxEvents:sceneFxEvents.length,sceneFxStats:{...sceneFxStats},
@@ -586,7 +597,7 @@ function tick(now){
  if(last)clock=Math.min(MAX_TIME,clock+Math.min(0.1,(now-last)/1000)*speed);
  last=now;$('time').value=clock;draw();
  if(clock>=MAX_TIME){stop();return;}
- raf=requestAnimationFrame(tick);
+ if(playing)raf=requestAnimationFrame(tick);
 }
 
 async function init(){
@@ -625,12 +636,16 @@ async function init(){
  prepareWingWakes();
  sceneFxEvents=buildSceneFx({launch:HERO_WORLD_ANCHORS.groundLaunch,dragonVariant,wingEvents:wingWakeEvents,roof:contact.toArray(),modelOrigin:contact.clone().sub(modelContactVec).toArray(),scale:cfg.scale});
 
+ if(directedScene){
+  await Promise.all([roofSelector.value!=='off'&&$('view').value!=='close'?loadRoof():null,updateTerrain($('view').value)]);
+ }
+ if(disposed)return;
  ready=true;$('play').disabled=false;
  resize();ro=new ResizeObserver(resize);ro.observe(stage);draw();
 }
 
 $('play').onclick=()=>{
- if(!ready)return;
+ if(!ready||$('play').disabled)return;
  if(playing){stop();return;}
  if($('reduce').checked)return;
  if(clock>=MAX_TIME)clock=0;
@@ -641,7 +656,7 @@ for(const btn of document.querySelectorAll('.stamps button')){
  btn.onclick=()=>{stop();clock=Number(btn.dataset.t);$('time').value=clock;draw();};
 }
 for(const k of ['view','closeAngle','camera','material','cloudMode','speed','effects','riverMaskDebug','reduce','mobile','combined','fxMode']){
- $(k).onchange=()=>{if(k==='reduce'&&$('reduce').checked)stop();draw();};
+ $(k).onchange=()=>{if(k==='reduce'&&$('reduce').checked)stop();if(k==='mobile')resize();else draw();};
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
 $('gl').addEventListener('webglcontextlost',e=>{e.preventDefault();fail('WebGL context lost — reload lab');});

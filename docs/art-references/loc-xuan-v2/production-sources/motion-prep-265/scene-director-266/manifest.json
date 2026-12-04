@@ -1,0 +1,37 @@
+{
+  "checkpoint": "ART-11",
+  "status": "UNIFIED_CINEMATIC_LAB_SOURCE_BROWSER_HOLD",
+  "baselineRef": "509fba201f3fd507b0b0e4d5c512f66465a70f8c",
+  "scope": "Integrated preset uses existing dragon, phoenix, swallow, terrain, river, relief, atmosphere, tiled roof and scene FX. Existing shared clock and motion functions retained, no new animation clip. Camera uses canonical HeroLandscapePass default pose and deterministic normalized pointer inputs; no duplicate camera or sun anchor.",
+  "preset": {
+    "phoenix": "tail266",
+    "dragon": "articulated266",
+    "terrainMode": "textured",
+    "waterMode": "current266",
+    "depthMode": "relief266",
+    "atmosphereMode": "dawn266",
+    "roofMode": "tiled266",
+    "fxMode": "reactive266",
+    "camera": "directed266",
+    "view": "roof",
+    "combined": "1",
+    "effects": "1",
+    "cloudMode": "prep265"
+  },
+  "checks": {
+    "sampleFrames": 721,
+    "maxNormalizedPointerX": 0.74,
+    "maxNormalizedPointerY": 0.32,
+    "maxNormalizedPointerStepAt60Hz": 0.01394115891129601,
+    "ambientCameraNeutral": true,
+    "mobileAndReducedCameraStatic": true,
+    "missingRoofBlocksGate": true
+  },
+  "remaining": [
+    "WebGL integrated capture and actual animation quality review",
+    "Camera-driven mask blur recomputes while camera moves; profile cost on desktop",
+    "Optional roof and terrain gated; canonical landscape readiness still signals after first four textures, not all artwork",
+    "Node test in checkout pending; no production runtime change"
+  ],
+  "gate": "HOLD"
+}

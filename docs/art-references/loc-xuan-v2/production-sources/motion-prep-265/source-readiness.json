@@ -1443,6 +1443,15 @@
       "contract": {
         "status": "DRAFT_WIRING_CONTRACT_READY_NOT_EXECUTED",
         "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/INTEGRATION-CONTRACT-PREP.md"
+      },
+      "director266": {
+        "checkpoint": "ART-11",
+        "status": "UNIFIED_CINEMATIC_LAB_SOURCE_BROWSER_HOLD",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/scene-director-266/scene-director.mjs",
+        "manifest": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/scene-director-266/manifest.json",
+        "test": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/scene-director-266/scene-director.test.mjs",
+        "preview": "?scene=cinematic266&t=0",
+        "gate": "HOLD"
       }
     }
   ],
