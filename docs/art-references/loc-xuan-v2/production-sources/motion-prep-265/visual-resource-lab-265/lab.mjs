@@ -29,6 +29,7 @@ import junctionURL from '../phoenix-junction-correction-266/phoenix-junction-cor
 import flightCurlURL from '../phoenix-flight-curl-266/phoenix-flight-curl-bilateral-266.glb?url';
 import lacquerURL from '../phoenix-lacquer-266/phoenix-lacquer-266.glb?url';
 import tailURL from '../phoenix-tail-dynamics-266/phoenix-tail-dynamics-266.glb?url';
+import featherDepthURL from '../phoenix-feather-depth-266/phoenix-feather-depth-266.glb?url';
 import roofURL from '../forma-tooling-266/candidates/pavilion-roof-candidate.glb?url';
 import tiledRoofURL from '../pavilion-lookdev-266/pavilion-roof-tiled-266.glb?url';
 import terrainURL from '../valley-terrain-266/valley-bank-terrain.glb?url';
@@ -57,7 +58,7 @@ const governor=createFrameBudget('high');let budget=null,textureLoad=null,maskBu
 const variant=params.get('phoenix')??'baseline';
 const dragonVariant=params.get('dragon')??SELECTED_DRAGON;
 if(!['baseline','inertial266','relief266','articulated266'].includes(dragonVariant))throw Error('Unknown dragon lab variant');
-const variants=new Map([['baseline',baselineURL],['textured266',texturedURL],['pruned266',prunedURL],['junction266',junctionURL],['flightcurl266',flightCurlURL],['lacquer266',lacquerURL],['tail266',tailURL]]);
+const variants=new Map([['baseline',baselineURL],['textured266',texturedURL],['pruned266',prunedURL],['junction266',junctionURL],['flightcurl266',flightCurlURL],['lacquer266',lacquerURL],['tail266',tailURL],['featherDepth266',featherDepthURL]]);
 if(!variants.has(variant))throw Error('Unknown phoenix lab variant: '+variant);
 const embedded=variant!=='baseline',glbURL=variants.get(variant);
 let assetLoadMs=null;

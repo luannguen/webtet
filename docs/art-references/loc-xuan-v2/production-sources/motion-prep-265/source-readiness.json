@@ -1283,6 +1283,14 @@
           "Full launch and ambient visual review; roof art calibration"
         ],
         "gate": "HOLD"
+      },
+      "featherDepth266": {
+        "checkpoint": "ART-14E1",
+        "status": "FEATHER_COMPONENT_LOOKDEV_CANDIDATE",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-feather-depth-266/phoenix-feather-depth-266.glb",
+        "manifest": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-feather-depth-266/manifest.json",
+        "outputBlob": "a2d08ace31e06bfb5faa94cf03b34042f46ba399",
+        "gate": "HOLD"
       }
     },
     {
