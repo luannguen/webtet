@@ -1794,10 +1794,13 @@
   },
   "reviewRelease266": {
     "checkpoint": "ART-14R",
-    "scope": "User-authorized online candidate review; main hero runtime unchanged",
+    "scope": "User-authorized online candidate review and opt-in Hero candidate integration; default / hero runtime unchanged",
     "route": "/cinematic-review",
     "recommendedQuery": "?scene=cinematic266&phoenix=anticipation266&t=0",
-    "candidateBase": "d93e0f12afde9fcb56851a4c5b8ddf58fb80f798",
+    "heroCandidateRoute": "/?cinematic=266",
+    "visualAcceptanceReport": "docs/evidence/loc-xuan-v2/ART-14R-VISUAL-ACCEPTANCE/report.md",
+    "visualAcceptanceTelemetry": "docs/evidence/loc-xuan-v2/ART-14R-VISUAL-ACCEPTANCE/qa-art14r-summary.json",
+    "candidateBase": "7f18b8880501623bb1740a8ba66a5d418ae0b081",
     "visualApproved": false,
     "productionRuntimeGate": "HOLD"
   }

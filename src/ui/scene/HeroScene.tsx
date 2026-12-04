@@ -25,10 +25,16 @@ import { PalaceLanternRig } from './PalaceLanternRig';
 import { DragonMobileCanvas } from './DragonMobileCanvas';
 import { PhoenixMobileCanvas } from './PhoenixMobileCanvas';
 import { HeroLandscapeStatic } from './HeroLandscapeStatic';
+import { useCinematicMode } from '@/hooks/useCinematicMode';
 
 // Code-split single shared Three.js WebGL stage (Pass 0 Landscape + Pass 1 Dragon + Pass 2 Phoenix)
 const HeroCreatureStage = lazy(() =>
   import('./HeroCreatureStage').then((m) => ({ default: m.HeroCreatureStage })),
+);
+
+// Strictly opt-in ART-14R Cinematic 266 Hero Candidate (`/?cinematic=266`); zero bytes loaded on default `/`!
+const HeroCinematicStage = lazy(() =>
+  import('./HeroCinematicStage').then((m) => ({ default: m.HeroCinematicStage })),
 );
 
 interface HeroSceneProps {
@@ -94,6 +100,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
   const parallaxRef = useRef<ParallaxController | null>(null);
   const entranceVfxRef = useRef<EntranceVfxFrameState | null>(null);
   if (!parallaxRef.current) parallaxRef.current = new ParallaxController();
+  const cinematicMode = useCinematicMode();
 
   // Layer refs (no double parallax on WebGL stage — WebGL camera owns perspective depth!)
   const skyRaysRef = useRef<HTMLDivElement>(null);
@@ -238,6 +245,10 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
     entranceVfxRef.current = { snap, anchors };
     setEntranceUiState((prev) => (prev === snap.state ? prev : snap.state));
     setEntrancePlayCount((prev) => (prev === snap.playCount ? prev : snap.playCount));
+  }, []);
+  const handleCinematicPhaseChange = useCallback((state: 'WAIT_READY' | 'INTRO' | 'AMBIENT', playCount: number) => {
+    setEntranceUiState((prev) => (prev === state ? prev : state));
+    setEntrancePlayCount((prev) => (prev === playCount ? prev : playCount));
   }, []);
   const handleReplayEntrance = useCallback(() => {
     if (isCreatureStaticFallback || isWebglFailed) return;
@@ -454,9 +465,10 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
     };
   }, []);
 
-  const landscapeMode = isDesktopStage && isLandscapeGpuActive && !isCreatureStaticFallback ? 'webgl-3d' : 'static-fallback';
-  const dragonMode = isDesktopStage && isDragonGpuActive && !isCreatureStaticFallback ? 'webgl-mesh' : 'static-poster';
-  const phoenixMode = isDesktopStage && isPhoenixGpuActive && !isCreatureStaticFallback ? 'webgl-mesh' : 'static-poster';
+  const isGpuViewportEligible = isDesktopStage || cinematicMode.isCinematic266;
+  const landscapeMode = isGpuViewportEligible && isLandscapeGpuActive && !isCreatureStaticFallback ? 'webgl-3d' : 'static-fallback';
+  const dragonMode = isGpuViewportEligible && isDragonGpuActive && !isCreatureStaticFallback ? 'webgl-mesh' : 'static-poster';
+  const phoenixMode = isGpuViewportEligible && isPhoenixGpuActive && !isCreatureStaticFallback ? 'webgl-mesh' : 'static-poster';
   const goatMode = isDesktopStage && isGoatGpuActive && !isCreatureStaticFallback ? 'webgl-mesh' : 'static-poster';
 
   const staticDragonStyle: React.CSSProperties | undefined = (() => {
@@ -512,6 +524,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
       onPointerMove={handleHeroPointerMove}
       onPointerLeave={handleHeroPointerLeave}
       data-hero-stage="concept-16"
+      data-hero-runtime={cinematicMode.isCinematic266 ? 'cinematic-266' : 'baseline'}
       data-landscape-mode={landscapeMode}
       data-dragon-mode={dragonMode}
       data-phoenix-mode={phoenixMode}
@@ -547,18 +560,35 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
       >
         {isDesktopStage && (
           <Suspense fallback={null}>
-            <HeroCreatureStage
-              isStaticFallback={isCreatureStaticFallback}
-              replayNonce={entranceReplayNonce}
-              onWebglFailedChange={handleWebglFailedChange}
-              onLandscapeGpuActiveChange={handleLandscapeGpuActiveChange}
-              onDragonGpuActiveChange={handleDragonGpuActiveChange}
-              onPhoenixGpuActiveChange={handlePhoenixGpuActiveChange}
-              onGoatGpuActiveChange={handleGoatGpuActiveChange}
-              onAnchorsResolved={handleAnchorsResolved}
-              onEntranceFrame={handleEntranceFrame}
-              onToggleAnchorDebug={handleToggleAnchorDebug}
-            />
+            {cinematicMode.isCinematic266 ? (
+              <HeroCinematicStage
+                isStaticFallback={isCreatureStaticFallback}
+                isMobileViewport={false}
+                initialSeekSec={cinematicMode.initialSeekSec}
+                startPaused={cinematicMode.startPaused}
+                replayNonce={entranceReplayNonce}
+                onWebglFailedChange={handleWebglFailedChange}
+                onLandscapeGpuActiveChange={handleLandscapeGpuActiveChange}
+                onDragonGpuActiveChange={handleDragonGpuActiveChange}
+                onPhoenixGpuActiveChange={handlePhoenixGpuActiveChange}
+                onGoatGpuActiveChange={handleGoatGpuActiveChange}
+                onAnchorsResolved={handleAnchorsResolved}
+                onPhaseChange={handleCinematicPhaseChange}
+              />
+            ) : (
+              <HeroCreatureStage
+                isStaticFallback={isCreatureStaticFallback}
+                replayNonce={entranceReplayNonce}
+                onWebglFailedChange={handleWebglFailedChange}
+                onLandscapeGpuActiveChange={handleLandscapeGpuActiveChange}
+                onDragonGpuActiveChange={handleDragonGpuActiveChange}
+                onPhoenixGpuActiveChange={handlePhoenixGpuActiveChange}
+                onGoatGpuActiveChange={handleGoatGpuActiveChange}
+                onAnchorsResolved={handleAnchorsResolved}
+                onEntranceFrame={handleEntranceFrame}
+                onToggleAnchorDebug={handleToggleAnchorDebug}
+              />
+            )}
           </Suspense>
         )}
       </div>
@@ -702,7 +732,11 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
 
       {/* LAYER 9 (z-9): Swallows, Đông Sơn Lạc Birds, Pooled Petals & Restrained Dawn Sparkles / One-Shot Entrance VFX */}
       <div className="pointer-events-none absolute inset-0 z-[9]">
-        <BirdsAndPetalsLayer entranceVfxRef={entranceVfxRef} />
+        <BirdsAndPetalsLayer
+          entranceVfxRef={entranceVfxRef}
+          suppressSwallows={cinematicMode.isCinematic266 && !isCreatureStaticFallback && !isWebglFailed}
+          suppressEntranceVfx={cinematicMode.isCinematic266}
+        />
       </div>
 
       {/* LAYER 12 (z-12): Outer Corner Framing Peach/Apricot Blossoms & Incandescent Palace Lanterns (1024px+ adapted!) */}
@@ -971,7 +1005,26 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
                     'linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.85) 14%, black 30%, black 66%, transparent 100%)',
                 }}
               >
-                <HeroLandscapeStatic visible={landscapeLayerVisible} />
+                <HeroLandscapeStatic visible={landscapeLayerVisible && !(cinematicMode.isCinematic266 && isLandscapeGpuActive)} />
+                {!isDesktopStage && cinematicMode.isCinematic266 && !isCreatureStaticFallback && !isWebglFailed && (
+                  <div className="pointer-events-none absolute inset-0 z-[4]">
+                    <Suspense fallback={null}>
+                      <HeroCinematicStage
+                        isStaticFallback={isCreatureStaticFallback}
+                        isMobileViewport={true}
+                        initialSeekSec={cinematicMode.initialSeekSec}
+                        startPaused={cinematicMode.startPaused}
+                        replayNonce={entranceReplayNonce}
+                        onWebglFailedChange={handleWebglFailedChange}
+                        onLandscapeGpuActiveChange={handleLandscapeGpuActiveChange}
+                        onDragonGpuActiveChange={handleDragonGpuActiveChange}
+                        onPhoenixGpuActiveChange={handlePhoenixGpuActiveChange}
+                        onAnchorsResolved={handleAnchorsResolved}
+                        onPhaseChange={handleCinematicPhaseChange}
+                      />
+                    </Suspense>
+                  </div>
+                )}
               </div>
               <div
                 className="pointer-events-none absolute inset-0"
@@ -980,7 +1033,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
                     'radial-gradient(ellipse 85% 65% at 50% 82%, rgba(255, 200, 108, 0.16) 0%, transparent 70%)',
                 }}
               />
-              {!isDesktopStage && (
+              {!isDesktopStage && !(cinematicMode.isCinematic266 && isDragonGpuActive) && (
                 <DragonMobileCanvas
                   isStaticFallback={isCreatureStaticFallback}
                   layerVisible={dragonLayerVisible}
@@ -988,7 +1041,7 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
                   className="absolute left-0 top-2 z-10 w-[54%]"
                 />
               )}
-              {!isDesktopStage && (
+              {!isDesktopStage && !(cinematicMode.isCinematic266 && isPhoenixGpuActive) && (
                 <PhoenixMobileCanvas
                   isStaticFallback={isCreatureStaticFallback}
                   layerVisible={phoenixLayerVisible}
@@ -1138,6 +1191,18 @@ export const HeroScene: React.FC<HeroSceneProps> = ({
             >
               <span>Xem lại màn Long Phụng</span>
             </button>
+          </>
+        )}
+        {cinematicMode.isCinematic266 && (
+          <>
+            <span className="text-[#E9B84D]/30">|</span>
+            <span className="font-semibold text-[#FFE4A0]">Cinematic 266</span>
+            <a
+              href="/"
+              className="underline decoration-[#E9B84D]/50 underline-offset-2 transition hover:text-[#FFE4A0]"
+            >
+              Bản cũ
+            </a>
           </>
         )}
       </div>

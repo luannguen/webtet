@@ -102,7 +102,7 @@ export function depthOffset(profile,u,v){
  // Pin all perimeter vertices. On villages the foot zone is pinned more broadly.
  const edge=s(u/.15)*s((1-u)/.15)*s(v/(profile.id.startsWith('village')?.35:.20))*s((1-v)/.18);
  const folded=.65*Math.sin(2*Math.PI*(u*profile.frequency+profile.phase))+.35*Math.sin(2*Math.PI*(u*1.1+v*.85+profile.phase));
- return profile.amplitude*edge*folded;
+ return profile.amplitude*edge*folded||0;
 }
 export function deformPositions(original,uv,profile,eye){
  if(original.length%3||uv.length*3!==original.length*2)throw Error('Invalid relief attributes');

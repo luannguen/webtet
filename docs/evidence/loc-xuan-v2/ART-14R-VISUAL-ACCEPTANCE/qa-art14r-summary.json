@@ -1,0 +1,839 @@
+{
+  "base": "http://127.0.0.1:4189",
+  "timestamp": "2026-12-04T12:47:21.587Z",
+  "desktop1920": {
+    "ready": true,
+    "telemetry": {
+      "runtime": "cinematic-266",
+      "ready": true,
+      "fallback": false,
+      "loadError": null,
+      "t": 3.348,
+      "paused": false,
+      "phase": "Ascent",
+      "state": "INTRO",
+      "isMobileViewport": false,
+      "reducedMotion": false,
+      "quality": "balanced",
+      "pixelRatio": 0.643,
+      "width": 1905,
+      "height": 1080,
+      "drawCalls": 54,
+      "triangles": 23896,
+      "geometries": 54,
+      "textures": 34,
+      "assetLoadMs": 2685,
+      "textureProgress": {
+        "total": 22,
+        "loaded": 22
+      },
+      "phoenixVariant": "anticipation266",
+      "dragonVariant": "articulated266",
+      "roofLoaded": true,
+      "terrainLoaded": true,
+      "vfxMode": "cinematic266",
+      "visibleTrails": 2,
+      "atmosphereMode": "dawn266",
+      "atmosphereLayers": 23,
+      "depthMode": "relief266",
+      "waterMode": "current266",
+      "fxStats": {
+        "wisps": 2,
+        "bank": 2,
+        "roof": 0,
+        "wingWakes": 2,
+        "maskBuilds": 13
+      },
+      "phoenixAmbient": false,
+      "phoenixClipTime": 3.3482,
+      "phoenixRootModel": [
+        -1.0916,
+        1.5231,
+        -0.068
+      ],
+      "dragon": {
+        "p": [
+          -6.326,
+          2.133,
+          -17.356
+        ],
+        "width": 7.6,
+        "pitch": 0.2007,
+        "waterMask": 0
+      },
+      "birdsVisible": 4,
+      "goatReady": true
+    },
+    "fps": {
+      "frameCount": 106,
+      "meanMs": 30.33,
+      "p50Ms": 33.2,
+      "p95Ms": 50.1,
+      "meanFps": 33,
+      "tStart": 0.1,
+      "tEnd": 3.348
+    },
+    "scrollPausedCleanly": true,
+    "orderDialogOpen": true,
+    "heroDom": {
+      "runtime": "cinematic-266",
+      "landscapeMode": "webgl-3d",
+      "dragonMode": "webgl-mesh",
+      "phoenixMode": "webgl-mesh",
+      "goatMode": "webgl-mesh",
+      "hasH1": true,
+      "hasCta": true,
+      "hasGift": true,
+      "hasNav": true,
+      "overflowX": false,
+      "sectionCount": 7
+    },
+    "stamps": [
+      {
+        "t": 0,
+        "state": "INTRO",
+        "phase": "Anticipation",
+        "drawCalls": 52,
+        "triangles": 23848,
+        "phoenixAmbient": false,
+        "phoenixRootModel": [
+          0,
+          -0.035,
+          0
+        ],
+        "dragon": {
+          "p": [
+            -8.6,
+            -4.4,
+            -17.6
+          ],
+          "width": 7.6,
+          "pitch": 0,
+          "waterMask": 0
+        },
+        "visibleTrails": 0
+      },
+      {
+        "t": 0.38,
+        "state": "INTRO",
+        "phase": "Anticipation",
+        "drawCalls": 52,
+        "triangles": 23848,
+        "phoenixAmbient": false,
+        "phoenixRootModel": [
+          0,
+          -0.1101,
+          0
+        ],
+        "dragon": {
+          "p": [
+            -8.585,
+            -4.343,
+            -17.598
+          ],
+          "width": 7.6,
+          "pitch": 0.1059,
+          "waterMask": 0
+        },
+        "visibleTrails": 0
+      },
+      {
+        "t": 0.65,
+        "state": "INTRO",
+        "phase": "Push",
+        "drawCalls": 52,
+        "triangles": 23848,
+        "phoenixAmbient": false,
+        "phoenixRootModel": [
+          0,
+          -0.155,
+          0
+        ],
+        "dragon": {
+          "p": [
+            -8.534,
+            -4.149,
+            -17.593
+          ],
+          "width": 7.6,
+          "pitch": 0.1834,
+          "waterMask": 0
+        },
+        "visibleTrails": 0
+      },
+      {
+        "t": 0.95,
+        "state": "INTRO",
+        "phase": "Push",
+        "drawCalls": 52,
+        "triangles": 23848,
+        "phoenixAmbient": false,
+        "phoenixRootModel": [
+          -0.0105,
+          -0.1262,
+          0
+        ],
+        "dragon": {
+          "p": [
+            -8.42,
+            -3.726,
+            -17.581
+          ],
+          "width": 7.6,
+          "pitch": 0.2144,
+          "waterMask": 0
+        },
+        "visibleTrails": 0
+      },
+      {
+        "t": 1.45,
+        "state": "INTRO",
+        "phase": "Lift",
+        "drawCalls": 52,
+        "triangles": 23848,
+        "phoenixAmbient": false,
+        "phoenixRootModel": [
+          -0.1,
+          0.025,
+          0
+        ],
+        "dragon": {
+          "p": [
+            -8.093,
+            -2.57,
+            -17.547
+          ],
+          "width": 7.6,
+          "pitch": 0.2263,
+          "waterMask": 0
+        },
+        "visibleTrails": 0
+      },
+      {
+        "t": 1.5,
+        "state": "INTRO",
+        "phase": "Lift",
+        "drawCalls": 52,
+        "triangles": 23848,
+        "phoenixAmbient": false,
+        "phoenixRootModel": [
+          -0.1154,
+          0.0547,
+          -0.0001
+        ],
+        "dragon": {
+          "p": [
+            -8.053,
+            -2.431,
+            -17.543
+          ],
+          "width": 7.6,
+          "pitch": 0.2267,
+          "waterMask": 0
+        },
+        "visibleTrails": 0
+      },
+      {
+        "t": 2,
+        "state": "INTRO",
+        "phase": "Lift",
+        "drawCalls": 54,
+        "triangles": 23896,
+        "phoenixAmbient": false,
+        "phoenixRootModel": [
+          -0.3121,
+          0.6915,
+          -0.0086
+        ],
+        "dragon": {
+          "p": [
+            -7.596,
+            -0.951,
+            -17.494
+          ],
+          "width": 7.6,
+          "pitch": 0.2268,
+          "waterMask": 0
+        },
+        "visibleTrails": 2
+      },
+      {
+        "t": 3.4,
+        "state": "INTRO",
+        "phase": "Ascent",
+        "drawCalls": 54,
+        "triangles": 23896,
+        "phoenixAmbient": false,
+        "phoenixRootModel": [
+          -1.1249,
+          1.5539,
+          -0.0704
+        ],
+        "dragon": {
+          "p": [
+            -6.279,
+            2.219,
+            -17.351
+          ],
+          "width": 7.6,
+          "pitch": 0.1995,
+          "waterMask": 0
+        },
+        "visibleTrails": 2
+      },
+      {
+        "t": 4.5,
+        "state": "INTRO",
+        "phase": "Ascent",
+        "drawCalls": 52,
+        "triangles": 23848,
+        "phoenixAmbient": false,
+        "phoenixRootModel": [
+          -1.8,
+          1.645,
+          -0.1
+        ],
+        "dragon": {
+          "p": [
+            -5.237,
+            3.732,
+            -17.279
+          ],
+          "width": 7.6,
+          "pitch": 0.1608,
+          "waterMask": 0
+        },
+        "visibleTrails": 0
+      },
+      {
+        "t": 8,
+        "state": "AMBIENT",
+        "phase": "Ambient",
+        "drawCalls": 52,
+        "triangles": 23848,
+        "phoenixAmbient": false,
+        "phoenixRootModel": [
+          -1.8589,
+          1.5517,
+          0.0075
+        ],
+        "dragon": {
+          "p": [
+            -2.985,
+            5.235,
+            -17
+          ],
+          "width": 7.6,
+          "pitch": 0.0273,
+          "waterMask": 0
+        },
+        "visibleTrails": 0
+      },
+      {
+        "t": 10.5,
+        "state": "AMBIENT",
+        "phase": "Ambient",
+        "drawCalls": 52,
+        "triangles": 23848,
+        "phoenixAmbient": true,
+        "phoenixRootModel": [
+          -1.9994,
+          1.7314,
+          -0.0853
+        ],
+        "dragon": {
+          "p": [
+            -2.75,
+            5.552,
+            -16.562
+          ],
+          "width": 7.6,
+          "pitch": 0.0361,
+          "waterMask": 0
+        },
+        "visibleTrails": 0
+      }
+    ],
+    "consoleErrors": [],
+    "pageExceptions": [],
+    "httpErrors": [],
+    "failedRequests": []
+  },
+  "desktop1440": {
+    "telemetry": {
+      "runtime": "cinematic-266",
+      "ready": true,
+      "fallback": false,
+      "loadError": null,
+      "t": 2.782,
+      "paused": false,
+      "phase": "Lift",
+      "state": "INTRO",
+      "isMobileViewport": false,
+      "reducedMotion": false,
+      "quality": "balanced",
+      "pixelRatio": 0.814,
+      "width": 1425,
+      "height": 900,
+      "drawCalls": 54,
+      "triangles": 23896,
+      "geometries": 54,
+      "textures": 34,
+      "assetLoadMs": 484.5,
+      "textureProgress": {
+        "total": 22,
+        "loaded": 22
+      },
+      "phoenixVariant": "anticipation266",
+      "dragonVariant": "articulated266",
+      "roofLoaded": true,
+      "terrainLoaded": true,
+      "vfxMode": "cinematic266",
+      "visibleTrails": 2,
+      "atmosphereMode": "dawn266",
+      "atmosphereLayers": 23,
+      "depthMode": "relief266",
+      "waterMode": "current266",
+      "fxStats": {
+        "wisps": 4,
+        "bank": 4,
+        "roof": 0,
+        "wingWakes": 1,
+        "maskBuilds": 12
+      },
+      "phoenixAmbient": false,
+      "phoenixClipTime": 2.7818,
+      "phoenixRootModel": [
+        -0.7359,
+        1.1691,
+        -0.0405
+      ],
+      "dragon": {
+        "p": [
+          -6.84,
+          1.086,
+          -17.412
+        ],
+        "width": 7.6,
+        "pitch": 0.2138,
+        "waterMask": 0
+      },
+      "birdsVisible": 4,
+      "goatReady": true
+    },
+    "fps": {
+      "frameCount": 106,
+      "meanMs": 24.52,
+      "p50Ms": 16.8,
+      "p95Ms": 33.6,
+      "meanFps": 40.8,
+      "tStart": 0.117,
+      "tEnd": 2.782
+    },
+    "consoleErrors": [],
+    "pageExceptions": [],
+    "httpErrors": [],
+    "failedRequests": []
+  },
+  "mobile390": {
+    "telemetry": {
+      "runtime": "cinematic-266",
+      "ready": true,
+      "fallback": false,
+      "loadError": null,
+      "t": 3.015,
+      "paused": false,
+      "phase": "Lift",
+      "state": "INTRO",
+      "isMobileViewport": true,
+      "reducedMotion": false,
+      "quality": "low",
+      "pixelRatio": 1.5,
+      "width": 390,
+      "height": 220,
+      "drawCalls": 46,
+      "triangles": 23146,
+      "geometries": 46,
+      "textures": 33,
+      "assetLoadMs": 535,
+      "textureProgress": {
+        "total": 22,
+        "loaded": 22
+      },
+      "phoenixVariant": "anticipation266",
+      "dragonVariant": "articulated266",
+      "roofLoaded": true,
+      "terrainLoaded": true,
+      "vfxMode": "cinematic266",
+      "visibleTrails": 0,
+      "atmosphereMode": "dawn266",
+      "atmosphereLayers": 23,
+      "depthMode": "relief266",
+      "waterMode": "current266",
+      "fxStats": {
+        "wisps": 1,
+        "bank": 1,
+        "roof": 0,
+        "wingWakes": 0,
+        "maskBuilds": 1
+      },
+      "phoenixAmbient": false,
+      "phoenixClipTime": 3.0152,
+      "phoenixRootModel": [
+        -0.8798,
+        1.3176,
+        -0.052
+      ],
+      "dragon": {
+        "p": [
+          -6.626,
+          1.545,
+          -17.388
+        ],
+        "width": 7.6,
+        "pitch": 0.2071,
+        "waterMask": 0
+      },
+      "birdsVisible": 2,
+      "goatReady": false
+    },
+    "fps": {
+      "frameCount": 166,
+      "meanMs": 16.86,
+      "p50Ms": 16.7,
+      "p95Ms": 16.8,
+      "meanFps": 59.3,
+      "tStart": 0.15,
+      "tEnd": 3.015
+    },
+    "overflowX": false,
+    "consoleErrors": [],
+    "pageExceptions": [],
+    "httpErrors": [],
+    "failedRequests": []
+  },
+  "mobile360": {
+    "telemetry": {
+      "runtime": "cinematic-266",
+      "ready": true,
+      "fallback": false,
+      "loadError": null,
+      "t": 2.599,
+      "paused": false,
+      "phase": "Lift",
+      "state": "INTRO",
+      "isMobileViewport": true,
+      "reducedMotion": false,
+      "quality": "low",
+      "pixelRatio": 1.5,
+      "width": 360,
+      "height": 220,
+      "drawCalls": 46,
+      "triangles": 23146,
+      "geometries": 46,
+      "textures": 33,
+      "assetLoadMs": 416.8,
+      "textureProgress": {
+        "total": 22,
+        "loaded": 22
+      },
+      "phoenixVariant": "anticipation266",
+      "dragonVariant": "articulated266",
+      "roofLoaded": true,
+      "terrainLoaded": true,
+      "vfxMode": "cinematic266",
+      "visibleTrails": 0,
+      "atmosphereMode": "dawn266",
+      "atmosphereLayers": 23,
+      "depthMode": "relief266",
+      "waterMode": "current266",
+      "fxStats": {
+        "wisps": 2,
+        "bank": 2,
+        "roof": 0,
+        "wingWakes": 1,
+        "maskBuilds": 1
+      },
+      "phoenixAmbient": false,
+      "phoenixClipTime": 2.5988,
+      "phoenixRootModel": [
+        -0.6274,
+        1.0525,
+        -0.0319
+      ],
+      "dragon": {
+        "p": [
+          -7.012,
+          0.678,
+          -17.431
+        ],
+        "width": 7.6,
+        "pitch": 0.2188,
+        "waterMask": 0
+      },
+      "birdsVisible": 2,
+      "goatReady": false
+    },
+    "fps": {
+      "frameCount": 143,
+      "meanMs": 16.77,
+      "p50Ms": 16.7,
+      "p95Ms": 16.8,
+      "meanFps": 59.6,
+      "tStart": 0.15,
+      "tEnd": 2.599
+    },
+    "overflowX": false,
+    "consoleErrors": [],
+    "pageExceptions": [],
+    "httpErrors": [],
+    "failedRequests": []
+  },
+  "baselineCompare": {
+    "baselineInfo": {
+      "runtime": "baseline",
+      "landscapeMode": "webgl-3d",
+      "dragonMode": "webgl-mesh",
+      "phoenixMode": "webgl-mesh"
+    },
+    "leakedCinematicAssets": [],
+    "consoleErrors": [],
+    "pageExceptions": [],
+    "httpErrors": []
+  },
+  "reducedMotion": {
+    "rmState": {
+      "runtime": "cinematic-266",
+      "landscapeMode": "static-fallback",
+      "dragonMode": "static-poster",
+      "phoenixMode": "static-poster",
+      "hasStaticLandscape": true,
+      "hasFallbackDragon": true,
+      "hasFallbackPhoenix": true
+    },
+    "consoleErrors": [],
+    "pageExceptions": [],
+    "httpErrors": []
+  },
+  "noWebglFallback": {
+    "nwState": {
+      "runtime": "cinematic-266",
+      "landscapeMode": "static-fallback",
+      "dragonMode": "static-poster",
+      "phoenixMode": "static-poster",
+      "hasFallbackDragon": true,
+      "hasFallbackPhoenix": true,
+      "cinematicQa": {
+        "runtime": "cinematic-266",
+        "ready": false,
+        "fallback": true,
+        "loadError": "Error creating WebGL context.",
+        "t": 0,
+        "paused": false,
+        "phase": "Anticipation",
+        "state": "WAIT_READY",
+        "isMobileViewport": false,
+        "reducedMotion": false,
+        "quality": "high",
+        "pixelRatio": 1,
+        "width": 1425,
+        "height": 900,
+        "drawCalls": 0,
+        "triangles": 0,
+        "geometries": 0,
+        "textures": 0,
+        "assetLoadMs": null,
+        "textureProgress": null,
+        "phoenixVariant": "anticipation266",
+        "dragonVariant": "articulated266",
+        "roofLoaded": false,
+        "terrainLoaded": false,
+        "vfxMode": "baseline",
+        "visibleTrails": 0,
+        "atmosphereMode": "baseline",
+        "atmosphereLayers": 0,
+        "depthMode": "baseline",
+        "waterMode": "baseline",
+        "fxStats": {
+          "wisps": 0,
+          "bank": 0,
+          "roof": 0,
+          "wingWakes": 0,
+          "maskBuilds": 0
+        },
+        "phoenixAmbient": false,
+        "phoenixClipTime": 0,
+        "phoenixRootModel": [
+          0,
+          0,
+          0
+        ],
+        "dragon": null,
+        "birdsVisible": 0,
+        "goatReady": false
+      }
+    },
+    "pageExceptions": [],
+    "httpErrors": []
+  },
+  "cinematicReviewUpdated": {
+    "labQa": {
+      "ready": true,
+      "t": 3.6,
+      "phaseTag": "INTRO (0–8s)",
+      "speed": 1,
+      "view": "claws",
+      "scene": "cinematic266",
+      "director": {
+        "t": 3.6,
+        "phase": "Ascent",
+        "pointerX": 0,
+        "pointerY": 0,
+        "directed": false
+      },
+      "resourceGate": {
+        "ready": true,
+        "pending": [],
+        "problems": []
+      },
+      "phoenixVariant": "anticipation266",
+      "dragonVariant": "articulated266",
+      "assetLoadMs": 158.89999985694885,
+      "textureCount": 33,
+      "closeAngle": "side",
+      "camera": "directed266",
+      "material": "embedded",
+      "cloudMode": "prep265",
+      "vfxMode": "cinematic266",
+      "vfxAppliedMode": "baseline",
+      "visibleTrails": 0,
+      "vfxError": null,
+      "wingWakeStatus": "sampled 8 events",
+      "wingWakeEventCount": 8,
+      "visibleWingWakes": 0,
+      "fxMode": "reactive266",
+      "sceneFxEvents": 9,
+      "sceneFxStats": {
+        "wisps": 0,
+        "bank": 0,
+        "roof": 0
+      },
+      "atmosphereMode": "dawn266",
+      "atmosphereAppliedMode": "dawn266",
+      "atmosphereLayers": 23,
+      "atmosphereError": null,
+      "depthMode": "relief266",
+      "depthAppliedMode": "relief266",
+      "depthLayers": [
+        "far-ridge",
+        "karst-mid",
+        "karst-right",
+        "village-left",
+        "village-right"
+      ],
+      "depthError": null,
+      "waterMode": "current266",
+      "waterAppliedMode": "current266",
+      "waterError": null,
+      "terrainMode": "textured",
+      "terrainLoaded": true,
+      "terrainVisible": true,
+      "terrainError": null,
+      "roofMode": "tiled266",
+      "roofLoaded": true,
+      "roofAssetMode": "tiled266",
+      "roofVisible": true,
+      "roofError": null,
+      "roofParts": [
+        "ridge_ornament_center",
+        "ridge_ornament_left",
+        "ridge_support_core",
+        "upper_roof_eaves"
+      ],
+      "width": 1387,
+      "height": 779,
+      "drawCalls": 31,
+      "triangles": 19438,
+      "quality": "high",
+      "pixelRatio": 1,
+      "maskPixels": 270660,
+      "maskBuilds": 3,
+      "textureLoad": {
+        "total": 22,
+        "loaded": 22
+      },
+      "phoenixAmbient": false,
+      "phoenixClipTime": 3.6,
+      "phoenixRootModel": [
+        -1.2535,
+        1.6502,
+        -0.079
+      ],
+      "dragon": {
+        "p": [
+          -6.096,
+          2.541,
+          -17.333
+        ],
+        "width": 7.6,
+        "pitch": 0.1945,
+        "worldRevealY": -1.8000000000000003,
+        "waterMask": 0
+      },
+      "birds": [
+        {
+          "index": 0,
+          "frame": 13,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": true
+        },
+        {
+          "index": 1,
+          "frame": 3,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": true
+        },
+        {
+          "index": 2,
+          "frame": 29,
+          "glide": 1,
+          "bank": 0.197,
+          "visible": true
+        },
+        {
+          "index": 3,
+          "frame": 30,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": true
+        }
+      ]
+    },
+    "consoleErrors": [],
+    "pageExceptions": [],
+    "httpErrors": [],
+    "failedRequests": []
+  },
+  "videos": [
+    {
+      "file": "hero-cinematic266-desktop-intro-ambient.webm",
+      "bytes": 2512854,
+      "frames": 130,
+      "fps": 12
+    },
+    {
+      "file": "hero-cinematic266-mobile-390x844.webm",
+      "bytes": 742700,
+      "frames": 102,
+      "fps": 10
+    },
+    {
+      "file": "phoenix-takeoff-claws-closeup.webm",
+      "bytes": 805140,
+      "frames": 50,
+      "fps": 14
+    }
+  ]
+}

@@ -18,6 +18,8 @@ export interface EntranceVfxFrameState {
 interface BirdsAndPetalsLayerProps {
   className?: string;
   entranceVfxRef?: React.RefObject<EntranceVfxFrameState | null>;
+  suppressSwallows?: boolean;
+  suppressEntranceVfx?: boolean;
 }
 
 interface SparkleMote {
@@ -76,12 +78,16 @@ const PHOENIX_TAKEOFF_SEEDS = [
  * Driven strictly by the unified seasonalEngine rAF loop.
  */
 export const BirdsAndPetalsLayer: React.FC<BirdsAndPetalsLayerProps> = React.memo(
-  ({ className = '', entranceVfxRef }) => {
+  ({ className = '', entranceVfxRef, suppressSwallows = false, suppressEntranceVfx = false }) => {
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const atlasImgRef = useRef<HTMLImageElement | null>(null);
     const swallowsRef = useRef<SwallowFlock | null>(null);
     const lacBirdsRef = useRef<LacBirdFormation | null>(null);
     const petalsRef = useRef<PetalParticleSystem | null>(null);
+    const suppressSwallowsRef = useRef(suppressSwallows);
+    const suppressEntranceVfxRef = useRef(suppressEntranceVfx);
+    suppressSwallowsRef.current = suppressSwallows;
+    suppressEntranceVfxRef.current = suppressEntranceVfx;
 
     if (!swallowsRef.current) swallowsRef.current = new SwallowFlock();
     if (!lacBirdsRef.current) lacBirdsRef.current = new LacBirdFormation();
@@ -226,6 +232,7 @@ export const BirdsAndPetalsLayer: React.FC<BirdsAndPetalsLayerProps> = React.mem
         // 2b. LX-V2-VFX-01 One-Shot Entrance FX (strictly state === 'INTRO', NEVER replays at 30s loop wrap!)
         const entVfx = entranceVfxRef?.current;
         if (
+          !suppressEntranceVfxRef.current &&
           entVfx &&
           entVfx.snap.state === 'INTRO' &&
           frame.config.layers.vfx &&
@@ -334,7 +341,7 @@ export const BirdsAndPetalsLayer: React.FC<BirdsAndPetalsLayerProps> = React.mem
         // 4. Natural Barn Swallows from torso-registered 4x2 supplied-artwork atlas (LX-V2-SWALLOW-01 / 2.5.5)
         // Distinct from distant antique-gold Đông Sơn Lạc birds above: blue-black back, red throat, ivory belly, fork tail.
         const atlas = atlasImgRef.current;
-        if (frame.config.layers.swallows && (frame.config.birds.enabled || frame.isReducedMotion) && atlas) {
+        if (!suppressSwallowsRef.current && frame.config.layers.swallows && (frame.config.birds.enabled || frame.isReducedMotion) && atlas) {
           const swallows = swallowsRef.current!.evaluate(frame);
           const isMobile = w < 768;
           const baseDrawPx = isMobile ? 56 : Math.max(70, Math.min(114, w * 0.072));

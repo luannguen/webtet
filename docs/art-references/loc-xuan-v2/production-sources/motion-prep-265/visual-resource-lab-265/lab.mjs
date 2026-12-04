@@ -172,10 +172,10 @@ function frameContext(t,shot){
 }
 
 function initLighting(scene){
- const hemi=new THREE.HemisphereLight(0xffe3af,0x56342c,2.1);
+ const hemi=new THREE.HemisphereLight(0xffe6b8,0x8c5638,2.2);
  const key=new THREE.DirectionalLight(0xffd3a0,3.0);
- const fill=new THREE.DirectionalLight(0xbfd6ef,1.25);
- key.position.set(-4,7,7);fill.position.set(3,2,-4);
+ const fill=new THREE.DirectionalLight(0xe5cfa8,1.35);
+ key.position.set(-4,7,7);fill.position.set(4,-1.5,6);
  scene.add(hemi,key,fill);
  return {hemi,key,fill};
 }
@@ -279,7 +279,7 @@ function drawProjectedRiverMask(cam){
 // Sample the actual selected GLB once, before playback. Model-local emitter origins
 // are projected with the existing scene registration; no second clock.
 function prepareWingWakes(){
- const sides=['L','R'],joints=sides.map(side=>model.getObjectByName('WingTip.'+side));
+ const sides=['L','R'],joints=sides.map(side=>model.getObjectByName('WingTip.'+side)??model.getObjectByName('WingTip'+side));
  if(joints.some(j=>!j)){wingWakeStatus='missing WingTip joint';return;}
  const samples=sides.map(()=>[]),v=new THREE.Vector3(),root=new THREE.Vector3();
  try{
@@ -527,7 +527,7 @@ function updateTerrain(view){
  terrainLoading=new GLTFLoader().loadAsync(terrainURL).then(gltf=>{
   if(disposed){disposeTerrain(gltf.scene);return;}
   terrainModel=gltf.scene;terrainModel.visible=false;
-  terrainModel.traverse(o=>{if(o.isMesh){o.renderOrder=0;o.material.toneMapped=false;}});
+  terrainModel.traverse(o=>{if(o.isMesh){o.renderOrder=0;o.material.toneMapped=true;o.material.color?.setHex(o.name.includes('shore')?0x9b9082:0x7c8d62);}});
   landscape.scene.add(terrainModel);
  }).catch(e=>{terrainError=String(e?.message??e);}).finally(()=>{terrainLoading=null;if(!disposed)draw();});
  return terrainLoading;
