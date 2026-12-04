@@ -56,7 +56,7 @@ export function swallowFlapGlidePhase(rawFlap,index){
  return {unwrapped,phase:wrap(unwrapped),glideAmount};
 }
 
-export function dragonAt(t,launch){
+export function dragonAt(t,launch,variant='baseline'){
  if(!Number.isFinite(t)||t<0)throw Error('active time');
  // Anchor emergence on the left village bank & mist edge (derived from HERO_WORLD_ANCHORS.groundLaunch)
  // rather than rising out of the open river center, ascending into Concept 16 upper-left sky neutral.
@@ -81,7 +81,7 @@ export function dragonAt(t,launch){
   phase:phaseIntegral([[0,0.42],[1.2,0.72],[3.2,0.88],[8,0.46]],t),
   amplitude:0.06+0.10*smoother(t/1.55),
   opacity:smoother(t/0.75),
-  width:lerp(5.8,8.2,smoother(t/4.2)),
+  width:variant==='inertial266'?7.6:lerp(5.8,8.2,smoother(t/4.2)),
  };
 }
 
