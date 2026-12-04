@@ -14,6 +14,7 @@ import texturedURL from '../phoenix-texture-266/phoenix-textured-266.glb?url';
 import prunedURL from '../phoenix-prune-266/phoenix-pruned-266.glb?url';
 import junctionURL from '../phoenix-junction-correction-266/phoenix-junction-corrected-266.glb?url';
 import flightCurlURL from '../phoenix-flight-curl-266/phoenix-flight-curl-bilateral-266.glb?url';
+import roofURL from '../forma-tooling-266/candidates/pavilion-roof-candidate.glb?url';
 import wingA from '../phoenix-lookdev-265/wing-albedo.png?url';
 import wingN from '../phoenix-lookdev-265/wing-normal.png?url';
 import wingO from '../phoenix-lookdev-265/wing-orm.png?url';
@@ -58,6 +59,17 @@ let renderer,landscape,mixer,action,model,clip,rootNode,closeScene,closeCamera,c
 const requestedTime=Number(params.get('t')??0);
 let clock=Number.isFinite(requestedTime)?Math.max(0,Math.min(MAX_TIME,requestedTime)):0,last=0,raf=0,playing=false,ready=false,disposed=false,loadError=null,W=1,H=1;
 // Compare actual GLBs using the existing scene and timeline; reload intentionally disposes the previous model.
+const roofSelector=document.createElement('select');
+roofSelector.id='roofMode';
+for(const [value,label] of [['off','Artwork gốc'],['solid','Forma · vật liệu PBR'],['wire','Forma · lưới đăng ký']]){
+ roofSelector.add(new Option(label,value));
+}
+const roofLabel=document.createElement('label');
+roofLabel.append('Mái đình ',roofSelector);
+$('view').closest('label').after(roofLabel);
+const roofModes=new Set(['off','solid','wire']);
+const initialRoofMode=params.get('roofMode');
+roofSelector.value=roofModes.has(initialRoofMode)?initialRoofMode:'off';
 const variantSelector=$('phoenixVariant');
 variantSelector.value=variant;
 $('time').value=clock;
@@ -65,11 +77,13 @@ for(const id of ['view','closeAngle','camera','speed']){const v=params.get(id);i
 for(const id of ['mobile','combined','effects','reduce']){if(params.has(id)&&['0','1'].includes(params.get(id)))$(id).checked=params.get(id)==='1';}
 variantSelector.onchange=()=>{
  const url=new URL(location.href);url.searchParams.set('phoenix',variantSelector.value);url.searchParams.set('t',clock.toFixed(3));
- for(const id of ['view','closeAngle','camera','speed'])url.searchParams.set(id,$(id).value);
+ for(const id of ['view','closeAngle','camera','speed','roofMode'])url.searchParams.set(id,$(id).value);
  for(const id of ['mobile','combined','effects','reduce'])url.searchParams.set(id,$(id).checked?'1':'0');
  location.assign(url.href);
 };
 let originals=[],replacements=[],textures=[],images={},ro,combined;
+let roofModel=null,roofLoading=null,roofError=null,roofAppliedMode=null;
+const roofParts=[];
 
 const timeline=new TimelineController(30);
 const origin=reliefPoint(cfg,...cfg.perchPixel),contact=new THREE.Vector3(...origin);
@@ -306,6 +320,65 @@ function positionCloseCamera(angle,rootPos){
  closeCamera.updateMatrixWorld(true);
 }
 
+// ART-08C1: render the existing offline Forma GLB against the pinned artwork.
+// GLB is Y-up with local origin at the measured perchWorld; no fitted offsets or runtime Forma.
+function disposeRoof(scene){
+ if(!scene)return;
+ const geometries=new Set(),materials=new Set();
+ scene.traverse(o=>{
+  if(!o.isMesh)return;
+  geometries.add(o.geometry);
+  for(const m of [].concat(o.material))materials.add(m);
+ });
+ for(const part of roofParts){
+  for(const m of [].concat(part.original,part.wire))materials.add(m);
+ }
+ scene.removeFromParent();
+ for(const g of geometries)g?.dispose();
+ for(const m of materials)m?.dispose();
+ roofParts.length=0;
+}
+function loadRoof(){
+ if(disposed||roofModel||roofLoading)return;
+ roofError=null;
+ roofLoading=new GLTFLoader().loadAsync(roofURL).then(gltf=>{
+  if(disposed){disposeRoof(gltf.scene);return;}
+  roofModel=gltf.scene;
+  roofModel.position.copy(contact);
+  roofModel.visible=false;
+  roofModel.traverse(o=>{
+   if(!o.isMesh)return;
+   const wire=new THREE.MeshBasicMaterial({color:0x70f5dc,wireframe:true,transparent:true,opacity:0.55,depthWrite:false,depthTest:false,toneMapped:false});
+   roofParts.push({mesh:o,original:o.material,wire,renderOrder:o.renderOrder});
+  });
+  landscape.scene.add(roofModel);
+ }).catch(e=>{roofError=String(e?.message??e);}).finally(()=>{
+  roofLoading=null;
+  if(!disposed)draw();
+ });
+}
+function updateRoof(view){
+ const mode=roofSelector.value;
+ if(!roofModel){
+  if(mode!=='off'&&view!=='close'&&!roofError)loadRoof();
+  return;
+ }
+ roofModel.visible=mode!=='off'&&view!=='close';
+ if(mode===roofAppliedMode)return;
+ for(const p of roofParts){
+  p.mesh.material=mode==='wire'?p.wire:p.original;
+  p.mesh.renderOrder=mode==='wire'?20:p.renderOrder;
+ }
+ roofAppliedMode=mode;
+}
+roofSelector.onchange=()=>{
+ roofError=null;
+ const url=new URL(location.href);
+ url.searchParams.set('roofMode',roofSelector.value);
+ history.replaceState(null,'',url.href);
+ draw();
+};
+
 function draw(){
  if(!ready||disposed||loadError)return;
  const t=$('reduce').checked?0:clock;
@@ -322,6 +395,7 @@ function draw(){
 
  let cam,creatureState=null;
  const view=$('view').value;
+ updateRoof(view);
  if(view==='close'){
   if(model.parent!==closeScene)closeScene.add(model);
   model.position.set(0,0,0);model.scale.setScalar(1);
@@ -355,11 +429,12 @@ function draw(){
  const phaseTag=t<=8?'INTRO (0–8s)':'AMBIENT (8–12s C1)';
  const calls=renderer.info.render.calls,tris=renderer.info.render.triangles;
  const speed=Number($('speed').value);
- status.textContent=`CANDIDATE ${variant} | ${phaseTag} | ${speed}× | clip ${clip.name} (${clip.tracks.length} tracks) | ${W}×${H} | draw calls ${calls} | triangles ${tris} | t=${t.toFixed(3)}s\nNo physical roof/production acceptance implied; see PASS/HOLD matrix.`;
+ status.textContent=`CANDIDATE ${variant} | ${phaseTag} | ${speed}× | clip ${clip.name} (${clip.tracks.length} tracks) | ${W}×${H} | draw calls ${calls} | triangles ${tris} | t=${t.toFixed(3)}s\nRoof: ${roofSelector.value} | ${roofError?'ERROR '+roofError:roofModel?'GLB loaded':roofLoading?'loading candidate':'not loaded'}\nForma geometry is provisional; wire view is a diagnostic overlay, not physical occlusion. Production HOLD.`;
 
  window.__LAB_QA__={
   ready,t,phaseTag,speed,view,phoenixVariant:variant,assetLoadMs,textureCount:renderer.info.memory.textures,closeAngle:$('closeAngle').value,camera:$('camera').value,
   material:$('material').value,cloudMode:$('cloudMode').value,
+  roofMode:roofSelector.value,roofLoaded:!!roofModel,roofVisible:!!roofModel?.visible,roofError,roofParts:roofParts.map(p=>p.mesh.name),
   width:W,height:H,drawCalls:calls,triangles:tris,
   phoenixAmbient:ph.isAmbient,phoenixClipTime:+ph.clipTime.toFixed(4),
   phoenixRootModel:rootNode.position.toArray().map(v=>+v.toFixed(4)),
@@ -437,6 +512,7 @@ window.addEventListener('pagehide',()=>{
  }
  for(const m of replacements)m.dispose();
  for(const t of textures)t.dispose();
+ disposeRoof(roofModel);roofModel=null;
  combined?.dispose();landscape?.dispose();renderer?.dispose();
 });
 init().catch(fail);
