@@ -1058,6 +1058,47 @@
         "fullReport": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-dense-temporal-266/strain-full-test.json",
         "verifier": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-dense-temporal-266/verify-fast-strain.mjs",
         "fullReportBlob": "f09c75614f0aa08b647c4784580fd97c04069258"
+      },
+      "collisionScreen266": {
+        "status": "REGIONAL_SCREEN_COMPLETE_RIGHT_LEG_TAIL_OPEN",
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-dense-temporal-266/collision-screen-41.json",
+        "reportBlob": "cb356f95ea20fff7dc633232bf21a3fd0b418b9d",
+        "inputBlob": "3555e91150ac94ece0b6d8e888fb2a3d6996a62b",
+        "samples": 41,
+        "testedPairs": 2694137,
+        "firstPosePairs": 4918,
+        "peakPairs": 4949,
+        "maxNovelComparedToFirst": 651,
+        "wingTailPeak": 0,
+        "oppositeLegPeak": 0,
+        "rightLegTail": {
+          "hitSamples": 14,
+          "totalPairs": 206,
+          "peakPairs": 22,
+          "maxLength": 0.005067483943582137,
+          "example": {
+            "t": 2.4000000953674316,
+            "a": "PhoenixMesh:1",
+            "b": "Phoenix_ProceduralLegs_Candidate:1",
+            "indicesA": [
+              267,
+              271,
+              270
+            ],
+            "indicesB": [
+              425,
+              426,
+              435
+            ],
+            "componentA": "19:6:9:10:255",
+            "componentB": "35:93:95:96:445"
+          }
+        },
+        "remaining": [
+          "targeted dense right-leg/tail audit and visual localization",
+          "pair-level persistence classification of layered/attachment geometry",
+          "continuous collision and browser approval"
+        ]
       }
     },
     {
@@ -1241,5 +1282,15 @@
     "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/resource-handoff-265/ANTIGRAVITY-VERIFY.md",
     "inventory": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/resource-handoff-265/inventory.json",
     "baseline": "7ba8fb24e9b49add009f8c287a58b479146d5b72"
+  },
+  "formaTooling266": {
+    "status": "OFFLINE_TRIAL_CONTRACT_READY_NOT_EXECUTED",
+    "upstream": "https://github.com/wrong-nebula/forma",
+    "licenseObserved": "GPL-3.0",
+    "reviewDate": "2026-12-04",
+    "contract": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/forma-tooling-266/ANTIGRAVITY-FORMA-01.md",
+    "contractBlob": "04c18b820dc1aea0549633f6dcc22486d63b2b75",
+    "scope": "Optional isolated static geometry authoring and QA, no runtime dependency or rig replacement; actual compatibility and licensing review pending.",
+    "gate": "HOLD"
   }
 }
