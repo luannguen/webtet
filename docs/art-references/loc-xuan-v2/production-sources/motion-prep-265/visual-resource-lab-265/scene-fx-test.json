@@ -1,0 +1,25 @@
+{
+  "checkpoint": "ART-08C6",
+  "status": "SOURCE_WIRED_SYNTHETIC_SCHEDULER_PASS_BROWSER_HOLD",
+  "summary": {
+    "events": 9,
+    "bankEvents": 7,
+    "roofEvents": 2,
+    "samples": 721,
+    "desktopMax": 7,
+    "mobileMax": 3,
+    "peakBankAlpha": 0.22619999999999998,
+    "peakRoofAlpha": 0.1632311931778154
+  },
+  "scope": "Real existing mist and wake textures, real dragon trajectory, synthetic wing events for scheduler test; selected GLB wing events sampled only when lab runs. Existing soft projected water mask is approximate, not pixel-level proof.",
+  "assets": [
+    "effects-resource-265/valley-mist-1024x192.png",
+    "effects-resource-265/wing-wake-512x128.png"
+  ],
+  "remaining": [
+    "Browser comparison full hero and actual wing event counts",
+    "Mask alpha, landscape depth ordering and roof visibility",
+    "Measure frame time on desktop and mobile"
+  ],
+  "gate": "HOLD"
+}
