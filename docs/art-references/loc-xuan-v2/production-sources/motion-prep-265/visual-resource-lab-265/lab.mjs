@@ -21,6 +21,7 @@ import flightCurlURL from '../phoenix-flight-curl-266/phoenix-flight-curl-bilate
 import lacquerURL from '../phoenix-lacquer-266/phoenix-lacquer-266.glb?url';
 import tailURL from '../phoenix-tail-dynamics-266/phoenix-tail-dynamics-266.glb?url';
 import roofURL from '../forma-tooling-266/candidates/pavilion-roof-candidate.glb?url';
+import terrainURL from '../valley-terrain-266/valley-bank-terrain.glb?url';
 import wingA from '../phoenix-lookdev-265/wing-albedo.png?url';
 import wingN from '../phoenix-lookdev-265/wing-normal.png?url';
 import wingO from '../phoenix-lookdev-265/wing-orm.png?url';
@@ -96,6 +97,12 @@ variantSelector.onchange=()=>{
 };
 let originals=[],replacements=[],textures=[],images={},ro,combined;
 let roofModel=null,roofLoading=null,roofError=null,roofAppliedMode=null;
+let terrainModel=null,terrainLoading=null,terrainError=null;
+const terrainSelector=document.createElement('select');terrainSelector.id='terrainMode';
+for(const [v,label] of [['off','Bờ gốc'],['textured','Terrain 266 · texture']])terrainSelector.add(new Option(label,v));
+terrainSelector.value=params.get('terrainMode')==='textured'?'textured':'off';
+const terrainLabel=document.createElement('label');terrainLabel.append('Địa hình ',terrainSelector);roofLabel.after(terrainLabel);
+terrainSelector.onchange=()=>{terrainError=null;const url=new URL(location.href);url.searchParams.set('terrainMode',terrainSelector.value);history.replaceState(null,'',url.href);draw();};
 const roofParts=[];
 let wingWakeEvents=[],wingWakeStatus='not sampled',visibleWingWakes=0;
 let sceneFxEvents=[],sceneFxStats={wisps:0,bank:0,roof:0};
@@ -459,6 +466,23 @@ roofSelector.onchange=()=>{
  draw();
 };
 
+function disposeTerrain(model){
+ if(!model)return;model.removeFromParent();const geometries=new Set(),materials=new Set(),textures=new Set();
+ model.traverse(o=>{if(o.isMesh){geometries.add(o.geometry);for(const m of [].concat(o.material)){materials.add(m);for(const v of Object.values(m))if(v?.isTexture)textures.add(v);}}});
+ geometries.forEach(x=>x.dispose());materials.forEach(x=>x.dispose());textures.forEach(x=>x.dispose());
+}
+function updateTerrain(view){
+ const enabled=terrainSelector.value==='textured'&&view!=='close';
+ if(terrainModel){terrainModel.visible=enabled;return;}
+ if(!enabled||terrainLoading||terrainError)return;
+ terrainLoading=new GLTFLoader().loadAsync(terrainURL).then(gltf=>{
+  if(disposed){disposeTerrain(gltf.scene);return;}
+  terrainModel=gltf.scene;terrainModel.visible=false;
+  terrainModel.traverse(o=>{if(o.isMesh){o.renderOrder=0;o.material.toneMapped=false;}});
+  landscape.scene.add(terrainModel);
+ }).catch(e=>{terrainError=String(e?.message??e);}).finally(()=>{terrainLoading=null;if(!disposed)draw();});
+}
+
 function draw(){
  if(!ready||disposed||loadError)return;
  const t=$('reduce').checked?0:clock;
@@ -475,7 +499,7 @@ function draw(){
 
  let cam,creatureState=null;
  const view=$('view').value;
- updateRoof(view);
+ updateRoof(view);updateTerrain(view);
  if(view==='close'){
   if(model.parent!==closeScene)closeScene.add(model);
   model.position.set(0,0,0);model.scale.setScalar(1);
@@ -516,6 +540,7 @@ function draw(){
   material:$('material').value,cloudMode:$('cloudMode').value,
   wingWakeStatus,wingWakeEventCount:wingWakeEvents.length,visibleWingWakes,
   fxMode:$('fxMode').value,sceneFxEvents:sceneFxEvents.length,sceneFxStats:{...sceneFxStats},
+  terrainMode:terrainSelector.value,terrainLoaded:!!terrainModel,terrainVisible:!!terrainModel?.visible,terrainError,
   roofMode:roofSelector.value,roofLoaded:!!roofModel,roofVisible:!!roofModel?.visible,roofError,roofParts:roofParts.map(p=>p.mesh.name),
   width:W,height:H,drawCalls:calls,triangles:tris,
   phoenixAmbient:ph.isAmbient,phoenixClipTime:+ph.clipTime.toFixed(4),
@@ -597,6 +622,7 @@ window.addEventListener('pagehide',()=>{
  for(const m of replacements)m.dispose();
  for(const t of textures)t.dispose();
  disposeRoof(roofModel);roofModel=null;
+ disposeTerrain(terrainModel);terrainModel=null;
  combined?.dispose();landscape?.dispose();renderer?.dispose();
 });
 init().catch(fail);

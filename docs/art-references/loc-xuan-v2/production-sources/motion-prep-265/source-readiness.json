@@ -1382,6 +1382,20 @@
           "render inspection and live 3D shoreline registration",
           "approval before runtime use"
         ]
+      },
+      "terrain266": {
+        "checkpoint": "ART-10A",
+        "status": "TEXTURED_CONTINUOUS_BANK_TERRAIN_GLB_EXPORTED_BROWSER_HOLD",
+        "asset": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/valley-terrain-266/valley-bank-terrain.glb",
+        "manifest": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/valley-terrain-266/manifest.json",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/valley-terrain-266/terrain.mjs",
+        "preview": "?terrainMode=textured&dragon=articulated266&phoenix=tail266&view=roof",
+        "gate": "HOLD",
+        "remaining": [
+          "Browser check opaque donor patches, depth order and shoreline water",
+          "Match actual launch ground height and artwork placement",
+          "Independent painterly valley master remains unfulfilled"
+        ]
       }
     },
     {
@@ -1547,6 +1561,20 @@
       "flight": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/dragon-flight.mjs",
       "test": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/dragon-flight.test.mjs",
       "gate": "HOLD"
+    },
+    "terrain266": {
+      "checkpoint": "ART-10A",
+      "status": "TEXTURED_CONTINUOUS_BANK_TERRAIN_GLB_EXPORTED_BROWSER_HOLD",
+      "asset": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/valley-terrain-266/valley-bank-terrain.glb",
+      "manifest": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/valley-terrain-266/manifest.json",
+      "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/valley-terrain-266/terrain.mjs",
+      "preview": "?terrainMode=textured&dragon=articulated266&phoenix=tail266&view=roof",
+      "gate": "HOLD",
+      "remaining": [
+        "Browser check opaque donor patches, depth order and shoreline water",
+        "Match actual launch ground height and artwork placement",
+        "Independent painterly valley master remains unfulfilled"
+      ]
     }
   },
   "resourceHandoff": {

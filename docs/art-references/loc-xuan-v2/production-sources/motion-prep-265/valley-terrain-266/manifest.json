@@ -1,0 +1,40 @@
+{
+  "checkpoint": "ART-10A",
+  "status": "TEXTURED_CONTINUOUS_BANK_TERRAIN_GLB_EXPORTED_BROWSER_HOLD",
+  "assetBlob": "a4c3658e73d3c77bb40806d454b6fbc255fc2dc0",
+  "bytes": 203524,
+  "vertices": 2548,
+  "triangles": 4608,
+  "meshCount": 4,
+  "materialCount": 2,
+  "worldY": [
+    -2.8299999237060547,
+    0.12990397214889526
+  ],
+  "source": {
+    "village": {
+      "path": "asset/seasonal/spring-2027/landscape/village-terraces-bank.webp",
+      "blob": "a51bf10f25c1f52d579453539b340aaa2e50e0cd",
+      "size": [
+        985,
+        274
+      ]
+    },
+    "rock": {
+      "path": "asset/seasonal/spring-2027/landscape/mossy-rocks-wide.webp",
+      "blob": "da2d1f7d5263d56d3f63d4db859a5cfad4c35908",
+      "size": [
+        353,
+        82
+      ]
+    },
+    "riverBlob": "44b1f86360e1665726c2c191e67690ca4dfae803"
+  },
+  "checks": {
+    "materialBoundaryPositionsExact": true,
+    "indexBounds": true,
+    "upwardWinding": true,
+    "sourceDimensions": true
+  },
+  "scope": "World-space underlay only. Existing landscape plates, roof, river and sun retained. UV donors hand selected; texture opacity and visible seams not browser verified. Not independent painterly master."
+}

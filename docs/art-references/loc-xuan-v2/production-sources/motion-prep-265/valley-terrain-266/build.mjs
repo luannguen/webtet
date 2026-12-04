@@ -1,0 +1,10 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {buildTerrainGLB} from './build-glb.mjs';
+const read=p=>readFileSync(new URL(p,import.meta.url));
+const report=JSON.parse(read('./manifest.json'));
+const blob=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
+const a=read('../../../../../../'+report.source.village.path),b=read('../../../../../../'+report.source.rock.path);
+if(blob(a)!==report.source.village.blob||blob(b)!==report.source.rock.blob||blob(read('../river-occlusion-reference.mjs'))!==report.source.riverBlob)throw Error('source drift');
+const out=buildTerrainGLB(a,b).bytes;if(blob(out)!==report.assetBlob)throw Error('asset drift');
+writeFileSync(new URL('./valley-bank-terrain.glb',import.meta.url),out);console.log('ART-10A reproduced',out.length);
