@@ -50,7 +50,7 @@ export function AlbumExperience({catalog,motion,onToggleMotion,onOrder,modalOpen
  useEffect(()=>{if(focusNext.current){focusNext.current=false;content.current?.scrollTo(0,0);heading.current?.focus({preventScroll:true});window.scrollTo(0,0)}},[page]);
  const go=useCallback((n:number)=>{if(n<0||n>=chapters.length||n===page||pending.current||modalOpen)return;setToc(false);
  const swap=()=>{window.history.pushState(null,'','#'+chapters[n][0]);apply(n)};
- if(!motion||window.matchMedia('(prefers-reduced-motion: reduce)').matches){swap();return;}
+ if(!motion||window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 1023px), (max-height: 599px)').matches){swap();return;}
  pending.current=true;setTurn(n>page?'next':'prev');timer.current=[window.setTimeout(swap,320),window.setTimeout(()=>{setTurn(null);pending.current=false;timer.current=[]},680)];
  },[apply,modalOpen,motion,page]);
  useEffect(()=>{if(motion||!pending.current)return;clear();setTurn(null);},[motion,clear]);
