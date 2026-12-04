@@ -80,6 +80,21 @@
           "Artist-authored independent part masks and hidden surfaces",
           "No full 3D turn before art approval"
         ]
+      },
+      "artLayers266": {
+        "checkpoint": "ART-09B",
+        "status": "VISIBLE_ART_CUTOUT_ATLAS_EXPORTED_BROWSER_HOLD",
+        "atlas": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-art-layers-266/dragon-layer-atlas.svg",
+        "manifest": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-art-layers-266/manifest.json",
+        "contours": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-art-layers-266/contours.json",
+        "preview": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-art-layers-266/preview.html",
+        "gate": "HOLD",
+        "remaining": [
+          "Manual visible contour candidates; not artist-approved anatomical masks",
+          "Hidden surfaces and underpaint not authored",
+          "Independent transform may reveal gaps",
+          "Browser raster/PNG export not run"
+        ]
       }
     },
     {

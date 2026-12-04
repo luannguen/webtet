@@ -1,0 +1,394 @@
+{
+  "checkpoint": "ART-09B",
+  "status": "VISIBLE_ART_CUTOUT_ATLAS_EXPORTED_BROWSER_HOLD",
+  "sourceBlob": "7dce5cf082e17c974233cb88f7cb26801f58bdb5",
+  "sourceSize": [
+    1200,
+    645
+  ],
+  "atlasSize": [
+    2048,
+    865
+  ],
+  "layerCount": 14,
+  "ownedPixels": 774000,
+  "coverage": "Exact ownership of source pixel grid, including transparent background; not an alpha segmentation accuracy measure",
+  "atlasBytes": 527812,
+  "checks": {
+    "pixelPartitionExact": true,
+    "atlasRectanglesDisjoint": true,
+    "originalWebPEmbedded": true
+  },
+  "layers": [
+    {
+      "id": "whiskers",
+      "label": "Râu phía trước",
+      "sourceRect": [
+        1047,
+        96,
+        152,
+        177
+      ],
+      "atlasRect": [
+        3,
+        3,
+        152,
+        177
+      ],
+      "pivotSource": [
+        1098,
+        205
+      ],
+      "pivotLocal": [
+        51,
+        109
+      ],
+      "ownedPixels": 18961,
+      "maskRects": 86
+    },
+    {
+      "id": "antlers",
+      "label": "Sừng",
+      "sourceRect": [
+        797,
+        15,
+        221,
+        150
+      ],
+      "atlasRect": [
+        161,
+        3,
+        221,
+        150
+      ],
+      "pivotSource": [
+        954,
+        151
+      ],
+      "pivotLocal": [
+        157,
+        136
+      ],
+      "ownedPixels": 28230,
+      "maskRects": 60
+    },
+    {
+      "id": "front-far-claw",
+      "label": "Móng trước phía xa",
+      "sourceRect": [
+        1040,
+        413,
+        114,
+        109
+      ],
+      "atlasRect": [
+        388,
+        3,
+        114,
+        109
+      ],
+      "pivotSource": [
+        1060,
+        473
+      ],
+      "pivotLocal": [
+        20,
+        60
+      ],
+      "ownedPixels": 9395,
+      "maskRects": 67
+    },
+    {
+      "id": "front-near-claw",
+      "label": "Móng trước phía gần",
+      "sourceRect": [
+        875,
+        530,
+        127,
+        102
+      ],
+      "atlasRect": [
+        508,
+        3,
+        127,
+        102
+      ],
+      "pivotSource": [
+        927,
+        551
+      ],
+      "pivotLocal": [
+        52,
+        21
+      ],
+      "ownedPixels": 10857,
+      "maskRects": 48
+    },
+    {
+      "id": "hind-far-claw",
+      "label": "Móng sau phía xa",
+      "sourceRect": [
+        599,
+        374,
+        106,
+        75
+      ],
+      "atlasRect": [
+        641,
+        3,
+        106,
+        75
+      ],
+      "pivotSource": [
+        624,
+        405
+      ],
+      "pivotLocal": [
+        25,
+        31
+      ],
+      "ownedPixels": 6132,
+      "maskRects": 59
+    },
+    {
+      "id": "hind-near-claw",
+      "label": "Móng sau phía gần",
+      "sourceRect": [
+        380,
+        476,
+        82,
+        87
+      ],
+      "atlasRect": [
+        753,
+        3,
+        82,
+        87
+      ],
+      "pivotSource": [
+        438,
+        499
+      ],
+      "pivotLocal": [
+        58,
+        23
+      ],
+      "ownedPixels": 5568,
+      "maskRects": 65
+    },
+    {
+      "id": "front-far-leg",
+      "label": "Chân trước phía xa",
+      "sourceRect": [
+        954,
+        438,
+        96,
+        91
+      ],
+      "atlasRect": [
+        841,
+        3,
+        96,
+        91
+      ],
+      "pivotSource": [
+        974,
+        482
+      ],
+      "pivotLocal": [
+        20,
+        44
+      ],
+      "ownedPixels": 5798,
+      "maskRects": 70
+    },
+    {
+      "id": "front-near-leg",
+      "label": "Chân trước phía gần",
+      "sourceRect": [
+        848,
+        407,
+        109,
+        140
+      ],
+      "atlasRect": [
+        943,
+        3,
+        109,
+        140
+      ],
+      "pivotSource": [
+        918,
+        454
+      ],
+      "pivotLocal": [
+        70,
+        47
+      ],
+      "ownedPixels": 10515,
+      "maskRects": 111
+    },
+    {
+      "id": "hind-far-leg",
+      "label": "Chân sau phía xa",
+      "sourceRect": [
+        542,
+        320,
+        68,
+        108
+      ],
+      "atlasRect": [
+        1058,
+        3,
+        68,
+        108
+      ],
+      "pivotSource": [
+        574,
+        349
+      ],
+      "pivotLocal": [
+        32,
+        29
+      ],
+      "ownedPixels": 4845,
+      "maskRects": 71
+    },
+    {
+      "id": "hind-near-leg",
+      "label": "Chân sau phía gần",
+      "sourceRect": [
+        414,
+        318,
+        140,
+        166
+      ],
+      "atlasRect": [
+        1132,
+        3,
+        140,
+        166
+      ],
+      "pivotSource": [
+        516,
+        375
+      ],
+      "pivotLocal": [
+        102,
+        57
+      ],
+      "ownedPixels": 11060,
+      "maskRects": 127
+    },
+    {
+      "id": "mane",
+      "label": "Bờm và tóc cổ",
+      "sourceRect": [
+        773,
+        126,
+        206,
+        208
+      ],
+      "atlasRect": [
+        1278,
+        3,
+        206,
+        208
+      ],
+      "pivotSource": [
+        910,
+        225
+      ],
+      "pivotLocal": [
+        137,
+        99
+      ],
+      "ownedPixels": 21107,
+      "maskRects": 178
+    },
+    {
+      "id": "head",
+      "label": "Đầu",
+      "sourceRect": [
+        914,
+        139,
+        218,
+        171
+      ],
+      "atlasRect": [
+        1490,
+        3,
+        218,
+        171
+      ],
+      "pivotSource": [
+        973,
+        209
+      ],
+      "pivotLocal": [
+        59,
+        70
+      ],
+      "ownedPixels": 22619,
+      "maskRects": 173
+    },
+    {
+      "id": "tail",
+      "label": "Đuôi và chùm lông đuôi",
+      "sourceRect": [
+        0,
+        135,
+        429,
+        323
+      ],
+      "atlasRect": [
+        3,
+        217,
+        429,
+        323
+      ],
+      "pivotSource": [
+        384,
+        402
+      ],
+      "pivotLocal": [
+        384,
+        267
+      ],
+      "ownedPixels": 71756,
+      "maskRects": 205
+    },
+    {
+      "id": "body",
+      "label": "Thân và phần còn lại",
+      "sourceRect": [
+        0,
+        0,
+        1200,
+        645
+      ],
+      "atlasRect": [
+        438,
+        217,
+        1200,
+        645
+      ],
+      "pivotSource": [
+        710,
+        337
+      ],
+      "pivotLocal": [
+        710,
+        337
+      ],
+      "ownedPixels": 547157,
+      "maskRects": 1026
+    }
+  ],
+  "limitations": [
+    "Manual visible contour candidates; not artist-approved anatomical masks",
+    "Hidden surfaces and underpaint not authored",
+    "Independent transform may reveal gaps",
+    "Browser raster/PNG export not run"
+  ]
+}
