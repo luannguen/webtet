@@ -1791,5 +1791,14 @@
       ],
       "verification": "Remote commit and selected evidence/source read; local binaries and visual images not independently rerun or inspected."
     }
+  },
+  "reviewRelease266": {
+    "checkpoint": "ART-14R",
+    "scope": "User-authorized online candidate review; main hero runtime unchanged",
+    "route": "/cinematic-review",
+    "recommendedQuery": "?scene=cinematic266&phoenix=anticipation266&t=0",
+    "candidateBase": "d93e0f12afde9fcb56851a4c5b8ddf58fb80f798",
+    "visualApproved": false,
+    "productionRuntimeGate": "HOLD"
   }
 }
