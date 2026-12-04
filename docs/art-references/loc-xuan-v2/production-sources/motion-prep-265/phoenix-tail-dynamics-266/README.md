@@ -1,0 +1,3 @@
+# ART-08C4 — Tail dynamics candidate
+
+Actual GLB derivative of lacquer266. Nine tail quaternion tracks receive additive local X/Z bending with segment/side phase lag and C2 gain after 2 s. Same baked clock, materials, mesh, weights and all other tracks. Added offset repeats across the ambient phase wrap; base seam and physical clearance are not newly certified. Rebuild from repo using `node build.mjs` in this directory. Compare tail266 vs lacquer266 in the existing lab at rear close-up and full hero, normal and quarter speed. This is animation only, not longer tail geometry or final silhouette approval. Actual browser and skinned deformation review remain HOLD.

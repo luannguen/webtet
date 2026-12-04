@@ -30,7 +30,7 @@ label{display:inline-flex;gap:6px;align-items:center;font-size:13px}
 <p>Cảnh thử đồ họa độc lập (preparation &amp; visual QA — chưa thay thế runtime sản xuất). Kế thừa HeroLandscapePass, HeroSceneAnchors và một nguồn thời gian duy nhất (0–8s intro → 8–12s ambient).</p>
 <div class="controls">
  <button id="play" disabled>Phát</button>
- <label>Phượng <select id="phoenixVariant"><option value="baseline">Baseline</option><option value="textured266">Textured 266</option><option value="pruned266">Pruned 266</option><option value="junction266">Trước sửa móng (junction)</option><option value="flightcurl266">Candidate sửa móng (bilateral)</option><option value="lacquer266">Lacquer 266 · lông đỏ son / vàng</option></select></label>
+ <label>Phượng <select id="phoenixVariant"><option value="baseline">Baseline</option><option value="textured266">Textured 266</option><option value="pruned266">Pruned 266</option><option value="junction266">Trước sửa móng (junction)</option><option value="flightcurl266">Candidate sửa móng (bilateral)</option><option value="lacquer266">Lacquer 266 · lông đỏ son / vàng</option><option value="tail266">Tail 266 · đuôi uốn lượn</option></select></label>
  <label>Tốc độ <select id="speed"><option value="1">1.0×</option><option value="0.5">0.5×</option><option value="0.25">0.25×</option></select></label>
  <label>Time <input id="time" type="range" min="0" max="12" step=".001" value="0"><output id="clock">0.000</output>s</label>
  <label>View <select id="view"><option value="roof">Mái đình (Full)</option><option value="claws">Cận móng &amp; mái đình</option><option value="close">Cận cảnh phượng</option></select></label>
@@ -62,6 +62,9 @@ label{display:inline-flex;gap:6px;align-items:center;font-size:13px}
  <a href="?phoenix=flightcurl266&amp;t=2.483333&amp;view=close&amp;closeAngle=talons&amp;reduce=0">Candidate phượng — cận móng/đuôi</a>
  <a href="?phoenix=junction266&amp;t=2.483333&amp;view=close&amp;closeAngle=talons&amp;reduce=0">Trước hiệu chỉnh — cùng góc</a>
  <a href="?phoenix=flightcurl266&amp;t=0&amp;view=roof">Candidate phượng — toàn cảnh</a>
+ <a href="?phoenix=tail266&amp;t=2.7&amp;view=close&amp;closeAngle=rear&amp;speed=0.25&amp;reduce=0">Đuôi mới — cận cảnh 0.25×</a>
+ <a href="?phoenix=lacquer266&amp;t=2.7&amp;view=close&amp;closeAngle=rear&amp;speed=0.25&amp;reduce=0">Đuôi trước sửa — cùng góc</a>
+ <a href="?phoenix=tail266&amp;t=0&amp;view=roof&amp;roofMode=solid&amp;reduce=0">Đuôi mới + mái đình — toàn cảnh</a>
  <a href="?phoenix=lacquer266&amp;t=3.4&amp;view=close&amp;closeAngle=underside&amp;reduce=0">Lacquer — cận mặt dưới cánh</a>
  <a href="?phoenix=flightcurl266&amp;t=3.4&amp;view=close&amp;closeAngle=underside&amp;reduce=0">Vật liệu cũ — cùng góc</a>
  <a href="?phoenix=lacquer266&amp;t=0&amp;view=roof&amp;roofMode=solid&amp;reduce=0">Lacquer + mái đình — phát cất cánh</a>

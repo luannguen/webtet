@@ -16,6 +16,7 @@ import prunedURL from '../phoenix-prune-266/phoenix-pruned-266.glb?url';
 import junctionURL from '../phoenix-junction-correction-266/phoenix-junction-corrected-266.glb?url';
 import flightCurlURL from '../phoenix-flight-curl-266/phoenix-flight-curl-bilateral-266.glb?url';
 import lacquerURL from '../phoenix-lacquer-266/phoenix-lacquer-266.glb?url';
+import tailURL from '../phoenix-tail-dynamics-266/phoenix-tail-dynamics-266.glb?url';
 import roofURL from '../forma-tooling-266/candidates/pavilion-roof-candidate.glb?url';
 import wingA from '../phoenix-lookdev-265/wing-albedo.png?url';
 import wingN from '../phoenix-lookdev-265/wing-normal.png?url';
@@ -37,7 +38,7 @@ import referenceURL from '@asset/seasonal/spring-2027/phoenix/phoenix-artwork-v2
 // ART-07B: same scene, camera, clock and lighting; only the embedded GLB changes.
 const params=new URLSearchParams(location.search);
 const variant=params.get('phoenix')??'baseline';
-const variants=new Map([['baseline',baselineURL],['textured266',texturedURL],['pruned266',prunedURL],['junction266',junctionURL],['flightcurl266',flightCurlURL],['lacquer266',lacquerURL]]);
+const variants=new Map([['baseline',baselineURL],['textured266',texturedURL],['pruned266',prunedURL],['junction266',junctionURL],['flightcurl266',flightCurlURL],['lacquer266',lacquerURL],['tail266',tailURL]]);
 if(!variants.has(variant))throw Error('Unknown phoenix lab variant: '+variant);
 const embedded=variant!=='baseline',glbURL=variants.get(variant);
 let assetLoadMs=null;

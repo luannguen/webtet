@@ -1385,6 +1385,21 @@
       "syntheticScheduler": "PASS_IN_JS_ISOLATE",
       "actualGLBSampling": "BROWSER_NOT_RUN",
       "gate": "HOLD"
+    },
+    "tailDynamics266": {
+      "checkpoint": "ART-08C4",
+      "status": "TAIL_ROTATION_CANDIDATE_BINARY_VERIFIED_BROWSER_PENDING",
+      "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-tail-dynamics-266/tail-dynamics.mjs",
+      "build": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-tail-dynamics-266/build.mjs",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-tail-dynamics-266/phoenix-tail-dynamics-266.glb",
+      "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-tail-dynamics-266/publication-test.json",
+      "inputBlob": "b40b65e167ab39fcce2b8fe152f684b29564cb4b",
+      "gitBlob": "df15b792521d395dd00a1285e3ba557c1e21840f",
+      "tracks": 9,
+      "pre2sExact": true,
+      "protectedBytesExact": true,
+      "preview": "?phoenix=tail266&t=2.7&view=close&closeAngle=rear&speed=0.25&reduce=0",
+      "gate": "HOLD"
     }
   },
   "resourceHandoff": {
