@@ -1,0 +1,44 @@
+{
+  "checkpoint": "ART-14E4",
+  "status": "PRELAUNCH_ANTICIPATION_CANDIDATE",
+  "changedBytes": 7389,
+  "bytes": 2352880,
+  "protectedBytesExact": true,
+  "unchangedFromSec": 1.38,
+  "tracks": [
+    {
+      "bone": "Neck",
+      "maxStepRad": 0.0029635222670279073,
+      "maxLocalDeltaRad": 0.11500003801118326
+    },
+    {
+      "bone": "Head",
+      "maxStepRad": 0.0021785965435359845,
+      "maxLocalDeltaRad": 0.07500004520708316
+    }
+  ],
+  "samples": [
+    {
+      "t": 0.3791666626930237,
+      "neckPitchRad": 0.10499998152842954,
+      "headPitchRad": 0.16499997097324645
+    },
+    {
+      "t": 0.949999988079071,
+      "neckPitchRad": -0.115,
+      "headPitchRad": -0.19
+    }
+  ],
+  "gate": "HOLD",
+  "inputBlob": "6155b4add7670a04bdb291328126a25a30a91ddd",
+  "outputBlob": "49cedf8e9b8fe5dde250573207320cade6e75750",
+  "baselineRef": "8ac05e1ad32aa88dcf67b5434b4313e36ab538aa",
+  "deterministic": true,
+  "method": "Model-space Z pitch layered over existing neck/head animation: dip during crouch, lift as wings open, quintic ease to zero before release. No physical collision or visual approval claimed.",
+  "remaining": [
+    "Browser A/B and gaze direction/neck skinning review",
+    "Independent folded-perch artwork and hidden surfaces",
+    "Actual roof/alpha intersection review"
+  ],
+  "selection": "Opt-in only; tail266 remains default"
+}

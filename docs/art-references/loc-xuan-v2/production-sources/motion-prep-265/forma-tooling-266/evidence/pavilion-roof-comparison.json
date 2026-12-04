@@ -1,0 +1,283 @@
+{
+  "checkpoint": "LX-FORMA-01-PHASE-3A",
+  "gate": "HOLD",
+  "candidatePath": "candidates/pavilion-roof-candidate.glb",
+  "sourcePath": "sources/pavilion-roof-candidate.forma",
+  "preview4View": "evidence/pavilion-roof-4view.png",
+  "perchWorld": [
+    12.652173913043477,
+    3.0454464285714278,
+    -18.353260869565215
+  ],
+  "provisionalDimensions": {
+    "halfDepth": 0.24,
+    "eaveDrop": 0.16,
+    "thickness": 0.08,
+    "eaveGap": 0.008,
+    "skirtHalfSpan": 0.86,
+    "skirtMidSpan": 0.54,
+    "skirtMidDrop": 0.44,
+    "skirtOuterDrop": 0.68,
+    "skirtThick": 0.09
+  },
+  "dimensionProvenance": "Crest curve (9 stations) and perchWorld measured strictly from fit.json + reliefPoint(); ridge thickness, eave flare, skirt drop, and finial dimensions are PROVISIONAL architectural parameters awaiting art review.",
+  "formaEval": {
+    "ok": true,
+    "elapsedMs": 181.41,
+    "stdout": "OK [99.15ms] parts=4\n- ridge_ornament_center: V=66 F=80 WT=ok NM=0 B=0 g=0 vol=0.006 bbox=[-1.54,-0.10,-0.40]..[-1.32,0.12,-0.04] size=[0.22,0.22,0.36]\n  tags: cap(32) profile(48)\n- ridge_ornament_left: V=66 F=80 WT=ok NM=0 B=0 g=0 vol=0.005 bbox=[-2.66,-0.04,-0.55]..[-2.47,0.15,-0.13] size=[0.19,0.19,0.42]\n  tags: cap(32) profile(48)\n- ridge_support_core: V=576 F=514 WT=ok NM=0 B=0 g=0 vol=0.213 bbox=[-2.62,-0.24,-0.81]..[0.15,0.29,0.08] size=[2.77,0.53,0.89]\n  tags: bottom(1) loft(512) top(1)\n- upper_roof_eaves: V=576 F=514 WT=ok NM=0 B=0 g=0 vol=0.443 bbox=[-2.62,-0.98,-1.30]..[0.15,1.03,-0.16] size=[2.77,2.01,1.14]\n  tags: bottom(1) loft(512) top(1)\ndiff: +ridge_ornament_center (vol=0.006); +ridge_ornament_left (vol=0.005); +ridge_support_core (vol=0.213); +upper_roof_eaves (vol=0.443)\nquery: uv: charts=20 util=81.6% stretch=1.000 inv=0\nquery: uv: charts=14 util=70.0% stretch=1.005 inv=0\nquery: uv: charts=15 util=61.2% stretch=1.019 inv=0\nquery: uv: charts=13 util=68.3% stretch=1.017 inv=0\nquery: clearance(ridge_support_core, upper_roof_eaves): CLEAR min_dist=0.0070 closest_a=[-0.003,0.225,-0.242] closest_b=[0.000,0.225,-0.248]\nquery: clearance(ridge_support_core, ridge_ornament_left): CLEAR min_dist=0.0080 closest_a=[-2.623,0.050,-0.554] closest_b=[-2.623,0.050,-0.546]\nquery: clearance(ridge_support_core, ridge_ornament_center): CLEAR min_dist=0.0128 closest_a=[-1.340,0.007,-0.417] closest_b=[-1.342,0.007,-0.405]\nquery: section(ridge_support_core, z=-0.100): loops=1 area=0.0899 perim=1.3325 xy=[-0.192,-0.239]..[0.151,0.241] size=[0.342,0.480]"
+  },
+  "formaLint": {
+    "clean": true,
+    "findings": [],
+    "contacts": []
+  },
+  "glbAudit": {
+    "byteLength": 88608,
+    "sha256": "727d23d59fdea174912a5bcf8f369b284abdb1c1ae8ed5f17671d27f9ad11487",
+    "meshes": 4,
+    "nodeNames": [
+      "ridge_ornament_center",
+      "ridge_ornament_left",
+      "ridge_support_core",
+      "upper_roof_eaves"
+    ],
+    "totalVertices": 2159,
+    "totalTriangles": 2552,
+    "watertight": true,
+    "boundaryEdges": 0,
+    "nonManifoldEdges": 0,
+    "bboxSize": [
+      2.808333992958069,
+      1.3844279944896698,
+      2.0097670555114746
+    ]
+  },
+  "comparison": {
+    "baselineProxy": {
+      "format": "raw JSON triangle list (no GLB, no UVs, no PBR materials)",
+      "vertices": 45,
+      "triangles": 86,
+      "parts": 1,
+      "clawAuditSummary": {
+        "plantedClawsNearTop": [
+          "Toe1.R",
+          "Toe2.R",
+          "Toe3.R",
+          "Toe4.R",
+          "Toe1.L",
+          "Toe2.L",
+          "Toe3.L",
+          "Toe4.L"
+        ],
+        "plantedClawsPenetrating": [],
+        "postReleaseClawsInside": [],
+        "postReleaseClawsSwept": [],
+        "maxPlantedDrift": 3.5191676295661526e-8,
+        "maxPostReleasePenetration": 0
+      },
+      "triangleAuditPostReleaseHitGroups": []
+    },
+    "formaCandidate": {
+      "format": "multi-node glTF 2.0 GLB (watertight, LSCM UVs, smooth normals, 3 PBR materials)",
+      "vertices": 2159,
+      "triangles": 2552,
+      "parts": 4,
+      "maxCrestRegistrationError": 4.707618677102232e-7,
+      "clawAuditSamples": 253,
+      "plantedSamples": 175,
+      "plantedNearTopAll8Claws": true,
+      "plantedPenetratingClaws": [],
+      "postReleasePenetratingClaws": [],
+      "clawDetails": {
+        "Toe1.R": {
+          "plantedNearTop": 175,
+          "plantedPenetrating": 0,
+          "minPlantedGap": 0.0019084326654041917,
+          "postReleasePenetrating": 0
+        },
+        "Toe2.R": {
+          "plantedNearTop": 175,
+          "plantedPenetrating": 0,
+          "minPlantedGap": 0.002023425143358182,
+          "postReleasePenetrating": 0
+        },
+        "Toe3.R": {
+          "plantedNearTop": 175,
+          "plantedPenetrating": 0,
+          "minPlantedGap": 0.002047853202743255,
+          "postReleasePenetrating": 0
+        },
+        "Toe4.R": {
+          "plantedNearTop": 175,
+          "plantedPenetrating": 0,
+          "minPlantedGap": 0.0018362393319892867,
+          "postReleasePenetrating": 0
+        },
+        "Toe1.L": {
+          "plantedNearTop": 175,
+          "plantedPenetrating": 0,
+          "minPlantedGap": 0.0022398604395448274,
+          "postReleasePenetrating": 0
+        },
+        "Toe2.L": {
+          "plantedNearTop": 175,
+          "plantedPenetrating": 0,
+          "minPlantedGap": 0.0018246762843361353,
+          "postReleasePenetrating": 0
+        },
+        "Toe3.L": {
+          "plantedNearTop": 175,
+          "plantedPenetrating": 0,
+          "minPlantedGap": 0.0017857152253726305,
+          "postReleasePenetrating": 0
+        },
+        "Toe4.L": {
+          "plantedNearTop": 175,
+          "plantedPenetrating": 0,
+          "minPlantedGap": 0.001733288157380386,
+          "postReleasePenetrating": 0
+        }
+      },
+      "fullClipTriAuditSamples": 241,
+      "plantedTriCrossings": 0,
+      "postReleaseTriCrossings": 0,
+      "hitByFormaPart": {}
+    }
+  },
+  "crestChecks": [
+    {
+      "world": [
+        10.029565217391303,
+        2.4914285714285715,
+        -18.403315217391306
+      ],
+      "verticalError": 4.13412849287198e-7
+    },
+    {
+      "world": [
+        10.315942028985507,
+        2.4762499999999994,
+        -18.389809782608694
+      ],
+      "verticalError": -3.9595719503182636e-7
+    },
+    {
+      "world": [
+        10.768115942028984,
+        2.536964285714286,
+        -18.373505434782608
+      ],
+      "verticalError": 1.2173334562604055e-7
+    },
+    {
+      "world": [
+        11.220289855072462,
+        2.612857142857143,
+        -18.36182065217391
+      ],
+      "verticalError": -1.449261990416062e-7
+    },
+    {
+      "world": [
+        11.672463768115941,
+        2.6887499999999998,
+        -18.353804347826088
+      ],
+      "verticalError": -7.481287322974595e-8
+    },
+    {
+      "world": [
+        12.12463768115942,
+        2.8101785714285716,
+        -18.350543478260867
+      ],
+      "verticalError": 4.707618677102232e-7
+    },
+    {
+      "world": [
+        12.501449275362319,
+        2.9619642857142856,
+        -18.35217391304348
+      ],
+      "verticalError": -3.2297453111951313e-7
+    },
+    {
+      "world": [
+        12.652173913043477,
+        3.0454464285714278,
+        -18.353260869565215
+      ],
+      "verticalError": 3.9968028886505635e-15
+    },
+    {
+      "world": [
+        12.802898550724636,
+        3.1289285714285713,
+        -18.354347826086958
+      ],
+      "verticalError": 3.774090204800018e-7
+    }
+  ],
+  "cameraAlignment": [
+    {
+      "preset": "center",
+      "perchPx": [
+        1207.9875350943207,
+        369.85321583110635
+      ],
+      "leftCrestPx": [
+        1103.052390893565,
+        391.9475468780124
+      ],
+      "rightCrestPx": [
+        1213.9952516686576,
+        366.52467833033944
+      ]
+    },
+    {
+      "preset": "left",
+      "perchPx": [
+        1303.2201562686046,
+        369.8211042547526
+      ],
+      "leftCrestPx": [
+        1198.2293048410697,
+        391.8986897735121
+      ],
+      "rightCrestPx": [
+        1309.2281421200123,
+        366.4942918418366
+      ]
+    },
+    {
+      "preset": "right",
+      "perchPx": [
+        1112.6671379036713,
+        369.787320178834
+      ],
+      "leftCrestPx": [
+        1007.7462543037824,
+        391.89634462768294
+      ],
+      "rightCrestPx": [
+        1118.6812887516348,
+        366.4557702415143
+      ]
+    },
+    {
+      "preset": "elevated",
+      "perchPx": [
+        1190.8758163047592,
+        345.9117322876166
+      ],
+      "leftCrestPx": [
+        1088.7234097579258,
+        366.927797467731
+      ],
+      "rightCrestPx": [
+        1196.8157017854894,
+        342.7031380418804
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {parseDragonRig} from '../dragon-fitted-reference.mjs';
+import {buildDragonGLB} from '../dragon-relief-266/build-glb.mjs';
+import {prepareArticulation,deformArticulated} from './articulated-motion.mjs';
+const read=p=>readFileSync(new URL(p,import.meta.url));
+const report=JSON.parse(read('./articulated-test.json'));
+const blob=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
+const rig=read('../../../../../../animation/creatures/dragonRigData.ts'),art=read('../../../../../../asset/seasonal/spring-2027/dragon/dragon-artwork-v243-hero.webp'),contours=read('./contours.json');
+if(blob(rig)!==report.sourceRigBlob||blob(art)!==report.sourceArtBlob||blob(contours)!==report.sourceContoursBlob)throw Error('source drift');
+const mesh=parseDragonRig(rig.toString('utf8')),spine=JSON.parse(read('../existing-rig-audit.json')).dragon.spinePx,prepared=prepareArticulation(mesh,JSON.parse(contours));
+const out=buildDragonGLB(mesh,spine,art,{deform:(r,s,p,a)=>deformArticulated(r,s,prepared,p,a),morphCount:32,clipName:'Dragon_Articulated_Loop'}).bytes;
+if(blob(out)!==report.assetBlob)throw Error('GLB drift');
+writeFileSync(new URL('./dragon-articulated-266.glb',import.meta.url),out);console.log('Reproduced',out.length);

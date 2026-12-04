@@ -1,0 +1,18 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {patchLegs} from './leg-correction.mjs';
+import {deformationAudit} from '../phoenix-feather-deformation-266/deformation-audit.mjs';
+import {metrics} from '../phoenix-corrective-skinning-266/corrective-skinning.mjs';
+import {roofCheck,summarize} from '../phoenix-wing-tail-separation-266/fold-separation.mjs';
+import {measureClaws} from '../phoenix-claw-solid-266/claw-solid.mjs';
+const read=p=>readFileSync(new URL(p,import.meta.url)),json=p=>JSON.parse(read(p)),hash=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
+const e=json('./leg-test.json');
+for(const [p,h] of Object.entries(e.inputBlobs))if(hash(read('../'+p))!==h)throw Error('input drift '+p);
+const b=read('../phoenix-corrective-skinning-266/phoenix-corrected-266.glb'),rest=json('../phoenix-legs-265/rest-joints.json'),fit=json('../phoenix-ankle-clearance-265/fit.json'),c=patchLegs(b,rest,e.selected.p);
+if(hash(c.bytes)!==e.outputBlob)throw Error('candidate drift');
+const m=metrics(deformationAudit(c.bytes,rest,{keyStride:48})),roof=roofCheck(c.bytes,rest,fit,{keyStride:2,timeRange:[0,2.1]}),fold=summarize(c.bytes,rest,{keyStride:24,timeRange:[0,2.1]}),contact=measureClaws(c.bytes,rest,fit).summary;
+for(const [k,v] of Object.entries(e.selected.m))if(Math.abs(m[k]-v)>1e-9*Math.max(1,Math.abs(v)))throw Error('metric drift '+k);
+if(fold.peak||fold.legPeak||roof.plantedHitGroups.length||roof.postReleaseHitGroups.length||roof.nonLegOverlap.some(v=>v.samples)||contact.plantedClawsNearTop.length!==8||contact.plantedClawsPenetrating.length||contact.postReleaseClawsInside.length||contact.postReleaseClawsSwept.length)throw Error('regression');
+if(process.argv.length>3)throw Error('usage: node verify.mjs [new-output.glb]');
+if(process.argv[2])writeFileSync(process.argv[2],c.bytes,{flag:'wx'});
+console.log(JSON.stringify({gate:'HOLD',m,contact},null,2));

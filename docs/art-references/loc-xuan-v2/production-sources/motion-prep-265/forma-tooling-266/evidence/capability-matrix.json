@@ -1,0 +1,309 @@
+{
+  "checkpoint": "LX-FORMA-01-PHASE-2",
+  "generatedAt": "2026-12-04T02:54:10.419Z",
+  "formaVersion": "0.4.4",
+  "formaCommit": "f5cb42d815fbd62818d0bb5935a55d00fd4b772e",
+  "counts": {
+    "PASS": 11,
+    "PARTIAL": 1,
+    "FAIL": 0
+  },
+  "capabilities": [
+    {
+      "id": 1,
+      "capability": "Primitive generation",
+      "status": "PASS",
+      "metrics": {
+        "elapsedMs": 48.85,
+        "meshes": 5,
+        "tris": 1496,
+        "watertight": true,
+        "threeMeshes": 5
+      }
+    },
+    {
+      "id": 2,
+      "capability": "Boolean operations",
+      "status": "PASS",
+      "metrics": {
+        "elapsedMs": 68.05,
+        "signedVolume": 2.5757110066594584,
+        "expectedVol": 2.57571096954839,
+        "volErr": 3.71110684405096e-8
+      }
+    },
+    {
+      "id": 3,
+      "capability": "Bevel and subdivision",
+      "status": "PASS",
+      "metrics": {
+        "elapsedMs": 61.29,
+        "meshes": 2,
+        "triangles": 1276,
+        "watertight": true,
+        "prims": [
+          {
+            "mesh": "bowl",
+            "primitive": 0,
+            "vertices": 1250,
+            "triangles": 1152,
+            "attributes": [
+              "NORMAL",
+              "POSITION",
+              "TEXCOORD_0"
+            ],
+            "material": "glazed_jade"
+          },
+          {
+            "mesh": "enclosure",
+            "primitive": 0,
+            "vertices": 192,
+            "triangles": 124,
+            "attributes": [
+              "NORMAL",
+              "POSITION",
+              "TEXCOORD_0"
+            ],
+            "material": "lacquer_crimson"
+          }
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "capability": "Mesh topology validation",
+      "status": "PASS",
+      "metrics": {
+        "formaGenus": 5,
+        "independentEuler": -8,
+        "expectedEulerGenus5": -8,
+        "boundaryEdges": 0,
+        "nonManifoldEdges": 0,
+        "flippedEdges": 0
+      }
+    },
+    {
+      "id": 5,
+      "capability": "Clearance query",
+      "status": "PASS",
+      "metrics": {
+        "formaClearancesMm": [
+          35,
+          50
+        ],
+        "analyticExpectedMm": [
+          35,
+          50
+        ],
+        "errorsMm": [
+          0,
+          0
+        ],
+        "glbScaledSpanXMeters": 0.23500000312924385
+      }
+    },
+    {
+      "id": 6,
+      "capability": "Section query",
+      "status": "PASS",
+      "metrics": {
+        "flangeLoops": 6,
+        "flangeArea": 6.4393,
+        "expectedFlangeArea": 6.4392774238709745,
+        "flangeAreaErr": 0.00002257612902578643,
+        "mmBoxSectionArea": 10000,
+        "expectedMmBoxArea": 10000
+      }
+    },
+    {
+      "id": 7,
+      "capability": "Geometry lint",
+      "status": "PASS",
+      "metrics": {
+        "cleanFindings": 0,
+        "defectFindings": [
+          {
+            "severity": "warn",
+            "code": "PART_INTERSECTION",
+            "part": "base<->clash",
+            "message": "parts volumetrically interpenetrate (add clearance or boolean-union)"
+          }
+        ],
+        "defectContacts": [
+          {
+            "a": "base",
+            "b": "clash",
+            "kind": "Intersecting",
+            "min_distance": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "capability": "GLB export",
+      "status": "PASS",
+      "metrics": {
+        "flangeGlbSizeYup": [
+          4,
+          0.4000000059604645,
+          2
+        ],
+        "mmSceneGlbSizeMeters": [
+          0.23500000312924385,
+          0.05000000074505806,
+          0.23999999836087227
+        ],
+        "threeJsLoad": {
+          "loaded": true,
+          "meshes": 1,
+          "triangles": 676,
+          "scenes": 1
+        },
+        "nonUnitNormals": 0,
+        "generator": "forma-core 0.4"
+      }
+    },
+    {
+      "id": 9,
+      "capability": "PNG rendering",
+      "status": "PASS",
+      "metrics": {
+        "quad512": {
+          "valid": true,
+          "bytes": 21916,
+          "width": 512,
+          "height": 512,
+          "bitDepth": 8,
+          "colorType": 2,
+          "sha256": "5d30b71b212f197093862fed58f2f609c2aa54659b272a4f566095387596d3bd"
+        },
+        "iso384": {
+          "valid": true,
+          "bytes": 25104,
+          "width": 384,
+          "height": 384,
+          "bitDepth": 8,
+          "colorType": 2,
+          "sha256": "7a06a3fa92e4de435c6621b5a430a247562491d1882f09e3f97215c1b3306e1a"
+        },
+        "isoElapsedMs": 50.37
+      }
+    },
+    {
+      "id": 10,
+      "capability": "Mesh optimization",
+      "status": "PASS",
+      "metrics": {
+        "hiTriangles": 16384,
+        "decimatedTriangles": 5734,
+        "actualRatio": 0.35,
+        "remeshedTriangles": 1252,
+        "watertight": true
+      }
+    },
+    {
+      "id": 11,
+      "capability": "PBR material and UV",
+      "status": "PARTIAL",
+      "metrics": {
+        "materials": [
+          {
+            "name": "gilded_gold_lod",
+            "baseColorFactor": [
+              0.8799999952316284,
+              0.6800000071525574,
+              0.23999999463558197,
+              1
+            ],
+            "metallicFactor": 0.9200000166893005,
+            "roughnessFactor": 0.2199999988079071,
+            "hasBaseColorTex": false,
+            "hasNormalTex": false,
+            "hasMetallicRoughnessTex": false,
+            "alphaMode": "OPAQUE",
+            "doubleSided": false
+          },
+          {
+            "name": "gilded_gold",
+            "baseColorFactor": [
+              0.8799999952316284,
+              0.6800000071525574,
+              0.23999999463558197,
+              1
+            ],
+            "metallicFactor": 0.9200000166893005,
+            "roughnessFactor": 0.2199999988079071,
+            "hasBaseColorTex": false,
+            "hasNormalTex": false,
+            "hasMetallicRoughnessTex": false,
+            "alphaMode": "OPAQUE",
+            "doubleSided": false
+          },
+          {
+            "name": "remeshed_stone",
+            "baseColorFactor": [
+              0.5600000023841858,
+              0.5400000214576721,
+              0.5,
+              1
+            ],
+            "metallicFactor": 0,
+            "roughnessFactor": 0.8199999928474426,
+            "hasBaseColorTex": false,
+            "hasNormalTex": false,
+            "hasMetallicRoughnessTex": false,
+            "alphaMode": "OPAQUE",
+            "doubleSided": false
+          }
+        ],
+        "uvBounds": {
+          "minU": 0,
+          "maxU": 0.999985933303833,
+          "minV": 0,
+          "maxV": 0.9999997019767761
+        },
+        "uvNormalized01": true,
+        "supported": [
+          "baseColorFactor",
+          "metallicFactor",
+          "roughnessFactor",
+          "LSCM unwrap TEXCOORD_0",
+          "triplanar fallback UVs",
+          "smooth/flat normals"
+        ],
+        "unsupported": [
+          "image texture maps (baseColorTexture/normalTexture/ORM)",
+          "alphaMode MASK/BLEND authoring",
+          "UV2 lightmap",
+          "vertex colors"
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "capability": "Reproducible procedural generation",
+      "status": "PASS",
+      "metrics": {
+        "nativeRunASha256": "72377bcb97612153c8cc4bc751ce9687e7c9d242fdae9ae3afe9420fa0b90b6a",
+        "nativeRunBSha256": "72377bcb97612153c8cc4bc751ce9687e7c9d242fdae9ae3afe9420fa0b90b6a",
+        "wasmRepoRunASha256": "5e9c9b0b285091cf9356a5f07deb30b5130339ec37b1e8c2527ab5a1f332092b",
+        "wasmRepoRunBSha256": "5e9c9b0b285091cf9356a5f07deb30b5130339ec37b1e8c2527ab5a1f332092b",
+        "wasmNpm044Sha256": "60c4d97ba1226779d2279d8cd1054dce4b3b531e3f1ec5403f20ddb9b06ea229",
+        "nativeByteIdentical": true,
+        "wasmRepoByteIdentical": true,
+        "nativeMatchesRepoWasmBytes": false,
+        "crossIsaGeomParity": true,
+        "nativeTrisVol": [
+          676,
+          2.5757110066594584
+        ],
+        "wasmRepoTrisVol": [
+          676,
+          2.5757110066594584
+        ],
+        "note": "Same-ISA builds are 100% byte-identical across repeated runs (Native=Native and WASM=WASM); cross-ISA Native vs WASM have identical triangle count & volume (<1e-6) but differ at byte level due to prebuilt repo wasm vs local MSVC x64 build/float rounding."
+      }
+    }
+  ]
+}

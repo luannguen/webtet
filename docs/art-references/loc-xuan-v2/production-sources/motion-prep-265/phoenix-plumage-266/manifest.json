@@ -1,0 +1,198 @@
+{
+  "status": "PLUMAGE_LOOKDEV_CANDIDATE",
+  "tail": {
+    "material": "M_PhoenixTailPlume",
+    "vertices": 357,
+    "components": [
+      {
+        "vertices": 51,
+        "role": "tail-plume",
+        "min": [
+          212,
+          180,
+          147
+        ],
+        "max": [
+          243,
+          222,
+          205
+        ]
+      },
+      {
+        "vertices": 51,
+        "role": "tail-plume",
+        "min": [
+          212,
+          183,
+          152
+        ],
+        "max": [
+          243,
+          225,
+          210
+        ]
+      },
+      {
+        "vertices": 51,
+        "role": "tail-plume",
+        "min": [
+          212,
+          185,
+          155
+        ],
+        "max": [
+          243,
+          227,
+          213
+        ]
+      },
+      {
+        "vertices": 51,
+        "role": "tail-plume",
+        "min": [
+          212,
+          185,
+          155
+        ],
+        "max": [
+          243,
+          227,
+          213
+        ]
+      },
+      {
+        "vertices": 51,
+        "role": "tail-plume",
+        "min": [
+          212,
+          183,
+          152
+        ],
+        "max": [
+          243,
+          225,
+          210
+        ]
+      },
+      {
+        "vertices": 51,
+        "role": "tail-plume",
+        "min": [
+          212,
+          182,
+          150
+        ],
+        "max": [
+          243,
+          224,
+          208
+        ]
+      },
+      {
+        "vertices": 51,
+        "role": "tail-plume",
+        "min": [
+          212,
+          184,
+          154
+        ],
+        "max": [
+          243,
+          226,
+          212
+        ]
+      }
+    ],
+    "rootTipGroups": 7,
+    "min": [
+      212,
+      180,
+      147
+    ],
+    "max": [
+      243,
+      227,
+      213
+    ]
+  },
+  "body": {
+    "material": "M_PhoenixBodyPlumage",
+    "vertices": 1041,
+    "components": [
+      {
+        "vertices": 781,
+        "role": "body-neck-head",
+        "min": [
+          225,
+          206,
+          184
+        ],
+        "max": [
+          252,
+          251,
+          247
+        ]
+      },
+      {
+        "vertices": 130,
+        "role": "shoulder-covert",
+        "min": [
+          219,
+          195,
+          164
+        ],
+        "max": [
+          246,
+          240,
+          228
+        ]
+      },
+      {
+        "vertices": 130,
+        "role": "shoulder-covert",
+        "min": [
+          219,
+          195,
+          164
+        ],
+        "max": [
+          246,
+          240,
+          228
+        ]
+      }
+    ],
+    "rootTipGroups": 0,
+    "min": [
+      219,
+      195,
+      164
+    ],
+    "max": [
+      252,
+      251,
+      247
+    ]
+  },
+  "addedBinaryBytes": 5592,
+  "extraTriangles": 0,
+  "extraTextures": 0,
+  "protectedGeometrySkinAnimationExact": true,
+  "inputBytes": 2346956,
+  "outputBytes": 2352880,
+  "gate": "HOLD",
+  "checkpoint": "ART-14E2",
+  "inputBlob": "a2d08ace31e06bfb5faa94cf03b34042f46ba399",
+  "outputBlob": "c3040f7725e7a3b34a57e9eab7b2503084b7eac6",
+  "baselineRef": "d824c1a8265c7da137acea10aa6d5a6af48e3279",
+  "deterministic": true,
+  "method": "Component-specific tail vane/root shading, body belly/rear occlusion, bilateral shoulder coverts; existing PBR and wing shading preserved.",
+  "verification": "Actual GLB parsed and rebuilt twice in JS isolate. No browser or artist review.",
+  "preview": "?scene=cinematic266&phoenix=plumage266&t=2.7&view=close&closeAngle=rear",
+  "selection": "opt-in only; tail266 remains canonical cinematic preset",
+  "remaining": [
+    "independent folded-perch artwork and hidden painted surfaces",
+    "visual comparison in actual scene",
+    "independent high-resolution valley master"
+  ]
+}

@@ -1,15 +1,72 @@
 {
-  "status": "COMBINED_MOTION_NUMERIC_PASS_BROWSER_PENDING",
-  "dragonSamples": 3601,
-  "flockSamples": 14404,
-  "uniqueAtlasFrames": 32,
-  "frameRange": [
-    0,
-    31
-  ],
-  "maxDragonStepWorld": 0.016794327121937954,
-  "velocityDeltaAtIntroBoundary": 9.783613760822722e-7,
-  "execution": "Pure module bodies executed in JS isolate, Three renderer not executed.",
-  "maxAtlasFrameAdvanceAt120Hz": 2,
-  "glide": "NOT_IMPLEMENTED_FULL_STROKE_ATLAS_ONLY"
+  "status": "COMBINED_MOTION_UPGRADED_NUMERIC_AND_BROWSER_VERIFIED",
+  "dragon": {
+    "samples": 1921,
+    "sampleHz": 120,
+    "durationSec": 16,
+    "maxDragonStepWorld": 0.021484,
+    "velocityDeltaAtIntroBoundary": 0.000002044,
+    "positionDeltaAtIntroBoundary": 0.000005674,
+    "secondaryRig": {
+      "amplitudeRad": 0.16,
+      "flips": 0,
+      "minAreaRatio": 0.2932,
+      "maxAreaRatio": 1.8884,
+      "maxBoneLengthError": 7.105e-14,
+      "animatedSecondaryAnchors": [
+        "headCore",
+        "rearManeSoft",
+        "frontLeftLimb",
+        "frontRightLimb",
+        "hindLeftLimb",
+        "hindRightLimb",
+        "whiskers"
+      ]
+    }
+  },
+  "flock": {
+    "samples": 7684,
+    "uniqueAtlasFrames": 32,
+    "frameRange": [
+      0,
+      31
+    ],
+    "minPhaseStepAt120Hz": 0.00141,
+    "maxAtlasFrameAdvanceAt120Hz": 2,
+    "glidePhaseTarget": 0.75,
+    "glideLevelFrame": 24,
+    "glideSamples": 1697,
+    "flapSamples": 5321,
+    "glide": "C2_MONOTONIC_PHASE_GLIDE_HOLD_ON_FRAME_24_VERIFIED"
+  },
+  "phoenixAmbientContinuation": {
+    "introBoundarySec": 8,
+    "positionDeltaAtIntroBoundary": 0.000002481,
+    "velocityDeltaAtIntroBoundary": 0.000004684,
+    "maxWingbeatPhaseError": 1.776e-15,
+    "method": "Exact quadratic inverse phase mapping onto [6.246s, 8.0s) baked clip + C1 orbit root offset"
+  },
+  "browserVerification": {
+    "desktop1440x900": {
+      "canvasPx": "1389x781",
+      "drawCalls": 40,
+      "triangles": 13098,
+      "p50Ms": 16.7,
+      "p95Ms": 16.9,
+      "meanFps": 59.6
+    },
+    "mobile390x844": {
+      "canvasPx": "370x240",
+      "drawCalls": 36,
+      "triangles": 13090,
+      "p50Ms": 16.7,
+      "p95Ms": 16.8,
+      "meanFps": 60.0
+    },
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "networkErrors": 0,
+    "evidenceDir": "docs/evidence/loc-xuan-v2/LX-V2-PREP-265-VERIFY/"
+  },
+  "execution": "Verified both via Node.js CLI numeric stress tests and live Vite + headless Chrome WebGL/Canvas rendering with 1.0x and 0.25x recorded WebM motion videos. Prep-only; runtime production unchanged."
 }

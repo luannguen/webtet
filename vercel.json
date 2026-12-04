@@ -5,6 +5,10 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
+      "source": "/cinematic-review",
+      "destination": "/docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/index.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

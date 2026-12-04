@@ -1,0 +1,389 @@
+{
+  "status": "FOLD_SEPARATION_SAMPLED_PASS_VISUAL_HOLD",
+  "gate": "HOLD",
+  "sourceComplete": false,
+  "p": {
+    "yaw": 0.5,
+    "wingPitch": 0,
+    "tailPitch": 0
+  },
+  "regression": {
+    "changed": [
+      "WingUpper.L",
+      "WingUpper.R",
+      "TailR_0"
+    ],
+    "unchanged": [
+      "Root",
+      "Body",
+      "Body",
+      "LegUpper.R",
+      "LegLower.R",
+      "Foot.R",
+      "Toe1.R",
+      "Toe2.R",
+      "Toe3.R",
+      "Toe4.R",
+      "LegUpper.L",
+      "LegLower.L",
+      "Foot.L",
+      "Toe1.L",
+      "Toe2.L",
+      "Toe3.L",
+      "Toe4.L",
+      "WingFore.L",
+      "WingTip.L",
+      "WingFore.R",
+      "WingTip.R",
+      "TailL_0",
+      "TailL_1",
+      "TailL_2",
+      "TailC_0",
+      "TailC_1",
+      "TailC_2",
+      "TailR_1",
+      "TailR_2",
+      "Neck",
+      "Head"
+    ],
+    "metadataExact": true,
+    "otherBinaryExact": true,
+    "flightSuffixExact": true
+  },
+  "dense": {
+    "samples": 43,
+    "peak": 0,
+    "total": 0,
+    "otherTotal": 214386,
+    "legPeak": 0,
+    "poses": [
+      {
+        "t": 0,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4981
+      },
+      {
+        "t": 0.05000000074505806,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4981
+      },
+      {
+        "t": 0.10000000149011612,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4982
+      },
+      {
+        "t": 0.15000000596046448,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4982
+      },
+      {
+        "t": 0.20000000298023224,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4976
+      },
+      {
+        "t": 0.25,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4974
+      },
+      {
+        "t": 0.30000001192092896,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4968
+      },
+      {
+        "t": 0.3499999940395355,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4966
+      },
+      {
+        "t": 0.4000000059604645,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4967
+      },
+      {
+        "t": 0.44999998807907104,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4969
+      },
+      {
+        "t": 0.5,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4968
+      },
+      {
+        "t": 0.550000011920929,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4973
+      },
+      {
+        "t": 0.6000000238418579,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4973
+      },
+      {
+        "t": 0.6499999761581421,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4973
+      },
+      {
+        "t": 0.699999988079071,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4973
+      },
+      {
+        "t": 0.75,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4973
+      },
+      {
+        "t": 0.800000011920929,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4971
+      },
+      {
+        "t": 0.8500000238418579,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4970
+      },
+      {
+        "t": 0.8999999761581421,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4971
+      },
+      {
+        "t": 0.949999988079071,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4967
+      },
+      {
+        "t": 1,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4959
+      },
+      {
+        "t": 1.0499999523162842,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4952
+      },
+      {
+        "t": 1.100000023841858,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4961
+      },
+      {
+        "t": 1.149999976158142,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4972
+      },
+      {
+        "t": 1.2000000476837158,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4971
+      },
+      {
+        "t": 1.25,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4950
+      },
+      {
+        "t": 1.2999999523162842,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4961
+      },
+      {
+        "t": 1.350000023841858,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4967
+      },
+      {
+        "t": 1.399999976158142,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4971
+      },
+      {
+        "t": 1.4500000476837158,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4989
+      },
+      {
+        "t": 1.5,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4976
+      },
+      {
+        "t": 1.5499999523162842,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4950
+      },
+      {
+        "t": 1.600000023841858,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4964
+      },
+      {
+        "t": 1.649999976158142,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 5012
+      },
+      {
+        "t": 1.7000000476837158,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 5012
+      },
+      {
+        "t": 1.75,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4993
+      },
+      {
+        "t": 1.7999999523162842,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4976
+      },
+      {
+        "t": 1.850000023841858,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 5059
+      },
+      {
+        "t": 1.899999976158142,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 5062
+      },
+      {
+        "t": 1.9500000476837158,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 5059
+      },
+      {
+        "t": 2,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 5053
+      },
+      {
+        "t": 2.049999952316284,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 5081
+      },
+      {
+        "t": 2.0999999046325684,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 5078
+      }
+    ]
+  },
+  "roof": {
+    "samples": 253,
+    "plantedHitGroups": [],
+    "postReleaseHitGroups": [],
+    "maxAngleStep": 0.11541538314867952,
+    "nonLegOverlap": [
+      {
+        "preset": "center",
+        "samples": 0,
+        "maxPx": 0
+      },
+      {
+        "preset": "left",
+        "samples": 0,
+        "maxPx": 0
+      },
+      {
+        "preset": "right",
+        "samples": 0,
+        "maxPx": 0
+      },
+      {
+        "preset": "elevated",
+        "samples": 0,
+        "maxPx": 0
+      }
+    ]
+  },
+  "contact": {
+    "plantedClawsNearTop": [
+      "Toe1.R",
+      "Toe2.R",
+      "Toe3.R",
+      "Toe4.R",
+      "Toe1.L",
+      "Toe2.L",
+      "Toe3.L",
+      "Toe4.L"
+    ],
+    "plantedClawsPenetrating": [],
+    "postReleaseClawsInside": [],
+    "postReleaseClawsSwept": [],
+    "maxPlantedDrift": 3.5191676295661526e-8,
+    "maxPostReleasePenetration": 0
+  },
+  "eligible": true,
+  "outputBytes": 2326376,
+  "inputBlobs": {
+    "motion-reference.mjs": "b3a108cd00ff904f0807bba6e047b4ece1a99b95",
+    "phoenix-takeoff-265/takeoff-reference.mjs": "cbd161b8ba55f7a24b3989c4a12cc5365b324875",
+    "phoenix-legs-265/extend-phoenix-legs.mjs": "e8233801ac6c3d335b130a0a7de2259de7da2b14",
+    "phoenix-ik-265/bake-leg-clip.mjs": "58ec305c680a444bd5d62408305bd4872b85c33b",
+    "phoenix-full-motion-265/full-motion.mjs": "cdb9eb62020213bb617f5b395dd4c0929771d77f",
+    "phoenix-roof-registration-265/roof-registration.mjs": "0bca759f4068162b7d2149b3866f60841da1315c",
+    "phoenix-roof-solid-266/ridge-solid.mjs": "d05681b7b09107f21013bb13819a3005a718d6d2",
+    "phoenix-grip-fit-266/grip-fit.mjs": "cf665d3f8632a0bc2cf2bb3d68e716e30bcc0e59",
+    "phoenix-release-266/release-profile.mjs": "43b41c11dccdf499a6f8ee54369fea36f02767fa",
+    "phoenix-triangle-audit-266/triangle-audit.mjs": "4cc008e0eb71c8c80c99fbe494853a7a89b33d7e",
+    "phoenix-self-collision-266/self-collision.mjs": "4575e018a6414af70358495f43a8ad9cb81ecba7",
+    "phoenix-bilateral-grip-266/bilateral-grip.mjs": "20d3348129acf8292d3e2d739d7ed19e27eb0451",
+    "phoenix-wing-tail-separation-266/fold-separation.mjs": "85046f24c7c07d49d5326cc73dd52b54b8c9f7db",
+    "phoenix-legs-265/rest-joints.json": "6b85d5fb5ef2e068ffffc8ce301fad14fe245db7",
+    "phoenix-ankle-clearance-265/fit.json": "84130d4cca5def5824e2e2e8a01943ad39728a04",
+    "phoenix-bilateral-grip-266/bilateral-test.json": "5b30e751f0bf1d00b5ec4e8769c2c36cbadcb820",
+    "phoenix-prune-266/phoenix-pruned-266.glb": "0d387155d5f304411d768294d07cfb6a8cd4d17b",
+    "phoenix-claw-solid-266/claw-solid.mjs": "ca1c602d6353ae921dbbf607fc2eac727a833c90",
+    "phoenix-wing-tail-separation-266/fold-motion-screen.json": "3078a4c9cf1fae9cf4f704b05c7187c3ccd40d06"
+  },
+  "execution": "Actual cumulative GLB rebuilt and decoded in JS isolate. Node CLI/browser not run."
+}

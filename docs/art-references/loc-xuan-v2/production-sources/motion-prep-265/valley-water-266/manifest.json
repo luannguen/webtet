@@ -1,0 +1,27 @@
+{
+  "checkpoint": "ART-10B",
+  "status": "RIVER_LOOK_SOURCE_CANDIDATE_BROWSER_HOLD",
+  "baselineRef": "5f3e8b1fb2b9bd9fed7b73b47b6b979090e5464d",
+  "canonicalShader": "src/ui/scene/shaders/riverWaterShader.ts",
+  "scope": "Lab-only reversible shader adapter. Same river mesh, texture, sun azimuth, quality tier and mask. No new raster artwork.",
+  "changes": [
+    "Correct undefined descending smoothstep edges",
+    "Near-camera detail at v=0",
+    "Downstream world-space ripples and noise",
+    "Subtle bank glints with existing mask",
+    "Reduced-motion time freeze including diagnostic stripes"
+  ],
+  "sourceChecks": {
+    "actualShaderAnchorsUnique": true,
+    "ascendingNumericSmoothsteps": true,
+    "maskDiscardPreserved": true,
+    "fragmentMotionGatePreserved": true,
+    "driftRejected": true
+  },
+  "remaining": [
+    "Run checked-in Node test",
+    "WebGL compile and A/B capture desktop/mobile",
+    "Confirm water/terrain contact, artwork, visual ripple speed and sun alignment"
+  ],
+  "gate": "HOLD"
+}

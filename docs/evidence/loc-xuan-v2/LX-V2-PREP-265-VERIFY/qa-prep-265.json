@@ -1,0 +1,2219 @@
+{
+  "url": "http://127.0.0.1:5192/docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/index.html",
+  "timestamps": {
+    "t_0": {
+      "ready": true,
+      "t": 0,
+      "phaseTag": "INTRO (0–8s)",
+      "speed": 1,
+      "view": "roof",
+      "closeAngle": "side",
+      "camera": "camera-center",
+      "material": "new",
+      "cloudMode": "prep265",
+      "width": 1389,
+      "height": 781,
+      "drawCalls": 40,
+      "triangles": 13098,
+      "phoenixAmbient": false,
+      "phoenixClipTime": 0,
+      "phoenixRootModel": [
+        0,
+        -0.035,
+        0
+      ],
+      "dragon": {
+        "p": [
+          -8.6,
+          -1.8,
+          -17.6
+        ],
+        "width": 5.8,
+        "pitch": 0.24
+      },
+      "birds": [
+        {
+          "index": 0,
+          "frame": 29,
+          "glide": 1,
+          "bank": 0.21,
+          "visible": true
+        },
+        {
+          "index": 1,
+          "frame": 24,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": true
+        },
+        {
+          "index": 2,
+          "frame": 28,
+          "glide": 0.997,
+          "bank": 0.21,
+          "visible": true
+        },
+        {
+          "index": 3,
+          "frame": 14,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": true
+        }
+      ]
+    },
+    "t_0_65": {
+      "ready": true,
+      "t": 0.65,
+      "phaseTag": "INTRO (0–8s)",
+      "speed": 1,
+      "view": "roof",
+      "closeAngle": "side",
+      "camera": "camera-center",
+      "material": "new",
+      "cloudMode": "prep265",
+      "width": 1404,
+      "height": 790,
+      "drawCalls": 40,
+      "triangles": 13098,
+      "phoenixAmbient": false,
+      "phoenixClipTime": 0.65,
+      "phoenixRootModel": [
+        0,
+        -0.155,
+        0
+      ],
+      "dragon": {
+        "p": [
+          -7.818,
+          -0.439,
+          -17.499
+        ],
+        "width": 5.87,
+        "pitch": 0.24
+      },
+      "birds": [
+        {
+          "index": 0,
+          "frame": 6,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": true
+        },
+        {
+          "index": 1,
+          "frame": 26,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": true
+        },
+        {
+          "index": 2,
+          "frame": 4,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": true
+        },
+        {
+          "index": 3,
+          "frame": 30,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": true
+        }
+      ]
+    },
+    "t_1_45": {
+      "ready": true,
+      "t": 1.45,
+      "phaseTag": "INTRO (0–8s)",
+      "speed": 1,
+      "view": "roof",
+      "closeAngle": "side",
+      "camera": "camera-center",
+      "material": "new",
+      "cloudMode": "prep265",
+      "width": 1404,
+      "height": 790,
+      "drawCalls": 40,
+      "triangles": 13098,
+      "phoenixAmbient": false,
+      "phoenixClipTime": 1.45,
+      "phoenixRootModel": [
+        -0.1,
+        0.025,
+        0
+      ],
+      "dragon": {
+        "p": [
+          -6.938,
+          0.973,
+          -17.414
+        ],
+        "width": 6.347,
+        "pitch": 0.2374
+      },
+      "birds": [
+        {
+          "index": 0,
+          "frame": 30,
+          "glide": 1,
+          "bank": 0.21,
+          "visible": true
+        },
+        {
+          "index": 1,
+          "frame": 0,
+          "glide": 0.743,
+          "bank": 0.188,
+          "visible": true
+        },
+        {
+          "index": 2,
+          "frame": 30,
+          "glide": 1,
+          "bank": 0.21,
+          "visible": true
+        },
+        {
+          "index": 3,
+          "frame": 31,
+          "glide": 0.927,
+          "bank": 0.204,
+          "visible": true
+        }
+      ]
+    },
+    "t_1_5": {
+      "ready": true,
+      "t": 1.5,
+      "phaseTag": "INTRO (0–8s)",
+      "speed": 1,
+      "view": "roof",
+      "closeAngle": "side",
+      "camera": "camera-center",
+      "material": "new",
+      "cloudMode": "prep265",
+      "width": 1404,
+      "height": 790,
+      "drawCalls": 40,
+      "triangles": 13098,
+      "phoenixAmbient": false,
+      "phoenixClipTime": 1.5,
+      "phoenixRootModel": [
+        -0.1154,
+        0.0547,
+        -0.0001
+      ],
+      "dragon": {
+        "p": [
+          -6.886,
+          1.053,
+          -17.409
+        ],
+        "width": 6.391,
+        "pitch": 0.2352
+      },
+      "birds": [
+        {
+          "index": 0,
+          "frame": 31,
+          "glide": 0.636,
+          "bank": 0.179,
+          "visible": true
+        },
+        {
+          "index": 1,
+          "frame": 3,
+          "glide": 0.176,
+          "bank": 0.141,
+          "visible": true
+        },
+        {
+          "index": 2,
+          "frame": 31,
+          "glide": 0.5,
+          "bank": 0.168,
+          "visible": true
+        },
+        {
+          "index": 3,
+          "frame": 2,
+          "glide": 0.196,
+          "bank": 0.143,
+          "visible": true
+        }
+      ]
+    },
+    "t_2": {
+      "ready": true,
+      "t": 2,
+      "phaseTag": "INTRO (0–8s)",
+      "speed": 1,
+      "view": "roof",
+      "closeAngle": "side",
+      "camera": "camera-center",
+      "material": "new",
+      "cloudMode": "prep265",
+      "width": 1404,
+      "height": 790,
+      "drawCalls": 40,
+      "triangles": 13098,
+      "phoenixAmbient": false,
+      "phoenixClipTime": 2,
+      "phoenixRootModel": [
+        -0.3121,
+        0.6915,
+        -0.0086
+      ],
+      "dragon": {
+        "p": [
+          -6.385,
+          1.79,
+          -17.374
+        ],
+        "width": 6.893,
+        "pitch": 0.2132
+      },
+      "birds": [
+        {
+          "index": 0,
+          "frame": 18,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": true
+        },
+        {
+          "index": 1,
+          "frame": 19,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": true
+        },
+        {
+          "index": 2,
+          "frame": 21,
+          "glide": 0,
+          "bank": 0.116,
+          "visible": true
+        },
+        {
+          "index": 3,
+          "frame": 0,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": true
+        }
+      ]
+    },
+    "t_4_5": {
+      "ready": true,
+      "t": 4.5,
+      "phaseTag": "INTRO (0–8s)",
+      "speed": 1,
+      "view": "roof",
+      "closeAngle": "side",
+      "camera": "camera-center",
+      "material": "new",
+      "cloudMode": "prep265",
+      "width": 1404,
+      "height": 790,
+      "drawCalls": 40,
+      "triangles": 13098,
+      "phoenixAmbient": false,
+      "phoenixClipTime": 4.5,
+      "phoenixRootModel": [
+        -1.8,
+        1.645,
+        -0.1
+      ],
+      "dragon": {
+        "p": [
+          -4.394,
+          4.192,
+          -17.298
+        ],
+        "width": 8.2,
+        "pitch": 0.1092
+      },
+      "birds": [
+        {
+          "index": 0,
+          "frame": 30,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": true
+        },
+        {
+          "index": 1,
+          "frame": 27,
+          "glide": 0.269,
+          "bank": 0.149,
+          "visible": true
+        },
+        {
+          "index": 2,
+          "frame": 18,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": true
+        },
+        {
+          "index": 3,
+          "frame": 30,
+          "glide": 1,
+          "bank": 0.2,
+          "visible": true
+        }
+      ]
+    },
+    "t_8": {
+      "ready": true,
+      "t": 8,
+      "phaseTag": "INTRO (0–8s)",
+      "speed": 1,
+      "view": "roof",
+      "closeAngle": "side",
+      "camera": "camera-center",
+      "material": "new",
+      "cloudMode": "prep265",
+      "width": 1404,
+      "height": 790,
+      "drawCalls": 40,
+      "triangles": 13098,
+      "phoenixAmbient": false,
+      "phoenixClipTime": 8,
+      "phoenixRootModel": [
+        -1.8589,
+        1.5517,
+        0.0075
+      ],
+      "dragon": {
+        "p": [
+          -2.985,
+          5.235,
+          -17
+        ],
+        "width": 8.2,
+        "pitch": 0.0229
+      },
+      "birds": [
+        {
+          "index": 0,
+          "frame": 27,
+          "glide": 0.332,
+          "bank": 0.154,
+          "visible": true
+        },
+        {
+          "index": 1,
+          "frame": 31,
+          "glide": 1,
+          "bank": 0.21,
+          "visible": true
+        },
+        {
+          "index": 2,
+          "frame": 29,
+          "glide": 1,
+          "bank": 0.21,
+          "visible": true
+        },
+        {
+          "index": 3,
+          "frame": 29,
+          "glide": 1,
+          "bank": 0.21,
+          "visible": true
+        }
+      ]
+    },
+    "t_10_5": {
+      "ready": true,
+      "t": 10.5,
+      "phaseTag": "AMBIENT (8–12s C1)",
+      "speed": 1,
+      "view": "roof",
+      "closeAngle": "side",
+      "camera": "camera-center",
+      "material": "new",
+      "cloudMode": "prep265",
+      "width": 1404,
+      "height": 790,
+      "drawCalls": 40,
+      "triangles": 13098,
+      "phoenixAmbient": true,
+      "phoenixClipTime": 6.7409,
+      "phoenixRootModel": [
+        -1.9994,
+        1.7314,
+        -0.0853
+      ],
+      "dragon": {
+        "p": [
+          -2.75,
+          5.552,
+          -16.562
+        ],
+        "width": 8.2,
+        "pitch": 0.0301
+      },
+      "birds": [
+        {
+          "index": 0,
+          "frame": 24,
+          "glide": 0.044,
+          "bank": 0.13,
+          "visible": true
+        },
+        {
+          "index": 1,
+          "frame": 5,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": true
+        },
+        {
+          "index": 2,
+          "frame": 30,
+          "glide": 0.767,
+          "bank": 0.17,
+          "visible": true
+        },
+        {
+          "index": 3,
+          "frame": 5,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": true
+        }
+      ]
+    }
+  },
+  "cameraPresets": {
+    "camera-center": {
+      "ready": true,
+      "t": 2,
+      "phaseTag": "INTRO (0–8s)",
+      "speed": 1,
+      "view": "roof",
+      "closeAngle": "side",
+      "camera": "camera-center",
+      "material": "new",
+      "cloudMode": "prep265",
+      "width": 1404,
+      "height": 790,
+      "drawCalls": 40,
+      "triangles": 13098,
+      "phoenixAmbient": false,
+      "phoenixClipTime": 2,
+      "phoenixRootModel": [
+        -0.3121,
+        0.6915,
+        -0.0086
+      ],
+      "dragon": {
+        "p": [
+          -6.385,
+          1.79,
+          -17.374
+        ],
+        "width": 6.893,
+        "pitch": 0.2132
+      },
+      "birds": [
+        {
+          "index": 0,
+          "frame": 18,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": true
+        },
+        {
+          "index": 1,
+          "frame": 19,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": true
+        },
+        {
+          "index": 2,
+          "frame": 21,
+          "glide": 0,
+          "bank": 0.116,
+          "visible": true
+        },
+        {
+          "index": 3,
+          "frame": 0,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": true
+        }
+      ]
+    },
+    "camera-left": {
+      "ready": true,
+      "t": 2,
+      "phaseTag": "INTRO (0–8s)",
+      "speed": 1,
+      "view": "roof",
+      "closeAngle": "side",
+      "camera": "camera-left",
+      "material": "new",
+      "cloudMode": "prep265",
+      "width": 1404,
+      "height": 790,
+      "drawCalls": 40,
+      "triangles": 13098,
+      "phoenixAmbient": false,
+      "phoenixClipTime": 2,
+      "phoenixRootModel": [
+        -0.3121,
+        0.6915,
+        -0.0086
+      ],
+      "dragon": {
+        "p": [
+          -6.385,
+          1.79,
+          -17.374
+        ],
+        "width": 6.893,
+        "pitch": 0.2132
+      },
+      "birds": [
+        {
+          "index": 0,
+          "frame": 18,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": true
+        },
+        {
+          "index": 1,
+          "frame": 19,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": true
+        },
+        {
+          "index": 2,
+          "frame": 21,
+          "glide": 0,
+          "bank": 0.116,
+          "visible": true
+        },
+        {
+          "index": 3,
+          "frame": 0,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": true
+        }
+      ]
+    },
+    "camera-right": {
+      "ready": true,
+      "t": 2,
+      "phaseTag": "INTRO (0–8s)",
+      "speed": 1,
+      "view": "roof",
+      "closeAngle": "side",
+      "camera": "camera-right",
+      "material": "new",
+      "cloudMode": "prep265",
+      "width": 1404,
+      "height": 790,
+      "drawCalls": 40,
+      "triangles": 13098,
+      "phoenixAmbient": false,
+      "phoenixClipTime": 2,
+      "phoenixRootModel": [
+        -0.3121,
+        0.6915,
+        -0.0086
+      ],
+      "dragon": {
+        "p": [
+          -6.385,
+          1.79,
+          -17.374
+        ],
+        "width": 6.893,
+        "pitch": 0.2132
+      },
+      "birds": [
+        {
+          "index": 0,
+          "frame": 18,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": true
+        },
+        {
+          "index": 1,
+          "frame": 19,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": true
+        },
+        {
+          "index": 2,
+          "frame": 21,
+          "glide": 0,
+          "bank": 0.116,
+          "visible": true
+        },
+        {
+          "index": 3,
+          "frame": 0,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": true
+        }
+      ]
+    },
+    "camera-elevated": {
+      "ready": true,
+      "t": 2,
+      "phaseTag": "INTRO (0–8s)",
+      "speed": 1,
+      "view": "roof",
+      "closeAngle": "side",
+      "camera": "camera-elevated",
+      "material": "new",
+      "cloudMode": "prep265",
+      "width": 1404,
+      "height": 790,
+      "drawCalls": 40,
+      "triangles": 13098,
+      "phoenixAmbient": false,
+      "phoenixClipTime": 2,
+      "phoenixRootModel": [
+        -0.3121,
+        0.6915,
+        -0.0086
+      ],
+      "dragon": {
+        "p": [
+          -6.385,
+          1.79,
+          -17.374
+        ],
+        "width": 6.893,
+        "pitch": 0.2132
+      },
+      "birds": [
+        {
+          "index": 0,
+          "frame": 18,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": true
+        },
+        {
+          "index": 1,
+          "frame": 19,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": true
+        },
+        {
+          "index": 2,
+          "frame": 21,
+          "glide": 0,
+          "bank": 0.116,
+          "visible": true
+        },
+        {
+          "index": 3,
+          "frame": 0,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": true
+        }
+      ]
+    },
+    "camera-left-mask": {
+      "ready": true,
+      "t": 2,
+      "phaseTag": "INTRO (0–8s)",
+      "speed": 1,
+      "view": "roof",
+      "closeAngle": "side",
+      "camera": "camera-left",
+      "material": "new",
+      "cloudMode": "prep265",
+      "width": 1404,
+      "height": 790,
+      "drawCalls": 40,
+      "triangles": 13098,
+      "phoenixAmbient": false,
+      "phoenixClipTime": 2,
+      "phoenixRootModel": [
+        -0.3121,
+        0.6915,
+        -0.0086
+      ],
+      "dragon": {
+        "p": [
+          -6.385,
+          1.79,
+          -17.374
+        ],
+        "width": 6.893,
+        "pitch": 0.2132
+      },
+      "birds": [
+        {
+          "index": 0,
+          "frame": 18,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": true
+        },
+        {
+          "index": 1,
+          "frame": 19,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": true
+        },
+        {
+          "index": 2,
+          "frame": 21,
+          "glide": 0,
+          "bank": 0.116,
+          "visible": true
+        },
+        {
+          "index": 3,
+          "frame": 0,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": true
+        }
+      ]
+    },
+    "camera-elevated-mask": {
+      "ready": true,
+      "t": 2,
+      "phaseTag": "INTRO (0–8s)",
+      "speed": 1,
+      "view": "roof",
+      "closeAngle": "side",
+      "camera": "camera-elevated",
+      "material": "new",
+      "cloudMode": "prep265",
+      "width": 1404,
+      "height": 790,
+      "drawCalls": 40,
+      "triangles": 13098,
+      "phoenixAmbient": false,
+      "phoenixClipTime": 2,
+      "phoenixRootModel": [
+        -0.3121,
+        0.6915,
+        -0.0086
+      ],
+      "dragon": {
+        "p": [
+          -6.385,
+          1.79,
+          -17.374
+        ],
+        "width": 6.893,
+        "pitch": 0.2132
+      },
+      "birds": [
+        {
+          "index": 0,
+          "frame": 18,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": true
+        },
+        {
+          "index": 1,
+          "frame": 19,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": true
+        },
+        {
+          "index": 2,
+          "frame": 21,
+          "glide": 0,
+          "bank": 0.116,
+          "visible": true
+        },
+        {
+          "index": 3,
+          "frame": 0,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": true
+        }
+      ]
+    }
+  },
+  "cloudComparison": {
+    "cloud-prep265-mask-on": {
+      "ready": true,
+      "t": 4.5,
+      "phaseTag": "INTRO (0–8s)",
+      "speed": 1,
+      "view": "roof",
+      "closeAngle": "side",
+      "camera": "camera-center",
+      "material": "new",
+      "cloudMode": "prep265",
+      "width": 1404,
+      "height": 790,
+      "drawCalls": 40,
+      "triangles": 13098,
+      "phoenixAmbient": false,
+      "phoenixClipTime": 4.5,
+      "phoenixRootModel": [
+        -1.8,
+        1.645,
+        -0.1
+      ],
+      "dragon": {
+        "p": [
+          -4.394,
+          4.192,
+          -17.298
+        ],
+        "width": 8.2,
+        "pitch": 0.1092
+      },
+      "birds": [
+        {
+          "index": 0,
+          "frame": 30,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": true
+        },
+        {
+          "index": 1,
+          "frame": 27,
+          "glide": 0.269,
+          "bank": 0.149,
+          "visible": true
+        },
+        {
+          "index": 2,
+          "frame": 18,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": true
+        },
+        {
+          "index": 3,
+          "frame": 30,
+          "glide": 1,
+          "bank": 0.2,
+          "visible": true
+        }
+      ]
+    },
+    "cloud-painterly264": {
+      "ready": true,
+      "t": 4.5,
+      "phaseTag": "INTRO (0–8s)",
+      "speed": 1,
+      "view": "roof",
+      "closeAngle": "side",
+      "camera": "camera-center",
+      "material": "new",
+      "cloudMode": "painterly264",
+      "width": 1404,
+      "height": 790,
+      "drawCalls": 40,
+      "triangles": 13098,
+      "phoenixAmbient": false,
+      "phoenixClipTime": 4.5,
+      "phoenixRootModel": [
+        -1.8,
+        1.645,
+        -0.1
+      ],
+      "dragon": {
+        "p": [
+          -4.394,
+          4.192,
+          -17.298
+        ],
+        "width": 8.2,
+        "pitch": 0.1092
+      },
+      "birds": [
+        {
+          "index": 0,
+          "frame": 30,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": true
+        },
+        {
+          "index": 1,
+          "frame": 27,
+          "glide": 0.269,
+          "bank": 0.149,
+          "visible": true
+        },
+        {
+          "index": 2,
+          "frame": 18,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": true
+        },
+        {
+          "index": 3,
+          "frame": 30,
+          "glide": 1,
+          "bank": 0.2,
+          "visible": true
+        }
+      ]
+    },
+    "cloud-off-legacy": {
+      "ready": true,
+      "t": 4.5,
+      "phaseTag": "INTRO (0–8s)",
+      "speed": 1,
+      "view": "roof",
+      "closeAngle": "side",
+      "camera": "camera-center",
+      "material": "new",
+      "cloudMode": "off",
+      "width": 1404,
+      "height": 790,
+      "drawCalls": 42,
+      "triangles": 13102,
+      "phoenixAmbient": false,
+      "phoenixClipTime": 4.5,
+      "phoenixRootModel": [
+        -1.8,
+        1.645,
+        -0.1
+      ],
+      "dragon": {
+        "p": [
+          -4.394,
+          4.192,
+          -17.298
+        ],
+        "width": 8.2,
+        "pitch": 0.1092
+      },
+      "birds": [
+        {
+          "index": 0,
+          "frame": 30,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": true
+        },
+        {
+          "index": 1,
+          "frame": 27,
+          "glide": 0.269,
+          "bank": 0.149,
+          "visible": true
+        },
+        {
+          "index": 2,
+          "frame": 18,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": true
+        },
+        {
+          "index": 3,
+          "frame": 30,
+          "glide": 1,
+          "bank": 0.2,
+          "visible": true
+        }
+      ]
+    },
+    "reduced-motion": {
+      "ready": true,
+      "t": 0,
+      "phaseTag": "INTRO (0–8s)",
+      "speed": 1,
+      "view": "roof",
+      "closeAngle": "side",
+      "camera": "camera-center",
+      "material": "new",
+      "cloudMode": "prep265",
+      "width": 1404,
+      "height": 790,
+      "drawCalls": 36,
+      "triangles": 13090,
+      "phoenixAmbient": false,
+      "phoenixClipTime": 0,
+      "phoenixRootModel": [
+        0,
+        -0.035,
+        0
+      ],
+      "dragon": {
+        "p": [
+          -2.985,
+          5.235,
+          -17
+        ],
+        "width": 8.2,
+        "pitch": 0.0229
+      },
+      "birds": [
+        {
+          "index": 0,
+          "frame": 27,
+          "glide": 0.332,
+          "bank": 0.154,
+          "visible": false
+        },
+        {
+          "index": 1,
+          "frame": 31,
+          "glide": 1,
+          "bank": 0.21,
+          "visible": false
+        },
+        {
+          "index": 2,
+          "frame": 29,
+          "glide": 1,
+          "bank": 0.21,
+          "visible": false
+        },
+        {
+          "index": 3,
+          "frame": 29,
+          "glide": 1,
+          "bank": 0.21,
+          "visible": false
+        }
+      ]
+    }
+  },
+  "closeups": {
+    "side-new-t0": {
+      "ready": true,
+      "t": 0,
+      "phaseTag": "INTRO (0–8s)",
+      "speed": 1,
+      "view": "close",
+      "closeAngle": "side",
+      "camera": "camera-center",
+      "material": "new",
+      "cloudMode": "prep265",
+      "width": 1404,
+      "height": 790,
+      "drawCalls": 8,
+      "triangles": 7830,
+      "phoenixAmbient": false,
+      "phoenixClipTime": 0,
+      "phoenixRootModel": [
+        0,
+        -0.035,
+        0
+      ],
+      "dragon": null,
+      "birds": []
+    },
+    "side-old-t0": {
+      "ready": true,
+      "t": 0,
+      "phaseTag": "INTRO (0–8s)",
+      "speed": 1,
+      "view": "close",
+      "closeAngle": "side",
+      "camera": "camera-center",
+      "material": "old",
+      "cloudMode": "prep265",
+      "width": 1404,
+      "height": 790,
+      "drawCalls": 8,
+      "triangles": 7830,
+      "phoenixAmbient": false,
+      "phoenixClipTime": 0,
+      "phoenixRootModel": [
+        0,
+        -0.035,
+        0
+      ],
+      "dragon": null,
+      "birds": []
+    },
+    "side-new-t1_45": {
+      "ready": true,
+      "t": 1.45,
+      "phaseTag": "INTRO (0–8s)",
+      "speed": 1,
+      "view": "close",
+      "closeAngle": "side",
+      "camera": "camera-center",
+      "material": "new",
+      "cloudMode": "prep265",
+      "width": 1404,
+      "height": 790,
+      "drawCalls": 8,
+      "triangles": 7830,
+      "phoenixAmbient": false,
+      "phoenixClipTime": 1.45,
+      "phoenixRootModel": [
+        -0.1,
+        0.025,
+        0
+      ],
+      "dragon": null,
+      "birds": []
+    },
+    "side-new-t2_5": {
+      "ready": true,
+      "t": 2.5,
+      "phaseTag": "INTRO (0–8s)",
+      "speed": 1,
+      "view": "close",
+      "closeAngle": "side",
+      "camera": "camera-center",
+      "material": "new",
+      "cloudMode": "prep265",
+      "width": 1404,
+      "height": 790,
+      "drawCalls": 8,
+      "triangles": 7830,
+      "phoenixAmbient": false,
+      "phoenixClipTime": 2.5,
+      "phoenixRootModel": [
+        -0.5708,
+        0.9901,
+        -0.0274
+      ],
+      "dragon": null,
+      "birds": []
+    },
+    "side-old-t2_5": {
+      "ready": true,
+      "t": 2.5,
+      "phaseTag": "INTRO (0–8s)",
+      "speed": 1,
+      "view": "close",
+      "closeAngle": "side",
+      "camera": "camera-center",
+      "material": "old",
+      "cloudMode": "prep265",
+      "width": 1404,
+      "height": 790,
+      "drawCalls": 8,
+      "triangles": 7830,
+      "phoenixAmbient": false,
+      "phoenixClipTime": 2.5,
+      "phoenixRootModel": [
+        -0.5708,
+        0.9901,
+        -0.0274
+      ],
+      "dragon": null,
+      "birds": []
+    },
+    "underside-new-t2_0": {
+      "ready": true,
+      "t": 2,
+      "phaseTag": "INTRO (0–8s)",
+      "speed": 1,
+      "view": "close",
+      "closeAngle": "underside",
+      "camera": "camera-center",
+      "material": "new",
+      "cloudMode": "prep265",
+      "width": 1404,
+      "height": 790,
+      "drawCalls": 8,
+      "triangles": 7830,
+      "phoenixAmbient": false,
+      "phoenixClipTime": 2,
+      "phoenixRootModel": [
+        -0.3121,
+        0.6915,
+        -0.0086
+      ],
+      "dragon": null,
+      "birds": []
+    },
+    "underside-old-t2_0": {
+      "ready": true,
+      "t": 2,
+      "phaseTag": "INTRO (0–8s)",
+      "speed": 1,
+      "view": "close",
+      "closeAngle": "underside",
+      "camera": "camera-center",
+      "material": "old",
+      "cloudMode": "prep265",
+      "width": 1404,
+      "height": 790,
+      "drawCalls": 8,
+      "triangles": 7830,
+      "phoenixAmbient": false,
+      "phoenixClipTime": 2,
+      "phoenixRootModel": [
+        -0.3121,
+        0.6915,
+        -0.0086
+      ],
+      "dragon": null,
+      "birds": []
+    },
+    "rear-new-t0": {
+      "ready": true,
+      "t": 0,
+      "phaseTag": "INTRO (0–8s)",
+      "speed": 1,
+      "view": "close",
+      "closeAngle": "rear",
+      "camera": "camera-center",
+      "material": "new",
+      "cloudMode": "prep265",
+      "width": 1404,
+      "height": 790,
+      "drawCalls": 8,
+      "triangles": 7830,
+      "phoenixAmbient": false,
+      "phoenixClipTime": 0,
+      "phoenixRootModel": [
+        0,
+        -0.035,
+        0
+      ],
+      "dragon": null,
+      "birds": []
+    },
+    "rear-new-t1_5": {
+      "ready": true,
+      "t": 1.5,
+      "phaseTag": "INTRO (0–8s)",
+      "speed": 1,
+      "view": "close",
+      "closeAngle": "rear",
+      "camera": "camera-center",
+      "material": "new",
+      "cloudMode": "prep265",
+      "width": 1404,
+      "height": 790,
+      "drawCalls": 8,
+      "triangles": 7830,
+      "phoenixAmbient": false,
+      "phoenixClipTime": 1.5,
+      "phoenixRootModel": [
+        -0.1154,
+        0.0547,
+        -0.0001
+      ],
+      "dragon": null,
+      "birds": []
+    },
+    "side-new-t10_5": {
+      "ready": true,
+      "t": 10.5,
+      "phaseTag": "AMBIENT (8–12s C1)",
+      "speed": 1,
+      "view": "close",
+      "closeAngle": "side",
+      "camera": "camera-center",
+      "material": "new",
+      "cloudMode": "prep265",
+      "width": 1404,
+      "height": 790,
+      "drawCalls": 8,
+      "triangles": 7830,
+      "phoenixAmbient": true,
+      "phoenixClipTime": 6.7409,
+      "phoenixRootModel": [
+        -1.9994,
+        1.7314,
+        -0.0853
+      ],
+      "dragon": null,
+      "birds": []
+    }
+  },
+  "clawsRoofZoom": {
+    "t_0": {
+      "ready": true,
+      "t": 0,
+      "phaseTag": "INTRO (0–8s)",
+      "speed": 1,
+      "view": "claws",
+      "closeAngle": "side",
+      "camera": "camera-center",
+      "material": "new",
+      "cloudMode": "prep265",
+      "width": 1404,
+      "height": 790,
+      "drawCalls": 24,
+      "triangles": 11814,
+      "phoenixAmbient": false,
+      "phoenixClipTime": 0,
+      "phoenixRootModel": [
+        0,
+        -0.035,
+        0
+      ],
+      "dragon": {
+        "p": [
+          -8.6,
+          -1.8,
+          -17.6
+        ],
+        "width": 5.8,
+        "pitch": 0.24
+      },
+      "birds": [
+        {
+          "index": 0,
+          "frame": 29,
+          "glide": 1,
+          "bank": 0.21,
+          "visible": true
+        },
+        {
+          "index": 1,
+          "frame": 24,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": true
+        },
+        {
+          "index": 2,
+          "frame": 28,
+          "glide": 0.997,
+          "bank": 0.21,
+          "visible": true
+        },
+        {
+          "index": 3,
+          "frame": 14,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": true
+        }
+      ]
+    },
+    "t_0_65": {
+      "ready": true,
+      "t": 0.65,
+      "phaseTag": "INTRO (0–8s)",
+      "speed": 1,
+      "view": "claws",
+      "closeAngle": "side",
+      "camera": "camera-center",
+      "material": "new",
+      "cloudMode": "prep265",
+      "width": 1404,
+      "height": 790,
+      "drawCalls": 24,
+      "triangles": 11814,
+      "phoenixAmbient": false,
+      "phoenixClipTime": 0.65,
+      "phoenixRootModel": [
+        0,
+        -0.155,
+        0
+      ],
+      "dragon": {
+        "p": [
+          -7.818,
+          -0.439,
+          -17.499
+        ],
+        "width": 5.87,
+        "pitch": 0.24
+      },
+      "birds": [
+        {
+          "index": 0,
+          "frame": 6,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": true
+        },
+        {
+          "index": 1,
+          "frame": 26,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": true
+        },
+        {
+          "index": 2,
+          "frame": 4,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": true
+        },
+        {
+          "index": 3,
+          "frame": 30,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": true
+        }
+      ]
+    },
+    "t_1_45": {
+      "ready": true,
+      "t": 1.45,
+      "phaseTag": "INTRO (0–8s)",
+      "speed": 1,
+      "view": "claws",
+      "closeAngle": "side",
+      "camera": "camera-center",
+      "material": "new",
+      "cloudMode": "prep265",
+      "width": 1404,
+      "height": 790,
+      "drawCalls": 24,
+      "triangles": 11814,
+      "phoenixAmbient": false,
+      "phoenixClipTime": 1.45,
+      "phoenixRootModel": [
+        -0.1,
+        0.025,
+        0
+      ],
+      "dragon": {
+        "p": [
+          -6.938,
+          0.973,
+          -17.414
+        ],
+        "width": 6.347,
+        "pitch": 0.2374
+      },
+      "birds": [
+        {
+          "index": 0,
+          "frame": 30,
+          "glide": 1,
+          "bank": 0.21,
+          "visible": true
+        },
+        {
+          "index": 1,
+          "frame": 0,
+          "glide": 0.743,
+          "bank": 0.188,
+          "visible": true
+        },
+        {
+          "index": 2,
+          "frame": 30,
+          "glide": 1,
+          "bank": 0.21,
+          "visible": true
+        },
+        {
+          "index": 3,
+          "frame": 31,
+          "glide": 0.927,
+          "bank": 0.204,
+          "visible": true
+        }
+      ]
+    },
+    "t_1_48": {
+      "ready": true,
+      "t": 1.48,
+      "phaseTag": "INTRO (0–8s)",
+      "speed": 1,
+      "view": "claws",
+      "closeAngle": "side",
+      "camera": "camera-center",
+      "material": "new",
+      "cloudMode": "prep265",
+      "width": 1404,
+      "height": 790,
+      "drawCalls": 24,
+      "triangles": 11814,
+      "phoenixAmbient": false,
+      "phoenixClipTime": 1.48,
+      "phoenixRootModel": [
+        -0.1092,
+        0.0394,
+        0
+      ],
+      "dragon": {
+        "p": [
+          -6.906,
+          1.021,
+          -17.411
+        ],
+        "width": 6.373,
+        "pitch": 0.2361
+      },
+      "birds": [
+        {
+          "index": 0,
+          "frame": 30,
+          "glide": 0.889,
+          "bank": 0.201,
+          "visible": true
+        },
+        {
+          "index": 1,
+          "frame": 2,
+          "glide": 0.388,
+          "bank": 0.159,
+          "visible": true
+        },
+        {
+          "index": 2,
+          "frame": 30,
+          "glide": 0.819,
+          "bank": 0.195,
+          "visible": true
+        },
+        {
+          "index": 3,
+          "frame": 0,
+          "glide": 0.513,
+          "bank": 0.169,
+          "visible": true
+        }
+      ]
+    },
+    "t_1_5": {
+      "ready": true,
+      "t": 1.5,
+      "phaseTag": "INTRO (0–8s)",
+      "speed": 1,
+      "view": "claws",
+      "closeAngle": "side",
+      "camera": "camera-center",
+      "material": "new",
+      "cloudMode": "prep265",
+      "width": 1404,
+      "height": 790,
+      "drawCalls": 24,
+      "triangles": 11814,
+      "phoenixAmbient": false,
+      "phoenixClipTime": 1.5,
+      "phoenixRootModel": [
+        -0.1154,
+        0.0547,
+        -0.0001
+      ],
+      "dragon": {
+        "p": [
+          -6.886,
+          1.053,
+          -17.409
+        ],
+        "width": 6.391,
+        "pitch": 0.2352
+      },
+      "birds": [
+        {
+          "index": 0,
+          "frame": 31,
+          "glide": 0.636,
+          "bank": 0.179,
+          "visible": true
+        },
+        {
+          "index": 1,
+          "frame": 3,
+          "glide": 0.176,
+          "bank": 0.141,
+          "visible": true
+        },
+        {
+          "index": 2,
+          "frame": 31,
+          "glide": 0.5,
+          "bank": 0.168,
+          "visible": true
+        },
+        {
+          "index": 3,
+          "frame": 2,
+          "glide": 0.196,
+          "bank": 0.143,
+          "visible": true
+        }
+      ]
+    },
+    "t_1_55": {
+      "ready": true,
+      "t": 1.55,
+      "phaseTag": "INTRO (0–8s)",
+      "speed": 1,
+      "view": "claws",
+      "closeAngle": "side",
+      "camera": "camera-center",
+      "material": "new",
+      "cloudMode": "prep265",
+      "width": 1404,
+      "height": 790,
+      "drawCalls": 24,
+      "triangles": 11814,
+      "phoenixAmbient": false,
+      "phoenixClipTime": 1.55,
+      "phoenixRootModel": [
+        -0.1317,
+        0.1246,
+        -0.0003
+      ],
+      "dragon": {
+        "p": [
+          -6.834,
+          1.131,
+          -17.405
+        ],
+        "width": 6.437,
+        "pitch": 0.233
+      },
+      "birds": [
+        {
+          "index": 0,
+          "frame": 3,
+          "glide": 0.027,
+          "bank": 0.128,
+          "visible": true
+        },
+        {
+          "index": 1,
+          "frame": 8,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": true
+        },
+        {
+          "index": 2,
+          "frame": 3,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": true
+        },
+        {
+          "index": 3,
+          "frame": 8,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": true
+        }
+      ]
+    }
+  },
+  "mobile": {
+    "t_0": {
+      "ready": true,
+      "t": 0,
+      "phaseTag": "INTRO (0–8s)",
+      "speed": 1,
+      "view": "roof",
+      "closeAngle": "side",
+      "camera": "camera-center",
+      "material": "new",
+      "cloudMode": "painterly264",
+      "width": 370,
+      "height": 240,
+      "drawCalls": 36,
+      "triangles": 13090,
+      "phoenixAmbient": false,
+      "phoenixClipTime": 0,
+      "phoenixRootModel": [
+        0,
+        -0.035,
+        0
+      ],
+      "dragon": {
+        "p": [
+          -8.6,
+          -1.8,
+          -17.6
+        ],
+        "width": 5.8,
+        "pitch": 0.24
+      },
+      "birds": [
+        {
+          "index": 0,
+          "frame": 29,
+          "glide": 1,
+          "bank": 0.21,
+          "visible": true
+        },
+        {
+          "index": 1,
+          "frame": 24,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": true
+        },
+        {
+          "index": 2,
+          "frame": 28,
+          "glide": 0.997,
+          "bank": 0.21,
+          "visible": false
+        },
+        {
+          "index": 3,
+          "frame": 14,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": false
+        }
+      ]
+    },
+    "t_1_5": {
+      "ready": true,
+      "t": 1.5,
+      "phaseTag": "INTRO (0–8s)",
+      "speed": 1,
+      "view": "roof",
+      "closeAngle": "side",
+      "camera": "camera-center",
+      "material": "new",
+      "cloudMode": "painterly264",
+      "width": 370,
+      "height": 240,
+      "drawCalls": 36,
+      "triangles": 13090,
+      "phoenixAmbient": false,
+      "phoenixClipTime": 1.5,
+      "phoenixRootModel": [
+        -0.1154,
+        0.0547,
+        -0.0001
+      ],
+      "dragon": {
+        "p": [
+          -6.886,
+          1.053,
+          -17.409
+        ],
+        "width": 6.391,
+        "pitch": 0.2352
+      },
+      "birds": [
+        {
+          "index": 0,
+          "frame": 31,
+          "glide": 0.636,
+          "bank": 0.179,
+          "visible": true
+        },
+        {
+          "index": 1,
+          "frame": 3,
+          "glide": 0.176,
+          "bank": 0.141,
+          "visible": true
+        },
+        {
+          "index": 2,
+          "frame": 31,
+          "glide": 0.5,
+          "bank": 0.168,
+          "visible": false
+        },
+        {
+          "index": 3,
+          "frame": 2,
+          "glide": 0.196,
+          "bank": 0.143,
+          "visible": false
+        }
+      ]
+    },
+    "t_4_5": {
+      "ready": true,
+      "t": 4.5,
+      "phaseTag": "INTRO (0–8s)",
+      "speed": 1,
+      "view": "roof",
+      "closeAngle": "side",
+      "camera": "camera-center",
+      "material": "new",
+      "cloudMode": "painterly264",
+      "width": 370,
+      "height": 240,
+      "drawCalls": 36,
+      "triangles": 13090,
+      "phoenixAmbient": false,
+      "phoenixClipTime": 4.5,
+      "phoenixRootModel": [
+        -1.8,
+        1.645,
+        -0.1
+      ],
+      "dragon": {
+        "p": [
+          -4.394,
+          4.192,
+          -17.298
+        ],
+        "width": 8.2,
+        "pitch": 0.1092
+      },
+      "birds": [
+        {
+          "index": 0,
+          "frame": 30,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": true
+        },
+        {
+          "index": 1,
+          "frame": 27,
+          "glide": 0.269,
+          "bank": 0.149,
+          "visible": true
+        },
+        {
+          "index": 2,
+          "frame": 18,
+          "glide": 0,
+          "bank": 0.126,
+          "visible": false
+        },
+        {
+          "index": 3,
+          "frame": 30,
+          "glide": 1,
+          "bank": 0.2,
+          "visible": false
+        }
+      ]
+    },
+    "t_8": {
+      "ready": true,
+      "t": 8,
+      "phaseTag": "INTRO (0–8s)",
+      "speed": 1,
+      "view": "roof",
+      "closeAngle": "side",
+      "camera": "camera-center",
+      "material": "new",
+      "cloudMode": "painterly264",
+      "width": 370,
+      "height": 240,
+      "drawCalls": 36,
+      "triangles": 13090,
+      "phoenixAmbient": false,
+      "phoenixClipTime": 8,
+      "phoenixRootModel": [
+        -1.8589,
+        1.5517,
+        0.0075
+      ],
+      "dragon": {
+        "p": [
+          -2.985,
+          5.235,
+          -17
+        ],
+        "width": 8.2,
+        "pitch": 0.0229
+      },
+      "birds": [
+        {
+          "index": 0,
+          "frame": 27,
+          "glide": 0.332,
+          "bank": 0.154,
+          "visible": true
+        },
+        {
+          "index": 1,
+          "frame": 31,
+          "glide": 1,
+          "bank": 0.21,
+          "visible": true
+        },
+        {
+          "index": 2,
+          "frame": 29,
+          "glide": 1,
+          "bank": 0.21,
+          "visible": false
+        },
+        {
+          "index": 3,
+          "frame": 29,
+          "glide": 1,
+          "bank": 0.21,
+          "visible": false
+        }
+      ]
+    },
+    "reduced": {
+      "ready": true,
+      "t": 0,
+      "phaseTag": "INTRO (0–8s)",
+      "speed": 1,
+      "view": "roof",
+      "closeAngle": "side",
+      "camera": "camera-center",
+      "material": "new",
+      "cloudMode": "painterly264",
+      "width": 370,
+      "height": 240,
+      "drawCalls": 34,
+      "triangles": 13086,
+      "phoenixAmbient": false,
+      "phoenixClipTime": 0,
+      "phoenixRootModel": [
+        0,
+        -0.035,
+        0
+      ],
+      "dragon": {
+        "p": [
+          -2.985,
+          5.235,
+          -17
+        ],
+        "width": 8.2,
+        "pitch": 0.0229
+      },
+      "birds": [
+        {
+          "index": 0,
+          "frame": 27,
+          "glide": 0.332,
+          "bank": 0.154,
+          "visible": false
+        },
+        {
+          "index": 1,
+          "frame": 31,
+          "glide": 1,
+          "bank": 0.21,
+          "visible": false
+        },
+        {
+          "index": 2,
+          "frame": 29,
+          "glide": 1,
+          "bank": 0.21,
+          "visible": false
+        },
+        {
+          "index": 3,
+          "frame": 29,
+          "glide": 1,
+          "bank": 0.21,
+          "visible": false
+        }
+      ]
+    }
+  },
+  "perf": {
+    "desktop1440": {
+      "frames": 147,
+      "p50Ms": 16.7,
+      "p95Ms": 16.9,
+      "meanFps": 59.6,
+      "qa": {
+        "ready": true,
+        "t": 2.5321380000000038,
+        "phaseTag": "INTRO (0–8s)",
+        "speed": 1,
+        "view": "roof",
+        "closeAngle": "side",
+        "camera": "camera-center",
+        "material": "new",
+        "cloudMode": "prep265",
+        "width": 1389,
+        "height": 781,
+        "drawCalls": 40,
+        "triangles": 13098,
+        "phoenixAmbient": false,
+        "phoenixClipTime": 2.5321,
+        "phoenixRootModel": [
+          -0.589,
+          1.0103,
+          -0.0288
+        ],
+        "dragon": {
+          "p": [
+            -5.89,
+            2.47,
+            -17.348
+          ],
+          "width": 7.45,
+          "pitch": 0.1899
+        },
+        "birds": [
+          {
+            "index": 0,
+            "frame": 29,
+            "glide": 1,
+            "bank": 0.21,
+            "visible": true
+          },
+          {
+            "index": 1,
+            "frame": 6,
+            "glide": 0,
+            "bank": 0.126,
+            "visible": true
+          },
+          {
+            "index": 2,
+            "frame": 29,
+            "glide": 1,
+            "bank": 0.182,
+            "visible": true
+          },
+          {
+            "index": 3,
+            "frame": 2,
+            "glide": 0,
+            "bank": 0.126,
+            "visible": true
+          }
+        ]
+      }
+    },
+    "mobile390": {
+      "frames": 130,
+      "p50Ms": 16.7,
+      "p95Ms": 16.8,
+      "meanFps": 60,
+      "qa": {
+        "ready": true,
+        "t": 2.2153739999999935,
+        "phaseTag": "INTRO (0–8s)",
+        "speed": 1,
+        "view": "roof",
+        "closeAngle": "side",
+        "camera": "camera-center",
+        "material": "new",
+        "cloudMode": "painterly264",
+        "width": 370,
+        "height": 240,
+        "drawCalls": 36,
+        "triangles": 13090,
+        "phoenixAmbient": false,
+        "phoenixClipTime": 2.2154,
+        "phoenixRootModel": [
+          -0.4171,
+          0.8157,
+          -0.0157
+        ],
+        "dragon": {
+          "p": [
+            -6.18,
+            2.078,
+            -17.363
+          ],
+          "width": 7.123,
+          "pitch": 0.2037
+        },
+        "birds": [
+          {
+            "index": 0,
+            "frame": 8,
+            "glide": 0,
+            "bank": 0.126,
+            "visible": true
+          },
+          {
+            "index": 1,
+            "frame": 8,
+            "glide": 0,
+            "bank": 0.126,
+            "visible": true
+          },
+          {
+            "index": 2,
+            "frame": 12,
+            "glide": 0,
+            "bank": 0.112,
+            "visible": false
+          },
+          {
+            "index": 3,
+            "frame": 27,
+            "glide": 0,
+            "bank": 0.126,
+            "visible": false
+          }
+        ]
+      }
+    }
+  },
+  "clips": {
+    "full1x": {
+      "clipName": "motion-1x-full-intro-ambient",
+      "startTime": 0,
+      "endTime": 10.2,
+      "reachedTime": 11.011,
+      "speed": "1",
+      "wallMs": 11503,
+      "frameCount": 70,
+      "webm": {
+        "file": "motion-1x-full-intro-ambient.webm",
+        "bytes": 316279,
+        "frames": 70,
+        "fps": 16
+      }
+    },
+    "claws025x": {
+      "clipName": "motion-025x-phoenix-takeoff-claws",
+      "startTime": 0.6,
+      "endTime": 2.15,
+      "reachedTime": 2.27,
+      "speed": "0.25",
+      "wallMs": 7071,
+      "frameCount": 47,
+      "webm": {
+        "file": "motion-025x-phoenix-takeoff-claws.webm",
+        "bytes": 291695,
+        "frames": 47,
+        "fps": 15
+      }
+    },
+    "creatures025x": {
+      "clipName": "motion-025x-dragon-swallows-flight",
+      "startTime": 1.35,
+      "endTime": 3.3,
+      "reachedTime": 3.307,
+      "speed": "0.25",
+      "wallMs": 8110,
+      "frameCount": 65,
+      "webm": {
+        "file": "motion-025x-dragon-swallows-flight.webm",
+        "bytes": 343225,
+        "frames": 65,
+        "fps": 15
+      }
+    }
+  },
+  "subLabs": {
+    "fittedDragon": "dragon | 570 vertices | 914 triangles | pha 0.350 | biên độ 0.16 rad\nTexture gốc: asset/seasonal/spring-2027/dragon/dragon-artwork-v243-hero.webp\nChỉ ứng viên biến dạng 2D; không chứng minh bay thật hoặc góc nhìn bị khuất.",
+    "fittedPhoenix": "phoenix | 515 vertices | 888 triangles | pha 0.350 | biên độ 0.16 rad\nTexture gốc: asset/seasonal/spring-2027/phoenix/phoenix-artwork-v255-hero.webp\nChỉ ứng viên biến dạng 2D; không chứng minh bay thật hoặc góc nhìn bị khuất.",
+    "fxLab": "Assets decoded in this browser; visual acceptance is manual.",
+    "svgValley": "Valley art candidate"
+  },
+  "errors": {
+    "console": [],
+    "page": [],
+    "network": []
+  },
+  "initStatus": "CANDIDATE | INTRO (0–8s) | 1× | clip Phoenix_Takeoff_Full_Candidate (34 tracks) | 1389×781 | draw calls 40 | triangles 13098 | t=0.000s\nNo physical roof/production acceptance implied; see PASS/HOLD matrix."
+}

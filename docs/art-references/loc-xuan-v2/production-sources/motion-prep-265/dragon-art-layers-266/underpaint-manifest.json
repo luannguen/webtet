@@ -1,0 +1,413 @@
+{
+  "checkpoint": "ART-09C",
+  "status": "UNDERPAINT_ATLAS_AND_HIERARCHY_CANDIDATE_BROWSER_HOLD",
+  "sourceBlob": "7dce5cf082e17c974233cb88f7cb26801f58bdb5",
+  "atlasSize": [
+    384,
+    288
+  ],
+  "patchCount": 12,
+  "patches": [
+    {
+      "id": "neck-head",
+      "child": "head",
+      "center": [
+        940,
+        235
+      ],
+      "radius": [
+        36,
+        34
+      ],
+      "donor": [
+        898,
+        274,
+        37,
+        48
+      ],
+      "maxDeg": 4,
+      "atlasRect": [
+        12,
+        14,
+        72,
+        68
+      ],
+      "sourceRect": [
+        904,
+        201,
+        72,
+        68
+      ]
+    },
+    {
+      "id": "mane-neck",
+      "child": "mane",
+      "center": [
+        899,
+        241
+      ],
+      "radius": [
+        31,
+        43
+      ],
+      "donor": [
+        899,
+        272,
+        29,
+        48
+      ],
+      "maxDeg": 5,
+      "atlasRect": [
+        113,
+        5,
+        62,
+        86
+      ],
+      "sourceRect": [
+        868,
+        198,
+        62,
+        86
+      ]
+    },
+    {
+      "id": "antler-root",
+      "child": "antlers",
+      "center": [
+        953,
+        153
+      ],
+      "radius": [
+        22,
+        17
+      ],
+      "donor": [
+        960,
+        162,
+        29,
+        19
+      ],
+      "maxDeg": 2,
+      "atlasRect": [
+        218,
+        31,
+        44,
+        34
+      ],
+      "sourceRect": [
+        931,
+        136,
+        44,
+        34
+      ]
+    },
+    {
+      "id": "front-near-shoulder",
+      "child": "front-near-leg",
+      "center": [
+        913,
+        451
+      ],
+      "radius": [
+        37,
+        42
+      ],
+      "donor": [
+        898,
+        423,
+        45,
+        45
+      ],
+      "maxDeg": 6,
+      "atlasRect": [
+        299,
+        6,
+        74,
+        84
+      ],
+      "sourceRect": [
+        876,
+        409,
+        74,
+        84
+      ]
+    },
+    {
+      "id": "front-far-shoulder",
+      "child": "front-far-leg",
+      "center": [
+        987,
+        489
+      ],
+      "radius": [
+        29,
+        25
+      ],
+      "donor": [
+        959,
+        439,
+        37,
+        39
+      ],
+      "maxDeg": 5,
+      "atlasRect": [
+        19,
+        119,
+        58,
+        50
+      ],
+      "sourceRect": [
+        958,
+        464,
+        58,
+        50
+      ]
+    },
+    {
+      "id": "hind-near-hip",
+      "child": "hind-near-leg",
+      "center": [
+        511,
+        373
+      ],
+      "radius": [
+        31,
+        39
+      ],
+      "donor": [
+        492,
+        337,
+        30,
+        39
+      ],
+      "maxDeg": 6,
+      "atlasRect": [
+        113,
+        105,
+        62,
+        78
+      ],
+      "sourceRect": [
+        480,
+        334,
+        62,
+        78
+      ]
+    },
+    {
+      "id": "hind-far-hip",
+      "child": "hind-far-leg",
+      "center": [
+        574,
+        348
+      ],
+      "radius": [
+        25,
+        27
+      ],
+      "donor": [
+        568,
+        300,
+        31,
+        17
+      ],
+      "maxDeg": 5,
+      "atlasRect": [
+        215,
+        117,
+        50,
+        54
+      ],
+      "sourceRect": [
+        549,
+        321,
+        50,
+        54
+      ]
+    },
+    {
+      "id": "front-near-wrist",
+      "child": "front-near-claw",
+      "center": [
+        926,
+        550
+      ],
+      "radius": [
+        17,
+        23
+      ],
+      "donor": [
+        906,
+        515,
+        14,
+        22
+      ],
+      "maxDeg": 8,
+      "atlasRect": [
+        319,
+        121,
+        34,
+        46
+      ],
+      "sourceRect": [
+        909,
+        527,
+        34,
+        46
+      ]
+    },
+    {
+      "id": "front-far-wrist",
+      "child": "front-far-claw",
+      "center": [
+        1060,
+        474
+      ],
+      "radius": [
+        23,
+        13
+      ],
+      "donor": [
+        1020,
+        474,
+        25,
+        15
+      ],
+      "maxDeg": 8,
+      "atlasRect": [
+        25,
+        227,
+        46,
+        26
+      ],
+      "sourceRect": [
+        1037,
+        461,
+        46,
+        26
+      ]
+    },
+    {
+      "id": "hind-near-wrist",
+      "child": "hind-near-claw",
+      "center": [
+        438,
+        495
+      ],
+      "radius": [
+        15,
+        25
+      ],
+      "donor": [
+        439,
+        467,
+        13,
+        22
+      ],
+      "maxDeg": 8,
+      "atlasRect": [
+        129,
+        215,
+        30,
+        50
+      ],
+      "sourceRect": [
+        423,
+        470,
+        30,
+        50
+      ]
+    },
+    {
+      "id": "hind-far-wrist",
+      "child": "hind-far-claw",
+      "center": [
+        625,
+        405
+      ],
+      "radius": [
+        24,
+        16
+      ],
+      "donor": [
+        586,
+        387,
+        25,
+        14
+      ],
+      "maxDeg": 8,
+      "atlasRect": [
+        216,
+        224,
+        48,
+        32
+      ],
+      "sourceRect": [
+        601,
+        389,
+        48,
+        32
+      ]
+    },
+    {
+      "id": "tail-base",
+      "child": "tail",
+      "center": [
+        412,
+        409
+      ],
+      "radius": [
+        32,
+        23
+      ],
+      "donor": [
+        380,
+        398,
+        29,
+        26
+      ],
+      "maxDeg": 4,
+      "atlasRect": [
+        304,
+        217,
+        64,
+        46
+      ],
+      "sourceRect": [
+        380,
+        386,
+        64,
+        46
+      ]
+    }
+  ],
+  "parents": {
+    "head": "body",
+    "mane": "head",
+    "antlers": "head",
+    "whiskers": "head",
+    "tail": "body",
+    "front-near-leg": "body",
+    "front-far-leg": "body",
+    "hind-near-leg": "body",
+    "hind-far-leg": "body",
+    "front-near-claw": "front-near-leg",
+    "front-far-claw": "front-far-leg",
+    "hind-near-claw": "hind-near-leg",
+    "hind-far-claw": "hind-far-leg",
+    "body": null
+  },
+  "summary": {
+    "poses": 241,
+    "maxPivotErrorPx": 4.687428401686771e-13,
+    "maxJointAngleDeg": 8,
+    "maxPatchStrength": 1
+  },
+  "checks": {
+    "restIdentity": true,
+    "restUnderpaintOff": true,
+    "parentPivotStable": true,
+    "phaseSeam": true
+  },
+  "scope": "Donor-texture approximation only. Geometry tests do not prove alpha coverage, aesthetic seam, or true hidden surfaces."
+}

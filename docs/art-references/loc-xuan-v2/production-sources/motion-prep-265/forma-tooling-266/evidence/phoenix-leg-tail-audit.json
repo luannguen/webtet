@@ -1,0 +1,493 @@
+{
+  "checkpoint": "LX-FORMA-01-PHASE-4",
+  "gate": "HOLD",
+  "canonicalGlbPreservedUnchanged": true,
+  "inputBlob": "3555e91150ac94ece0b6d8e888fb2a3d6996a62b",
+  "classification": {
+    "verdict": "CONFIRMED_REAL_GEOMETRIC_PENETRATION_NOT_INTENTIONAL_FEATHER_LAYERING",
+    "rationale": "Rigid dark-horn rear hallux talon (Toe4.R, component 35:93:95:96:445, Phoenix_ProceduralLegs_Candidate:1) pierces the underside of the proximal right tail plume (component 19:6:9:10:255, PhoenixMesh:1) across 155/481 flight poses (t=2.33..7.48s, 49 unique triangle pairs, peak segment 5.60mm model / 3.36mm world), while symmetric left talon Toe4.L has 0 hits.",
+    "rootCause": "During tucked flight (t>=1.85s), grip-fit.mjs rotates rear hallux Toe4 to Z(-0.46 rad) pointing backward toward the tail; TailR (chain 0) leads the tail pitch/yaw wave and dips across the backward-pointing tip of Toe4.R."
+  },
+  "baselineDense60Hz": {
+    "sampledPoses": 481,
+    "hitPosesR": 155,
+    "hitPosesL": 0,
+    "uniqueTrianglePairs": 49,
+    "windows": [
+      {
+        "start": 2.3333,
+        "end": 3.6167,
+        "samples": 78,
+        "peakHitsR": 22,
+        "peakHitsL": 0,
+        "maxLen": 0.005597
+      },
+      {
+        "start": 4.1667,
+        "end": 4.6333,
+        "samples": 29,
+        "peakHitsR": 17,
+        "peakHitsL": 0,
+        "maxLen": 0.002175
+      },
+      {
+        "start": 5.5833,
+        "end": 6.1,
+        "samples": 32,
+        "peakHitsR": 17,
+        "peakHitsL": 0,
+        "maxLen": 0.002162
+      },
+      {
+        "start": 7.2333,
+        "end": 7.4833,
+        "samples": 16,
+        "peakHitsR": 8,
+        "peakHitsL": 0,
+        "maxLen": 0.001405
+      }
+    ],
+    "componentPairs": [
+      {
+        "legComp": "35:93:95:96:445",
+        "legInfo": {
+          "region": "leg.R",
+          "primitive": "Phoenix_ProceduralLegs_Candidate:1",
+          "material": "Phoenix_Talon_DarkHorn",
+          "verts": 42,
+          "topBones": [
+            [
+              "Toe4.R",
+              42
+            ]
+          ]
+        },
+        "tailComp": "19:6:9:10:255",
+        "tailInfo": {
+          "region": "tail",
+          "primitive": "PhoenixMesh:1",
+          "material": "M_PhoenixTailPlume",
+          "verts": 51,
+          "topBones": [
+            [
+              "Body",
+              9.36
+            ],
+            [
+              "TailR_2",
+              8.82
+            ],
+            [
+              "TailR_1",
+              7.98
+            ],
+            [
+              "TailC_0",
+              7.15
+            ]
+          ]
+        },
+        "hitPoses": 155,
+        "uniqueTriPairs": 49,
+        "maxLen": 0.005596882407914727,
+        "firstT": 2.3333332538604736,
+        "lastT": 7.483333110809326
+      }
+    ],
+    "maxHit": {
+      "t": 2.4833333492279053,
+      "len": 0.005596882407914727,
+      "legPrim": "Phoenix_ProceduralLegs_Candidate:1",
+      "legIndices": [
+        428,
+        429,
+        438
+      ],
+      "legComp": "35:93:95:96:445",
+      "tailPrim": "PhoenixMesh:1",
+      "tailIndices": [
+        267,
+        271,
+        270
+      ],
+      "tailComp": "19:6:9:10:255",
+      "midModel": [
+        0.009969910184012156,
+        0.5556525319881972,
+        -0.14665892130773298
+      ],
+      "midWorld": [
+        12.508155859153884,
+        3.8736687167403536,
+        -18.441256222349853
+      ]
+    },
+    "top15TrianglePairs": [
+      {
+        "legPrim": "Phoenix_ProceduralLegs_Candidate:1",
+        "legIndices": [
+          428,
+          429,
+          438
+        ],
+        "legComp": "35:93:95:96:445",
+        "tailPrim": "PhoenixMesh:1",
+        "tailIndices": [
+          267,
+          271,
+          270
+        ],
+        "tailComp": "19:6:9:10:255",
+        "count": 63,
+        "maxLen": 0.005596882407914727,
+        "peakT": 2.4833333492279053
+      },
+      {
+        "legPrim": "Phoenix_ProceduralLegs_Candidate:1",
+        "legIndices": [
+          427,
+          428,
+          437
+        ],
+        "legComp": "35:93:95:96:445",
+        "tailPrim": "PhoenixMesh:1",
+        "tailIndices": [
+          267,
+          271,
+          270
+        ],
+        "tailComp": "19:6:9:10:255",
+        "count": 63,
+        "maxLen": 0.005425441630025896,
+        "peakT": 2.450000047683716
+      },
+      {
+        "legPrim": "Phoenix_ProceduralLegs_Candidate:1",
+        "legIndices": [
+          425,
+          426,
+          435
+        ],
+        "legComp": "35:93:95:96:445",
+        "tailPrim": "PhoenixMesh:1",
+        "tailIndices": [
+          267,
+          271,
+          270
+        ],
+        "tailComp": "19:6:9:10:255",
+        "count": 64,
+        "maxLen": 0.005200986515450062,
+        "peakT": 2.3333332538604736
+      },
+      {
+        "legPrim": "Phoenix_ProceduralLegs_Candidate:1",
+        "legIndices": [
+          424,
+          425,
+          434
+        ],
+        "legComp": "35:93:95:96:445",
+        "tailPrim": "PhoenixMesh:1",
+        "tailIndices": [
+          267,
+          271,
+          270
+        ],
+        "tailComp": "19:6:9:10:255",
+        "count": 68,
+        "maxLen": 0.0049068221430577375,
+        "peakT": 2.366666555404663
+      },
+      {
+        "legPrim": "Phoenix_ProceduralLegs_Candidate:1",
+        "legIndices": [
+          426,
+          427,
+          436
+        ],
+        "legComp": "35:93:95:96:445",
+        "tailPrim": "PhoenixMesh:1",
+        "tailIndices": [
+          267,
+          271,
+          270
+        ],
+        "tailComp": "19:6:9:10:255",
+        "count": 62,
+        "maxLen": 0.004691799235462313,
+        "peakT": 2.383333444595337
+      },
+      {
+        "legPrim": "Phoenix_ProceduralLegs_Candidate:1",
+        "legIndices": [
+          429,
+          430,
+          439
+        ],
+        "legComp": "35:93:95:96:445",
+        "tailPrim": "PhoenixMesh:1",
+        "tailIndices": [
+          267,
+          271,
+          270
+        ],
+        "tailComp": "19:6:9:10:255",
+        "count": 63,
+        "maxLen": 0.0041707134834914755,
+        "peakT": 2.4833333492279053
+      },
+      {
+        "legPrim": "Phoenix_ProceduralLegs_Candidate:1",
+        "legIndices": [
+          433,
+          424,
+          443
+        ],
+        "legComp": "35:93:95:96:445",
+        "tailPrim": "PhoenixMesh:1",
+        "tailIndices": [
+          267,
+          271,
+          270
+        ],
+        "tailComp": "19:6:9:10:255",
+        "count": 68,
+        "maxLen": 0.003716675307574746,
+        "peakT": 2.4000000953674316
+      },
+      {
+        "legPrim": "Phoenix_ProceduralLegs_Candidate:1",
+        "legIndices": [
+          430,
+          431,
+          440
+        ],
+        "legComp": "35:93:95:96:445",
+        "tailPrim": "PhoenixMesh:1",
+        "tailIndices": [
+          267,
+          271,
+          270
+        ],
+        "tailComp": "19:6:9:10:255",
+        "count": 64,
+        "maxLen": 0.0027149639708620027,
+        "peakT": 2.4833333492279053
+      },
+      {
+        "legPrim": "Phoenix_ProceduralLegs_Candidate:1",
+        "legIndices": [
+          432,
+          433,
+          442
+        ],
+        "legComp": "35:93:95:96:445",
+        "tailPrim": "PhoenixMesh:1",
+        "tailIndices": [
+          267,
+          271,
+          270
+        ],
+        "tailComp": "19:6:9:10:255",
+        "count": 66,
+        "maxLen": 0.002585604266980346,
+        "peakT": 2.450000047683716
+      },
+      {
+        "legPrim": "Phoenix_ProceduralLegs_Candidate:1",
+        "legIndices": [
+          426,
+          427,
+          436
+        ],
+        "legComp": "35:93:95:96:445",
+        "tailPrim": "PhoenixMesh:1",
+        "tailIndices": [
+          267,
+          268,
+          271
+        ],
+        "tailComp": "19:6:9:10:255",
+        "count": 68,
+        "maxLen": 0.00236313524705023,
+        "peakT": 3.366666555404663
+      },
+      {
+        "legPrim": "Phoenix_ProceduralLegs_Candidate:1",
+        "legIndices": [
+          431,
+          432,
+          441
+        ],
+        "legComp": "35:93:95:96:445",
+        "tailPrim": "PhoenixMesh:1",
+        "tailIndices": [
+          267,
+          271,
+          270
+        ],
+        "tailComp": "19:6:9:10:255",
+        "count": 64,
+        "maxLen": 0.002208177861818761,
+        "peakT": 2.4666666984558105
+      },
+      {
+        "legPrim": "Phoenix_ProceduralLegs_Candidate:1",
+        "legIndices": [
+          426,
+          436,
+          435
+        ],
+        "legComp": "35:93:95:96:445",
+        "tailPrim": "PhoenixMesh:1",
+        "tailIndices": [
+          267,
+          268,
+          271
+        ],
+        "tailComp": "19:6:9:10:255",
+        "count": 68,
+        "maxLen": 0.00217452813564889,
+        "peakT": 4.5
+      },
+      {
+        "legPrim": "Phoenix_ProceduralLegs_Candidate:1",
+        "legIndices": [
+          425,
+          435,
+          434
+        ],
+        "legComp": "35:93:95:96:445",
+        "tailPrim": "PhoenixMesh:1",
+        "tailIndices": [
+          267,
+          268,
+          271
+        ],
+        "tailComp": "19:6:9:10:255",
+        "count": 38,
+        "maxLen": 0.0020541136448213315,
+        "peakT": 3.5333333015441895
+      },
+      {
+        "legPrim": "Phoenix_ProceduralLegs_Candidate:1",
+        "legIndices": [
+          427,
+          428,
+          437
+        ],
+        "legComp": "35:93:95:96:445",
+        "tailPrim": "PhoenixMesh:1",
+        "tailIndices": [
+          267,
+          268,
+          271
+        ],
+        "tailComp": "19:6:9:10:255",
+        "count": 93,
+        "maxLen": 0.002046646334519453,
+        "peakT": 3.433333396911621
+      },
+      {
+        "legPrim": "Phoenix_ProceduralLegs_Candidate:1",
+        "legIndices": [
+          425,
+          426,
+          435
+        ],
+        "legComp": "35:93:95:96:445",
+        "tailPrim": "PhoenixMesh:1",
+        "tailIndices": [
+          267,
+          268,
+          271
+        ],
+        "tailComp": "19:6:9:10:255",
+        "count": 40,
+        "maxLen": 0.0020223081152376254,
+        "peakT": 3.4000000953674316
+      }
+    ]
+  },
+  "surgicalFixEvaluation": {
+    "appliedToCanonicalDiskGlb": false,
+    "note": "Evaluated strictly in-memory as reproducible flight-only Toe4 rotation patch (zero change for t<=1.85s) so canonical GLB remains untouched until art approval.",
+    "trialSweep": [
+      {
+        "strategy": "Toe4.R+Toe4.L flight curl",
+        "deltaRad": -0.25,
+        "legTailPeak41": 40,
+        "toe4BodyPeak41": 0,
+        "denseLegTailHits": null,
+        "strainCheck": null,
+        "accepted": false
+      },
+      {
+        "strategy": "Toe4.R+Toe4.L flight curl",
+        "deltaRad": -0.45,
+        "legTailPeak41": 21,
+        "toe4BodyPeak41": 0,
+        "denseLegTailHits": null,
+        "strainCheck": null,
+        "accepted": false
+      },
+      {
+        "strategy": "Toe4.R+Toe4.L flight curl",
+        "deltaRad": -0.65,
+        "legTailPeak41": 0,
+        "toe4BodyPeak41": 0,
+        "denseLegTailHits": 0,
+        "strainCheck": {
+          "quickSevere": 0,
+          "quickCollapse": 0,
+          "quickMinArea": 0.5077847913310429
+        },
+        "accepted": true
+      }
+    ],
+    "fullVerification3841Poses": {
+      "deltaRad": -0.65,
+      "startT": 1.85,
+      "rampSec": 0.35,
+      "patchedBones": [
+        "Toe4.R",
+        "Toe4.L"
+      ],
+      "strain3841": {
+        "samples": 3841,
+        "faceSamples": 30075030,
+        "severe": 0,
+        "collapse": 0,
+        "minArea": 0.5077847913310365,
+        "maxArea": 1.8679675434190774,
+        "minEdge": 0.6311071857939489,
+        "maxEdge": 1.8228017218967438
+      },
+      "legTail60HzAfter": {
+        "hitPosesR": 0,
+        "hitPosesL": 0,
+        "uniquePairs": 0
+      },
+      "selfCollision41After": {
+        "legRTailHits": 0,
+        "wingTailPeak": 0,
+        "oppositeLegPeak": 0,
+        "legRPeak": 311,
+        "legLPeak": 301,
+        "bodyLegRPeak": 70,
+        "bodyLegLPeak": 80
+      },
+      "perchAndRoofRegression": {
+        "plantedHitGroups": [],
+        "postReleaseHitGroups": [],
+        "foldWingTailPeak": 0,
+        "foldOppositeLegPeak": 0,
+        "plantedClawsNearTop": 8,
+        "plantedClawsPenetrating": 0,
+        "postReleaseClawsInside": 0,
+        "postReleaseClawsSwept": 0
+      }
+    }
+  }
+}

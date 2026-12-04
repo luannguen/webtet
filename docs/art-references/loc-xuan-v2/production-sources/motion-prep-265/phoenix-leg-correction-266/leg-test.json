@@ -1,0 +1,238 @@
+{
+  "checkpoint": "ART-08B3c",
+  "gate": "HOLD",
+  "sourceComplete": false,
+  "execution": "Actual pinned GLB decoded and audited in JS isolate; selected correction reproduced from committed source. Node CLI and WebGL2 not run.",
+  "inputBlobs": {
+    "phoenix-leg-correction-266/leg-correction.mjs": "e8f57005328536076715077238529f4e90f095d5",
+    "phoenix-full-motion-265/full-motion.mjs": "cdb9eb62020213bb617f5b395dd4c0929771d77f",
+    "motion-reference.mjs": "b3a108cd00ff904f0807bba6e047b4ece1a99b95",
+    "phoenix-takeoff-265/takeoff-reference.mjs": "cbd161b8ba55f7a24b3989c4a12cc5365b324875",
+    "phoenix-legs-265/extend-phoenix-legs.mjs": "e8233801ac6c3d335b130a0a7de2259de7da2b14",
+    "phoenix-ik-265/bake-leg-clip.mjs": "58ec305c680a444bd5d62408305bd4872b85c33b",
+    "phoenix-corrective-skinning-266/corrective-skinning.mjs": "cabcd2154ea988159af7d20a6977b9b6d7a227b0",
+    "phoenix-feather-deformation-266/deformation-audit.mjs": "5f382aa7d755994370203b547c677e748c5f5e50",
+    "phoenix-self-collision-266/self-collision.mjs": "4575e018a6414af70358495f43a8ad9cb81ecba7",
+    "phoenix-wing-tail-separation-266/fold-separation.mjs": "85046f24c7c07d49d5326cc73dd52b54b8c9f7db",
+    "phoenix-triangle-audit-266/triangle-audit.mjs": "4cc008e0eb71c8c80c99fbe494853a7a89b33d7e",
+    "phoenix-roof-solid-266/ridge-solid.mjs": "d05681b7b09107f21013bb13819a3005a718d6d2",
+    "phoenix-roof-registration-265/roof-registration.mjs": "0bca759f4068162b7d2149b3866f60841da1315c",
+    "phoenix-claw-solid-266/claw-solid.mjs": "ca1c602d6353ae921dbbf607fc2eac727a833c90",
+    "phoenix-corrective-skinning-266/phoenix-corrected-266.glb": "dbc7e8cad6027c09f1a0f34c2239a5464f523d4a",
+    "phoenix-legs-265/rest-joints.json": "6b85d5fb5ef2e068ffffc8ce301fad14fe245db7",
+    "phoenix-ankle-clearance-265/fit.json": "84130d4cca5def5824e2e2e8a01943ad39728a04"
+  },
+  "baseline": {
+    "severe": 424,
+    "body": 99,
+    "ever": 24,
+    "peak": 14,
+    "collapse": 0,
+    "maxArea": 2.520767737076995,
+    "maxEdge": 2.393791795439405,
+    "leg": 260
+  },
+  "screening": [
+    {
+      "p": {
+        "knee": [
+          0.2,
+          0.5,
+          0.8
+        ],
+        "ankle": [
+          0.2,
+          0.5,
+          1
+        ]
+      },
+      "severe": 292,
+      "leg": 128,
+      "modified": 72
+    },
+    {
+      "p": {
+        "knee": [
+          0.35,
+          0.5,
+          0.65
+        ],
+        "ankle": [
+          0.35,
+          0.65,
+          1
+        ]
+      },
+      "severe": 226,
+      "leg": 62,
+      "modified": 96
+    },
+    {
+      "p": {
+        "knee": [
+          0.1,
+          0.35,
+          0.7
+        ],
+        "ankle": [
+          0.1,
+          0.35,
+          1
+        ]
+      },
+      "severe": 292,
+      "leg": 128,
+      "modified": 120
+    },
+    {
+      "p": {
+        "knee": [
+          0.3,
+          0.65,
+          0.9
+        ],
+        "ankle": [
+          0.3,
+          0.75,
+          1
+        ]
+      },
+      "severe": 356,
+      "leg": 192,
+      "modified": 120
+    },
+    {
+      "p": {
+        "knee": [
+          0,
+          0.5,
+          1
+        ],
+        "ankle": [
+          0,
+          0.75,
+          1
+        ]
+      },
+      "severe": 431,
+      "leg": 267,
+      "modified": 24
+    },
+    {
+      "p": {
+        "knee": [
+          0.35,
+          0.7,
+          1
+        ],
+        "ankle": [
+          0.15,
+          0.5,
+          1
+        ]
+      },
+      "severe": 358,
+      "leg": 194,
+      "modified": 72
+    },
+    {
+      "p": {
+        "knee": [
+          0,
+          0.3,
+          0.65
+        ],
+        "ankle": [
+          0.35,
+          0.75,
+          1
+        ]
+      },
+      "severe": 292,
+      "leg": 128,
+      "modified": 96
+    }
+  ],
+  "selected": {
+    "p": {
+      "knee": [
+        0.35,
+        0.5,
+        0.65
+      ],
+      "ankle": [
+        0.35,
+        0.65,
+        1
+      ]
+    },
+    "m": {
+      "severe": 226,
+      "body": 99,
+      "ever": 18,
+      "peak": 14,
+      "collapse": 0,
+      "maxArea": 2.520767737076995,
+      "maxEdge": 2.393791795439405,
+      "leg": 62
+    },
+    "modified": 96
+  },
+  "roof": {
+    "samples": 253,
+    "planted": [],
+    "postRelease": [],
+    "nonLeg": [
+      {
+        "preset": "center",
+        "samples": 0,
+        "maxPx": 0
+      },
+      {
+        "preset": "left",
+        "samples": 0,
+        "maxPx": 0
+      },
+      {
+        "preset": "right",
+        "samples": 0,
+        "maxPx": 0
+      },
+      {
+        "preset": "elevated",
+        "samples": 0,
+        "maxPx": 0
+      }
+    ]
+  },
+  "fold": {
+    "samples": 22,
+    "peak": 0,
+    "legPeak": 0
+  },
+  "contact": {
+    "plantedClawsNearTop": [
+      "Toe1.R",
+      "Toe2.R",
+      "Toe3.R",
+      "Toe4.R",
+      "Toe1.L",
+      "Toe2.L",
+      "Toe3.L",
+      "Toe4.L"
+    ],
+    "plantedClawsPenetrating": [],
+    "postReleaseClawsInside": [],
+    "postReleaseClawsSwept": [],
+    "maxPlantedDrift": 3.5191676295661526e-8,
+    "maxPostReleasePenetration": 0
+  },
+  "outputBlob": "f23f7fe14392e73cf55b2b63b9b24833c04faf83",
+  "outputBytes": 2326376,
+  "remaining": [
+    "62 severe leg face samples",
+    "body, wing and tail residuals",
+    "dense and continuous self collision",
+    "roof art calibration and actual browser visual verification"
+  ]
+}

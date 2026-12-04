@@ -1,0 +1,47 @@
+{
+  "status": "FEATHER_COMPONENT_LOOKDEV_CANDIDATE",
+  "vertices": 2529,
+  "components": 119,
+  "flightFeathers": 70,
+  "covertComponents": 49,
+  "rootTipGroups": 70,
+  "frontRange": {
+    "min": [
+      204,
+      192,
+      183
+    ],
+    "max": [
+      245,
+      245,
+      245
+    ]
+  },
+  "undersideRange": {
+    "min": [
+      200,
+      187,
+      172
+    ],
+    "max": [
+      252,
+      251,
+      247
+    ]
+  },
+  "addedBinaryBytes": 20232,
+  "extraTriangles": 0,
+  "extraTextures": 0,
+  "protectedGeometrySkinAnimationExact": true,
+  "inputBytes": 2326376,
+  "outputBytes": 2346956,
+  "gate": "HOLD",
+  "inputBlob": "df15b792521d395dd00a1285e3ba557c1e21840f",
+  "outputBlob": "a2d08ace31e06bfb5faa94cf03b34042f46ba399",
+  "baselineRef": "59a4e8389bec66bd6f9c06300a8fa2174281a401",
+  "method": "Per connected feather component, bake root-to-tip ambient color multipliers using existing UVs; separate front and underside COLOR_0, existing embedded textures preserved. No new feather geometry, no independent painted hidden surface, no folded-pose silhouette replacement.",
+  "deterministic": true,
+  "verification": "Actual GLB binary patched and parsed twice in JS isolate; no WebGL or artist review.",
+  "preview": "?scene=cinematic266&phoenix=featherDepth266&t=2.2",
+  "selection": "opt-in A/B; canonical cinematic preset remains tail266"
+}

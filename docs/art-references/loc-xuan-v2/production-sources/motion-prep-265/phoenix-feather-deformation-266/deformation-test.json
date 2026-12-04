@@ -1,0 +1,2027 @@
+{
+  "checkpoint": "ART-08B3a",
+  "status": "DEFORMATION_LOCALIZED_REPAIR_OPEN",
+  "gate": "HOLD",
+  "sourceComplete": false,
+  "baselineCommit": "6249d86a59684ed27dd1a904ee817a38c2ba069e",
+  "baselineBlob": "8f03bf557dd39019b961c7c95a491db77f39da7d",
+  "bytes": 2326376,
+  "inputBlobs": {
+    "motion-reference.mjs": "b3a108cd00ff904f0807bba6e047b4ece1a99b95",
+    "phoenix-takeoff-265/takeoff-reference.mjs": "cbd161b8ba55f7a24b3989c4a12cc5365b324875",
+    "phoenix-legs-265/extend-phoenix-legs.mjs": "e8233801ac6c3d335b130a0a7de2259de7da2b14",
+    "phoenix-ik-265/bake-leg-clip.mjs": "58ec305c680a444bd5d62408305bd4872b85c33b",
+    "phoenix-full-motion-265/full-motion.mjs": "cdb9eb62020213bb617f5b395dd4c0929771d77f",
+    "phoenix-self-collision-266/self-collision.mjs": "4575e018a6414af70358495f43a8ad9cb81ecba7",
+    "phoenix-wing-tail-separation-266/phoenix-fold-grip-266.glb": "8f03bf557dd39019b961c7c95a491db77f39da7d",
+    "phoenix-legs-265/rest-joints.json": "6b85d5fb5ef2e068ffffc8ce301fad14fe245db7"
+  },
+  "selfTests": {
+    "rigid": {
+      "area": 1,
+      "minEdge": 1,
+      "maxEdge": 1
+    },
+    "stretch": {
+      "area": 4,
+      "minEdge": 2,
+      "maxEdge": 2
+    },
+    "collapse": {
+      "area": 0,
+      "minEdge": 0.35355339059327373,
+      "maxEdge": 1
+    },
+    "collision": {
+      "proper": true,
+      "symmetric": true,
+      "coplanarExcluded": true,
+      "parallel": true,
+      "edgeOnly": true,
+      "disjoint": true,
+      "degenerate": true,
+      "broadphase": true
+    }
+  },
+  "deformation": {
+    "samples": 41,
+    "uniqueRestFaces": 7830,
+    "duplicateFaces": 2896,
+    "degenerateRest": 0,
+    "faceSamples": 321030,
+    "thresholds": {
+      "areaLow": 0.5,
+      "areaHigh": 2,
+      "edgeLow": 0.5,
+      "edgeHigh": 2,
+      "nearCollapse": 0.05
+    },
+    "firstSevereFaces": 80,
+    "everSevereFaces": 92,
+    "byBone": {
+      "Neck": {
+        "faceSamples": 19762,
+        "severeSamples": 5,
+        "mixedSevere": 5,
+        "nearCollapse": 0,
+        "minArea": 0.47215124961936,
+        "maxArea": 1.4781156467297774,
+        "minEdge": 0.6199945989364691,
+        "maxEdge": 1.6085121600972072,
+        "worst": {
+          "t": 0.4000000059604645,
+          "primitive": "PhoenixMesh:2",
+          "indices": [
+            342,
+            321,
+            344
+          ],
+          "bone": "Neck",
+          "mixed": true,
+          "area": 0.47215124961936,
+          "minEdge": 0.6199946786721159,
+          "maxEdge": 1.0253803970059208
+        },
+        "score": 2.117965378268473
+      },
+      "WingUpper.L": {
+        "faceSamples": 12628,
+        "severeSamples": 24,
+        "mixedSevere": 24,
+        "nearCollapse": 0,
+        "minArea": 0.2706113880990578,
+        "maxArea": 2.230601243127744,
+        "minEdge": 0.44411470828840066,
+        "maxEdge": 2.2534276031161347,
+        "worst": {
+          "t": 4,
+          "primitive": "PhoenixMesh:2",
+          "indices": [
+            803,
+            804,
+            817
+          ],
+          "bone": "WingUpper.L",
+          "mixed": true,
+          "area": 0.2706113880990578,
+          "minEdge": 0.44411470828840066,
+          "maxEdge": 0.9905794995868902
+        },
+        "score": 3.6953359835468125
+      },
+      "Body": {
+        "faceSamples": 42517,
+        "severeSamples": 960,
+        "mixedSevere": 960,
+        "nearCollapse": 0,
+        "minArea": 0.23130509422599432,
+        "maxArea": 5.472521298239648,
+        "minEdge": 0.3965503819230312,
+        "maxEdge": 5.291062132548989,
+        "worst": {
+          "t": 1.399999976158142,
+          "primitive": "PhoenixMesh:0",
+          "indices": [
+            400,
+            401,
+            404
+          ],
+          "bone": "Body",
+          "mixed": true,
+          "area": 5.472521298239648,
+          "minEdge": 1.0025146081803988,
+          "maxEdge": 5.153187097326953
+        },
+        "score": 5.472521298239648
+      },
+      "WingUpper.R": {
+        "faceSamples": 12464,
+        "severeSamples": 23,
+        "mixedSevere": 23,
+        "nearCollapse": 0,
+        "minArea": 0.28443230810485015,
+        "maxArea": 2.18761584527018,
+        "minEdge": 0.4591366442872889,
+        "maxEdge": 2.242965010764127,
+        "worst": {
+          "t": 4,
+          "primitive": "PhoenixMesh:2",
+          "indices": [
+            928,
+            929,
+            942
+          ],
+          "bone": "WingUpper.R",
+          "mixed": true,
+          "area": 0.28443230810485015,
+          "minEdge": 0.4591366442872889,
+          "maxEdge": 0.9874658718813857
+        },
+        "score": 3.5157750069354656
+      },
+      "TailR_0": {
+        "faceSamples": 3854,
+        "severeSamples": 0,
+        "mixedSevere": 0,
+        "nearCollapse": 0,
+        "minArea": 0.9192122829142368,
+        "maxArea": 1.1240407410889823,
+        "minEdge": 0.918577920060964,
+        "maxEdge": 1.1362740072463213,
+        "worst": {
+          "t": 1.7999999523162842,
+          "primitive": "PhoenixMesh:1",
+          "indices": [
+            166,
+            167,
+            170
+          ],
+          "bone": "TailR_0",
+          "mixed": true,
+          "area": 1.1005177320744828,
+          "minEdge": 1.0213086981359603,
+          "maxEdge": 1.1362740072463213
+        },
+        "score": 1.1362740072463213
+      },
+      "TailL_0": {
+        "faceSamples": 1476,
+        "severeSamples": 0,
+        "mixedSevere": 0,
+        "nearCollapse": 0,
+        "minArea": 0.9578996236528312,
+        "maxArea": 1.0369576481940976,
+        "minEdge": 0.9524441166641372,
+        "maxEdge": 1.0352140952594495,
+        "worst": {
+          "t": 8,
+          "primitive": "PhoenixMesh:1",
+          "indices": [
+            324,
+            328,
+            327
+          ],
+          "bone": "TailL_0",
+          "mixed": true,
+          "area": 0.969050293489112,
+          "minEdge": 0.9524441166641372,
+          "maxEdge": 1.0132345608975568
+        },
+        "score": 1.0499303659960897
+      },
+      "WingFore.L": {
+        "faceSamples": 15826,
+        "severeSamples": 0,
+        "mixedSevere": 0,
+        "nearCollapse": 0,
+        "minArea": 0.9107640421469807,
+        "maxArea": 1.0749786891665918,
+        "minEdge": 0.9269321711694591,
+        "maxEdge": 1.0672252363776555,
+        "worst": {
+          "t": 5.599999904632568,
+          "primitive": "PhoenixMesh:0",
+          "indices": [
+            999,
+            1003,
+            1002
+          ],
+          "bone": "WingFore.L",
+          "mixed": true,
+          "area": 0.9107640421469807,
+          "minEdge": 0.9327237969282466,
+          "maxEdge": 0.9772030093458876
+        },
+        "score": 1.0979792281243996
+      },
+      "WingTip.L": {
+        "faceSamples": 30176,
+        "severeSamples": 0,
+        "mixedSevere": 0,
+        "nearCollapse": 0,
+        "minArea": 0.6476055396435876,
+        "maxArea": 1.5312647373351262,
+        "minEdge": 0.8097873507522293,
+        "maxEdge": 1.6821302298961283,
+        "worst": {
+          "t": 7.400000095367432,
+          "primitive": "PhoenixMesh:0",
+          "indices": [
+            1371,
+            1372,
+            1375
+          ],
+          "bone": "WingTip.L",
+          "mixed": true,
+          "area": 1.4269483045072837,
+          "minEdge": 0.9596243496743544,
+          "maxEdge": 1.6821302298961283
+        },
+        "score": 1.6821302298961283
+      },
+      "WingFore.R": {
+        "faceSamples": 15908,
+        "severeSamples": 0,
+        "mixedSevere": 0,
+        "nearCollapse": 0,
+        "minArea": 0.9099638221870341,
+        "maxArea": 1.1132238653208744,
+        "minEdge": 0.9249017128242148,
+        "maxEdge": 1.0653259730253586,
+        "worst": {
+          "t": 7.599999904632568,
+          "primitive": "PhoenixMesh:0",
+          "indices": [
+            1894,
+            1898,
+            1897
+          ],
+          "bone": "WingFore.R",
+          "mixed": true,
+          "area": 1.1132238653208744,
+          "minEdge": 0.9993776133752582,
+          "maxEdge": 1.0653259730253586
+        },
+        "score": 1.1132238653208744
+      },
+      "WingTip.R": {
+        "faceSamples": 30176,
+        "severeSamples": 0,
+        "mixedSevere": 0,
+        "nearCollapse": 0,
+        "minArea": 0.6407260108095039,
+        "maxArea": 1.5516155791357777,
+        "minEdge": 0.8036754546961036,
+        "maxEdge": 1.656368377280223,
+        "worst": {
+          "t": 4.400000095367432,
+          "primitive": "PhoenixMesh:0",
+          "indices": [
+            2404,
+            2405,
+            2408
+          ],
+          "bone": "WingTip.R",
+          "mixed": true,
+          "area": 1.442908274830666,
+          "minEdge": 0.9635364470577995,
+          "maxEdge": 1.656368377280223
+        },
+        "score": 1.656368377280223
+      },
+      "TailC_0": {
+        "faceSamples": 2419,
+        "severeSamples": 0,
+        "mixedSevere": 0,
+        "nearCollapse": 0,
+        "minArea": 0.770551076138381,
+        "maxArea": 1.272391387304654,
+        "minEdge": 0.8571423747982323,
+        "maxEdge": 1.208771444332963,
+        "worst": {
+          "t": 3.200000047683716,
+          "primitive": "PhoenixMesh:1",
+          "indices": [
+            16,
+            17,
+            20
+          ],
+          "bone": "TailC_0",
+          "mixed": true,
+          "area": 0.770551076138381,
+          "minEdge": 0.9891726650233068,
+          "maxEdge": 1.0542379250303737
+        },
+        "score": 1.2977725045969735
+      },
+      "TailL_1": {
+        "faceSamples": 2993,
+        "severeSamples": 6,
+        "mixedSevere": 6,
+        "nearCollapse": 0,
+        "minArea": 0.5417050604426871,
+        "maxArea": 2.5134321817004484,
+        "minEdge": 0.5441393721290598,
+        "maxEdge": 2.393791795439405,
+        "worst": {
+          "t": 5.800000190734863,
+          "primitive": "PhoenixMesh:1",
+          "indices": [
+            348,
+            352,
+            351
+          ],
+          "bone": "TailL_1",
+          "mixed": true,
+          "area": 2.5134321817004484,
+          "minEdge": 1.0673219919455545,
+          "maxEdge": 2.393791795439405
+        },
+        "score": 2.5134321817004484
+      },
+      "TailC_1": {
+        "faceSamples": 1681,
+        "severeSamples": 0,
+        "mixedSevere": 0,
+        "nearCollapse": 0,
+        "minArea": 0.7462677968593568,
+        "maxArea": 1.349666929743168,
+        "minEdge": 0.7320261498206042,
+        "maxEdge": 1.3989059005702087,
+        "worst": {
+          "t": 5.599999904632568,
+          "primitive": "PhoenixMesh:1",
+          "indices": [
+            235,
+            238,
+            239
+          ],
+          "bone": "TailC_1",
+          "mixed": true,
+          "area": 1.3410973165355082,
+          "minEdge": 1.0584606268653207,
+          "maxEdge": 1.3989059005702087
+        },
+        "score": 1.3989059005702087
+      },
+      "TailL_2": {
+        "faceSamples": 1681,
+        "severeSamples": 7,
+        "mixedSevere": 7,
+        "nearCollapse": 0,
+        "minArea": 0.6409721709733691,
+        "maxArea": 2.520767737076995,
+        "minEdge": 0.6394168206312543,
+        "maxEdge": 2.393791795439405,
+        "worst": {
+          "t": 5.800000190734863,
+          "primitive": "PhoenixMesh:1",
+          "indices": [
+            351,
+            352,
+            355
+          ],
+          "bone": "TailL_2",
+          "mixed": true,
+          "area": 2.520767737076995,
+          "minEdge": 1.042142806644065,
+          "maxEdge": 2.393791795439405
+        },
+        "score": 2.520767737076995
+      },
+      "TailC_2": {
+        "faceSamples": 1025,
+        "severeSamples": 0,
+        "mixedSevere": 0,
+        "nearCollapse": 0,
+        "minArea": 0.7975332096834036,
+        "maxArea": 1.537310323580384,
+        "minEdge": 0.8036045897358853,
+        "maxEdge": 1.5180705259454093,
+        "worst": {
+          "t": 5.800000190734863,
+          "primitive": "PhoenixMesh:1",
+          "indices": [
+            198,
+            202,
+            201
+          ],
+          "bone": "TailC_2",
+          "mixed": true,
+          "area": 1.537310323580384,
+          "minEdge": 1.1641115569555833,
+          "maxEdge": 1.5180705259454093
+        },
+        "score": 1.537310323580384
+      },
+      "TailR_2": {
+        "faceSamples": 1927,
+        "severeSamples": 0,
+        "mixedSevere": 0,
+        "nearCollapse": 0,
+        "minArea": 0.7702436868134995,
+        "maxArea": 1.6469101266979949,
+        "minEdge": 0.7811546444970378,
+        "maxEdge": 1.6527556342878196,
+        "worst": {
+          "t": 5.800000190734863,
+          "primitive": "PhoenixMesh:1",
+          "indices": [
+            249,
+            252,
+            253
+          ],
+          "bone": "TailR_2",
+          "mixed": true,
+          "area": 1.6469101266979949,
+          "minEdge": 1.1437619616896713,
+          "maxEdge": 1.6527556342878196
+        },
+        "score": 1.6527556342878196
+      },
+      "TailR_1": {
+        "faceSamples": 1968,
+        "severeSamples": 0,
+        "mixedSevere": 0,
+        "nearCollapse": 0,
+        "minArea": 0.7556339887959663,
+        "maxArea": 1.3228083550661962,
+        "minEdge": 0.7898692344389519,
+        "maxEdge": 1.2730530903593429,
+        "worst": {
+          "t": 6.199999809265137,
+          "primitive": "PhoenixMesh:1",
+          "indices": [
+            177,
+            181,
+            180
+          ],
+          "bone": "TailR_1",
+          "mixed": true,
+          "area": 0.7556339887959663,
+          "minEdge": 0.843186746844677,
+          "maxEdge": 0.9874200655348693
+        },
+        "score": 1.3233920321575379
+      },
+      "Head": {
+        "faceSamples": 52357,
+        "severeSamples": 0,
+        "mixedSevere": 0,
+        "nearCollapse": 0,
+        "minArea": 0.9298296609868599,
+        "maxArea": 1.0491642035940778,
+        "minEdge": 0.9357990594749266,
+        "maxEdge": 1.040697455363832,
+        "worst": {
+          "t": 0,
+          "primitive": "PhoenixMesh:3",
+          "indices": [
+            202,
+            206,
+            205
+          ],
+          "bone": "Head",
+          "mixed": true,
+          "area": 0.9298296609868599,
+          "minEdge": 0.9427718458494189,
+          "maxEdge": 0.9914952961055965
+        },
+        "score": 1.0754657997666648
+      },
+      "LegUpper.R": {
+        "faceSamples": 3444,
+        "severeSamples": 97,
+        "mixedSevere": 97,
+        "nearCollapse": 0,
+        "minArea": 0.34769635118702086,
+        "maxArea": 1.3341508498516255,
+        "minEdge": 0.7845239167407124,
+        "maxEdge": 1.338034855257384,
+        "worst": {
+          "t": 1.7999999523162842,
+          "primitive": "Phoenix_ProceduralLegs_Candidate:0",
+          "indices": [
+            34,
+            46,
+            45
+          ],
+          "bone": "LegUpper.R",
+          "mixed": true,
+          "area": 0.34769635118702086,
+          "minEdge": 0.8429018714043658,
+          "maxEdge": 0.9995206623278103
+        },
+        "score": 2.8760727473441743
+      },
+      "LegLower.R": {
+        "faceSamples": 3936,
+        "severeSamples": 33,
+        "mixedSevere": 33,
+        "nearCollapse": 0,
+        "minArea": 0.3927671497151405,
+        "maxArea": 1.1957591363891988,
+        "minEdge": 0.6341500643948673,
+        "maxEdge": 1.1936640239118033,
+        "worst": {
+          "t": 2.5999999046325684,
+          "primitive": "Phoenix_ProceduralLegs_Candidate:0",
+          "indices": [
+            38,
+            39,
+            50
+          ],
+          "bone": "LegLower.R",
+          "mixed": true,
+          "area": 0.3927671497151405,
+          "minEdge": 0.8295829753674778,
+          "maxEdge": 1.000000020953201
+        },
+        "score": 2.546037775117555
+      },
+      "Foot.R": {
+        "faceSamples": 3116,
+        "severeSamples": 0,
+        "mixedSevere": 0,
+        "nearCollapse": 0,
+        "minArea": 0.7188170882219,
+        "maxArea": 1.1560725222860593,
+        "minEdge": 0.745295031903549,
+        "maxEdge": 1.1570438380099577,
+        "worst": {
+          "t": 1.600000023841858,
+          "primitive": "Phoenix_ProceduralLegs_Candidate:0",
+          "indices": [
+            90,
+            91,
+            102
+          ],
+          "bone": "Foot.R",
+          "mixed": true,
+          "area": 0.7188170882219,
+          "minEdge": 0.7487310295623202,
+          "maxEdge": 0.9902161804285796
+        },
+        "score": 1.3911744954111307
+      },
+      "Toe1.R": {
+        "faceSamples": 6150,
+        "severeSamples": 0,
+        "mixedSevere": 0,
+        "nearCollapse": 0,
+        "minArea": 0.8579030110297433,
+        "maxArea": 1.1356833039650698,
+        "minEdge": 0.8619074605308293,
+        "maxEdge": 1.1355371790978839,
+        "worst": {
+          "t": 2.5999999046325684,
+          "primitive": "Phoenix_ProceduralLegs_Candidate:0",
+          "indices": [
+            111,
+            112,
+            121
+          ],
+          "bone": "Toe1.R",
+          "mixed": true,
+          "area": 0.8579030110297433,
+          "minEdge": 0.888533278188469,
+          "maxEdge": 0.9828442088491938
+        },
+        "score": 1.1656329295309236
+      },
+      "Toe2.R": {
+        "faceSamples": 6150,
+        "severeSamples": 0,
+        "mixedSevere": 0,
+        "nearCollapse": 0,
+        "minArea": 0.848449221883385,
+        "maxArea": 1.1371082513720794,
+        "minEdge": 0.861934230153008,
+        "maxEdge": 1.138934738238637,
+        "worst": {
+          "t": 3,
+          "primitive": "Phoenix_ProceduralLegs_Candidate:0",
+          "indices": [
+            194,
+            195,
+            204
+          ],
+          "bone": "Toe2.R",
+          "mixed": true,
+          "area": 0.848449221883385,
+          "minEdge": 0.861934230153008,
+          "maxEdge": 0.993491648557367
+        },
+        "score": 1.17862091708942
+      },
+      "Toe3.R": {
+        "faceSamples": 6150,
+        "severeSamples": 0,
+        "mixedSevere": 0,
+        "nearCollapse": 0,
+        "minArea": 0.8559964583909073,
+        "maxArea": 1.1379779940213222,
+        "minEdge": 0.8556328880439729,
+        "maxEdge": 1.1389347803013976,
+        "worst": {
+          "t": 3,
+          "primitive": "Phoenix_ProceduralLegs_Candidate:0",
+          "indices": [
+            287,
+            278,
+            297
+          ],
+          "bone": "Toe3.R",
+          "mixed": true,
+          "area": 0.878424359156699,
+          "minEdge": 0.8556328880439729,
+          "maxEdge": 0.9934916361595915
+        },
+        "score": 1.1687255293401109
+      },
+      "Toe4.R": {
+        "faceSamples": 6150,
+        "severeSamples": 0,
+        "mixedSevere": 0,
+        "nearCollapse": 0,
+        "minArea": 0.7997933046928307,
+        "maxArea": 1.1901808921582706,
+        "minEdge": 0.8052112273025173,
+        "maxEdge": 1.1903326519532706,
+        "worst": {
+          "t": 2.200000047683716,
+          "primitive": "Phoenix_ProceduralLegs_Candidate:0",
+          "indices": [
+            367,
+            368,
+            377
+          ],
+          "bone": "Toe4.R",
+          "mixed": true,
+          "area": 0.7997933046928307,
+          "minEdge": 0.8052112273025173,
+          "maxEdge": 0.9971058753139925
+        },
+        "score": 1.2503230448822784
+      },
+      "LegUpper.L": {
+        "faceSamples": 3444,
+        "severeSamples": 97,
+        "mixedSevere": 97,
+        "nearCollapse": 0,
+        "minArea": 0.3468962941730783,
+        "maxArea": 1.3341508467166145,
+        "minEdge": 0.7879170383121973,
+        "maxEdge": 1.3380348552573966,
+        "worst": {
+          "t": 1.7999999523162842,
+          "primitive": "Phoenix_ProceduralLegs_Candidate:0",
+          "indices": [
+            480,
+            492,
+            491
+          ],
+          "bone": "LegUpper.L",
+          "mixed": true,
+          "area": 0.3468962941730783,
+          "minEdge": 0.8428485806358716,
+          "maxEdge": 0.9999147498432837
+        },
+        "score": 2.8827059175820025
+      },
+      "LegLower.L": {
+        "faceSamples": 3936,
+        "severeSamples": 33,
+        "mixedSevere": 33,
+        "nearCollapse": 0,
+        "minArea": 0.392767320808459,
+        "maxArea": 1.2033859840600467,
+        "minEdge": 0.6331828782181035,
+        "maxEdge": 1.195217409194618,
+        "worst": {
+          "t": 5.599999904632568,
+          "primitive": "Phoenix_ProceduralLegs_Candidate:0",
+          "indices": [
+            484,
+            485,
+            496
+          ],
+          "bone": "LegLower.L",
+          "mixed": true,
+          "area": 0.392767320808459,
+          "minEdge": 0.8295830142597088,
+          "maxEdge": 1.0000000209531927
+        },
+        "score": 2.5460366660383906
+      },
+      "Foot.L": {
+        "faceSamples": 3116,
+        "severeSamples": 0,
+        "mixedSevere": 0,
+        "nearCollapse": 0,
+        "minArea": 0.7177360638457237,
+        "maxArea": 1.1567180163645243,
+        "minEdge": 0.7462118958926208,
+        "maxEdge": 1.1556181146256577,
+        "worst": {
+          "t": 1.600000023841858,
+          "primitive": "Phoenix_ProceduralLegs_Candidate:0",
+          "indices": [
+            537,
+            538,
+            549
+          ],
+          "bone": "Foot.L",
+          "mixed": true,
+          "area": 0.7177360638457237,
+          "minEdge": 0.7488255325275932,
+          "maxEdge": 0.9864812605310792
+        },
+        "score": 1.3932698249017461
+      },
+      "Toe1.L": {
+        "faceSamples": 6150,
+        "severeSamples": 0,
+        "mixedSevere": 0,
+        "nearCollapse": 0,
+        "minArea": 0.8579030110297409,
+        "maxArea": 1.1356833039650753,
+        "minEdge": 0.8619074605308258,
+        "maxEdge": 1.135537179097883,
+        "worst": {
+          "t": 6.599999904632568,
+          "primitive": "Phoenix_ProceduralLegs_Candidate:0",
+          "indices": [
+            557,
+            558,
+            567
+          ],
+          "bone": "Toe1.L",
+          "mixed": true,
+          "area": 0.8579030110297409,
+          "minEdge": 0.8885332781884714,
+          "maxEdge": 0.9828442088491876
+        },
+        "score": 1.165632929530927
+      },
+      "Toe2.L": {
+        "faceSamples": 6150,
+        "severeSamples": 0,
+        "mixedSevere": 0,
+        "nearCollapse": 0,
+        "minArea": 0.8484493076137681,
+        "maxArea": 1.1371082882132169,
+        "minEdge": 0.8619342857334658,
+        "maxEdge": 1.1389347803013934,
+        "worst": {
+          "t": 7,
+          "primitive": "Phoenix_ProceduralLegs_Candidate:0",
+          "indices": [
+            640,
+            641,
+            650
+          ],
+          "bone": "Toe2.L",
+          "mixed": true,
+          "area": 0.8484493076137681,
+          "minEdge": 0.8619342857334658,
+          "maxEdge": 0.9934916361595872
+        },
+        "score": 1.1786207979973047
+      },
+      "Toe3.L": {
+        "faceSamples": 6150,
+        "severeSamples": 0,
+        "mixedSevere": 0,
+        "nearCollapse": 0,
+        "minArea": 0.8137201629174371,
+        "maxArea": 1.173160397545611,
+        "minEdge": 0.8166730100491535,
+        "maxEdge": 1.1752750648047317,
+        "worst": {
+          "t": 0.4000000059604645,
+          "primitive": "Phoenix_ProceduralLegs_Candidate:0",
+          "indices": [
+            725,
+            726,
+            735
+          ],
+          "bone": "Toe3.L",
+          "mixed": true,
+          "area": 0.8137201629174371,
+          "minEdge": 0.8460260304032983,
+          "maxEdge": 0.9691558417866579
+        },
+        "score": 1.2289237081390394
+      },
+      "Toe4.L": {
+        "faceSamples": 6150,
+        "severeSamples": 0,
+        "mixedSevere": 0,
+        "nearCollapse": 0,
+        "minArea": 0.7997933023151816,
+        "maxArea": 1.1901808923346553,
+        "minEdge": 0.8052112273025186,
+        "maxEdge": 1.1903326519532664,
+        "worst": {
+          "t": 6.800000190734863,
+          "primitive": "Phoenix_ProceduralLegs_Candidate:0",
+          "indices": [
+            813,
+            814,
+            823
+          ],
+          "bone": "Toe4.L",
+          "mixed": true,
+          "area": 0.7997933023151816,
+          "minEdge": 0.8052112273025186,
+          "maxEdge": 0.9971058783085407
+        },
+        "score": 1.2503230485992756
+      }
+    },
+    "byPrimitive": {
+      "PhoenixMesh:0": {
+        "faceSamples": 118736,
+        "severeSamples": 441,
+        "mixedSevere": 441,
+        "nearCollapse": 0,
+        "minArea": 0.23130509422599432,
+        "maxArea": 5.472521298239648,
+        "minEdge": 0.3965503819230312,
+        "maxEdge": 5.153187097326953,
+        "worst": {
+          "t": 1.399999976158142,
+          "primitive": "PhoenixMesh:0",
+          "indices": [
+            400,
+            401,
+            404
+          ],
+          "bone": "Body",
+          "mixed": true,
+          "area": 5.472521298239648,
+          "minEdge": 1.0025146081803988,
+          "maxEdge": 5.153187097326953
+        },
+        "score": 5.472521298239648
+      },
+      "PhoenixMesh:1": {
+        "faceSamples": 18368,
+        "severeSamples": 66,
+        "mixedSevere": 66,
+        "nearCollapse": 0,
+        "minArea": 0.5417050604426871,
+        "maxArea": 4.016396034684754,
+        "minEdge": 0.5441393721290598,
+        "maxEdge": 4.260110678360914,
+        "worst": {
+          "t": 1.399999976158142,
+          "primitive": "PhoenixMesh:1",
+          "indices": [
+            258,
+            262,
+            261
+          ],
+          "bone": "Body",
+          "mixed": true,
+          "area": 4.008771538574566,
+          "minEdge": 1.0112365866961974,
+          "maxEdge": 4.260110678360914
+        },
+        "score": 4.260110678360914
+      },
+      "PhoenixMesh:2": {
+        "faceSamples": 76342,
+        "severeSamples": 518,
+        "mixedSevere": 518,
+        "nearCollapse": 0,
+        "minArea": 0.2706113880990578,
+        "maxArea": 5.300207770011294,
+        "minEdge": 0.44411470828840066,
+        "maxEdge": 5.291062132548989,
+        "worst": {
+          "t": 1.399999976158142,
+          "primitive": "PhoenixMesh:2",
+          "indices": [
+            60,
+            84,
+            83
+          ],
+          "bone": "Body",
+          "mixed": true,
+          "area": 5.300207770011294,
+          "minEdge": 1.0026566832585793,
+          "maxEdge": 5.291062132548989
+        },
+        "score": 5.300207770011294
+      },
+      "PhoenixMesh:3": {
+        "faceSamples": 17056,
+        "severeSamples": 0,
+        "mixedSevere": 0,
+        "nearCollapse": 0,
+        "minArea": 0.9298296609868599,
+        "maxArea": 1.0491642035940778,
+        "minEdge": 0.9357990594749266,
+        "maxEdge": 1.040697455363832,
+        "worst": {
+          "t": 0,
+          "primitive": "PhoenixMesh:3",
+          "indices": [
+            202,
+            206,
+            205
+          ],
+          "bone": "Head",
+          "mixed": true,
+          "area": 0.9298296609868599,
+          "minEdge": 0.9427718458494189,
+          "maxEdge": 0.9914952961055965
+        },
+        "score": 1.0754657997666648
+      },
+      "PhoenixMesh:4": {
+        "faceSamples": 2624,
+        "severeSamples": 0,
+        "mixedSevere": 0,
+        "nearCollapse": 0,
+        "minArea": 0.7161998179799458,
+        "maxArea": 1.728238660057953,
+        "minEdge": 0.783454848242245,
+        "maxEdge": 1.723469706416568,
+        "worst": {
+          "t": 0,
+          "primitive": "PhoenixMesh:4",
+          "indices": [
+            24,
+            25,
+            28
+          ],
+          "bone": "Body",
+          "mixed": true,
+          "area": 1.728238660057953,
+          "minEdge": 1.0030326627285162,
+          "maxEdge": 1.723469706416568
+        },
+        "score": 1.728238660057953
+      },
+      "PhoenixMesh:5": {
+        "faceSamples": 17712,
+        "severeSamples": 0,
+        "mixedSevere": 0,
+        "nearCollapse": 0,
+        "minArea": 0.991389659750891,
+        "maxArea": 1.0191278865120892,
+        "minEdge": 0.9913571026208285,
+        "maxEdge": 1.0195880583065369,
+        "worst": {
+          "t": 0,
+          "primitive": "PhoenixMesh:5",
+          "indices": [
+            90,
+            99,
+            100
+          ],
+          "bone": "Head",
+          "mixed": true,
+          "area": 1.0191275819956356,
+          "minEdge": 0.9995348478407234,
+          "maxEdge": 1.0195880583065369
+        },
+        "score": 1.0195880583065369
+      },
+      "Phoenix_ProceduralLegs_Candidate:0": {
+        "faceSamples": 43952,
+        "severeSamples": 260,
+        "mixedSevere": 260,
+        "nearCollapse": 0,
+        "minArea": 0.3468962941730783,
+        "maxArea": 1.3341508498516255,
+        "minEdge": 0.6331828782181035,
+        "maxEdge": 1.3380348552573966,
+        "worst": {
+          "t": 1.7999999523162842,
+          "primitive": "Phoenix_ProceduralLegs_Candidate:0",
+          "indices": [
+            480,
+            492,
+            491
+          ],
+          "bone": "LegUpper.L",
+          "mixed": true,
+          "area": 0.3468962941730783,
+          "minEdge": 0.8428485806358716,
+          "maxEdge": 0.9999147498432837
+        },
+        "score": 2.8827059175820025
+      },
+      "Phoenix_ProceduralLegs_Candidate:1": {
+        "faceSamples": 26240,
+        "severeSamples": 0,
+        "mixedSevere": 0,
+        "nearCollapse": 0,
+        "minArea": 0.9999999999997798,
+        "maxArea": 1.0000000000002842,
+        "minEdge": 0.999999999999789,
+        "maxEdge": 1.0000000000002844,
+        "worst": {
+          "t": 0,
+          "primitive": "Phoenix_ProceduralLegs_Candidate:1",
+          "indices": [
+            427,
+            437,
+            436
+          ],
+          "bone": "Toe4.R",
+          "mixed": false,
+          "area": 1.0000000000002789,
+          "minEdge": 0.9999999999999934,
+          "maxEdge": 1.0000000000002844
+        },
+        "score": 1.0000000000002844
+      }
+    },
+    "poses": [
+      {
+        "t": 0,
+        "severe": 80,
+        "novelComparedToFirst": 0,
+        "nearCollapse": 0
+      },
+      {
+        "t": 0.20000000298023224,
+        "severe": 80,
+        "novelComparedToFirst": 0,
+        "nearCollapse": 0
+      },
+      {
+        "t": 0.4000000059604645,
+        "severe": 80,
+        "novelComparedToFirst": 0,
+        "nearCollapse": 0
+      },
+      {
+        "t": 0.6000000238418579,
+        "severe": 80,
+        "novelComparedToFirst": 0,
+        "nearCollapse": 0
+      },
+      {
+        "t": 0.800000011920929,
+        "severe": 80,
+        "novelComparedToFirst": 0,
+        "nearCollapse": 0
+      },
+      {
+        "t": 1,
+        "severe": 71,
+        "novelComparedToFirst": 0,
+        "nearCollapse": 0
+      },
+      {
+        "t": 1.2000000476837158,
+        "severe": 67,
+        "novelComparedToFirst": 0,
+        "nearCollapse": 0
+      },
+      {
+        "t": 1.399999976158142,
+        "severe": 73,
+        "novelComparedToFirst": 2,
+        "nearCollapse": 0
+      },
+      {
+        "t": 1.600000023841858,
+        "severe": 75,
+        "novelComparedToFirst": 4,
+        "nearCollapse": 0
+      },
+      {
+        "t": 1.7999999523162842,
+        "severe": 73,
+        "novelComparedToFirst": 8,
+        "nearCollapse": 0
+      },
+      {
+        "t": 2,
+        "severe": 71,
+        "novelComparedToFirst": 8,
+        "nearCollapse": 0
+      },
+      {
+        "t": 2.200000047683716,
+        "severe": 62,
+        "novelComparedToFirst": 8,
+        "nearCollapse": 0
+      },
+      {
+        "t": 2.4000000953674316,
+        "severe": 58,
+        "novelComparedToFirst": 8,
+        "nearCollapse": 0
+      },
+      {
+        "t": 2.5999999046325684,
+        "severe": 38,
+        "novelComparedToFirst": 8,
+        "nearCollapse": 0
+      },
+      {
+        "t": 2.799999952316284,
+        "severe": 12,
+        "novelComparedToFirst": 8,
+        "nearCollapse": 0
+      },
+      {
+        "t": 3,
+        "severe": 15,
+        "novelComparedToFirst": 8,
+        "nearCollapse": 0
+      },
+      {
+        "t": 3.200000047683716,
+        "severe": 23,
+        "novelComparedToFirst": 10,
+        "nearCollapse": 0
+      },
+      {
+        "t": 3.4000000953674316,
+        "severe": 8,
+        "novelComparedToFirst": 8,
+        "nearCollapse": 0
+      },
+      {
+        "t": 3.5999999046325684,
+        "severe": 8,
+        "novelComparedToFirst": 8,
+        "nearCollapse": 0
+      },
+      {
+        "t": 3.799999952316284,
+        "severe": 12,
+        "novelComparedToFirst": 8,
+        "nearCollapse": 0
+      },
+      {
+        "t": 4,
+        "severe": 12,
+        "novelComparedToFirst": 8,
+        "nearCollapse": 0
+      },
+      {
+        "t": 4.199999809265137,
+        "severe": 10,
+        "novelComparedToFirst": 10,
+        "nearCollapse": 0
+      },
+      {
+        "t": 4.400000095367432,
+        "severe": 14,
+        "novelComparedToFirst": 10,
+        "nearCollapse": 0
+      },
+      {
+        "t": 4.599999904632568,
+        "severe": 8,
+        "novelComparedToFirst": 8,
+        "nearCollapse": 0
+      },
+      {
+        "t": 4.800000190734863,
+        "severe": 8,
+        "novelComparedToFirst": 8,
+        "nearCollapse": 0
+      },
+      {
+        "t": 5,
+        "severe": 12,
+        "novelComparedToFirst": 8,
+        "nearCollapse": 0
+      },
+      {
+        "t": 5.199999809265137,
+        "severe": 12,
+        "novelComparedToFirst": 8,
+        "nearCollapse": 0
+      },
+      {
+        "t": 5.400000095367432,
+        "severe": 12,
+        "novelComparedToFirst": 8,
+        "nearCollapse": 0
+      },
+      {
+        "t": 5.599999904632568,
+        "severe": 10,
+        "novelComparedToFirst": 10,
+        "nearCollapse": 0
+      },
+      {
+        "t": 5.800000190734863,
+        "severe": 14,
+        "novelComparedToFirst": 10,
+        "nearCollapse": 0
+      },
+      {
+        "t": 6,
+        "severe": 8,
+        "novelComparedToFirst": 8,
+        "nearCollapse": 0
+      },
+      {
+        "t": 6.199999809265137,
+        "severe": 8,
+        "novelComparedToFirst": 8,
+        "nearCollapse": 0
+      },
+      {
+        "t": 6.400000095367432,
+        "severe": 8,
+        "novelComparedToFirst": 8,
+        "nearCollapse": 0
+      },
+      {
+        "t": 6.599999904632568,
+        "severe": 11,
+        "novelComparedToFirst": 8,
+        "nearCollapse": 0
+      },
+      {
+        "t": 6.800000190734863,
+        "severe": 12,
+        "novelComparedToFirst": 8,
+        "nearCollapse": 0
+      },
+      {
+        "t": 7,
+        "severe": 12,
+        "novelComparedToFirst": 8,
+        "nearCollapse": 0
+      },
+      {
+        "t": 7.199999809265137,
+        "severe": 9,
+        "novelComparedToFirst": 9,
+        "nearCollapse": 0
+      },
+      {
+        "t": 7.400000095367432,
+        "severe": 11,
+        "novelComparedToFirst": 10,
+        "nearCollapse": 0
+      },
+      {
+        "t": 7.599999904632568,
+        "severe": 12,
+        "novelComparedToFirst": 8,
+        "nearCollapse": 0
+      },
+      {
+        "t": 7.800000190734863,
+        "severe": 8,
+        "novelComparedToFirst": 8,
+        "nearCollapse": 0
+      },
+      {
+        "t": 8,
+        "severe": 8,
+        "novelComparedToFirst": 8,
+        "nearCollapse": 0
+      }
+    ],
+    "scope": "Sampled area and edge strain versus bind geometry. Thresholds are candidate diagnostics, not visual approval. No normal inversion, coplanar collision, CCD or actual WebGL skin validation."
+  },
+  "crossings": {
+    "samples": 17,
+    "firstPosePairs": 4981,
+    "peakPairs": 5084,
+    "regions": {
+      "body|wing.L / cross-component": {
+        "hitSamples": 17,
+        "totalPairs": 1252,
+        "peakPairs": 76,
+        "maxLength": 0.046935304754578064,
+        "example": {
+          "t": 1,
+          "a": "PhoenixMesh:2",
+          "b": "PhoenixMesh:2",
+          "indicesA": [
+            316,
+            317,
+            339
+          ],
+          "indicesB": [
+            793,
+            782,
+            795
+          ],
+          "componentA": "19:12:15:16:42",
+          "componentB": "19:12:15:16:781"
+        }
+      },
+      "body|body / cross-component": {
+        "hitSamples": 17,
+        "totalPairs": 8362,
+        "peakPairs": 506,
+        "maxLength": 0.08661363231857466,
+        "example": {
+          "t": 1.5,
+          "a": "PhoenixMesh:0",
+          "b": "PhoenixMesh:2",
+          "indicesA": [
+            400,
+            401,
+            404
+          ],
+          "indicesB": [
+            82,
+            83,
+            106
+          ],
+          "componentA": "19:0:3:4:390",
+          "componentB": "19:12:15:16:42"
+        }
+      },
+      "body|wing.R / cross-component": {
+        "hitSamples": 17,
+        "totalPairs": 1154,
+        "peakPairs": 70,
+        "maxLength": 0.05279687881345745,
+        "example": {
+          "t": 0.5,
+          "a": "PhoenixMesh:2",
+          "b": "PhoenixMesh:2",
+          "indicesA": [
+            256,
+            280,
+            279
+          ],
+          "indicesB": [
+            918,
+            919,
+            932
+          ],
+          "componentA": "19:12:15:16:42",
+          "componentB": "19:12:15:16:911"
+        }
+      },
+      "body|leg.L / cross-component": {
+        "hitSamples": 17,
+        "totalPairs": 1364,
+        "peakPairs": 132,
+        "maxLength": 0.05090919623542278,
+        "example": {
+          "t": 2.5,
+          "a": "PhoenixMesh:2",
+          "b": "Phoenix_ProceduralLegs_Candidate:0",
+          "indicesA": [
+            82,
+            106,
+            105
+          ],
+          "indicesB": [
+            530,
+            531,
+            542
+          ],
+          "componentA": "19:12:15:16:42",
+          "componentB": "35:93:95:96:555"
+        }
+      },
+      "body|leg.R / cross-component": {
+        "hitSamples": 17,
+        "totalPairs": 1586,
+        "peakPairs": 135,
+        "maxLength": 0.04224257313873506,
+        "example": {
+          "t": 0,
+          "a": "PhoenixMesh:0",
+          "b": "Phoenix_ProceduralLegs_Candidate:0",
+          "indicesA": [
+            336,
+            340,
+            339
+          ],
+          "indicesB": [
+            108,
+            0,
+            11
+          ],
+          "componentA": "19:0:3:4:330",
+          "componentB": "35:93:95:96:109"
+        }
+      },
+      "body|body / same-component": {
+        "hitSamples": 4,
+        "totalPairs": 47,
+        "peakPairs": 16,
+        "maxLength": 0.12842957656661955,
+        "example": {
+          "t": 1,
+          "a": "PhoenixMesh:2",
+          "b": "PhoenixMesh:2",
+          "indicesA": [
+            299,
+            322,
+            320
+          ],
+          "indicesB": [
+            298,
+            321,
+            342
+          ],
+          "componentA": "19:12:15:16:42",
+          "componentB": "19:12:15:16:42"
+        }
+      },
+      "body|tail / cross-component": {
+        "hitSamples": 17,
+        "totalPairs": 2101,
+        "peakPairs": 155,
+        "maxLength": 0.16463798669918772,
+        "example": {
+          "t": 1,
+          "a": "PhoenixMesh:0",
+          "b": "PhoenixMesh:1",
+          "indicesA": [
+            415,
+            416,
+            419
+          ],
+          "indicesB": [
+            258,
+            262,
+            261
+          ],
+          "componentA": "19:0:3:4:405",
+          "componentB": "19:6:9:10:255"
+        }
+      },
+      "wing.L|wing.L / cross-component": {
+        "hitSamples": 17,
+        "totalPairs": 27561,
+        "peakPairs": 1629,
+        "maxLength": 0.12904472259709654,
+        "example": {
+          "t": 7.5,
+          "a": "PhoenixMesh:0",
+          "b": "PhoenixMesh:2",
+          "indicesA": [
+            1230,
+            1234,
+            1233
+          ],
+          "indicesB": [
+            883,
+            897,
+            896
+          ],
+          "componentA": "19:0:3:4:1227",
+          "componentB": "19:12:15:16:781"
+        }
+      },
+      "wing.R|wing.R / cross-component": {
+        "hitSamples": 17,
+        "totalPairs": 27825,
+        "peakPairs": 1650,
+        "maxLength": 0.10964135554488208,
+        "example": {
+          "t": 1.5,
+          "a": "PhoenixMesh:0",
+          "b": "PhoenixMesh:2",
+          "indicesA": [
+            1767,
+            1771,
+            1770
+          ],
+          "indicesB": [
+            998,
+            999,
+            1012
+          ],
+          "componentA": "19:0:3:4:1767",
+          "componentB": "19:12:15:16:911"
+        }
+      },
+      "tail|tail / cross-component": {
+        "hitSamples": 17,
+        "totalPairs": 2803,
+        "peakPairs": 208,
+        "maxLength": 0.13679188980065865,
+        "example": {
+          "t": 5,
+          "a": "PhoenixMesh:1",
+          "b": "PhoenixMesh:1",
+          "indicesA": [
+            66,
+            67,
+            70
+          ],
+          "indicesB": [
+            114,
+            118,
+            117
+          ],
+          "componentA": "19:6:9:10:51",
+          "componentB": "19:6:9:10:102"
+        }
+      },
+      "leg.R|leg.R / cross-component": {
+        "hitSamples": 17,
+        "totalPairs": 5073,
+        "peakPairs": 310,
+        "maxLength": 0.018906838739199294,
+        "example": {
+          "t": 2.5,
+          "a": "Phoenix_ProceduralLegs_Candidate:0",
+          "b": "Phoenix_ProceduralLegs_Candidate:0",
+          "indicesA": [
+            121,
+            122,
+            131
+          ],
+          "indicesB": [
+            296,
+            297,
+            306
+          ],
+          "componentA": "35:93:95:96:151",
+          "componentB": "35:93:95:96:319"
+        }
+      },
+      "leg.L|leg.L / cross-component": {
+        "hitSamples": 17,
+        "totalPairs": 5020,
+        "peakPairs": 297,
+        "maxLength": 0.01890684381526342,
+        "example": {
+          "t": 3.5,
+          "a": "Phoenix_ProceduralLegs_Candidate:0",
+          "b": "Phoenix_ProceduralLegs_Candidate:0",
+          "indicesA": [
+            567,
+            568,
+            577
+          ],
+          "indicesB": [
+            742,
+            743,
+            752
+          ],
+          "componentA": "35:93:95:96:597",
+          "componentB": "35:93:95:96:765"
+        }
+      },
+      "leg.R|leg.R / same-component": {
+        "hitSamples": 13,
+        "totalPairs": 208,
+        "peakPairs": 16,
+        "maxLength": 0.016389113994289328,
+        "example": {
+          "t": 4.5,
+          "a": "Phoenix_ProceduralLegs_Candidate:0",
+          "b": "Phoenix_ProceduralLegs_Candidate:0",
+          "indicesA": [
+            12,
+            24,
+            35
+          ],
+          "indicesB": [
+            59,
+            48,
+            71
+          ],
+          "componentA": "35:93:95:96:109",
+          "componentB": "35:93:95:96:109"
+        }
+      },
+      "leg.L|leg.L / same-component": {
+        "hitSamples": 13,
+        "totalPairs": 208,
+        "peakPairs": 16,
+        "maxLength": 0.016389115706357704,
+        "example": {
+          "t": 5.5,
+          "a": "Phoenix_ProceduralLegs_Candidate:0",
+          "b": "Phoenix_ProceduralLegs_Candidate:0",
+          "indicesA": [
+            458,
+            470,
+            481
+          ],
+          "indicesB": [
+            505,
+            494,
+            517
+          ],
+          "componentA": "35:93:95:96:555",
+          "componentB": "35:93:95:96:555"
+        }
+      },
+      "leg.R|tail / cross-component": {
+        "hitSamples": 3,
+        "totalPairs": 38,
+        "peakPairs": 16,
+        "maxLength": 0.0015653070950174541,
+        "example": {
+          "t": 6,
+          "a": "PhoenixMesh:1",
+          "b": "Phoenix_ProceduralLegs_Candidate:1",
+          "indicesA": [
+            267,
+            268,
+            271
+          ],
+          "indicesB": [
+            427,
+            437,
+            436
+          ],
+          "componentA": "19:6:9:10:255",
+          "componentB": "35:93:95:96:445"
+        }
+      }
+    },
+    "poses": [
+      {
+        "t": 0,
+        "hits": 4981,
+        "newComparedToFirstPose": 0,
+        "maxLength": 0.16463567807313395,
+        "counts": {
+          "body|wing.L / cross-component": 74,
+          "body|body / cross-component": 502,
+          "body|wing.R / cross-component": 69,
+          "body|leg.L / cross-component": 53,
+          "body|leg.R / cross-component": 48,
+          "body|body / same-component": 16,
+          "body|tail / cross-component": 155,
+          "wing.L|wing.L / cross-component": 1614,
+          "wing.R|wing.R / cross-component": 1638,
+          "tail|tail / cross-component": 206,
+          "leg.R|leg.R / cross-component": 310,
+          "leg.L|leg.L / cross-component": 296
+        }
+      },
+      {
+        "t": 0.5,
+        "hits": 4968,
+        "newComparedToFirstPose": 68,
+        "maxLength": 0.16463567807313412,
+        "counts": {
+          "body|wing.L / cross-component": 74,
+          "body|body / cross-component": 502,
+          "body|wing.R / cross-component": 69,
+          "body|leg.L / cross-component": 49,
+          "body|body / same-component": 16,
+          "body|tail / cross-component": 155,
+          "body|leg.R / cross-component": 39,
+          "wing.L|wing.L / cross-component": 1614,
+          "wing.R|wing.R / cross-component": 1638,
+          "tail|tail / cross-component": 206,
+          "leg.R|leg.R / cross-component": 310,
+          "leg.L|leg.L / cross-component": 296
+        }
+      },
+      {
+        "t": 1,
+        "hits": 4959,
+        "newComparedToFirstPose": 68,
+        "maxLength": 0.16463798669918772,
+        "counts": {
+          "body|wing.L / cross-component": 73,
+          "body|body / cross-component": 501,
+          "body|wing.R / cross-component": 69,
+          "body|leg.L / cross-component": 51,
+          "body|body / same-component": 13,
+          "body|tail / cross-component": 155,
+          "body|leg.R / cross-component": 39,
+          "wing.L|wing.L / cross-component": 1612,
+          "wing.R|wing.R / cross-component": 1636,
+          "tail|tail / cross-component": 206,
+          "leg.R|leg.R / cross-component": 308,
+          "leg.L|leg.L / cross-component": 296
+        }
+      },
+      {
+        "t": 1.5,
+        "hits": 4976,
+        "newComparedToFirstPose": 287,
+        "maxLength": 0.16457718274951466,
+        "counts": {
+          "body|wing.L / cross-component": 75,
+          "body|body / cross-component": 506,
+          "body|wing.R / cross-component": 67,
+          "body|leg.L / cross-component": 58,
+          "body|leg.R / cross-component": 51,
+          "body|body / same-component": 2,
+          "body|tail / cross-component": 152,
+          "wing.L|wing.L / cross-component": 1626,
+          "wing.R|wing.R / cross-component": 1624,
+          "tail|tail / cross-component": 208,
+          "leg.R|leg.R / cross-component": 310,
+          "leg.L|leg.L / cross-component": 297
+        }
+      },
+      {
+        "t": 2,
+        "hits": 5053,
+        "newComparedToFirstPose": 597,
+        "maxLength": 0.14629247902363882,
+        "counts": {
+          "body|wing.L / cross-component": 76,
+          "body|body / cross-component": 491,
+          "body|wing.R / cross-component": 66,
+          "body|leg.L / cross-component": 99,
+          "body|tail / cross-component": 145,
+          "body|leg.R / cross-component": 99,
+          "wing.L|wing.L / cross-component": 1625,
+          "wing.R|wing.R / cross-component": 1641,
+          "tail|tail / cross-component": 189,
+          "leg.R|leg.R / same-component": 16,
+          "leg.R|leg.R / cross-component": 295,
+          "leg.L|leg.L / same-component": 16,
+          "leg.L|leg.L / cross-component": 295
+        }
+      },
+      {
+        "t": 2.5,
+        "hits": 5084,
+        "newComparedToFirstPose": 642,
+        "maxLength": 0.12758476192166346,
+        "counts": {
+          "body|wing.L / cross-component": 73,
+          "body|body / cross-component": 495,
+          "body|wing.R / cross-component": 68,
+          "body|leg.L / cross-component": 132,
+          "body|tail / cross-component": 122,
+          "body|leg.R / cross-component": 133,
+          "wing.L|wing.L / cross-component": 1629,
+          "wing.R|wing.R / cross-component": 1650,
+          "tail|tail / cross-component": 160,
+          "leg.R|leg.R / same-component": 16,
+          "leg.R|leg.R / cross-component": 295,
+          "leg.L|leg.L / same-component": 16,
+          "leg.L|leg.L / cross-component": 295
+        }
+      },
+      {
+        "t": 3,
+        "hits": 5005,
+        "newComparedToFirstPose": 690,
+        "maxLength": 0.12626824078151433,
+        "counts": {
+          "body|wing.L / cross-component": 74,
+          "body|body / cross-component": 485,
+          "body|wing.R / cross-component": 69,
+          "body|leg.L / cross-component": 121,
+          "body|tail / cross-component": 116,
+          "body|leg.R / cross-component": 132,
+          "wing.L|wing.L / cross-component": 1619,
+          "wing.R|wing.R / cross-component": 1632,
+          "tail|tail / cross-component": 135,
+          "leg.R|leg.R / same-component": 16,
+          "leg.R|leg.R / cross-component": 295,
+          "leg.L|leg.L / same-component": 16,
+          "leg.L|leg.L / cross-component": 295
+        }
+      },
+      {
+        "t": 3.5,
+        "hits": 5019,
+        "newComparedToFirstPose": 660,
+        "maxLength": 0.12645846378455006,
+        "counts": {
+          "body|wing.L / cross-component": 73,
+          "body|body / cross-component": 492,
+          "body|wing.R / cross-component": 67,
+          "body|leg.L / cross-component": 98,
+          "body|tail / cross-component": 111,
+          "body|leg.R / cross-component": 135,
+          "wing.L|wing.L / cross-component": 1620,
+          "wing.R|wing.R / cross-component": 1631,
+          "tail|tail / cross-component": 154,
+          "leg.R|tail / cross-component": 16,
+          "leg.R|leg.R / same-component": 16,
+          "leg.R|leg.R / cross-component": 295,
+          "leg.L|leg.L / same-component": 16,
+          "leg.L|leg.L / cross-component": 295
+        }
+      },
+      {
+        "t": 4,
+        "hits": 4926,
+        "newComparedToFirstPose": 615,
+        "maxLength": 0.1261947322451269,
+        "counts": {
+          "body|wing.L / cross-component": 76,
+          "body|body / cross-component": 482,
+          "body|wing.R / cross-component": 68,
+          "body|leg.L / cross-component": 77,
+          "body|tail / cross-component": 110,
+          "body|leg.R / cross-component": 99,
+          "wing.L|wing.L / cross-component": 1618,
+          "wing.R|wing.R / cross-component": 1637,
+          "tail|tail / cross-component": 137,
+          "leg.R|leg.R / same-component": 16,
+          "leg.R|leg.R / cross-component": 295,
+          "leg.L|leg.L / same-component": 16,
+          "leg.L|leg.L / cross-component": 295
+        }
+      },
+      {
+        "t": 4.5,
+        "hits": 5008,
+        "newComparedToFirstPose": 640,
+        "maxLength": 0.12859511064429618,
+        "counts": {
+          "body|wing.L / cross-component": 73,
+          "body|body / cross-component": 495,
+          "body|wing.R / cross-component": 69,
+          "body|leg.L / cross-component": 89,
+          "body|tail / cross-component": 110,
+          "body|leg.R / cross-component": 120,
+          "wing.L|wing.L / cross-component": 1626,
+          "wing.R|wing.R / cross-component": 1644,
+          "tail|tail / cross-component": 149,
+          "leg.R|tail / cross-component": 11,
+          "leg.R|leg.R / same-component": 16,
+          "leg.R|leg.R / cross-component": 295,
+          "leg.L|leg.L / same-component": 16,
+          "leg.L|leg.L / cross-component": 295
+        }
+      },
+      {
+        "t": 5,
+        "hits": 4911,
+        "newComparedToFirstPose": 599,
+        "maxLength": 0.13679188980065865,
+        "counts": {
+          "body|wing.L / cross-component": 72,
+          "body|body / cross-component": 485,
+          "body|wing.R / cross-component": 66,
+          "body|leg.L / cross-component": 66,
+          "body|tail / cross-component": 110,
+          "body|leg.R / cross-component": 81,
+          "wing.L|wing.L / cross-component": 1618,
+          "wing.R|wing.R / cross-component": 1640,
+          "tail|tail / cross-component": 151,
+          "leg.R|leg.R / same-component": 16,
+          "leg.R|leg.R / cross-component": 295,
+          "leg.L|leg.L / same-component": 16,
+          "leg.L|leg.L / cross-component": 295
+        }
+      },
+      {
+        "t": 5.5,
+        "hits": 4932,
+        "newComparedToFirstPose": 655,
+        "maxLength": 0.12680215529057515,
+        "counts": {
+          "body|wing.L / cross-component": 74,
+          "body|body / cross-component": 490,
+          "body|wing.R / cross-component": 68,
+          "body|leg.L / cross-component": 79,
+          "body|tail / cross-component": 110,
+          "body|leg.R / cross-component": 99,
+          "wing.L|wing.L / cross-component": 1625,
+          "wing.R|wing.R / cross-component": 1620,
+          "tail|tail / cross-component": 145,
+          "leg.R|leg.R / same-component": 16,
+          "leg.R|leg.R / cross-component": 295,
+          "leg.L|leg.L / same-component": 16,
+          "leg.L|leg.L / cross-component": 295
+        }
+      },
+      {
+        "t": 6,
+        "hits": 5023,
+        "newComparedToFirstPose": 646,
+        "maxLength": 0.12809006244190568,
+        "counts": {
+          "body|wing.L / cross-component": 73,
+          "body|body / cross-component": 495,
+          "body|wing.R / cross-component": 70,
+          "body|leg.L / cross-component": 87,
+          "body|tail / cross-component": 110,
+          "body|leg.R / cross-component": 123,
+          "wing.L|wing.L / cross-component": 1625,
+          "wing.R|wing.R / cross-component": 1649,
+          "tail|tail / cross-component": 158,
+          "leg.R|tail / cross-component": 11,
+          "leg.R|leg.R / same-component": 16,
+          "leg.R|leg.R / cross-component": 295,
+          "leg.L|leg.L / same-component": 16,
+          "leg.L|leg.L / cross-component": 295
+        }
+      },
+      {
+        "t": 6.5,
+        "hits": 4916,
+        "newComparedToFirstPose": 594,
+        "maxLength": 0.12632177645771359,
+        "counts": {
+          "body|wing.L / cross-component": 72,
+          "body|body / cross-component": 481,
+          "body|wing.R / cross-component": 67,
+          "body|leg.L / cross-component": 66,
+          "body|tail / cross-component": 110,
+          "body|leg.R / cross-component": 81,
+          "wing.L|wing.L / cross-component": 1621,
+          "wing.R|wing.R / cross-component": 1639,
+          "tail|tail / cross-component": 157,
+          "leg.R|leg.R / same-component": 16,
+          "leg.R|leg.R / cross-component": 295,
+          "leg.L|leg.L / same-component": 16,
+          "leg.L|leg.L / cross-component": 295
+        }
+      },
+      {
+        "t": 7,
+        "hits": 4902,
+        "newComparedToFirstPose": 602,
+        "maxLength": 0.12636467431149123,
+        "counts": {
+          "body|wing.L / cross-component": 76,
+          "body|body / cross-component": 478,
+          "body|wing.R / cross-component": 68,
+          "body|leg.L / cross-component": 77,
+          "body|tail / cross-component": 110,
+          "body|leg.R / cross-component": 84,
+          "wing.L|wing.L / cross-component": 1615,
+          "wing.R|wing.R / cross-component": 1635,
+          "tail|tail / cross-component": 137,
+          "leg.R|leg.R / same-component": 16,
+          "leg.R|leg.R / cross-component": 295,
+          "leg.L|leg.L / same-component": 16,
+          "leg.L|leg.L / cross-component": 295
+        }
+      },
+      {
+        "t": 7.5,
+        "hits": 4976,
+        "newComparedToFirstPose": 635,
+        "maxLength": 0.12904472259709654,
+        "counts": {
+          "body|wing.L / cross-component": 73,
+          "body|body / cross-component": 496,
+          "body|wing.R / cross-component": 68,
+          "body|leg.L / cross-component": 90,
+          "body|tail / cross-component": 110,
+          "body|leg.R / cross-component": 117,
+          "wing.L|wing.L / cross-component": 1627,
+          "wing.R|wing.R / cross-component": 1636,
+          "tail|tail / cross-component": 137,
+          "leg.R|leg.R / same-component": 16,
+          "leg.R|leg.R / cross-component": 295,
+          "leg.L|leg.L / same-component": 16,
+          "leg.L|leg.L / cross-component": 295
+        }
+      },
+      {
+        "t": 8,
+        "hits": 4963,
+        "newComparedToFirstPose": 597,
+        "maxLength": 0.1265166823550763,
+        "counts": {
+          "body|wing.L / cross-component": 71,
+          "body|body / cross-component": 486,
+          "body|wing.R / cross-component": 66,
+          "body|leg.L / cross-component": 72,
+          "body|tail / cross-component": 110,
+          "body|leg.R / cross-component": 106,
+          "wing.L|wing.L / cross-component": 1627,
+          "wing.R|wing.R / cross-component": 1635,
+          "tail|tail / cross-component": 168,
+          "leg.R|leg.R / same-component": 16,
+          "leg.R|leg.R / cross-component": 295,
+          "leg.L|leg.L / same-component": 16,
+          "leg.L|leg.L / cross-component": 295
+        }
+      }
+    ],
+    "scope": "Proper noncoplanar triangle crossing only. Same-vertex adjacency and exact reversed duplicate faces excluded. Coplanar, tangent, enclosed-volume, CCD and visual interpretation not covered. New pairs relative to first sampled pose are diagnostics, not automatically art defects."
+  },
+  "execution": "Actual GLB decoded and audited in JS isolate; no Node CLI, WebGL, mesh edit or visual acceptance."
+}

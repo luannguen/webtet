@@ -1,0 +1,283 @@
+{
+  "status": "SAMPLED_PROXY_TRIANGLE_CLEARANCE_PASS_VISUAL_HOLD",
+  "baseline": "3270a81e62b70eed2ab0013af7fc1edfb1daabf6",
+  "sourceComplete": false,
+  "gate": "HOLD",
+  "synthetic": {
+    "inside": true,
+    "crossingAllVerticesOutside": true,
+    "enclosesSection": true,
+    "boundary": true,
+    "above": true,
+    "aabbFalsePositive": true,
+    "outsideEnd": true
+  },
+  "decodedBytes": 2326376,
+  "headerBytes": 2326376,
+  "coarse": {
+    "samples": 241,
+    "keyStride": 8,
+    "substeps": 1,
+    "timeRange": null,
+    "dimensions": {
+      "halfDepth": 0.24,
+      "eaveDrop": 0.16,
+      "thickness": 0.08
+    },
+    "groups": {
+      "PhoenixMesh:0": {
+        "triangles": 2896,
+        "vertices": 2529,
+        "material": "M_PhoenixWingFeather",
+        "plantedHitSamples": 0,
+        "postReleaseHitSamples": 0,
+        "maxHitTriangles": 0,
+        "firstPostReleaseHit": null,
+        "lastPostReleaseHit": null,
+        "vertexOnlyMissSamples": 0
+      },
+      "PhoenixMesh:1": {
+        "triangles": 448,
+        "vertices": 357,
+        "material": "M_PhoenixTailPlume",
+        "plantedHitSamples": 0,
+        "postReleaseHitSamples": 0,
+        "maxHitTriangles": 0,
+        "firstPostReleaseHit": null,
+        "lastPostReleaseHit": null,
+        "vertexOnlyMissSamples": 0
+      },
+      "PhoenixMesh:2": {
+        "triangles": 1862,
+        "vertices": 1041,
+        "material": "M_PhoenixBodyPlumage",
+        "plantedHitSamples": 0,
+        "postReleaseHitSamples": 0,
+        "maxHitTriangles": 0,
+        "firstPostReleaseHit": null,
+        "lastPostReleaseHit": null,
+        "vertexOnlyMissSamples": 0
+      },
+      "PhoenixMesh:3": {
+        "triangles": 416,
+        "vertices": 304,
+        "material": "M_PhoenixGoldBeak",
+        "plantedHitSamples": 0,
+        "postReleaseHitSamples": 0,
+        "maxHitTriangles": 0,
+        "firstPostReleaseHit": null,
+        "lastPostReleaseHit": null,
+        "vertexOnlyMissSamples": 0
+      },
+      "PhoenixMesh:4": {
+        "triangles": 64,
+        "vertices": 60,
+        "material": "M_PhoenixJadeAccent",
+        "plantedHitSamples": 0,
+        "postReleaseHitSamples": 0,
+        "maxHitTriangles": 0,
+        "firstPostReleaseHit": null,
+        "lastPostReleaseHit": null,
+        "vertexOnlyMissSamples": 0
+      },
+      "PhoenixMesh:5": {
+        "triangles": 432,
+        "vertices": 220,
+        "material": "M_PhoenixEye",
+        "plantedHitSamples": 0,
+        "postReleaseHitSamples": 0,
+        "maxHitTriangles": 0,
+        "firstPostReleaseHit": null,
+        "lastPostReleaseHit": null,
+        "vertexOnlyMissSamples": 0
+      },
+      "PhoenixMesh:6": {
+        "triangles": 936,
+        "vertices": 849,
+        "material": "M_PhoenixWingFeather",
+        "plantedHitSamples": 0,
+        "postReleaseHitSamples": 0,
+        "maxHitTriangles": 0,
+        "firstPostReleaseHit": null,
+        "lastPostReleaseHit": null,
+        "vertexOnlyMissSamples": 0
+      },
+      "PhoenixMesh:7": {
+        "triangles": 1960,
+        "vertices": 1680,
+        "material": "M_PhoenixWingUnderside",
+        "plantedHitSamples": 0,
+        "postReleaseHitSamples": 0,
+        "maxHitTriangles": 0,
+        "firstPostReleaseHit": null,
+        "lastPostReleaseHit": null,
+        "vertexOnlyMissSamples": 0
+      },
+      "Phoenix_ProceduralLegs_Candidate:0": {
+        "triangles": 1072,
+        "vertices": 556,
+        "material": "Phoenix_Tarsus_BurnishedGold",
+        "plantedHitSamples": 0,
+        "postReleaseHitSamples": 0,
+        "maxHitTriangles": 0,
+        "firstPostReleaseHit": null,
+        "lastPostReleaseHit": null,
+        "vertexOnlyMissSamples": 0
+      },
+      "Phoenix_ProceduralLegs_Candidate:1": {
+        "triangles": 640,
+        "vertices": 336,
+        "material": "Phoenix_Talon_DarkHorn",
+        "plantedHitSamples": 0,
+        "postReleaseHitSamples": 0,
+        "maxHitTriangles": 0,
+        "firstPostReleaseHit": null,
+        "lastPostReleaseHit": null,
+        "vertexOnlyMissSamples": 0
+      }
+    },
+    "postReleaseHitGroups": [],
+    "scope": "Static triangle vs provisional ridge at sampled poses, rigid FK from existing audit. Contact counts as hit; no triangle CCD, self-collision, real roof or visual QA."
+  },
+  "release": {
+    "samples": 91,
+    "keyStride": 2,
+    "substeps": 1,
+    "timeRange": [
+      1.35,
+      2.1
+    ],
+    "dimensions": {
+      "halfDepth": 0.24,
+      "eaveDrop": 0.16,
+      "thickness": 0.08
+    },
+    "groups": {
+      "PhoenixMesh:0": {
+        "triangles": 2896,
+        "vertices": 2529,
+        "material": "M_PhoenixWingFeather",
+        "plantedHitSamples": 0,
+        "postReleaseHitSamples": 0,
+        "maxHitTriangles": 0,
+        "firstPostReleaseHit": null,
+        "lastPostReleaseHit": null,
+        "vertexOnlyMissSamples": 0
+      },
+      "PhoenixMesh:1": {
+        "triangles": 448,
+        "vertices": 357,
+        "material": "M_PhoenixTailPlume",
+        "plantedHitSamples": 0,
+        "postReleaseHitSamples": 0,
+        "maxHitTriangles": 0,
+        "firstPostReleaseHit": null,
+        "lastPostReleaseHit": null,
+        "vertexOnlyMissSamples": 0
+      },
+      "PhoenixMesh:2": {
+        "triangles": 1862,
+        "vertices": 1041,
+        "material": "M_PhoenixBodyPlumage",
+        "plantedHitSamples": 0,
+        "postReleaseHitSamples": 0,
+        "maxHitTriangles": 0,
+        "firstPostReleaseHit": null,
+        "lastPostReleaseHit": null,
+        "vertexOnlyMissSamples": 0
+      },
+      "PhoenixMesh:3": {
+        "triangles": 416,
+        "vertices": 304,
+        "material": "M_PhoenixGoldBeak",
+        "plantedHitSamples": 0,
+        "postReleaseHitSamples": 0,
+        "maxHitTriangles": 0,
+        "firstPostReleaseHit": null,
+        "lastPostReleaseHit": null,
+        "vertexOnlyMissSamples": 0
+      },
+      "PhoenixMesh:4": {
+        "triangles": 64,
+        "vertices": 60,
+        "material": "M_PhoenixJadeAccent",
+        "plantedHitSamples": 0,
+        "postReleaseHitSamples": 0,
+        "maxHitTriangles": 0,
+        "firstPostReleaseHit": null,
+        "lastPostReleaseHit": null,
+        "vertexOnlyMissSamples": 0
+      },
+      "PhoenixMesh:5": {
+        "triangles": 432,
+        "vertices": 220,
+        "material": "M_PhoenixEye",
+        "plantedHitSamples": 0,
+        "postReleaseHitSamples": 0,
+        "maxHitTriangles": 0,
+        "firstPostReleaseHit": null,
+        "lastPostReleaseHit": null,
+        "vertexOnlyMissSamples": 0
+      },
+      "PhoenixMesh:6": {
+        "triangles": 936,
+        "vertices": 849,
+        "material": "M_PhoenixWingFeather",
+        "plantedHitSamples": 0,
+        "postReleaseHitSamples": 0,
+        "maxHitTriangles": 0,
+        "firstPostReleaseHit": null,
+        "lastPostReleaseHit": null,
+        "vertexOnlyMissSamples": 0
+      },
+      "PhoenixMesh:7": {
+        "triangles": 1960,
+        "vertices": 1680,
+        "material": "M_PhoenixWingUnderside",
+        "plantedHitSamples": 0,
+        "postReleaseHitSamples": 0,
+        "maxHitTriangles": 0,
+        "firstPostReleaseHit": null,
+        "lastPostReleaseHit": null,
+        "vertexOnlyMissSamples": 0
+      },
+      "Phoenix_ProceduralLegs_Candidate:0": {
+        "triangles": 1072,
+        "vertices": 556,
+        "material": "Phoenix_Tarsus_BurnishedGold",
+        "plantedHitSamples": 0,
+        "postReleaseHitSamples": 0,
+        "maxHitTriangles": 0,
+        "firstPostReleaseHit": null,
+        "lastPostReleaseHit": null,
+        "vertexOnlyMissSamples": 0
+      },
+      "Phoenix_ProceduralLegs_Candidate:1": {
+        "triangles": 640,
+        "vertices": 336,
+        "material": "Phoenix_Talon_DarkHorn",
+        "plantedHitSamples": 0,
+        "postReleaseHitSamples": 0,
+        "maxHitTriangles": 0,
+        "firstPostReleaseHit": null,
+        "lastPostReleaseHit": null,
+        "vertexOnlyMissSamples": 0
+      }
+    },
+    "postReleaseHitGroups": [],
+    "scope": "Static triangle vs provisional ridge at sampled poses, rigid FK from existing audit. Contact counts as hit; no triangle CCD, self-collision, real roof or visual QA."
+  },
+  "inputBlobs": {
+    "motion-reference.mjs": "b3a108cd00ff904f0807bba6e047b4ece1a99b95",
+    "phoenix-takeoff-265/takeoff-reference.mjs": "cbd161b8ba55f7a24b3989c4a12cc5365b324875",
+    "phoenix-legs-265/extend-phoenix-legs.mjs": "e8233801ac6c3d335b130a0a7de2259de7da2b14",
+    "phoenix-ik-265/bake-leg-clip.mjs": "58ec305c680a444bd5d62408305bd4872b85c33b",
+    "phoenix-full-motion-265/full-motion.mjs": "cdb9eb62020213bb617f5b395dd4c0929771d77f",
+    "phoenix-roof-registration-265/roof-registration.mjs": "0bca759f4068162b7d2149b3866f60841da1315c",
+    "phoenix-roof-solid-266/ridge-solid.mjs": "d05681b7b09107f21013bb13819a3005a718d6d2",
+    "phoenix-legs-265/rest-joints.json": "6b85d5fb5ef2e068ffffc8ce301fad14fe245db7",
+    "phoenix-ankle-clearance-265/fit.json": "84130d4cca5def5824e2e2e8a01943ad39728a04",
+    "phoenix-prune-266/phoenix-pruned-266.glb": "0d387155d5f304411d768294d07cfb6a8cd4d17b"
+  },
+  "execution": "JavaScript isolate: remote module bodies and decoded inputs; Node CLI and browser not executed."
+}

@@ -1,0 +1,255 @@
+{
+  "version": "ART-09C",
+  "sourceBlob": "7dce5cf082e17c974233cb88f7cb26801f58bdb5",
+  "sourceSize": [
+    1200,
+    645
+  ],
+  "patches": [
+    {
+      "id": "neck-head",
+      "child": "head",
+      "center": [
+        940,
+        235
+      ],
+      "radius": [
+        36,
+        34
+      ],
+      "donor": [
+        898,
+        274,
+        37,
+        48
+      ],
+      "maxDeg": 4
+    },
+    {
+      "id": "mane-neck",
+      "child": "mane",
+      "center": [
+        899,
+        241
+      ],
+      "radius": [
+        31,
+        43
+      ],
+      "donor": [
+        899,
+        272,
+        29,
+        48
+      ],
+      "maxDeg": 5
+    },
+    {
+      "id": "antler-root",
+      "child": "antlers",
+      "center": [
+        953,
+        153
+      ],
+      "radius": [
+        22,
+        17
+      ],
+      "donor": [
+        960,
+        162,
+        29,
+        19
+      ],
+      "maxDeg": 2
+    },
+    {
+      "id": "front-near-shoulder",
+      "child": "front-near-leg",
+      "center": [
+        913,
+        451
+      ],
+      "radius": [
+        37,
+        42
+      ],
+      "donor": [
+        898,
+        423,
+        45,
+        45
+      ],
+      "maxDeg": 6
+    },
+    {
+      "id": "front-far-shoulder",
+      "child": "front-far-leg",
+      "center": [
+        987,
+        489
+      ],
+      "radius": [
+        29,
+        25
+      ],
+      "donor": [
+        959,
+        439,
+        37,
+        39
+      ],
+      "maxDeg": 5
+    },
+    {
+      "id": "hind-near-hip",
+      "child": "hind-near-leg",
+      "center": [
+        511,
+        373
+      ],
+      "radius": [
+        31,
+        39
+      ],
+      "donor": [
+        492,
+        337,
+        30,
+        39
+      ],
+      "maxDeg": 6
+    },
+    {
+      "id": "hind-far-hip",
+      "child": "hind-far-leg",
+      "center": [
+        574,
+        348
+      ],
+      "radius": [
+        25,
+        27
+      ],
+      "donor": [
+        568,
+        300,
+        31,
+        17
+      ],
+      "maxDeg": 5
+    },
+    {
+      "id": "front-near-wrist",
+      "child": "front-near-claw",
+      "center": [
+        926,
+        550
+      ],
+      "radius": [
+        17,
+        23
+      ],
+      "donor": [
+        906,
+        515,
+        14,
+        22
+      ],
+      "maxDeg": 8
+    },
+    {
+      "id": "front-far-wrist",
+      "child": "front-far-claw",
+      "center": [
+        1060,
+        474
+      ],
+      "radius": [
+        23,
+        13
+      ],
+      "donor": [
+        1020,
+        474,
+        25,
+        15
+      ],
+      "maxDeg": 8
+    },
+    {
+      "id": "hind-near-wrist",
+      "child": "hind-near-claw",
+      "center": [
+        438,
+        495
+      ],
+      "radius": [
+        15,
+        25
+      ],
+      "donor": [
+        439,
+        467,
+        13,
+        22
+      ],
+      "maxDeg": 8
+    },
+    {
+      "id": "hind-far-wrist",
+      "child": "hind-far-claw",
+      "center": [
+        625,
+        405
+      ],
+      "radius": [
+        24,
+        16
+      ],
+      "donor": [
+        586,
+        387,
+        25,
+        14
+      ],
+      "maxDeg": 8
+    },
+    {
+      "id": "tail-base",
+      "child": "tail",
+      "center": [
+        412,
+        409
+      ],
+      "radius": [
+        32,
+        23
+      ],
+      "donor": [
+        380,
+        398,
+        29,
+        26
+      ],
+      "maxDeg": 4
+    }
+  ],
+  "parents": {
+    "head": "body",
+    "mane": "head",
+    "antlers": "head",
+    "whiskers": "head",
+    "tail": "body",
+    "front-near-leg": "body",
+    "front-far-leg": "body",
+    "hind-near-leg": "body",
+    "hind-far-leg": "body",
+    "front-near-claw": "front-near-leg",
+    "front-far-claw": "front-far-leg",
+    "hind-near-claw": "hind-near-leg",
+    "hind-far-claw": "hind-far-leg",
+    "body": null
+  },
+  "scope": "Manually positioned near-joint donor crops sampled from visible original artwork. Approximate underpaint, not reconstructed hidden anatomy."
+}

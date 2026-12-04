@@ -4,7 +4,7 @@
   "sourceComplete": false,
   "algorithmReference": "MATH_REFERENCE_AND_MESH_STRESS_TESTED",
   "integratedRig": "NOT_IMPLEMENTED",
-  "visualProof": "NOT_VERIFIED",
+  "visualProof": "PREP_LAB_VERIFIED_WITH_OPEN_HOLD_BLOCKERS",
   "requirements": [
     {
       "id": "dragon",
@@ -50,6 +50,90 @@
             }
           ]
         }
+      },
+      "motion266": {
+        "checkpoint": "ART-08C5",
+        "status": "SAMPLED_DEFORMATION_PASS_BROWSER_HOLD",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/dragon-motion.mjs",
+        "test": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/dragon-motion.test.mjs",
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/dragon-motion-test.json",
+        "preview": "?dragon=inertial266&t=1.8&speed=0.25&reduce=0",
+        "gate": "HOLD",
+        "remaining": [
+          "browser A/B comparison and projected left-bank anchor",
+          "alpha-aware overlap and final art approval"
+        ]
+      },
+      "relief266": {
+        "checkpoint": "ART-09A",
+        "status": "TEXTURED_ANIMATED_RELIEF_RESOURCE_EXPORTED_BROWSER_HOLD",
+        "asset": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-relief-266/dragon-relief-266.glb",
+        "gitBlob": "b749e0211df76a8195c14877b1e2a2742869fe80",
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-relief-266/publication-test.json",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-relief-266/build-glb.mjs",
+        "regionMap": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-relief-266/dragon-region-map.svg",
+        "preview": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-relief-266/preview.html",
+        "lab": "?dragon=relief266&phoenix=tail266&fxMode=reactive266",
+        "gate": "HOLD",
+        "remaining": [
+          "Browser GLB import and scene A/B",
+          "Artist-authored independent part masks and hidden surfaces",
+          "No full 3D turn before art approval"
+        ]
+      },
+      "artLayers266": {
+        "checkpoint": "ART-09B",
+        "status": "VISIBLE_ART_CUTOUT_ATLAS_EXPORTED_BROWSER_HOLD",
+        "atlas": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-art-layers-266/dragon-layer-atlas.svg",
+        "manifest": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-art-layers-266/manifest.json",
+        "contours": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-art-layers-266/contours.json",
+        "preview": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-art-layers-266/preview.html",
+        "gate": "HOLD",
+        "remaining": [
+          "Manual visible contour candidates; not artist-approved anatomical masks",
+          "Hidden surfaces and underpaint not authored",
+          "Independent transform may reveal gaps",
+          "Browser raster/PNG export not run"
+        ]
+      },
+      "underpaint266": {
+        "checkpoint": "ART-09C",
+        "status": "UNDERPAINT_ATLAS_AND_HIERARCHY_CANDIDATE_BROWSER_HOLD",
+        "atlas": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-art-layers-266/dragon-underpaint-atlas.svg",
+        "manifest": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-art-layers-266/underpaint-manifest.json",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-art-layers-266/build-underpaint.mjs",
+        "motion": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-art-layers-266/joint-motion.mjs",
+        "preview": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-art-layers-266/preview.html",
+        "gate": "HOLD",
+        "remaining": [
+          "Browser alpha and seam A/B; donor opacity and anatomical boundary approval",
+          "Artist-authored hidden surfaces for larger articulation",
+          "Bind approved layered art into the production candidate only after QA"
+        ]
+      },
+      "articulated266": {
+        "checkpoint": "ART-09D",
+        "status": "CONTINUOUS_ARTICULATION_GLB_EXPORTED_BROWSER_HOLD",
+        "asset": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-art-layers-266/dragon-articulated-266.glb",
+        "gitBlob": "09a603c201c118d9e9d5de7f3f42d20f7f1eb490",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-art-layers-266/articulated-motion.mjs",
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-art-layers-266/articulated-test.json",
+        "test": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-art-layers-266/articulated-motion.test.mjs",
+        "preview": "?dragon=articulated266&phoenix=tail266&fxMode=reactive266",
+        "gate": "HOLD",
+        "remaining": [
+          "Actual browser A/B and GLB importer",
+          "Alpha-aware self-overlap and independent mask/underpaint approval",
+          "Continuous mesh uses contour weights only; separate atlas not composited in hero"
+        ]
+      },
+      "selected266": {
+        "checkpoint": "ART-09E",
+        "status": "SELECTED_CONTINUOUS_MESH_C2_FLIGHT_SOURCE_WIRED_BROWSER_HOLD",
+        "contract": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/dragon-selected-resource.json",
+        "flight": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/dragon-flight.mjs",
+        "test": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/dragon-flight.test.mjs",
+        "gate": "HOLD"
       }
     },
     {
@@ -303,6 +387,950 @@
           "high-detail geometry and matching hidden surface art",
           "final release motion and integration"
         ]
+      },
+      "tailArt266": {
+        "status": "REJECTED_ROOF_CLEARANCE_REGRESSION_VISUAL_NOT_RUN",
+        "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-tail-art-266/phoenix-tail-art.glb",
+        "gitBlob": "0b349c2bf7c8dd2fde382fc0f6988abded5e605a",
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-tail-art-266/art-test.json",
+        "remaining": [
+          "reject initial remodel for roof overlap; do not integrate",
+          "browser comparison",
+          "folded wing silhouette redesign",
+          "physical ridge and claws",
+          "feather self intersection"
+        ]
+      },
+      "ridgeSolid266": {
+        "status": "CLOSED_RIDGE_PROXY_NUMERIC_PASS_VISUAL_HOLD",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-roof-solid-266/ridge-solid.mjs",
+        "mesh": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-roof-solid-266/ridge-solid-candidate.json",
+        "test": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-roof-solid-266/ridge-test.json",
+        "vertices": 45,
+        "triangles": 86,
+        "badEdges": 0,
+        "checksPassed": 11,
+        "physicalSupport": "PROVISIONAL_GEOMETRY_NOT_CALIBRATED",
+        "remaining": [
+          "actual decoded GLB claw and swept-chord audit",
+          "roof depth and appearance calibration",
+          "toe release and tail refit",
+          "triangle-level collision and visual approval"
+        ]
+      },
+      "clawSolid266": {
+        "status": "ACTUAL_GLB_PROXY_CONTACT_FAILED_FIT_REQUIRED",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-claw-solid-266/claw-solid.mjs",
+        "test": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-claw-solid-266/contact-solid-test.json",
+        "inputBlob": "56eadf52a1a483c60228e7705afc9168bb46221a",
+        "samples": 505,
+        "claws": 8,
+        "sampleHz": 240,
+        "summary": {
+          "plantedClawsNearTop": [
+            "Toe4.R",
+            "Toe4.L"
+          ],
+          "plantedClawsPenetrating": [
+            "Toe4.R"
+          ],
+          "postReleaseClawsInside": [
+            "Toe4.R"
+          ],
+          "postReleaseClawsSwept": [
+            "Toe4.R"
+          ],
+          "maxPlantedDrift": 3.020761943018305e-8,
+          "maxPostReleasePenetration": 0.010285047068852915
+        },
+        "remaining": [
+          "calibrate actual roof shape and grip targets",
+          "fit foot orientation and toe articulation with bounded IK",
+          "refit release motion and retest",
+          "full triangle collision and browser visual approval"
+        ]
+      },
+      "gripFit266": {
+        "status": "BOUNDED_GRIP_PROXY_NUMERIC_PASS_PROJECTED_VISUAL_HOLD",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-grip-fit-266/grip-fit.mjs",
+        "build": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-grip-fit-266/build.mjs",
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-grip-fit-266/grip-test.json",
+        "regression": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-grip-fit-266/regression-test.json",
+        "nearContactClaws": 8,
+        "plantedSamples": 349,
+        "denseSamples": 505,
+        "postReleaseClawsInside": 0,
+        "postReleaseClawsSwept": 0,
+        "fittedMinReachMargin": 0.007293445001312349,
+        "unchangedTracks": 20,
+        "changedTracks": 14,
+        "remaining": [
+          "generated GLB not committed; reproducible source build",
+          "dense camera projection overlap including forward toes",
+          "calibrate ridge art/depth and verify physical contact",
+          "triangle/self collision and browser visual approval"
+        ]
+      },
+      "releaseProfile266": {
+        "status": "RELEASE_NUMERIC_PASS_MODEST_IMPROVEMENT_VISUAL_HOLD",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-release-266/release-profile.mjs",
+        "build": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-release-266/build.mjs",
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-release-266/release-test.json",
+        "regression": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-release-266/regression-test.json",
+        "selected": {
+          "amplitude": 0.07,
+          "rise": 0.065
+        },
+        "overlapEventsBefore": 153,
+        "overlapEventsAfter": 145,
+        "maxProjectedOverlapPx": 5.578569487274478,
+        "unchangedTracks": 28,
+        "changedTracks": 6,
+        "remaining": [
+          "calibrated roof art and depth-aware visual inspection",
+          "dense projected overlap remains",
+          "binary generated in memory; source build only",
+          "triangle/self collision and final render approval"
+        ]
+      },
+      "dynamicTail266": {
+        "status": "TAIL_CLIMB_SAMPLED_PASS_VISUAL_HOLD",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-dynamic-tail-266/dynamic-tail.mjs",
+        "climbFit": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-dynamic-tail-266/climb-fit.mjs",
+        "build": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-dynamic-tail-266/build.mjs",
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-dynamic-tail-266/dense-test.json",
+        "initialTrials": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-dynamic-tail-266/tail-test.json",
+        "climbTrials": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-dynamic-tail-266/climb-test.json",
+        "feathers": 7,
+        "changedTracks": 9,
+        "unchangedTracks": 25,
+        "fullIntroSamples": 241,
+        "denseClimbSamples": 121,
+        "climbBiasRad": 0.12,
+        "remaining": [
+          "browser visual proof and self-intersection",
+          "seven plumes share three chains",
+          "generated GLB not committed; reproducible source",
+          "ambient appearance and Concept 16 approval"
+        ]
+      },
+      "dynamicWing266": {
+        "status": "WING_SAMPLED_PASS_VISUAL_HOLD",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-dynamic-wing-266/dynamic-wing.mjs",
+        "build": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-dynamic-wing-266/build.mjs",
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-dynamic-wing-266/dense-test.json",
+        "sweep": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-dynamic-wing-266/wing-test.json",
+        "curvedBlades": 70,
+        "changedVertices": 1470,
+        "unchangedTracks": 30,
+        "changedTracks": 4,
+        "fullIntroSamples": 241,
+        "denseSamples": 163,
+        "remaining": [
+          "folded wing art and visual verification",
+          "independent feather motion and self-intersection",
+          "generated GLB not committed",
+          "browser and Node CLI not run"
+        ]
+      },
+      "material266": {
+        "status": "MATERIAL_STRUCTURE_PASS_VISUAL_HOLD",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-material-266/material.mjs",
+        "build": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-material-266/build.mjs",
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-material-266/material-test.json",
+        "proof": {
+          "materials": 8,
+          "embeddedImages": 5,
+          "textures": 8,
+          "animationClips": 3,
+          "binaryBytes": 2317076,
+          "binaryIdentical": true,
+          "nonMaterialJSONIdentical": true,
+          "textureReferencesIdentical": true,
+          "inputBytes": 2358592,
+          "outputBytes": 2358400
+        },
+        "remaining": [
+          "new painterly texture art and warm underside",
+          "calibrated lighting and visual comparisons",
+          "generated binary not committed",
+          "browser and Node CLI not run"
+        ]
+      },
+      "texture266": {
+        "status": "TEXTURE_EMBED_AND_UNDERSIDE_STRUCTURE_PASS_VISUAL_HOLD",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-texture-266/textures.mjs",
+        "embed": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-texture-266/embed-textures.mjs",
+        "build": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-texture-266/build.mjs",
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-texture-266/embed-test.json",
+        "mapReport": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-texture-266/texture-test.json",
+        "candidate": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-texture-266/phoenix-textured-266.glb",
+        "candidateBlob": "09ca44deba8f89aa65e029b012f9f2613c57c169",
+        "proof": {
+          "maps": 6,
+          "wingComponents": 70,
+          "coverts": 49,
+          "frontTriangles": 2896,
+          "backWingTriangles": 1960,
+          "backCovertTriangles": 936,
+          "addedPrimitives": 2,
+          "addedMaterials": 1,
+          "originalBinaryBytes": 2317076,
+          "outputBinaryBytes": 2956616,
+          "outputBytes": 2999908,
+          "originalPrefixExact": true,
+          "originalAnimationsExact": true,
+          "originalGeometryExact": true,
+          "reversedFacesExact": true,
+          "embeddedMapsVerified": 6
+        },
+        "maps": [
+          {
+            "path": "maps/wing-albedo.png",
+            "sha": "0936340abc7a60427c57e572ad809145c9dcc764"
+          },
+          {
+            "path": "maps/underside-albedo.png",
+            "sha": "81a9ad580e967d32dd6df5eea1cf08045ebc1ace"
+          },
+          {
+            "path": "maps/tail-albedo.png",
+            "sha": "c480920daa23213726e7aeeba2a18f4ab593b7be"
+          },
+          {
+            "path": "maps/body-albedo.png",
+            "sha": "59c6d46c59ea0da9998046b0e3d8633183929b90"
+          },
+          {
+            "path": "maps/feather-normal.png",
+            "sha": "ae13605917d50df312db1d0595106de3c3d0fb15"
+          },
+          {
+            "path": "maps/feather-metalrough.png",
+            "sha": "35b727130184c81de7aa1de2b04c41fe4a0e27f4"
+          }
+        ],
+        "remaining": [
+          "procedural technical textures not approved painterly artwork",
+          "browser/GPU underside render and mobile performance",
+          "recheck added primitives in collision lab",
+          "ART-07 prune unused embedded textures"
+        ],
+        "alternativeMicrotexture": {
+          "status": "EXPERIMENT_ONLY_NOT_IN_CANONICAL_BUILD",
+          "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-texture-266/feather-maps.mjs",
+          "reason": "Existing six-map textured GLB already committed on branch; keep the existing integrated underside and albedo candidate instead of replacing its maps. Alternative two-map test on leg GLB passed binary prefix and decoded pixel checks only."
+        },
+        "prune266": {
+          "status": "LOSSLESS_TEXTURE_PRUNE_STRUCTURAL_PASS_VISUAL_HOLD",
+          "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-prune-266/prune-textures.mjs",
+          "build": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-prune-266/build.mjs",
+          "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-prune-266/prune-test.json",
+          "candidate": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-prune-266/phoenix-pruned-266.glb",
+          "candidateBlob": "0d387155d5f304411d768294d07cfb6a8cd4d17b",
+          "proof": {
+            "inputBytes": 2999908,
+            "outputBytes": 2326376,
+            "savedBytes": 673532,
+            "texturesBefore": 14,
+            "texturesAfter": 6,
+            "imagesBefore": 11,
+            "imagesAfter": 6,
+            "removedImages": [
+              "phoenix_feather_normal",
+              "phoenix_feather_albedo",
+              "phoenix_feather_rough",
+              "phoenix_tail_albedo",
+              "phoenix_body_albedo"
+            ],
+            "viewsBefore": 167,
+            "viewsAfter": 162,
+            "retainedViewBytes": 2283938,
+            "accessors": 156,
+            "animations": 3,
+            "materialBindingsExact": true,
+            "retainedViewBytesExact": true,
+            "accessorSemanticsExact": true,
+            "sceneAndAnimationJSONExact": true
+          },
+          "remaining": [
+            "browser A/B and mobile decode",
+            "art approval and collision QA",
+            "no runtime promotion"
+          ],
+          "browserAB": {
+            "status": "HARNESS_COMMITTED_EXECUTION_HOLD",
+            "lab": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+            "runner": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-prune-266/qa_browser_ab.py",
+            "variants": [
+              "textured266",
+              "pruned266"
+            ],
+            "assetBlobs": [
+              "09ca44deba8f89aa65e029b012f9f2613c57c169",
+              "0d387155d5f304411d768294d07cfb6a8cd4d17b"
+            ],
+            "plannedPairs": 80,
+            "plannedScreenshots": 160,
+            "viewports": [
+              [
+                1440,
+                900
+              ],
+              [
+                390,
+                844
+              ]
+            ],
+            "times": [
+              0,
+              0.65,
+              1.45,
+              1.5,
+              2,
+              4.5,
+              8,
+              10.5
+            ],
+            "views": [
+              "side",
+              "underside",
+              "rear",
+              "talons",
+              "roof"
+            ],
+            "gate": "HOLD",
+            "evidence": "NOT_RUN",
+            "verification": "Both remote GLB headers and animation metadata inspected; lab module body parsed; synthetic pixel comparator and local Chromium launch tested separately. Local WebGL2 context unavailable and repository/dependencies not mounted; no actual candidate A/B render.",
+            "notes": [
+              "Default legacy lab unchanged; query selects embedded PBR with no external lookdev override.",
+              "Physical mobile and art/collision approval remain separate gates."
+            ]
+          }
+        }
+      },
+      "triangleAudit266": {
+        "status": "SAMPLED_PROXY_TRIANGLE_CLEARANCE_PASS_VISUAL_HOLD",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-triangle-audit-266/triangle-audit.mjs",
+        "runner": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-triangle-audit-266/run.mjs",
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-triangle-audit-266/triangle-test.json",
+        "inputBlob": "0d387155d5f304411d768294d07cfb6a8cd4d17b",
+        "trianglesPerPose": 10726,
+        "primitiveGroups": 10,
+        "fullClipSamples": 241,
+        "releaseSamples": 91,
+        "releaseHz": 120,
+        "hitGroups": 0,
+        "syntheticChecks": 7,
+        "remaining": [
+          "continuous between-pose triangle collision",
+          "self collision and feather seam classification",
+          "final roof art depth calibration and rendered contact",
+          "browser A/B visual and physical mobile QA"
+        ],
+        "execution": "Actual remote GLB decoded and audited in JS isolate; Node runner added but not executed."
+      },
+      "selfCollision266": {
+        "status": "SELF_COLLISION_PROPER_CROSSINGS_MEASURED_REPAIR_REQUIRED",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-self-collision-266/self-collision.mjs",
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-self-collision-266/self-collision-test.json",
+        "runner": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-self-collision-266/run.mjs",
+        "triage": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-self-collision-266/README.md",
+        "inputBlob": "0d387155d5f304411d768294d07cfb6a8cd4d17b",
+        "inputTriangles": 10726,
+        "uniqueTriangles": 7830,
+        "duplicateFacesExcluded": 2896,
+        "components": 162,
+        "coarseSamples": 25,
+        "releaseSamples": 16,
+        "syntheticChecks": 8,
+        "coarseHitSamples": 25,
+        "releaseHitSamples": 16,
+        "peakPairs": 5633,
+        "remaining": [
+          "bilateral grip repair without regressing planted/roof constraints",
+          "folded wing-tail geometry separation",
+          "same-component deformation and feather layering classification",
+          "continuous collision and actual visual verification"
+        ],
+        "execution": "Actual remote GLB decoded in JS isolate; Node CLI and browser not run."
+      },
+      "bilateralGrip266": {
+        "status": "BILATERAL_SAMPLED_PASS_VISUAL_HOLD",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-bilateral-grip-266/bilateral-grip.mjs",
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-bilateral-grip-266/bilateral-test.json",
+        "build": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-bilateral-grip-266/build.mjs",
+        "inputBlob": "0d387155d5f304411d768294d07cfb6a8cd4d17b",
+        "outputBytes": 2326376,
+        "outputPublished": false,
+        "searchEvaluations": 1480,
+        "baselineLateralSeparation": -0.023967282339796253,
+        "fittedLateralSeparation": 0.012079358731463916,
+        "minimumReachMargin": 0.006638147695540497,
+        "oppositeLegHitSamples": 0,
+        "bilateralSamples": 43,
+        "roofSamples": 253,
+        "roofHitGroups": 0,
+        "nearContactClaws": 8,
+        "maxPlantedDrift": 3.5191676295661526e-8,
+        "changedTracks": 11,
+        "unchangedTracks": 23,
+        "remaining": [
+          "projected toe overlap max 6.338646403584846 px; no visual approval",
+          "full clip and between-sample self collision",
+          "wing-tail folded pose and feather layering repair",
+          "publish generated candidate and verify browser",
+          "actual roof contact calibration"
+        ],
+        "execution": "Actual remote GLB patched and audited in JS isolate; source committed, Node CLI and browser not run.",
+        "cumulativeOutput": {
+          "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-wing-tail-separation-266/phoenix-fold-grip-266.glb",
+          "gitBlob": "8f03bf557dd39019b961c7c95a491db77f39da7d",
+          "scope": "Includes subsequent wing-tail patch; not standalone bilateral candidate."
+        }
+      },
+      "wingTailSeparation266": {
+        "status": "FOLD_SEPARATION_SAMPLED_PASS_VISUAL_HOLD",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-wing-tail-separation-266/fold-separation.mjs",
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-wing-tail-separation-266/fold-test.json",
+        "build": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-wing-tail-separation-266/build.mjs",
+        "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-wing-tail-separation-266/phoenix-fold-grip-266.glb",
+        "gitBlob": "8f03bf557dd39019b961c7c95a491db77f39da7d",
+        "publicationCommit": "7555ba00f845bda016abb67a7cf0c70627a8d07b",
+        "outputBytes": 2326376,
+        "remoteBlobVerified": true,
+        "baselineFoldPairs": 541,
+        "selectedYawRad": 0.5,
+        "wingTailPeak": 0,
+        "oppositeLegPeak": 0,
+        "foldSamples": 43,
+        "roofSamples": 253,
+        "nearContactClaws": 8,
+        "changedTracks": [
+          "WingUpper.L",
+          "WingUpper.R",
+          "TailR_0"
+        ],
+        "flightSuffixExact": true,
+        "remaining": [
+          "folded wing silhouette may be too open; visual approval required",
+          "TailR_0 normalized even with zero requested pitch; tiny numerical track difference disclosed",
+          "remaining body/feather/joint crossings, full-clip and between-sample collision",
+          "projected toe overlap and real roof calibration",
+          "Node CLI and WebGL2 QA not run"
+        ],
+        "execution": "Actual cumulative GLB rebuilt and sampled in JS isolate, binary committed and remote blob verified."
+      },
+      "featherDeformation266": {
+        "status": "DEFORMATION_LOCALIZED_REPAIR_OPEN",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-feather-deformation-266/deformation-audit.mjs",
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-feather-deformation-266/deformation-test.json",
+        "verify": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-feather-deformation-266/verify.mjs",
+        "baselineBlob": "8f03bf557dd39019b961c7c95a491db77f39da7d",
+        "reportBlob": "0a20c6d35e689232d4359a88111d24caf99ae156",
+        "sourceBlob": "5f382aa7d755994370203b547c677e748c5f5e50",
+        "poseSamples": 41,
+        "uniqueRestFaces": 7830,
+        "faceSamples": 321030,
+        "firstSevereFaces": 80,
+        "everSevereFaces": 92,
+        "peakNearCollapse": 0,
+        "crossingSamples": 17,
+        "peakCrossings": 5084,
+        "peakNovelCrossings": 690,
+        "remaining": [
+          "repair mixed-weight Body faces first, especially PhoenixMesh:0 indices 400,401,404",
+          "evaluate bilateral leg joint, wing root and tail deformation without changing approved contact or geometry unnecessarily",
+          "distinguish intentional feather layering from visible defects using rendered candidate",
+          "rerun full collision/contact/roof regressions and browser visual QA"
+        ],
+        "execution": "Actual GLB diagnostics executed in JS isolate; Node CLI runner added but not executed; no model modification or art approval."
+      },
+      "correctiveSkinning266": {
+        "status": "BODY_TAIL_STRAIN_REDUCED_PROXY_ROOF_PASS_VISUAL_HOLD",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-corrective-skinning-266/corrective-skinning.mjs",
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-corrective-skinning-266/corrective-test.json",
+        "roofReport": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-corrective-skinning-266/dense-roof-test.json",
+        "verify": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-corrective-skinning-266/verify.mjs",
+        "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-corrective-skinning-266/phoenix-corrected-266.glb",
+        "gitBlob": "dbc7e8cad6027c09f1a0f34c2239a5464f523d4a",
+        "publicationCommit": "c448f8ae8218cc4c6e310423409b213eb39415a3",
+        "remoteBlobVerified": true,
+        "parameters": {
+          "start": 0.3,
+          "end": 0.65,
+          "rigidBody": true
+        },
+        "modifiedVertices": 117,
+        "poseSamples": 41,
+        "severeSamples": [
+          1285,
+          424
+        ],
+        "bodyDominantSevereSamples": [
+          960,
+          99
+        ],
+        "everSevereFaces": [
+          92,
+          24
+        ],
+        "roofSamples": 253,
+        "projectedNonLegOverlapSamples": 0,
+        "foldSamples": 22,
+        "wingTailPeak": 0,
+        "oppositeLegPeak": 0,
+        "nearContactClaws": 8,
+        "remaining": [
+          "leg deformation remains unchanged (260 severe face-samples)",
+          "body residual deformation, wing root and tail-tip weights",
+          "full-clip dense self-intersection and between-sample audit",
+          "actual roof registration, projected toe overlap and WebGL visual approval",
+          "Node CLI verification not executed"
+        ],
+        "execution": "Actual candidate generated and remote binary re-read; numerical sampled regression only. Runtime untouched."
+      },
+      "legCorrection266": {
+        "status": "LEG_STRAIN_REDUCED_SAMPLED_PROXY_PASS_VISUAL_HOLD",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-leg-correction-266/leg-correction.mjs",
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-leg-correction-266/leg-test.json",
+        "verify": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-leg-correction-266/verify.mjs",
+        "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-leg-correction-266/phoenix-leg-corrected-266.glb",
+        "gitBlob": "f23f7fe14392e73cf55b2b63b9b24833c04faf83",
+        "publicationCommit": "48c7e72e9db3359fc96eac614a88f594b90d040a",
+        "remoteBlobVerified": true,
+        "outputBytes": 2326376,
+        "modifiedVertices": 96,
+        "parameters": {
+          "knee": [
+            0.35,
+            0.5,
+            0.65
+          ],
+          "ankle": [
+            0.35,
+            0.65,
+            1
+          ]
+        },
+        "poseSamples": 41,
+        "severeSamples": [
+          424,
+          226
+        ],
+        "legSevereSamples": [
+          260,
+          62
+        ],
+        "everSevereFaces": [
+          24,
+          18
+        ],
+        "roofSamples": 253,
+        "foldSamples": 22,
+        "wingTailPeak": 0,
+        "oppositeLegPeak": 0,
+        "nearContactClaws": 8,
+        "remaining": [
+          "62 severe leg face-samples; 164 non-leg severe face-samples",
+          "full clip dense self collision and between-sample audit",
+          "physical roof calibration, actual rendered normals and WebGL2 visual approval",
+          "Node CLI verifier not executed"
+        ],
+        "execution": "Selected GLB rebuilt from committed source and sampled in JS isolate; remote binary verified. Runtime untouched."
+      },
+      "wingRootCorrection266": {
+        "status": "SHOULDER_STRAIN_REDUCED_SAMPLED_PROXY_PASS_VISUAL_HOLD",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-wing-root-correction-266/wing-root.mjs",
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-wing-root-correction-266/wing-root-test.json",
+        "verify": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-wing-root-correction-266/verify.mjs",
+        "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-wing-root-correction-266/phoenix-wing-root-corrected-266.glb",
+        "gitBlob": "ddf93525fd8e7a79fb02a4ed0e32a4ab0e6bc80e",
+        "publicationCommit": "ea55b0ecdb7c9f65760e506eeffadc849427636b",
+        "remoteBlobVerified": true,
+        "outputBytes": 2326376,
+        "modifiedVertices": 347,
+        "parameters": {
+          "start": 0.18,
+          "end": 0.4,
+          "strength": 0.75
+        },
+        "poseSamples": 41,
+        "severeSamples": [
+          226,
+          85
+        ],
+        "bodySevereSamples": [
+          99,
+          10
+        ],
+        "wingUpperSevereSamples": [
+          47,
+          0
+        ],
+        "neckSevereSamples": [
+          5,
+          0
+        ],
+        "legSevereSamples": [
+          62,
+          62
+        ],
+        "tailSevereSamples": [
+          13,
+          13
+        ],
+        "everSevereFaces": [
+          18,
+          5
+        ],
+        "roofSamples": 253,
+        "foldSamples": 22,
+        "wingTailPeak": 0,
+        "oppositeLegPeak": 0,
+        "nearContactClaws": 8,
+        "remaining": [
+          "62 knee samples, 13 tail samples, 10 body samples",
+          "Dense and between-key collision/strain audit",
+          "Actual browser visual approval and independent Node CLI"
+        ],
+        "execution": "Actual GLB candidate rebuilt from committed source, published and remote base64 size/blob checked. Sampled proxy regression only; runtime untouched."
+      },
+      "tailCorrection266": {
+        "status": "DISTAL_TAIL_STRAIN_REDUCED_SAMPLED_PROXY_PASS_VISUAL_HOLD",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-tail-correction-266/tail-correction.mjs",
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-tail-correction-266/tail-test.json",
+        "verify": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-tail-correction-266/verify.mjs",
+        "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-tail-correction-266/phoenix-tail-corrected-266.glb",
+        "gitBlob": "93a84361993bd3589612f62728497e06a7ac3dc0",
+        "publicationCommit": "a7b7805f2aee88ae31dadb73970b2b628f67fd15",
+        "remoteBlobVerified": true,
+        "outputBytes": 2326376,
+        "modifiedVertices": 74,
+        "parameters": {
+          "start": 1.2,
+          "end": 1.65,
+          "strength": 1,
+          "lateral": 1
+        },
+        "maxDiscardedWeight": 0.06042356782242009,
+        "poseSamples": 41,
+        "severeSamples": [
+          85,
+          72
+        ],
+        "bodySevereSamples": [
+          10,
+          10
+        ],
+        "legSevereSamples": [
+          62,
+          62
+        ],
+        "tailSevereSamples": [
+          13,
+          0
+        ],
+        "everSevereFaces": [
+          5,
+          3
+        ],
+        "roofSamples": 253,
+        "foldSamples": 22,
+        "wingTailPeak": 0,
+        "oppositeLegPeak": 0,
+        "nearContactClaws": 8,
+        "remaining": [
+          "62 leg and 10 body severe face-samples",
+          "Maximum discarded weight before renormalization 6.04%; verify tail fan motion visually",
+          "Dense and between-key collision/strain audit",
+          "Actual browser visual approval and independent Node CLI"
+        ],
+        "execution": "Actual GLB rebuilt from committed source and published; remote base64 size/blob checked. Sampled proxy only; runtime untouched."
+      },
+      "kneeRefinement266": {
+        "status": "KNEE_STRAIN_REDUCED_SAMPLED_PROXY_PASS_VISUAL_HOLD",
+        "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-knee-refinement-266/phoenix-knee-refined-266.glb",
+        "gitBlob": "274892b078f38308786dd25f75f2e771d8658ef3",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-leg-correction-266/leg-correction.mjs",
+        "verify": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-knee-refinement-266/verify.mjs",
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-knee-refinement-266/knee-test.json",
+        "parameters": {
+          "knee": [
+            0.42,
+            0.5,
+            0.58
+          ],
+          "ankle": [
+            0.35,
+            0.65,
+            1
+          ]
+        },
+        "modifiedVertices": 48,
+        "severeSamples": [
+          72,
+          10
+        ],
+        "legSevereSamples": [
+          62,
+          0
+        ],
+        "densePoseSamples": 161,
+        "denseSevereSamples": [
+          287,
+          39
+        ],
+        "remaining": [
+          "Body/tail junction residual face PhoenixMesh:1 indices 54,55,58",
+          "Full between-key strain and self collision",
+          "Browser visual review, actual scene roof calibration"
+        ],
+        "remoteBlobVerified": true,
+        "publicationCommit": "2622d2e1d521317fdb63adfc0662ea4cbca6795a",
+        "outputBytes": 2326376,
+        "execution": "Actual remote GLB regenerated with existing leg correction source, numerical samples and proxy regressions run in JS isolate; remote blob SHA and decoded size checked. Node CLI and browser visual QA not run."
+      },
+      "junctionCorrection266": {
+        "status": "ZERO_SEVERE_SAMPLED_STRAIN_PROXY_PASS_VISUAL_HOLD",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-junction-correction-266/junction-correction.mjs",
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-junction-correction-266/junction-test.json",
+        "verify": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-junction-correction-266/verify.mjs",
+        "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-junction-correction-266/phoenix-junction-corrected-266.glb",
+        "gitBlob": "3555e91150ac94ece0b6d8e888fb2a3d6996a62b",
+        "outputBytes": 2326376,
+        "remoteBlobVerified": true,
+        "modifiedVertices": 1,
+        "strength": 0.5,
+        "sparseSevereSamples": [
+          10,
+          0
+        ],
+        "denseSevereSamples": [
+          39,
+          0
+        ],
+        "remaining": [
+          "Full between-key strain and self collision",
+          "Browser visual review and actual roof calibration"
+        ],
+        "publicationCommit": "d72f3cf0401d6968f16d25d73a61fdd7e8f2c151",
+        "execution": "Remote GLB read back through base64 contents API; Git blob SHA and decoded size verified. Node CLI and browser visual QA pending."
+      },
+      "denseTemporal266": {
+        "status": "FULL_KEY_AND_MIDPOINT_STRAIN_PASS_CROSSING_CLASSIFICATION_OPEN",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-dense-temporal-266/dense-audit.mjs",
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-dense-temporal-266/dense-test.json",
+        "inputBlob": "3555e91150ac94ece0b6d8e888fb2a3d6996a62b",
+        "sampledPoses": 3841,
+        "plannedPoses": 3841,
+        "faceSamples": 30075030,
+        "severeSamples": 0,
+        "collapseSamples": 0,
+        "collisionSamples": 3,
+        "peakProperCrossingPairs": 4922,
+        "fullClip": "SAMPLED_STRAIN_PASS",
+        "remaining": [
+          "sampled self-crossing classification",
+          "continuous collision and normal inversion not covered",
+          "actual roof registration and render QA",
+          "art acceptance and runtime integration",
+          "Independent Node CLI verifier not run"
+        ],
+        "execution": "All four bounded partitions executed against remote GLB using canonical FK and optimized scalar reduction in JS isolate; exact ordered timeline verified per partition. Node CLI and browser not run.",
+        "optimizedSource": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-dense-temporal-266/fast-strain.mjs",
+        "fullReport": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-dense-temporal-266/strain-full-test.json",
+        "verifier": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-dense-temporal-266/verify-fast-strain.mjs",
+        "fullReportBlob": "f09c75614f0aa08b647c4784580fd97c04069258"
+      },
+      "collisionScreen266": {
+        "status": "REGIONAL_SCREEN_COMPLETE_RIGHT_LEG_TAIL_OPEN",
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-dense-temporal-266/collision-screen-41.json",
+        "reportBlob": "cb356f95ea20fff7dc633232bf21a3fd0b418b9d",
+        "inputBlob": "3555e91150ac94ece0b6d8e888fb2a3d6996a62b",
+        "samples": 41,
+        "testedPairs": 2694137,
+        "firstPosePairs": 4918,
+        "peakPairs": 4949,
+        "maxNovelComparedToFirst": 651,
+        "wingTailPeak": 0,
+        "oppositeLegPeak": 0,
+        "rightLegTail": {
+          "hitSamples": 14,
+          "totalPairs": 206,
+          "peakPairs": 22,
+          "maxLength": 0.005067483943582137,
+          "example": {
+            "t": 2.4000000953674316,
+            "a": "PhoenixMesh:1",
+            "b": "Phoenix_ProceduralLegs_Candidate:1",
+            "indicesA": [
+              267,
+              271,
+              270
+            ],
+            "indicesB": [
+              425,
+              426,
+              435
+            ],
+            "componentA": "19:6:9:10:255",
+            "componentB": "35:93:95:96:445"
+          }
+        },
+        "remaining": [
+          "targeted dense right-leg/tail audit and visual localization completed (see rightLegTailDiagnostic266); surgical flight-only Toe4 curl (-0.65 rad, t>1.85s) verified in-memory across 481 dense collision poses and 3,841 strain poses, pending art sign-off before promoting to a new GLB",
+          "pair-level persistence classification of layered/attachment geometry",
+          "continuous collision and browser approval"
+        ],
+        "rightLegTailDiagnostic266": {
+          "status": "REAL_PENETRATION_CONFIRMED_SURGICAL_FIX_VERIFIED_IN_MEMORY_HOLD",
+          "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/forma-tooling-266/scripts/audit-phoenix-leg-tail.mjs",
+          "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/forma-tooling-266/evidence/phoenix-leg-tail-audit.json",
+          "visualProof": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/forma-tooling-266/evidence/phoenix-leg-tail-closeup.png",
+          "canonicalGlbPreservedUnchanged": true,
+          "inputBlob": "3555e91150ac94ece0b6d8e888fb2a3d6996a62b",
+          "verdict": "CONFIRMED_REAL_GEOMETRIC_PENETRATION_NOT_INTENTIONAL_FEATHER_LAYERING",
+          "componentPair": {
+            "legComponent": "35:93:95:96:445",
+            "legBone": "Toe4.R",
+            "legPrimitive": "Phoenix_ProceduralLegs_Candidate:1",
+            "tailComponent": "19:6:9:10:255",
+            "tailPrimitive": "PhoenixMesh:1"
+          },
+          "dense60HzBaseline": {
+            "sampledPoses": 481,
+            "hitPosesR": 155,
+            "hitPosesL": 0,
+            "uniqueTrianglePairs": 49,
+            "peakT": 2.4833333492279053,
+            "peakCrossingLengthModel": 0.005596882407914727
+          },
+          "inMemorySurgicalFix": {
+            "appliedToCanonicalDiskGlb": false,
+            "strategy": "Toe4.R+Toe4.L flight-only curl -0.65 rad (C2 ramp t=1.85..2.20s, zero change t<=1.85s)",
+            "dense60HzHitPosesAfter": 0,
+            "uniqueTrianglePairsAfter": 0,
+            "fullStrainPoses": 3841,
+            "fullStrainFaceSamples": 30075030,
+            "fullStrainSevere": 0,
+            "fullStrainCollapse": 0,
+            "perchClawsNearTop": 8,
+            "roofHitGroups": 0
+          }
+        }
+      },
+      "flightCurl266": {
+        "status": "BILATERAL_CANDIDATE_PUBLISHED_EXACT_ANTI_PARITY_VISUAL_PENDING",
+        "inputBlob": "3555e91150ac94ece0b6d8e888fb2a3d6996a62b",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-flight-curl-266/flight-curl.mjs",
+        "sourceBlob": "0d8f40defcb55050fdf97a4e4b3ad65c11120cf7",
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-flight-curl-266/review-screen.json",
+        "reportBlob": "f7c6cac73b7657292e7a7ed1e295f3873feec7ca",
+        "referenceReport": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/forma-tooling-266/evidence/phoenix-leg-tail-audit.json",
+        "selected": {
+          "scope": "Visual candidate only; bilateral selected to preserve symmetric claw tuck and reuse Anti's full sampled evidence, not final art acceptance.",
+          "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-flight-curl-266/phoenix-flight-curl-bilateral-266.glb",
+          "gitBlob": "98254d3e9a0e3d6d2d1179bd8f23ec08ab724cea",
+          "bytes": 2326376,
+          "publicationCommit": "5bd3f710ce3a969920dcdb60e9923d743f495f83",
+          "publicationEvidence": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-flight-curl-266/publication-test.json",
+          "evidenceBlob": "bfbf86212f657f5d1233ee8e5d1f8027c9fd992d",
+          "build": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-flight-curl-266/build.mjs",
+          "antiReferenceExact": true
+        },
+        "remaining": [
+          "Visual playback and art review in actual lab including flight and ambient transition",
+          "Actual roof geometry art calibration",
+          "Finish visible phoenix, dragon, swallow and landscape resources; no further broad numerical scans unless asset changes or visible defect warrants them"
+        ],
+        "gate": "HOLD",
+        "preview": {
+          "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/index.html",
+          "variant": "flightcurl266",
+          "comparison": "junction266",
+          "status": "SOURCE_WIRED_BROWSER_NOT_RUN",
+          "query": "?phoenix=flightcurl266&t=2.483333&view=close&closeAngle=talons&reduce=0"
+        }
+      },
+      "lacquer266": {
+        "checkpoint": "ART-08C2",
+        "status": "LACQUER_MATERIAL_CANDIDATE_PUBLISHED_BROWSER_PENDING",
+        "inputBlob": "98254d3e9a0e3d6d2d1179bd8f23ec08ab724cea",
+        "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-lacquer-266/phoenix-lacquer-266.glb",
+        "gitBlob": "b40b65e167ab39fcce2b8fe152f684b29564cb4b",
+        "publicationCommit": "300eaa713d4d922964318a336d4b641a2dd4692d",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-lacquer-266/lacquer.mjs",
+        "textures": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-lacquer-266/textures.mjs",
+        "build": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-lacquer-266/build.mjs",
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-lacquer-266/publication-test.json",
+        "bytes": 2326376,
+        "remoteBlobVerified": true,
+        "maps": 6,
+        "changedBytes": 516588,
+        "nonImageBinaryExact": true,
+        "nonMaterialJSONExact": true,
+        "textureBindingsExact": true,
+        "preview": {
+          "variant": "lacquer266",
+          "comparison": "flightcurl266",
+          "query": "?phoenix=lacquer266&t=3.4&view=close&closeAngle=underside&reduce=0",
+          "status": "SOURCE_WIRED_BROWSER_NOT_RUN"
+        },
+        "remaining": [
+          "Actual rendered comparison and painterly art acceptance",
+          "Folded wing and tail silhouette design if visual playback warrants mesh changes",
+          "Full launch and ambient visual review; roof art calibration"
+        ],
+        "gate": "HOLD"
+      },
+      "featherDepth266": {
+        "checkpoint": "ART-14E1",
+        "status": "FEATHER_COMPONENT_LOOKDEV_CANDIDATE",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-feather-depth-266/phoenix-feather-depth-266.glb",
+        "manifest": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-feather-depth-266/manifest.json",
+        "outputBlob": "a2d08ace31e06bfb5faa94cf03b34042f46ba399",
+        "gate": "HOLD"
+      },
+      "plumage266": {
+        "checkpoint": "ART-14E2",
+        "status": "PLUMAGE_LOOKDEV_CANDIDATE",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-plumage-266/phoenix-plumage-266.glb",
+        "manifest": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-plumage-266/manifest.json",
+        "outputBlob": "c3040f7725e7a3b34a57e9eab7b2503084b7eac6",
+        "gate": "HOLD",
+        "remaining": [
+          "independent folded-perch artwork and hidden painted surfaces",
+          "visual comparison in actual scene",
+          "independent high-resolution valley master"
+        ]
+      },
+      "foldedPerch266": {
+        "checkpoint": "ART-14E3",
+        "status": "FOLDED_PERCH_MOTION_CANDIDATE",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-folded-perch-266/phoenix-folded-perch-266.glb",
+        "manifest": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-folded-perch-266/manifest.json",
+        "outputBlob": "6155b4add7670a04bdb291328126a25a30a91ddd",
+        "wingSpanReductionPercent": 59.20976582413915,
+        "gate": "HOLD",
+        "remaining": [
+          "Independent painted folded-perch artwork and hidden surfaces still missing",
+          "Browser A/B at perch, crouch, unfold and first wing beat",
+          "Actual roof and alpha/wing-body intersection review"
+        ]
+      },
+      "anticipation266": {
+        "checkpoint": "ART-14E4",
+        "status": "PRELAUNCH_ANTICIPATION_CANDIDATE",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-anticipation-266/phoenix-anticipation-266.glb",
+        "manifest": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-anticipation-266/manifest.json",
+        "outputBlob": "49cedf8e9b8fe5dde250573207320cade6e75750",
+        "gate": "HOLD",
+        "remaining": [
+          "Browser A/B and gaze direction/neck skinning review",
+          "Independent folded-perch artwork and hidden surfaces",
+          "Actual roof/alpha intersection review"
+        ]
       }
     },
     {
@@ -402,6 +1430,56 @@
           "render inspection and live 3D shoreline registration",
           "approval before runtime use"
         ]
+      },
+      "terrain266": {
+        "checkpoint": "ART-10A",
+        "status": "TEXTURED_CONTINUOUS_BANK_TERRAIN_GLB_EXPORTED_BROWSER_HOLD",
+        "asset": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/valley-terrain-266/valley-bank-terrain.glb",
+        "manifest": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/valley-terrain-266/manifest.json",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/valley-terrain-266/terrain.mjs",
+        "preview": "?terrainMode=textured&dragon=articulated266&phoenix=tail266&view=roof",
+        "gate": "HOLD",
+        "remaining": [
+          "Browser check opaque donor patches, depth order and shoreline water",
+          "Match actual launch ground height and artwork placement",
+          "Independent painterly valley master remains unfulfilled"
+        ]
+      },
+      "water266": {
+        "checkpoint": "ART-10B",
+        "status": "RIVER_LOOK_SOURCE_CANDIDATE_BROWSER_HOLD",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/valley-water-266/river-look.mjs",
+        "manifest": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/valley-water-266/manifest.json",
+        "test": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/valley-water-266/river-look.test.mjs",
+        "preview": "?phoenix=tail266&dragon=articulated266&terrainMode=textured&waterMode=current266&fxMode=reactive266",
+        "gate": "HOLD"
+      },
+      "depth266": {
+        "checkpoint": "ART-10C",
+        "status": "REVERSIBLE_CAMERA_RAY_RELIEF_SOURCE_BROWSER_HOLD",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/valley-depth-266/valley-depth.mjs",
+        "manifest": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/valley-depth-266/manifest.json",
+        "test": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/valley-depth-266/valley-depth.test.mjs",
+        "preview": "?phoenix=tail266&dragon=articulated266&terrainMode=textured&waterMode=current266&depthMode=relief266&camera=camera-left&fxMode=reactive266",
+        "gate": "HOLD"
+      },
+      "atmosphere266": {
+        "checkpoint": "ART-10D",
+        "status": "DAWN_ATMOSPHERE_SOURCE_CANDIDATE_BROWSER_HOLD",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/valley-atmosphere-266/atmosphere-look.mjs",
+        "manifest": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/valley-atmosphere-266/manifest.json",
+        "test": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/valley-atmosphere-266/atmosphere-look.test.mjs",
+        "preview": "?phoenix=tail266&dragon=articulated266&terrainMode=textured&waterMode=current266&depthMode=relief266&atmosphereMode=dawn266&fxMode=reactive266",
+        "gate": "HOLD"
+      },
+      "pavilion266": {
+        "checkpoint": "ART-10E",
+        "status": "TEXTURED_FORMA_ROOF_GLB_EXPORTED_BROWSER_HOLD",
+        "asset": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/pavilion-lookdev-266/pavilion-roof-tiled-266.glb",
+        "manifest": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/pavilion-lookdev-266/manifest.json",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/pavilion-lookdev-266/roof-bake.mjs",
+        "preview": "?phoenix=tail266&roofMode=tiled266&terrainMode=textured&waterMode=current266&depthMode=relief266&atmosphereMode=dawn266",
+        "gate": "HOLD"
       }
     },
     {
@@ -413,6 +1491,59 @@
       "contract": {
         "status": "DRAFT_WIRING_CONTRACT_READY_NOT_EXECUTED",
         "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/INTEGRATION-CONTRACT-PREP.md"
+      },
+      "director266": {
+        "checkpoint": "ART-11",
+        "status": "UNIFIED_CINEMATIC_LAB_SOURCE_BROWSER_HOLD",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/scene-director-266/scene-director.mjs",
+        "manifest": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/scene-director-266/manifest.json",
+        "test": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/scene-director-266/scene-director.test.mjs",
+        "preview": "?scene=cinematic266&t=0",
+        "gate": "HOLD"
+      },
+      "cinematicVfx266": {
+        "checkpoint": "ART-12",
+        "status": "CINEMATIC_VFX_SOURCE_BROWSER_HOLD",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/cinematic-vfx-266/vfx-runtime.mjs",
+        "manifest": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/cinematic-vfx-266/manifest.json",
+        "test": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/cinematic-vfx-266/vfx-math.test.mjs",
+        "preview": "?scene=cinematic266&vfxMode=cinematic266&t=2.2",
+        "gate": "HOLD"
+      },
+      "performance266": {
+        "checkpoint": "ART-13",
+        "status": "PERFORMANCE_RESPONSIVE_SOURCE_BROWSER_HOLD",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/scene-performance-266/performance.mjs",
+        "manifest": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/scene-performance-266/manifest.json",
+        "test": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/scene-performance-266/performance.test.mjs",
+        "preview": "?scene=cinematic266&quality=auto",
+        "gate": "HOLD"
+      },
+      "art14Inventory266": {
+        "checkpoint": "ART-14A/B",
+        "status": "PINNED_INVENTORY_AND_BUILD_ENTRY_PREPARED_HOLD",
+        "inventory": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/art14-handoff-266/inventory.json",
+        "verify": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/art14-handoff-266/verify-inventory.mjs",
+        "buildConfig": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/art14-handoff-266/vite.lab.config.ts",
+        "guide": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/art14-handoff-266/README.md",
+        "stats": {
+          "inspectedModules": 8,
+          "localImportEdges": 94,
+          "uniqueLocalPaths": 81,
+          "binaryCount": 47,
+          "binaryBytes": 33156487,
+          "prepBlobsAtBaseline": 399,
+          "prepBytesAtBaseline": 67825767
+        },
+        "gate": "HOLD"
+      },
+      "art14Build266": {
+        "checkpoint": "ART-14C",
+        "status": "SIX_JS_SOURCE_SUITES_PASS_LOCAL_BUILD_BLOCKED",
+        "runner": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/art14-handoff-266/run-local-verification.mjs",
+        "evidence": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/art14-handoff-266/source-test-evidence.json",
+        "testedRef": "049e90b638594abfcf6680316b00054cf0e0f261",
+        "gate": "HOLD"
       }
     }
   ],
@@ -445,19 +1576,142 @@
     "sourceComplete": false
   },
   "visualResourceLab": {
-    "status": "SOURCE_COMMITTED_BROWSER_NOT_RUN",
+    "status": "ROOF_AND_LACQUER_CANDIDATES_SOURCE_WIRED_BROWSER_PENDING_VISUAL_FINISHING_HOLD",
     "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/index.html",
+    "evidence": "docs/evidence/loc-xuan-v2/LX-V2-PREP-265-VERIFY/report.md",
+    "browserMetrics": {
+      "desktop1440x900": {
+        "drawCalls": 40,
+        "triangles": 13098,
+        "p50Ms": 16.7,
+        "p95Ms": 16.9,
+        "meanFps": 59.6
+      },
+      "mobile390x844": {
+        "drawCalls": 36,
+        "triangles": 13090,
+        "p50Ms": 16.7,
+        "p95Ms": 16.8,
+        "meanFps": 60
+      },
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "networkErrors": 0
+    },
     "remaining": [
-      "local browser startup and rendered art QA",
-      "production safe areas and depth masks",
-      "new landscape painterly master and phoenix silhouette approval"
+      "independent painterly continuous valley landscape master matching Concept 16 (SVG vector candidate HOLD)",
+      "painted Concept-16-grade Phoenix silhouette, folded wing curve, long flowing tail plumes, warmer wing underside, closed 3D Đình Làng roof volume, and zero Toe4.L/Toe4.R post-release overlap",
+      "painterly lacquer ornamental auspicious cloud master replacing procedural sphere-seam PREP-265 strip (2.7 MB uncompressed PNG)",
+      "lossless/WebP/KTX2 optimization of 9 uncompressed PNG PBR maps (7.78 MB raw) before any runtime promotion"
     ],
     "combined": {
-      "status": "COMBINED_LAB_SOURCE_READY_BROWSER_NOT_RUN",
+      "status": "COMBINED_LAB_BROWSER_VERIFIED_PRODUCTION_HOLD",
       "motion": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/combined-motion.mjs",
       "renderer": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/combined-creatures.mjs",
       "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/combined-test.json",
-      "scope": "Existing landscape and phoenix GLB + textured dragon deforming mesh and swallow atlas, shared preview clock. Lab only."
+      "scope": "Existing landscape and phoenix GLB (with C1 ambient continuation >8s) + textured dragon deforming mesh (with secondary mane/limb/whisker motion and left-bank emergence) + 32-frame swallow atlas (with C2 monotonic flap-to-glide hold on frame 24) + cached 3D camera-projected river exclusion mask. Prep lab only; production runtime untouched."
+    },
+    "wingWake266": {
+      "checkpoint": "ART-08C3",
+      "status": "SOURCE_WIRED_BROWSER_PENDING",
+      "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/wing-wake.mjs",
+      "test": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/wing-wake.test.mjs",
+      "scope": "Existing PNG; actual selected GLB WingTip joint sampling relative to Root; same timeline; no production change.",
+      "syntheticScheduler": "PASS_IN_JS_ISOLATE",
+      "actualGLBSampling": "BROWSER_NOT_RUN",
+      "gate": "HOLD"
+    },
+    "tailDynamics266": {
+      "checkpoint": "ART-08C4",
+      "status": "TAIL_ROTATION_CANDIDATE_BINARY_VERIFIED_BROWSER_PENDING",
+      "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-tail-dynamics-266/tail-dynamics.mjs",
+      "build": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-tail-dynamics-266/build.mjs",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-tail-dynamics-266/phoenix-tail-dynamics-266.glb",
+      "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-tail-dynamics-266/publication-test.json",
+      "inputBlob": "b40b65e167ab39fcce2b8fe152f684b29564cb4b",
+      "gitBlob": "df15b792521d395dd00a1285e3ba557c1e21840f",
+      "tracks": 9,
+      "pre2sExact": true,
+      "protectedBytesExact": true,
+      "preview": "?phoenix=tail266&t=2.7&view=close&closeAngle=rear&speed=0.25&reduce=0",
+      "gate": "HOLD"
+    },
+    "dragonMotion266": {
+      "checkpoint": "ART-08C5",
+      "status": "SAMPLED_DEFORMATION_PASS_BROWSER_HOLD",
+      "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/dragon-motion.mjs",
+      "test": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/dragon-motion.test.mjs",
+      "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/dragon-motion-test.json",
+      "preview": "?dragon=inertial266&t=1.8&speed=0.25&reduce=0",
+      "gate": "HOLD",
+      "remaining": [
+        "browser A/B comparison and projected left-bank anchor",
+        "alpha-aware overlap and final art approval"
+      ]
+    },
+    "sceneFx266": {
+      "checkpoint": "ART-08C6",
+      "status": "SOURCE_WIRED_SYNTHETIC_SCHEDULER_PASS_BROWSER_HOLD",
+      "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/scene-fx.mjs",
+      "test": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/scene-fx.test.mjs",
+      "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/scene-fx-test.json",
+      "preview": "?phoenix=tail266&dragon=inertial266&fxMode=reactive266&t=0&view=roof&reduce=0",
+      "gate": "HOLD"
+    },
+    "dragonRelief266": {
+      "checkpoint": "ART-09A",
+      "status": "TEXTURED_ANIMATED_RELIEF_RESOURCE_EXPORTED_BROWSER_HOLD",
+      "asset": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-relief-266/dragon-relief-266.glb",
+      "gitBlob": "b749e0211df76a8195c14877b1e2a2742869fe80",
+      "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-relief-266/publication-test.json",
+      "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-relief-266/build-glb.mjs",
+      "regionMap": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-relief-266/dragon-region-map.svg",
+      "preview": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-relief-266/preview.html",
+      "lab": "?dragon=relief266&phoenix=tail266&fxMode=reactive266",
+      "gate": "HOLD",
+      "remaining": [
+        "Browser GLB import and scene A/B",
+        "Artist-authored independent part masks and hidden surfaces",
+        "No full 3D turn before art approval"
+      ]
+    },
+    "dragonArticulated266": {
+      "checkpoint": "ART-09D",
+      "status": "CONTINUOUS_ARTICULATION_GLB_EXPORTED_BROWSER_HOLD",
+      "asset": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-art-layers-266/dragon-articulated-266.glb",
+      "gitBlob": "09a603c201c118d9e9d5de7f3f42d20f7f1eb490",
+      "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-art-layers-266/articulated-motion.mjs",
+      "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-art-layers-266/articulated-test.json",
+      "test": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-art-layers-266/articulated-motion.test.mjs",
+      "preview": "?dragon=articulated266&phoenix=tail266&fxMode=reactive266",
+      "gate": "HOLD",
+      "remaining": [
+        "Actual browser A/B and GLB importer",
+        "Alpha-aware self-overlap and independent mask/underpaint approval",
+        "Continuous mesh uses contour weights only; separate atlas not composited in hero"
+      ]
+    },
+    "dragonSelected266": {
+      "checkpoint": "ART-09E",
+      "status": "SELECTED_CONTINUOUS_MESH_C2_FLIGHT_SOURCE_WIRED_BROWSER_HOLD",
+      "contract": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/dragon-selected-resource.json",
+      "flight": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/dragon-flight.mjs",
+      "test": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/dragon-flight.test.mjs",
+      "gate": "HOLD"
+    },
+    "terrain266": {
+      "checkpoint": "ART-10A",
+      "status": "TEXTURED_CONTINUOUS_BANK_TERRAIN_GLB_EXPORTED_BROWSER_HOLD",
+      "asset": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/valley-terrain-266/valley-bank-terrain.glb",
+      "manifest": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/valley-terrain-266/manifest.json",
+      "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/valley-terrain-266/terrain.mjs",
+      "preview": "?terrainMode=textured&dragon=articulated266&phoenix=tail266&view=roof",
+      "gate": "HOLD",
+      "remaining": [
+        "Browser check opaque donor patches, depth order and shoreline water",
+        "Match actual launch ground height and artwork placement",
+        "Independent painterly valley master remains unfulfilled"
+      ]
     }
   },
   "resourceHandoff": {
@@ -465,5 +1719,86 @@
     "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/resource-handoff-265/ANTIGRAVITY-VERIFY.md",
     "inventory": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/resource-handoff-265/inventory.json",
     "baseline": "7ba8fb24e9b49add009f8c287a58b479146d5b72"
+  },
+  "formaTooling266": {
+    "status": "OFFLINE_TRIAL_VERIFIED_ADOPT_OFFLINE_TOOLING_HOLD",
+    "upstream": "https://github.com/wrong-nebula/forma",
+    "version": "0.4.4",
+    "pinnedCommit": "f5cb42d815fbd62818d0bb5935a55d00fd4b772e",
+    "licenseObserved": "GPL-3.0-or-later",
+    "reviewDate": "2026-12-04",
+    "contract": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/forma-tooling-266/ANTIGRAVITY-FORMA-01.md",
+    "contractBlob": "04c18b820dc1aea0549633f6dcc22486d63b2b75",
+    "manifest": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/forma-tooling-266/manifest.json",
+    "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/forma-tooling-266/REPORT.md",
+    "capabilityMatrix": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/forma-tooling-266/evidence/capability-matrix.json",
+    "capabilitySummary": {
+      "PASS": 11,
+      "PARTIAL": 1,
+      "FAIL": 0
+    },
+    "installSummary": {
+      "nativeCliBuilt": true,
+      "nativeMcpStdioVerified": true,
+      "npmPinnedWasmVerified": true,
+      "isolatedSiblingWorkspace": true,
+      "globalSettingsModified": false,
+      "runtimeDependenciesAdded": false
+    },
+    "pavilionRoofCandidate": {
+      "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/forma-tooling-266/sources/pavilion-roof-candidate.forma",
+      "glb": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/forma-tooling-266/candidates/pavilion-roof-candidate.glb",
+      "comparison": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/forma-tooling-266/evidence/pavilion-roof-comparison.json",
+      "preview4View": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/forma-tooling-266/evidence/pavilion-roof-4view.png",
+      "websiteOverlay": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/forma-tooling-266/evidence/pavilion-overlay-4cameras.png",
+      "maxCrestRegistrationError": 4.707618677102232e-7,
+      "plantedNearTopAll8Claws": true,
+      "plantedAndPostReleaseCrossings": 0,
+      "lintClean": true,
+      "visualIntegration": {
+        "status": "LAB_SOURCE_WIRED_BROWSER_NOT_RUN",
+        "checkpoint": "ART-08C1",
+        "renderer": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+        "sourceCommit": "06f0c2f982600cfb8935fd14b36f7bbd6c16fbfb",
+        "linksCommit": "4aa4121407b32b14f9243a60ba409e388436738f",
+        "glbBlob": "adf892bee3de2fb09dfdfec9a15d668000487133",
+        "modes": [
+          "off",
+          "solid",
+          "wire"
+        ],
+        "previewQuery": "?phoenix=flightcurl266&t=0&view=claws&roofMode=solid&reduce=0",
+        "scope": "Lazy-loaded pinned Y-up Forma GLB at measured contact origin. Solid preserves PBR; wire is a diagnostic overlay. Off preserves existing artwork; no production runtime change.",
+        "verification": "GLB metadata and bounds read from remote; JavaScript syntax parsed with imports removed. Actual browser playback and final artwork acceptance pending.",
+        "gate": "HOLD"
+      }
+    },
+    "phoenixRoundtripVerdict": "RIG_ROUNDTRIP_UNSUPPORTED_KEEP_CANONICAL_GLB",
+    "phoenixRoundtripDiff": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/forma-tooling-266/evidence/phoenix-roundtrip-diff.json",
+    "dragonDetailAssessment": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/forma-tooling-266/evidence/dragon-details-eval.json",
+    "staticQaHelper": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/forma-tooling-266/scripts/forma-static-qa.mjs",
+    "recommendation": "ADOPT_OFFLINE_TOOLING",
+    "scope": "Optional isolated offline static geometry authoring and QA only (pavilion roof volumes, rigid collision fixtures, static lint); zero runtime dependency, no rigged GLB roundtrip, no animation validation claims.",
+    "gate": "HOLD",
+    "reviewDecision": {
+      "status": "ADOPT_OFFLINE_TOOLING_SCOPED",
+      "reviewedCommit": "24a869c909fa9dd794b0b91ba89669356cc8f629",
+      "limits": [
+        "Native pinned commit differs from v0.4.4 tag; record separately",
+        "No rigged GLB roundtrip",
+        "Roof depth and eaves provisional; not approved final physical geometry",
+        "No runtime bundling; distribution licensing review before any change"
+      ],
+      "verification": "Remote commit and selected evidence/source read; local binaries and visual images not independently rerun or inspected."
+    }
+  },
+  "reviewRelease266": {
+    "checkpoint": "ART-14R",
+    "scope": "User-authorized online candidate review; main hero runtime unchanged",
+    "route": "/cinematic-review",
+    "recommendedQuery": "?scene=cinematic266&phoenix=anticipation266&t=0",
+    "candidateBase": "d93e0f12afde9fcb56851a4c5b8ddf58fb80f798",
+    "visualApproved": false,
+    "productionRuntimeGate": "HOLD"
   }
 }

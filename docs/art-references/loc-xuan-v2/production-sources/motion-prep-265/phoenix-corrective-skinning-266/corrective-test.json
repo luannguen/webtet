@@ -1,0 +1,784 @@
+{
+  "checkpoint": "ART-08B3b",
+  "gate": "HOLD",
+  "sourceComplete": false,
+  "p": {
+    "start": 0.3,
+    "end": 0.65,
+    "rigidBody": true
+  },
+  "inputBlobs": {
+    "motion-reference.mjs": "b3a108cd00ff904f0807bba6e047b4ece1a99b95",
+    "phoenix-ik-265/bake-leg-clip.mjs": "58ec305c680a444bd5d62408305bd4872b85c33b",
+    "phoenix-legs-265/extend-phoenix-legs.mjs": "e8233801ac6c3d335b130a0a7de2259de7da2b14",
+    "phoenix-full-motion-265/full-motion.mjs": "cdb9eb62020213bb617f5b395dd4c0929771d77f",
+    "phoenix-takeoff-265/takeoff-reference.mjs": "cbd161b8ba55f7a24b3989c4a12cc5365b324875",
+    "phoenix-self-collision-266/self-collision.mjs": "4575e018a6414af70358495f43a8ad9cb81ecba7",
+    "phoenix-feather-deformation-266/deformation-audit.mjs": "5f382aa7d755994370203b547c677e748c5f5e50",
+    "phoenix-roof-registration-265/roof-registration.mjs": "0bca759f4068162b7d2149b3866f60841da1315c",
+    "phoenix-roof-solid-266/ridge-solid.mjs": "d05681b7b09107f21013bb13819a3005a718d6d2",
+    "phoenix-wing-tail-separation-266/fold-separation.mjs": "85046f24c7c07d49d5326cc73dd52b54b8c9f7db",
+    "phoenix-triangle-audit-266/triangle-audit.mjs": "4cc008e0eb71c8c80c99fbe494853a7a89b33d7e",
+    "phoenix-corrective-skinning-266/corrective-skinning.mjs": "cabcd2154ea988159af7d20a6977b9b6d7a227b0",
+    "phoenix-legs-265/rest-joints.json": "6b85d5fb5ef2e068ffffc8ce301fad14fe245db7",
+    "phoenix-wing-tail-separation-266/phoenix-fold-grip-266.glb": "8f03bf557dd39019b961c7c95a491db77f39da7d"
+  },
+  "baseline": {
+    "severe": 1285,
+    "body": 960,
+    "ever": 92,
+    "peak": 80,
+    "collapse": 0,
+    "maxArea": 5.472521298239648,
+    "maxEdge": 5.291062132548989,
+    "leg": 260
+  },
+  "candidate": {
+    "severe": 424,
+    "body": 99,
+    "ever": 24,
+    "peak": 14,
+    "collapse": 0,
+    "maxArea": 2.520767737076995,
+    "maxEdge": 2.393791795439405,
+    "leg": 260
+  },
+  "sampling": {
+    "keyStride": 48
+  },
+  "fold": {
+    "samples": 22,
+    "peak": 0,
+    "total": 0,
+    "otherTotal": 108602,
+    "legPeak": 0,
+    "poses": [
+      {
+        "t": 0,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4936
+      },
+      {
+        "t": 0.10000000149011612,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4937
+      },
+      {
+        "t": 0.20000000298023224,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4931
+      },
+      {
+        "t": 0.30000001192092896,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4923
+      },
+      {
+        "t": 0.4000000059604645,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4922
+      },
+      {
+        "t": 0.5,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4923
+      },
+      {
+        "t": 0.6000000238418579,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4928
+      },
+      {
+        "t": 0.699999988079071,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4928
+      },
+      {
+        "t": 0.800000011920929,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4926
+      },
+      {
+        "t": 0.8999999761581421,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4926
+      },
+      {
+        "t": 1,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4914
+      },
+      {
+        "t": 1.100000023841858,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4916
+      },
+      {
+        "t": 1.2000000476837158,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4926
+      },
+      {
+        "t": 1.2999999523162842,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4916
+      },
+      {
+        "t": 1.399999976158142,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4925
+      },
+      {
+        "t": 1.5,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4928
+      },
+      {
+        "t": 1.600000023841858,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4918
+      },
+      {
+        "t": 1.7000000476837158,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4965
+      },
+      {
+        "t": 1.7999999523162842,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4951
+      },
+      {
+        "t": 1.899999976158142,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 5008
+      },
+      {
+        "t": 2,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4989
+      },
+      {
+        "t": 2.0999999046325684,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4966
+      }
+    ]
+  },
+  "modified": [
+    {
+      "primitive": 0,
+      "vertex": 371,
+      "factor": 0
+    },
+    {
+      "primitive": 0,
+      "vertex": 372,
+      "factor": 0
+    },
+    {
+      "primitive": 0,
+      "vertex": 373,
+      "factor": 0
+    },
+    {
+      "primitive": 0,
+      "vertex": 374,
+      "factor": 0
+    },
+    {
+      "primitive": 0,
+      "vertex": 386,
+      "factor": 0
+    },
+    {
+      "primitive": 0,
+      "vertex": 387,
+      "factor": 0
+    },
+    {
+      "primitive": 0,
+      "vertex": 388,
+      "factor": 0
+    },
+    {
+      "primitive": 0,
+      "vertex": 389,
+      "factor": 0
+    },
+    {
+      "primitive": 0,
+      "vertex": 401,
+      "factor": 0
+    },
+    {
+      "primitive": 0,
+      "vertex": 402,
+      "factor": 0
+    },
+    {
+      "primitive": 0,
+      "vertex": 403,
+      "factor": 0
+    },
+    {
+      "primitive": 0,
+      "vertex": 404,
+      "factor": 0
+    },
+    {
+      "primitive": 0,
+      "vertex": 417,
+      "factor": 0
+    },
+    {
+      "primitive": 0,
+      "vertex": 418,
+      "factor": 0
+    },
+    {
+      "primitive": 0,
+      "vertex": 419,
+      "factor": 0
+    },
+    {
+      "primitive": 0,
+      "vertex": 429,
+      "factor": 0
+    },
+    {
+      "primitive": 0,
+      "vertex": 432,
+      "factor": 0
+    },
+    {
+      "primitive": 0,
+      "vertex": 433,
+      "factor": 0
+    },
+    {
+      "primitive": 0,
+      "vertex": 434,
+      "factor": 0
+    },
+    {
+      "primitive": 0,
+      "vertex": 444,
+      "factor": 0
+    },
+    {
+      "primitive": 0,
+      "vertex": 447,
+      "factor": 0
+    },
+    {
+      "primitive": 0,
+      "vertex": 448,
+      "factor": 0
+    },
+    {
+      "primitive": 0,
+      "vertex": 449,
+      "factor": 0
+    },
+    {
+      "primitive": 0,
+      "vertex": 459,
+      "factor": 0
+    },
+    {
+      "primitive": 0,
+      "vertex": 462,
+      "factor": 0
+    },
+    {
+      "primitive": 0,
+      "vertex": 463,
+      "factor": 0
+    },
+    {
+      "primitive": 0,
+      "vertex": 464,
+      "factor": 0
+    },
+    {
+      "primitive": 1,
+      "vertex": 6,
+      "factor": 0.999761982129503
+    },
+    {
+      "primitive": 1,
+      "vertex": 7,
+      "factor": 0.9999219267716994
+    },
+    {
+      "primitive": 1,
+      "vertex": 8,
+      "factor": 0.9995150802189623
+    },
+    {
+      "primitive": 1,
+      "vertex": 54,
+      "factor": 0.9718423094684175
+    },
+    {
+      "primitive": 1,
+      "vertex": 56,
+      "factor": 0.9566264051043758
+    },
+    {
+      "primitive": 1,
+      "vertex": 106,
+      "factor": 0.9999998413510719
+    },
+    {
+      "primitive": 1,
+      "vertex": 107,
+      "factor": 0.9947546131440735
+    },
+    {
+      "primitive": 1,
+      "vertex": 157,
+      "factor": 0.9997917588227556
+    },
+    {
+      "primitive": 1,
+      "vertex": 158,
+      "factor": 0.9736976103035748
+    },
+    {
+      "primitive": 1,
+      "vertex": 207,
+      "factor": 0.9026005397758747
+    },
+    {
+      "primitive": 1,
+      "vertex": 208,
+      "factor": 0.9474429184539552
+    },
+    {
+      "primitive": 1,
+      "vertex": 209,
+      "factor": 0.9338673292038404
+    },
+    {
+      "primitive": 1,
+      "vertex": 210,
+      "factor": 0.9413189684252556
+    },
+    {
+      "primitive": 1,
+      "vertex": 211,
+      "factor": 0.9940609828931056
+    },
+    {
+      "primitive": 1,
+      "vertex": 212,
+      "factor": 0.9994263333314046
+    },
+    {
+      "primitive": 1,
+      "vertex": 213,
+      "factor": 0.9550977531891273
+    },
+    {
+      "primitive": 1,
+      "vertex": 216,
+      "factor": 0.9800514561884516
+    },
+    {
+      "primitive": 1,
+      "vertex": 219,
+      "factor": 0.9969970927344323
+    },
+    {
+      "primitive": 1,
+      "vertex": 261,
+      "factor": 0.2263303449602478
+    },
+    {
+      "primitive": 1,
+      "vertex": 262,
+      "factor": 0.6190786837604134
+    },
+    {
+      "primitive": 1,
+      "vertex": 263,
+      "factor": 0.9266262947589736
+    },
+    {
+      "primitive": 1,
+      "vertex": 264,
+      "factor": 0.3124638103828894
+    },
+    {
+      "primitive": 1,
+      "vertex": 265,
+      "factor": 0.7593896121529027
+    },
+    {
+      "primitive": 1,
+      "vertex": 266,
+      "factor": 0.9894783516669116
+    },
+    {
+      "primitive": 1,
+      "vertex": 267,
+      "factor": 0.46589996087421676
+    },
+    {
+      "primitive": 1,
+      "vertex": 268,
+      "factor": 0.9130915080115218
+    },
+    {
+      "primitive": 1,
+      "vertex": 270,
+      "factor": 0.6620830087402931
+    },
+    {
+      "primitive": 1,
+      "vertex": 271,
+      "factor": 0.9912044013719932
+    },
+    {
+      "primitive": 1,
+      "vertex": 273,
+      "factor": 0.8354061078221433
+    },
+    {
+      "primitive": 1,
+      "vertex": 276,
+      "factor": 0.9418428293409691
+    },
+    {
+      "primitive": 1,
+      "vertex": 312,
+      "factor": 0.35709118529916317
+    },
+    {
+      "primitive": 1,
+      "vertex": 313,
+      "factor": 0.6405368110102247
+    },
+    {
+      "primitive": 1,
+      "vertex": 314,
+      "factor": 0.8304315337217549
+    },
+    {
+      "primitive": 1,
+      "vertex": 315,
+      "factor": 0.7333840995312736
+    },
+    {
+      "primitive": 1,
+      "vertex": 316,
+      "factor": 0.9295585918229096
+    },
+    {
+      "primitive": 1,
+      "vertex": 317,
+      "factor": 0.99093984489701
+    },
+    {
+      "primitive": 1,
+      "vertex": 318,
+      "factor": 0.982556398326876
+    },
+    {
+      "primitive": 2,
+      "vertex": 8,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 9,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 10,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 11,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 12,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 13,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 14,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 15,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 16,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 17,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 18,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 19,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 20,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 21,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 22,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 23,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 24,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 25,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 26,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 27,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 28,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 29,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 30,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 31,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 32,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 33,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 34,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 35,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 36,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 37,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 50,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 51,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 52,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 53,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 54,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 55,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 56,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 57,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 58,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 59,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 60,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 61,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 62,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 75,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 76,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 77,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 78,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 79,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 80,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 81,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 82,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 83,
+      "factor": 0
+    },
+    {
+      "primitive": 2,
+      "vertex": 780,
+      "factor": 0
+    }
+  ],
+  "regression": {
+    "metadataExact": true,
+    "otherBinaryExact": true
+  },
+  "outputBlob": "dbc7e8cad6027c09f1a0f34c2239a5464f523d4a",
+  "outputBytes": 2326376,
+  "execution": "Actual GLB patched in JS isolate; candidate only, dense roof/claw/full collision and visual QA pending."
+}

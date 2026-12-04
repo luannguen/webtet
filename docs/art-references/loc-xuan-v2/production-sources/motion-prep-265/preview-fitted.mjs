@@ -1,10 +1,19 @@
 import {parseDragonRig,deformDragon} from './dragon-fitted-reference.mjs';
 import {parsePhoenixRig,deformPhoenix} from './phoenix-fitted-reference.mjs';
+import dragonRigRaw from '@animation/creatures/dragonRigData.ts?raw';
+import phoenixRigRaw from '@animation/creatures/phoenixRigData.ts?raw';
+import dragonArtUrl from '@asset/seasonal/spring-2027/dragon/dragon-artwork-v243-hero.webp?url';
+import phoenixArtUrl from '@asset/seasonal/spring-2027/phoenix/phoenix-artwork-v255-hero.webp?url';
 const repo=new URL('../../../../../',import.meta.url);
+const rawRigs={'animation/creatures/dragonRigData.ts':dragonRigRaw,'animation/creatures/phoenixRigData.ts':phoenixRigRaw};
+const artUrls={'asset/seasonal/spring-2027/dragon/dragon-artwork-v243-hero.webp':dragonArtUrl,'asset/seasonal/spring-2027/phoenix/phoenix-artwork-v255-hero.webp':phoenixArtUrl};
 const el=id=>document.getElementById(id),canvas=el('view'),gl=canvas.getContext('webgl',{alpha:false,antialias:true,premultipliedAlpha:false,preserveDrawingBuffer:true});
 const info=el('info');
 if(!gl){info.textContent='WebGL không khả dụng';throw Error('WebGL unavailable')}
-const checked=async(path,kind='text')=>{const r=await fetch(new URL(path,repo));if(!r.ok)throw Error(path+' HTTP '+r.status);return r[kind]()};
+const checked=async(path,kind='text')=>{
+ if(kind==='text'&&rawRigs[path])return rawRigs[path];
+ const r=await fetch(new URL(path,repo));if(!r.ok)throw Error(path+' HTTP '+r.status);return r[kind]();
+};
 const audit=await (await fetch('./existing-rig-audit.json')).json();
 const config={
  dragon:{rig:'animation/creatures/dragonRigData.ts',parse:parseDragonRig,pose:(m,p,a)=>deformDragon(m,audit.dragon.spinePx,p,a),stride:12,size:[1200,645],amp:.16,art:audit.dragon.art},
@@ -21,7 +30,7 @@ let model=null,token=0,playing=false,clock=0,prev=0,raf=0;
 function stop(){playing=false;cancelAnimationFrame(raf);prev=0;el('play').textContent='Phát'}
 async function load(){
  stop();model=null;const seq=++token,c=config[el('animal').value];info.textContent='Đang tải source...';
- try{const mesh=c.parse(await checked(c.rig));const image=new Image();image.src=new URL(c.art,repo).href;await image.decode();if(seq!==token)return;if(image.naturalWidth!==c.size[0]||image.naturalHeight!==c.size[1])throw Error('Texture size mismatch');gl.bindTexture(gl.TEXTURE_2D,texture);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);
+ try{const mesh=c.parse(await checked(c.rig));const image=new Image();image.src=artUrls[c.art]||new URL(c.art,repo).href;await image.decode();if(seq!==token)return;if(image.naturalWidth!==c.size[0]||image.naturalHeight!==c.size[1])throw Error('Texture size mismatch');gl.bindTexture(gl.TEXTURE_2D,texture);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);
  const uv=[];for(let i=0;i<mesh.verts.length;i+=c.stride)uv.push(mesh.verts[i],mesh.verts[i+1]);gl.bindBuffer(gl.ARRAY_BUFFER,uvbuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(uv),gl.STATIC_DRAW);
  const idx=new Uint16Array(mesh.indices);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ibuf);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,idx,gl.STATIC_DRAW);const lines=[];for(let i=0;i<idx.length;i+=3)lines.push(idx[i],idx[i+1],idx[i+1],idx[i+2],idx[i+2],idx[i]);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,wbuf);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(lines),gl.STATIC_DRAW);
  model={c,mesh,idx,lines};draw();

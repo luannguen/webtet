@@ -1,0 +1,739 @@
+{
+  "checkpoint": "ART-14A/B",
+  "inventoryBasis": "60713ea265e08a93af5f366897bf48aee864e0e8",
+  "scope": "Pinned binary assets directly referenced by eight inspected entry/dependency modules. Not a full recursive dependency closure or evidence of visual quality.",
+  "entry": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+  "inspectedModules": [
+    "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+    "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/combined-creatures.mjs",
+    "src/ui/scene/HeroLandscapePass.ts",
+    "asset/landscapeAssets.ts",
+    "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/combined-motion.mjs",
+    "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/dragon-flight.mjs",
+    "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/scene-fx.mjs",
+    "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/cinematic-vfx-266/vfx-runtime.mjs"
+  ],
+  "importEdges": [
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+      "spec": "../scene-performance-266/performance.mjs",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/scene-performance-266/performance.mjs"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+      "spec": "../../../16-zodiac-hero-concept.png?url",
+      "path": "docs/art-references/loc-xuan-v2/16-zodiac-hero-concept.png"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+      "spec": "../cinematic-vfx-266/vfx-runtime.mjs",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/cinematic-vfx-266/vfx-runtime.mjs"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+      "spec": "../cinematic-vfx-266/vfx-math.mjs",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/cinematic-vfx-266/vfx-math.mjs"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+      "spec": "../phoenix-takeoff-265/takeoff-reference.mjs",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-takeoff-265/takeoff-reference.mjs"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+      "spec": "../scene-director-266/scene-director.mjs",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/scene-director-266/scene-director.mjs"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+      "spec": "../valley-atmosphere-266/atmosphere-look.mjs",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/valley-atmosphere-266/atmosphere-look.mjs"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+      "spec": "../valley-depth-266/valley-depth.mjs",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/valley-depth-266/valley-depth.mjs"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+      "spec": "../valley-water-266/river-look.mjs",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/valley-water-266/river-look.mjs"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+      "spec": "./combined-creatures.mjs",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/combined-creatures.mjs"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+      "spec": "./combined-motion.mjs",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/combined-motion.mjs"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+      "spec": "./dragon-flight.mjs",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/dragon-flight.mjs"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+      "spec": "@/ui/scene/HeroLandscapePass.ts",
+      "path": "src/ui/scene/HeroLandscapePass.ts"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+      "spec": "@animation/engine/sceneConfig.ts",
+      "path": "animation/engine/sceneConfig.ts"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+      "spec": "@animation/engine/TimelineController.ts",
+      "path": "animation/engine/TimelineController.ts"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+      "spec": "../phoenix-roof-registration-265/roof-registration.mjs",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-roof-registration-265/roof-registration.mjs"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+      "spec": "../river-occlusion-reference.mjs",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/river-occlusion-reference.mjs"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+      "spec": "../effects-resource-265/effect-motion.mjs",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/effects-resource-265/effect-motion.mjs"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+      "spec": "./wing-wake.mjs",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/wing-wake.mjs"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+      "spec": "./scene-fx.mjs",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/scene-fx.mjs"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+      "spec": "@animation/environment/HeroSceneAnchors.ts",
+      "path": "animation/environment/HeroSceneAnchors.ts"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+      "spec": "../phoenix-ankle-clearance-265/fit.json",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-ankle-clearance-265/fit.json"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+      "spec": "../phoenix-ankle-clearance-265/phoenix-ankle-clearance.glb?url",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-ankle-clearance-265/phoenix-ankle-clearance.glb"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+      "spec": "../phoenix-texture-266/phoenix-textured-266.glb?url",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-texture-266/phoenix-textured-266.glb"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+      "spec": "../phoenix-prune-266/phoenix-pruned-266.glb?url",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-prune-266/phoenix-pruned-266.glb"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+      "spec": "../phoenix-junction-correction-266/phoenix-junction-corrected-266.glb?url",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-junction-correction-266/phoenix-junction-corrected-266.glb"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+      "spec": "../phoenix-flight-curl-266/phoenix-flight-curl-bilateral-266.glb?url",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-flight-curl-266/phoenix-flight-curl-bilateral-266.glb"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+      "spec": "../phoenix-lacquer-266/phoenix-lacquer-266.glb?url",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-lacquer-266/phoenix-lacquer-266.glb"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+      "spec": "../phoenix-tail-dynamics-266/phoenix-tail-dynamics-266.glb?url",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-tail-dynamics-266/phoenix-tail-dynamics-266.glb"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+      "spec": "../forma-tooling-266/candidates/pavilion-roof-candidate.glb?url",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/forma-tooling-266/candidates/pavilion-roof-candidate.glb"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+      "spec": "../pavilion-lookdev-266/pavilion-roof-tiled-266.glb?url",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/pavilion-lookdev-266/pavilion-roof-tiled-266.glb"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+      "spec": "../valley-terrain-266/valley-bank-terrain.glb?url",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/valley-terrain-266/valley-bank-terrain.glb"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+      "spec": "../phoenix-lookdev-265/wing-albedo.png?url",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-lookdev-265/wing-albedo.png"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+      "spec": "../phoenix-lookdev-265/wing-normal.png?url",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-lookdev-265/wing-normal.png"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+      "spec": "../phoenix-lookdev-265/wing-orm.png?url",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-lookdev-265/wing-orm.png"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+      "spec": "../phoenix-lookdev-265/tail-albedo.png?url",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-lookdev-265/tail-albedo.png"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+      "spec": "../phoenix-lookdev-265/tail-normal.png?url",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-lookdev-265/tail-normal.png"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+      "spec": "../phoenix-lookdev-265/tail-orm.png?url",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-lookdev-265/tail-orm.png"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+      "spec": "../phoenix-lookdev-265/body-albedo.png?url",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-lookdev-265/body-albedo.png"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+      "spec": "../phoenix-lookdev-265/body-normal.png?url",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-lookdev-265/body-normal.png"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+      "spec": "../phoenix-lookdev-265/body-orm.png?url",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-lookdev-265/body-orm.png"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+      "spec": "../ornamental-cloud-265/auspicious-cloud-master-1920x360.png?url",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/ornamental-cloud-265/auspicious-cloud-master-1920x360.png"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+      "spec": "../../motion-art-264/atmosphere/foreground-cloud-band-1920x320.webp?url",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-art-264/atmosphere/foreground-cloud-band-1920x320.webp"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+      "spec": "../effects-resource-265/valley-mist-1024x192.png?url",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/effects-resource-265/valley-mist-1024x192.png"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+      "spec": "../effects-resource-265/golden-mote-128.png?url",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/effects-resource-265/golden-mote-128.png"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+      "spec": "../effects-resource-265/wing-wake-512x128.png?url",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/effects-resource-265/wing-wake-512x128.png"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+      "spec": "../effects-resource-265/contact-shadow-256.png?url",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/effects-resource-265/contact-shadow-256.png"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+      "spec": "@asset/seasonal/spring-2027/phoenix/phoenix-artwork-v255-hero.webp?url",
+      "path": "asset/seasonal/spring-2027/phoenix/phoenix-artwork-v255-hero.webp"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/combined-creatures.mjs",
+      "spec": "../dragon-fitted-reference.mjs",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-fitted-reference.mjs"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/combined-creatures.mjs",
+      "spec": "./dragon-motion.mjs",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/dragon-motion.mjs"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/combined-creatures.mjs",
+      "spec": "../dragon-art-layers-266/articulated-motion.mjs",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-art-layers-266/articulated-motion.mjs"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/combined-creatures.mjs",
+      "spec": "../dragon-art-layers-266/contours.json",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-art-layers-266/contours.json"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/combined-creatures.mjs",
+      "spec": "../dragon-relief-266/relief.mjs",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-relief-266/relief.mjs"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/combined-creatures.mjs",
+      "spec": "./dragon-motion.mjs",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/dragon-motion.mjs"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/combined-creatures.mjs",
+      "spec": "./combined-motion.mjs",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/combined-motion.mjs"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/combined-creatures.mjs",
+      "spec": "./dragon-flight.mjs",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/dragon-flight.mjs"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/combined-creatures.mjs",
+      "spec": "../existing-rig-audit.json",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/existing-rig-audit.json"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/combined-creatures.mjs",
+      "spec": "@animation/creatures/dragonRigData.ts?raw",
+      "path": "animation/creatures/dragonRigData.ts"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/combined-creatures.mjs",
+      "spec": "@asset/seasonal/spring-2027/dragon/dragon-artwork-v243-hero.webp?url",
+      "path": "asset/seasonal/spring-2027/dragon/dragon-artwork-v243-hero.webp"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/combined-creatures.mjs",
+      "spec": "../swallow-motion-265/swallow-layered-cycle-32.webp?url",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/swallow-motion-265/swallow-layered-cycle-32.webp"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/combined-creatures.mjs",
+      "spec": "../swallow-motion-265/swallow-layered-manifest.json",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/swallow-motion-265/swallow-layered-manifest.json"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/combined-creatures.mjs",
+      "spec": "@animation/environment/HeroSceneAnchors.ts",
+      "path": "animation/environment/HeroSceneAnchors.ts"
+    },
+    {
+      "from": "src/ui/scene/HeroLandscapePass.ts",
+      "spec": "@asset/landscapeAssets",
+      "path": "asset/landscapeAssets.ts"
+    },
+    {
+      "from": "src/ui/scene/HeroLandscapePass.ts",
+      "spec": "@animation/index",
+      "path": "animation/index.ts"
+    },
+    {
+      "from": "src/ui/scene/HeroLandscapePass.ts",
+      "spec": "./shaders/riverWaterShader",
+      "path": "src/ui/scene/shaders/riverWaterShader.ts"
+    },
+    {
+      "from": "src/ui/scene/HeroLandscapePass.ts",
+      "spec": "./shaders/valleyAtmosphereShader",
+      "path": "src/ui/scene/shaders/valleyAtmosphereShader.ts"
+    },
+    {
+      "from": "asset/landscapeAssets.ts",
+      "spec": "./seasonal/spring-2027/landscape/far-mountains-dawn.webp",
+      "path": "asset/seasonal/spring-2027/landscape/far-mountains-dawn.webp"
+    },
+    {
+      "from": "asset/landscapeAssets.ts",
+      "spec": "./seasonal/spring-2027/landscape/mid-limestone-hills.webp",
+      "path": "asset/seasonal/spring-2027/landscape/mid-limestone-hills.webp"
+    },
+    {
+      "from": "asset/landscapeAssets.ts",
+      "spec": "./seasonal/spring-2027/landscape/village-terraces-bank.webp",
+      "path": "asset/seasonal/spring-2027/landscape/village-terraces-bank.webp"
+    },
+    {
+      "from": "asset/landscapeAssets.ts",
+      "spec": "./seasonal/spring-2027/landscape/dinh-lang-pavilion.webp",
+      "path": "asset/seasonal/spring-2027/landscape/dinh-lang-pavilion.webp"
+    },
+    {
+      "from": "asset/landscapeAssets.ts",
+      "spec": "./seasonal/spring-2027/landscape/stone-arch-bridge.webp",
+      "path": "asset/seasonal/spring-2027/landscape/stone-arch-bridge.webp"
+    },
+    {
+      "from": "asset/landscapeAssets.ts",
+      "spec": "./seasonal/spring-2027/landscape/river-boat.webp",
+      "path": "asset/seasonal/spring-2027/landscape/river-boat.webp"
+    },
+    {
+      "from": "asset/landscapeAssets.ts",
+      "spec": "./seasonal/spring-2027/landscape/lakeside-gazebo.webp",
+      "path": "asset/seasonal/spring-2027/landscape/lakeside-gazebo.webp"
+    },
+    {
+      "from": "asset/landscapeAssets.ts",
+      "spec": "./seasonal/spring-2027/landscape/mossy-rocks-wide.webp",
+      "path": "asset/seasonal/spring-2027/landscape/mossy-rocks-wide.webp"
+    },
+    {
+      "from": "asset/landscapeAssets.ts",
+      "spec": "./seasonal/spring-2027/landscape/mossy-rocks-tall.webp",
+      "path": "asset/seasonal/spring-2027/landscape/mossy-rocks-tall.webp"
+    },
+    {
+      "from": "asset/landscapeAssets.ts",
+      "spec": "./seasonal/spring-2027/landscape/peach-tree.webp",
+      "path": "asset/seasonal/spring-2027/landscape/peach-tree.webp"
+    },
+    {
+      "from": "asset/landscapeAssets.ts",
+      "spec": "./seasonal/spring-2027/landscape/apricot-tree.webp",
+      "path": "asset/seasonal/spring-2027/landscape/apricot-tree.webp"
+    },
+    {
+      "from": "asset/landscapeAssets.ts",
+      "spec": "./seasonal/spring-2027/landscape/river-reeds.webp",
+      "path": "asset/seasonal/spring-2027/landscape/river-reeds.webp"
+    },
+    {
+      "from": "asset/landscapeAssets.ts",
+      "spec": "./seasonal/spring-2027/landscape/water-reflection-sample.webp",
+      "path": "asset/seasonal/spring-2027/landscape/water-reflection-sample.webp"
+    },
+    {
+      "from": "asset/landscapeAssets.ts",
+      "spec": "./seasonal/spring-2027/atmosphere/cloud-auspicious-large.webp",
+      "path": "asset/seasonal/spring-2027/atmosphere/cloud-auspicious-large.webp"
+    },
+    {
+      "from": "asset/landscapeAssets.ts",
+      "spec": "./seasonal/spring-2027/atmosphere/cloud-auspicious-wide.webp",
+      "path": "asset/seasonal/spring-2027/atmosphere/cloud-auspicious-wide.webp"
+    },
+    {
+      "from": "asset/landscapeAssets.ts",
+      "spec": "./seasonal/spring-2027/atmosphere/mist-valley-low.webp",
+      "path": "asset/seasonal/spring-2027/atmosphere/mist-valley-low.webp"
+    },
+    {
+      "from": "asset/landscapeAssets.ts",
+      "spec": "./seasonal/spring-2027/atmosphere/mist-valley-drift.webp",
+      "path": "asset/seasonal/spring-2027/atmosphere/mist-valley-drift.webp"
+    },
+    {
+      "from": "asset/landscapeAssets.ts",
+      "spec": "./seasonal/spring-2027/zodiac/goat-dinh-mui-left.webp",
+      "path": "asset/seasonal/spring-2027/zodiac/goat-dinh-mui-left.webp"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/combined-motion.mjs",
+      "spec": "../motion-reference.mjs",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/motion-reference.mjs"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/combined-motion.mjs",
+      "spec": "./dragon-flight.mjs",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/dragon-flight.mjs"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/combined-motion.mjs",
+      "spec": "../phoenix-takeoff-265/takeoff-reference.mjs",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-takeoff-265/takeoff-reference.mjs"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/dragon-flight.mjs",
+      "spec": "../motion-reference.mjs",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/motion-reference.mjs"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/dragon-flight.mjs",
+      "spec": "../river-occlusion-reference.mjs",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/river-occlusion-reference.mjs"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/scene-fx.mjs",
+      "spec": "./combined-motion.mjs",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/combined-motion.mjs"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/scene-fx.mjs",
+      "spec": "./dragon-flight.mjs",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/dragon-flight.mjs"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/scene-fx.mjs",
+      "spec": "../phoenix-takeoff-265/takeoff-reference.mjs",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-takeoff-265/takeoff-reference.mjs"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/scene-fx.mjs",
+      "spec": "../motion-reference.mjs",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/motion-reference.mjs"
+    },
+    {
+      "from": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/cinematic-vfx-266/vfx-runtime.mjs",
+      "spec": "./vfx-math.mjs",
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/cinematic-vfx-266/vfx-math.mjs"
+    }
+  ],
+  "external": [
+    "three",
+    "three/addons/loaders/GLTFLoader.js"
+  ],
+  "binary": [
+    {
+      "path": "asset/seasonal/spring-2027/atmosphere/cloud-auspicious-large.webp",
+      "bytes": 18128,
+      "gitBlob": "9ff0348452b21ee7c2471ca104d425540409d2ae"
+    },
+    {
+      "path": "asset/seasonal/spring-2027/atmosphere/cloud-auspicious-wide.webp",
+      "bytes": 13806,
+      "gitBlob": "d9683a51aae267494d358b231262554ad8302fcc"
+    },
+    {
+      "path": "asset/seasonal/spring-2027/atmosphere/mist-valley-drift.webp",
+      "bytes": 11786,
+      "gitBlob": "af49b3a6fbde235d7dfac945f6b17b7bd145c552"
+    },
+    {
+      "path": "asset/seasonal/spring-2027/atmosphere/mist-valley-low.webp",
+      "bytes": 11132,
+      "gitBlob": "df37e5865b5a3f27122fbc737292f888eaca80a6"
+    },
+    {
+      "path": "asset/seasonal/spring-2027/dragon/dragon-artwork-v243-hero.webp",
+      "bytes": 359880,
+      "gitBlob": "7dce5cf082e17c974233cb88f7cb26801f58bdb5"
+    },
+    {
+      "path": "asset/seasonal/spring-2027/landscape/apricot-tree.webp",
+      "bytes": 12982,
+      "gitBlob": "d225be70192d85689f4cc1152541810c143bffa3"
+    },
+    {
+      "path": "asset/seasonal/spring-2027/landscape/dinh-lang-pavilion.webp",
+      "bytes": 75462,
+      "gitBlob": "22f919e671f8ef432c731492ff4d7377c3d44dd8"
+    },
+    {
+      "path": "asset/seasonal/spring-2027/landscape/far-mountains-dawn.webp",
+      "bytes": 61500,
+      "gitBlob": "a6365fd0a4cbeac85f66820880248064557af323"
+    },
+    {
+      "path": "asset/seasonal/spring-2027/landscape/lakeside-gazebo.webp",
+      "bytes": 14858,
+      "gitBlob": "ce0007211636fab62098e5277b68e362e161ef86"
+    },
+    {
+      "path": "asset/seasonal/spring-2027/landscape/mid-limestone-hills.webp",
+      "bytes": 60088,
+      "gitBlob": "59b962bc4b937e2ef5a68e4bf4612fe33efe354b"
+    },
+    {
+      "path": "asset/seasonal/spring-2027/landscape/mossy-rocks-tall.webp",
+      "bytes": 6932,
+      "gitBlob": "5129fe1b7abab7cac50b1089d84dc57b3ce5681a"
+    },
+    {
+      "path": "asset/seasonal/spring-2027/landscape/mossy-rocks-wide.webp",
+      "bytes": 11950,
+      "gitBlob": "da2d1f7d5263d56d3f63d4db859a5cfad4c35908"
+    },
+    {
+      "path": "asset/seasonal/spring-2027/landscape/peach-tree.webp",
+      "bytes": 18256,
+      "gitBlob": "aa4c6b09ef7a7ac49433c8cceb5c050a76174411"
+    },
+    {
+      "path": "asset/seasonal/spring-2027/landscape/river-boat.webp",
+      "bytes": 12032,
+      "gitBlob": "6ada800f3c48e955607c6bb762e56f4aec6a6b78"
+    },
+    {
+      "path": "asset/seasonal/spring-2027/landscape/river-reeds.webp",
+      "bytes": 15930,
+      "gitBlob": "12b44a8033c8598acba391accfe8978522cb4bf7"
+    },
+    {
+      "path": "asset/seasonal/spring-2027/landscape/stone-arch-bridge.webp",
+      "bytes": 16026,
+      "gitBlob": "fac8d1757bdd54eaef40bbec96d12453fac01e0f"
+    },
+    {
+      "path": "asset/seasonal/spring-2027/landscape/village-terraces-bank.webp",
+      "bytes": 77978,
+      "gitBlob": "a51bf10f25c1f52d579453539b340aaa2e50e0cd"
+    },
+    {
+      "path": "asset/seasonal/spring-2027/landscape/water-reflection-sample.webp",
+      "bytes": 40740,
+      "gitBlob": "b3325e8ced9429ad3b5780337cb4c447955e5374"
+    },
+    {
+      "path": "asset/seasonal/spring-2027/phoenix/phoenix-artwork-v255-hero.webp",
+      "bytes": 123494,
+      "gitBlob": "b70d5b046f4b931379ea8452703413d6ba24c966"
+    },
+    {
+      "path": "asset/seasonal/spring-2027/zodiac/goat-dinh-mui-left.webp",
+      "bytes": 80380,
+      "gitBlob": "f138802e895eaf8e5f4178f84f49147b8f7ebe17"
+    },
+    {
+      "path": "docs/art-references/loc-xuan-v2/16-zodiac-hero-concept.png",
+      "bytes": 2976601,
+      "gitBlob": "26ad4facc613bbc6552fdd165a200e9ec565267b"
+    },
+    {
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-art-264/atmosphere/foreground-cloud-band-1920x320.webp",
+      "bytes": 228214,
+      "gitBlob": "f4e76101eb55aa267329658c9906d0b6122dc7e7"
+    },
+    {
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/effects-resource-265/contact-shadow-256.png",
+      "bytes": 66913,
+      "gitBlob": "71ddf6ae0e385a50bdd801f92cd4eb4afea1890c"
+    },
+    {
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/effects-resource-265/golden-mote-128.png",
+      "bytes": 17628,
+      "gitBlob": "1d9e6718f1a9d073acb31e771c8fc484bf2842ac"
+    },
+    {
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/effects-resource-265/valley-mist-1024x192.png",
+      "bytes": 197931,
+      "gitBlob": "cdf314decb8265a8ed145b0a28bb0cc55920b0cc"
+    },
+    {
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/effects-resource-265/wing-wake-512x128.png",
+      "bytes": 66785,
+      "gitBlob": "688dfb688847be40d2e31100976e619cb9a949d5"
+    },
+    {
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/forma-tooling-266/candidates/pavilion-roof-candidate.glb",
+      "bytes": 88608,
+      "gitBlob": "adf892bee3de2fb09dfdfec9a15d668000487133"
+    },
+    {
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/ornamental-cloud-265/auspicious-cloud-master-1920x360.png",
+      "bytes": 2765438,
+      "gitBlob": "11c7783ad55be1e60ad2d1fdc24896e2b81a565c"
+    },
+    {
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/pavilion-lookdev-266/pavilion-roof-tiled-266.glb",
+      "bytes": 144452,
+      "gitBlob": "4f09829b357599ef1a7addb8fbcf03ea51c9996a"
+    },
+    {
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-ankle-clearance-265/phoenix-ankle-clearance.glb",
+      "bytes": 2358592,
+      "gitBlob": "56eadf52a1a483c60228e7705afc9168bb46221a"
+    },
+    {
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-flight-curl-266/phoenix-flight-curl-bilateral-266.glb",
+      "bytes": 2326376,
+      "gitBlob": "98254d3e9a0e3d6d2d1179bd8f23ec08ab724cea"
+    },
+    {
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-junction-correction-266/phoenix-junction-corrected-266.glb",
+      "bytes": 2326376,
+      "gitBlob": "3555e91150ac94ece0b6d8e888fb2a3d6996a62b"
+    },
+    {
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-lacquer-266/phoenix-lacquer-266.glb",
+      "bytes": 2326376,
+      "gitBlob": "b40b65e167ab39fcce2b8fe152f684b29564cb4b"
+    },
+    {
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-lookdev-265/body-albedo.png",
+      "bytes": 1770443,
+      "gitBlob": "e024152f68dfaee642efd5981749800f4c873419"
+    },
+    {
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-lookdev-265/body-normal.png",
+      "bytes": 442850,
+      "gitBlob": "5205ba9287df153166cbfdcfb9295b7a156cecd2"
+    },
+    {
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-lookdev-265/body-orm.png",
+      "bytes": 442850,
+      "gitBlob": "8ead63433ac0e585d09b5a8bfe1b5fb5e7904441"
+    },
+    {
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-lookdev-265/tail-albedo.png",
+      "bytes": 1770443,
+      "gitBlob": "42e96f594691e3982800cc3dcb3182fe6cd674be"
+    },
+    {
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-lookdev-265/tail-normal.png",
+      "bytes": 442850,
+      "gitBlob": "7d693c34e9f956e42133dbc0df82a07e8f3c5da7"
+    },
+    {
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-lookdev-265/tail-orm.png",
+      "bytes": 442850,
+      "gitBlob": "71873fc49e765bbaf7eb5f6c87f01ee6a42e4ac3"
+    },
+    {
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-lookdev-265/wing-albedo.png",
+      "bytes": 1770443,
+      "gitBlob": "a7472c975a29853508e60734d35bbff1ff8d2b4b"
+    },
+    {
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-lookdev-265/wing-normal.png",
+      "bytes": 442850,
+      "gitBlob": "7d693c34e9f956e42133dbc0df82a07e8f3c5da7"
+    },
+    {
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-lookdev-265/wing-orm.png",
+      "bytes": 442850,
+      "gitBlob": "71873fc49e765bbaf7eb5f6c87f01ee6a42e4ac3"
+    },
+    {
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-prune-266/phoenix-pruned-266.glb",
+      "bytes": 2326376,
+      "gitBlob": "0d387155d5f304411d768294d07cfb6a8cd4d17b"
+    },
+    {
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-tail-dynamics-266/phoenix-tail-dynamics-266.glb",
+      "bytes": 2326376,
+      "gitBlob": "df15b792521d395dd00a1285e3ba557c1e21840f"
+    },
+    {
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-texture-266/phoenix-textured-266.glb",
+      "bytes": 2999908,
+      "gitBlob": "09ca44deba8f89aa65e029b012f9f2613c57c169"
+    },
+    {
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/swallow-motion-265/swallow-layered-cycle-32.webp",
+      "bytes": 398244,
+      "gitBlob": "f03ded6c79f99eea377cb83a4dccc2e55e240b28"
+    },
+    {
+      "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/valley-terrain-266/valley-bank-terrain.glb",
+      "bytes": 203524,
+      "gitBlob": "a4c3658e73d3c77bb40806d454b6fbc255fc2dc0"
+    }
+  ],
+  "stats": {
+    "inspectedModules": 8,
+    "localImportEdges": 94,
+    "uniqueLocalPaths": 81,
+    "binaryCount": 47,
+    "binaryBytes": 33156487,
+    "prepBlobsAtBaseline": 399,
+    "prepBytesAtBaseline": 67825767
+  },
+  "gate": "HOLD"
+}

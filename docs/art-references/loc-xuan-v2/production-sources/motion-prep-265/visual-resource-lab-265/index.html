@@ -1,3 +1,128 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lộc Xuân — Resource lookdev lab</title><style>
-*{box-sizing:border-box}body{margin:0;background:#1d1615;color:#f1dcb5;font:14px system-ui}main{max-width:1480px;margin:auto;padding:18px}h1{font:400 28px Georgia,serif;margin:0 0 8px}p{color:#c9b8a2;margin:6px 0 12px}.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 0}button,select,input{accent-color:#e2ad61}button,select{background:#463022;color:#f6dfb4;border:1px solid #946b45;border-radius:5px;padding:7px 10px}#stage{position:relative;aspect-ratio:16/9;background:#3f2b26;overflow:hidden;border:1px solid #795a3e}#stage canvas{position:absolute;width:100%;height:100%;inset:0;display:block}#fx{pointer-events:none}#time{width:min(280px,65vw)}#status{white-space:pre-wrap;font:12px monospace}#ref{max-width:320px;width:100%;background:#333}a{color:#eac787}label{display:inline-flex;gap:6px;align-items:center}.links{display:flex;gap:18px;flex-wrap:wrap}
-</style></head><body><main><h1>Lộc Xuân · Visual resource lab 2.6.5</h1><p>Ứng viên đồ họa — cảnh thử độc lập, dùng tài nguyên và renderer phong cảnh hiện có. Không phải website sản xuất hoặc bản duyệt mỹ thuật.</p><div class="controls"><button id="play" disabled>Phát</button><label>Time <input id="time" type="range" min="0" max="8" step=".001" value="0"><output id="clock">0.000</output></label><label>View <select id="view"><option value="roof">Mái đình</option><option value="close">Cận cảnh phượng</option></select></label><label>Camera <select id="camera"><option value="camera-center">Center</option><option value="camera-left">Left</option><option value="camera-right">Right</option><option value="camera-elevated">Elevated</option></select></label><label>Material <select id="material"><option value="new">PBR mới</option><option value="old">GLB gốc</option></select></label><label><input id="combined" type="checkbox" checked> Rồng + én</label><label><input id="effects" type="checkbox" checked> FX accents</label><label><input id="cloud" type="checkbox" checked> Mây mới</label><label><input id="reduce" type="checkbox"> Reduced motion</label><label><input id="mobile" type="checkbox"> Mobile budget</label></div><div id="stage"><canvas id="gl"></canvas><canvas id="fx"></canvas></div><p id="status">Loading…</p><div class="links"><a href="../preview-fitted.html">Dragon / Phoenix 2D fitted lab</a><a href="../effects-resource-265/preview.html">FX texture lab</a><a href="../swallow-motion-265/swallow-layered-motion.gif">Swallow 32-frame preview</a><a href="../ornamental-cloud-265/auspicious-cloud-master-1920x360.png">Cloud master</a></div><p>Artwork phượng hiện hành (đối chiếu hình dáng, không dùng làm texture 3D):</p><img id="ref" alt="Phoenix original reference"></main><script type="module" src="./lab.mjs"></script></body></html>
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Lộc Xuân — Visual Resource Lab 2.6.5</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#1d1615;color:#f1dcb5;font:14px system-ui,-apple-system,sans-serif}
+main{max-width:1480px;margin:auto;padding:14px 18px}
+h1{font:400 24px Georgia,serif;margin:0 0 6px}
+p{color:#c9b8a2;margin:4px 0 10px;line-height:1.45}
+.controls{display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap;padding:8px 0}
+.stamps{display:flex;gap:6px;flex-wrap:wrap;padding:0 0 8px}
+button,select,input{accent-color:#e2ad61;font:inherit}
+button,select{background:#463022;color:#f6dfb4;border:1px solid #946b45;border-radius:5px;padding:6px 10px;cursor:pointer}
+.stamps button{padding:4px 8px;font-size:12px;background:#332219}
+.stamps button:hover{background:#523727}
+#stage{position:relative;aspect-ratio:16/9;width:100%;background:#3f2b26;overflow:hidden;border:1px solid #795a3e;border-radius:4px}
+#stage.mobile-fit{max-width:600px;aspect-ratio:16/9;margin:0 auto}
+#fallbackArt{display:none;width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+#stage.fallback canvas{visibility:hidden}#stage.fallback #fallbackArt{display:block}
+#stage canvas{position:absolute;width:100%;height:100%;inset:0;display:block}
+#stage.cinematic-grade canvas{filter:saturate(1.035) contrast(1.025)}
+#fx{pointer-events:none}
+#time{width:min(300px,62vw)}
+#status{white-space:pre-wrap;font:12px/1.45 ui-monospace,Consolas,monospace;background:#140f0e;padding:10px 12px;border:1px solid #4c3829;border-radius:4px;margin:10px 0}
+#ref{max-width:320px;width:100%;background:#333;border:1px solid #6b5039}
+a{color:#eac787}
+label{display:inline-flex;gap:6px;align-items:center;font-size:13px}
+.links{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0}
+@media (max-width:520px){
+ main{padding:10px}
+ h1{font-size:19px}
+ #stage:not(.mobile-fit){min-height:180px}
+}
+</style></head><body><main>
+<h1>Lộc Xuân · Visual Resource Lab 2.6.5 (PREP Verification)</h1>
+<p><strong>Bản xem thử ART-14R — chưa nghiệm thu.</strong> <a href="?scene=cinematic266&amp;phoenix=anticipation266&amp;t=0">Mở cảnh mới nhất</a> · <a href="/">Về trang chính</a></p>
+<p>Cảnh thử đồ họa độc lập (preparation &amp; visual QA — chưa thay thế runtime sản xuất). Kế thừa HeroLandscapePass, HeroSceneAnchors và một nguồn thời gian duy nhất (0–8s intro → 8–12s ambient).</p>
+<div class="controls">
+ <button id="play" disabled>Phát</button>
+ <label>Phượng <select id="phoenixVariant"><option value="baseline">Baseline</option><option value="textured266">Textured 266</option><option value="pruned266">Pruned 266</option><option value="junction266">Trước sửa móng (junction)</option><option value="flightcurl266">Candidate sửa móng (bilateral)</option><option value="lacquer266">Lacquer 266 · lông đỏ son / vàng</option><option value="tail266">Tail 266 · đuôi uốn lượn</option><option value="featherDepth266">Feather Depth 266 · sắc độ từng lông</option><option value="plumage266">Plumage 266 · thân / vai / đuôi</option><option value="foldedPerch266">Folded Perch 266 · cánh khép khi đậu</option><option value="anticipation266">Anticipation 266 · lấy đà, ngẩng đầu</option></select></label>
+ <label>Tốc độ <select id="speed"><option value="1">1.0×</option><option value="0.5">0.5×</option><option value="0.25">0.25×</option></select></label>
+ <label>Time <input id="time" type="range" min="0" max="12" step=".001" value="0"><output id="clock">0.000</output>s</label>
+ <label>View <select id="view"><option value="roof">Mái đình (Full)</option><option value="claws">Cận móng &amp; mái đình</option><option value="close">Cận cảnh phượng</option></select></label>
+ <label>Close angle <select id="closeAngle"><option value="side">3/4 bên</option><option value="underside">Mặt dưới cánh</option><option value="rear">Đuôi &amp; gập cánh</option><option value="talons">2 móng sau</option></select></label>
+ <label>Camera <select id="camera"><option value="directed266">Cinematic 266</option><option value="camera-center" selected>Center</option><option value="camera-left">Left</option><option value="camera-right">Right</option><option value="camera-elevated">Elevated</option></select></label>
+ <label>Material <select id="material"><option value="new">PBR mới</option><option value="old">GLB gốc</option></select></label>
+ <label>Mây Á Đông <select id="cloudMode"><option value="prep265">PREP-265 Master</option><option value="painterly264">Painterly 264 (Ref)</option><option value="off">Tắt mây mới</option></select></label>
+ <label><input id="combined" type="checkbox" checked> Rồng + én</label>
+ <label><input id="effects" type="checkbox" checked> FX + Sương</label>
+ <label>Choreography <select id="fxMode"><option value="reactive266">Reactive 266 · gió &amp; sương theo chuyển động</option><option value="baseline">Baseline · sương cố định</option></select></label>
+ <label><input id="riverMaskDebug" type="checkbox"> Hiện mask mặt sông</label>
+ <label><input id="reduce" type="checkbox"> Reduced motion</label>
+ <label><input id="mobile" type="checkbox"> Mobile budget</label>
+ <label>Quality <select id="quality"><option value="auto">Auto</option><option value="high">High</option><option value="balanced">Balanced</option><option value="low">Low</option></select></label>
+</div>
+<div class="controls"><label>Kỹ xảo <select id="vfxMode"><option value="baseline">Gốc</option><option value="cinematic266">Cinematic 266 · vệt cánh &amp; tách sương</option></select></label></div>
+<div class="stamps" aria-label="Mốc kiểm thử nhanh">
+ <button type="button" data-t="0">0.00s (Đậu mái)</button>
+ <button type="button" data-t="0.65">0.65s (Hạ thân)</button>
+ <button type="button" data-t="1.45">1.45s (Đạp chân)</button>
+ <button type="button" data-t="1.5">1.50s (Nhả móng)</button>
+ <button type="button" data-t="2">2.00s (Leo cao)</button>
+ <button type="button" data-t="2.483333">2.483s (So sánh móng/đuôi)</button>
+ <button type="button" data-t="3.4">3.40s (Co chân)</button>
+ <button type="button" data-t="4.5">4.50s (Giữa trời)</button>
+ <button type="button" data-t="8">8.00s (Cuối intro)</button>
+ <button type="button" data-t="10.5">10.50s (Ambient)</button>
+</div>
+<div id="stage"><canvas id="gl"></canvas><canvas id="fx"></canvas><img id="fallbackArt" alt="Artwork tham chiếu Lộc Xuân, không phải ảnh render"></div>
+<p id="status">Loading…</p>
+<div class="links">
+ <a href="?scene=cinematic266&amp;phoenix=plumage266&amp;view=close&amp;closeAngle=rear&amp;t=2.7">ART-14E2 · thân và đuôi</a>
+ <a href="?scene=cinematic266&amp;phoenix=foldedPerch266&amp;view=close&amp;t=0">ART-14E3 · cánh khép</a>
+ <a href="?scene=cinematic266&amp;phoenix=foldedPerch266&amp;t=1.1">ART-14E3 · mở cánh</a>
+ <a href="?scene=cinematic266&amp;phoenix=anticipation266&amp;view=close&amp;t=0.38">ART-14E4 · cúi đầu lấy đà</a>
+ <a href="?scene=cinematic266&amp;phoenix=anticipation266&amp;view=close&amp;t=0.95">ART-14E4 · ngẩng đầu mở cánh</a>
+ <a href="?scene=cinematic266&amp;phoenix=plumage266&amp;t=0">ART-14E2 · dáng đậu</a>
+ <a href="?scene=cinematic266&amp;phoenix=featherDepth266&amp;t=2.2">ART-14E1 · sắc độ lông cánh</a>
+ <a href="?scene=cinematic266&amp;phoenix=tail266&amp;t=2.2">ART-14E1 · A/B vật liệu cũ</a>
+ <a href="?scene=cinematic266&amp;phoenix=featherDepth266&amp;view=close&amp;closeAngle=underside&amp;t=1.2">ART-14E1 · mặt dưới cánh</a>
+ <a href="?scene=cinematic266&amp;quality=auto">ART-13 · tự thích ứng</a>
+ <a href="?scene=cinematic266&amp;quality=high">ART-13 · high cố định</a>
+ <a href="?scene=cinematic266&amp;mobile=1">ART-13 · mobile giữ bố cục ngang</a>
+ <a href="?scene=cinematic266&amp;vfxMode=cinematic266&amp;t=2.2">ART-12 · kỹ xảo cất cánh</a>
+ <a href="?scene=cinematic266&amp;vfxMode=baseline&amp;t=2.2">ART-12 · A/B không kỹ xảo mới</a>
+ <a href="?scene=cinematic266&amp;t=0">ART-11 · toàn cảnh điện ảnh (nhấn Phát)</a>
+ <a href="?scene=cinematic266&amp;camera=camera-center&amp;t=0">ART-11 · camera cố định A/B</a>
+ <a href="?scene=cinematic266&amp;mobile=1&amp;t=0">ART-11 · mobile</a>
+ <a href="?scene=cinematic266&amp;reduce=1">ART-11 · cảnh tĩnh</a>
+ <a href="?phoenix=tail266&amp;dragon=articulated266&amp;terrainMode=textured&amp;waterMode=current266&amp;depthMode=relief266&amp;atmosphereMode=dawn266&amp;roofMode=tiled266&amp;fxMode=reactive266&amp;t=0">ART-10E · mái đình ngói đất nung</a>
+ <a href="?phoenix=tail266&amp;dragon=articulated266&amp;terrainMode=textured&amp;waterMode=current266&amp;depthMode=relief266&amp;atmosphereMode=dawn266&amp;roofMode=solid&amp;fxMode=reactive266&amp;t=0">ART-10E · A/B Forma vật liệu gốc</a>
+ 
+ <a href="?phoenix=tail266&amp;dragon=articulated266&amp;terrainMode=textured&amp;waterMode=current266&amp;depthMode=relief266&amp;atmosphereMode=dawn266&amp;fxMode=reactive266&amp;t=2">ART-10D · bình minh và sương phân tầng</a>
+ <a href="?phoenix=tail266&amp;dragon=articulated266&amp;terrainMode=textured&amp;waterMode=current266&amp;depthMode=relief266&amp;atmosphereMode=baseline&amp;fxMode=reactive266&amp;t=2">ART-10D · A/B ánh sáng gốc</a>
+ <a href="?phoenix=tail266&amp;dragon=articulated266&amp;terrainMode=textured&amp;waterMode=current266&amp;depthMode=relief266&amp;fxMode=reactive266&amp;camera=camera-left&amp;t=2">ART-10C · chiều sâu núi và làng (góc trái)</a>
+ <a href="?phoenix=tail266&amp;dragon=articulated266&amp;terrainMode=textured&amp;waterMode=current266&amp;depthMode=baseline&amp;fxMode=reactive266&amp;camera=camera-left&amp;t=2">ART-10C · A/B độ sâu gốc (góc trái)</a>
+ <a href="?phoenix=tail266&amp;dragon=articulated266&amp;terrainMode=textured&amp;waterMode=current266&amp;depthMode=relief266&amp;fxMode=reactive266&amp;camera=camera-elevated&amp;t=2">ART-10C · góc cao</a>
+ <a href="?phoenix=tail266&amp;dragon=articulated266&amp;terrainMode=textured&amp;waterMode=current266&amp;fxMode=reactive266&amp;view=roof&amp;t=2">ART-10B · dòng sông bình minh</a>
+ <a href="?phoenix=tail266&amp;dragon=articulated266&amp;terrainMode=textured&amp;waterMode=baseline&amp;fxMode=reactive266&amp;view=roof&amp;t=2">ART-10B · A/B nước gốc cùng cảnh</a>
+ <a href="?phoenix=tail266&amp;dragon=articulated266&amp;terrainMode=textured&amp;fxMode=reactive266&amp;view=roof&amp;t=2">ART-10A · bờ sông 3D có texture</a>
+ 
+ <a href="?phoenix=tail266&amp;dragon=articulated266&amp;fxMode=reactive266&amp;t=0&amp;view=roof&amp;reduce=0">ART-09E · candidate chính · rồng trồi lên từ bờ làng</a>
+ <a href="?phoenix=tail266&amp;dragon=articulated266&amp;fxMode=reactive266&amp;t=0&amp;view=roof&amp;reduce=0">ART-09D · rồng chuyển động từng bộ phận</a>
+ 
+ 
+ 
+ <a href="?phoenix=tail266&amp;dragon=relief266&amp;fxMode=reactive266&amp;t=0&amp;view=roof&amp;reduce=0">ART-09A · relief trong cảnh</a>
+ <a href="?phoenix=tail266&amp;dragon=inertial266&amp;fxMode=reactive266&amp;t=0&amp;view=roof&amp;reduce=0">A/B · rig phẳng cùng cảnh</a>
+ <a href="?phoenix=tail266&amp;dragon=inertial266&amp;fxMode=reactive266&amp;t=0&amp;view=roof&amp;reduce=0">ART-08C6 · toàn cảnh chuyển động mới</a>
+ <a href="?phoenix=tail266&amp;dragon=inertial266&amp;fxMode=baseline&amp;t=0&amp;view=roof&amp;reduce=0">A/B · cùng rig, sương cũ</a>
+ <a href="?phoenix=flightcurl266&amp;t=2.483333&amp;view=close&amp;closeAngle=talons&amp;reduce=0">Candidate phượng — cận móng/đuôi</a>
+ <a href="?phoenix=junction266&amp;t=2.483333&amp;view=close&amp;closeAngle=talons&amp;reduce=0">Trước hiệu chỉnh — cùng góc</a>
+ <a href="?phoenix=flightcurl266&amp;t=0&amp;view=roof">Candidate phượng — toàn cảnh</a>
+ <a href="?phoenix=tail266&amp;t=2.7&amp;view=close&amp;closeAngle=rear&amp;speed=0.25&amp;reduce=0">Đuôi mới — cận cảnh 0.25×</a>
+ <a href="?phoenix=lacquer266&amp;t=2.7&amp;view=close&amp;closeAngle=rear&amp;speed=0.25&amp;reduce=0">Đuôi trước sửa — cùng góc</a>
+ <a href="?phoenix=tail266&amp;t=0&amp;view=roof&amp;roofMode=solid&amp;reduce=0">Đuôi mới + mái đình — toàn cảnh</a>
+ <a href="?phoenix=lacquer266&amp;t=3.4&amp;view=close&amp;closeAngle=underside&amp;reduce=0">Lacquer — cận mặt dưới cánh</a>
+ <a href="?phoenix=flightcurl266&amp;t=3.4&amp;view=close&amp;closeAngle=underside&amp;reduce=0">Vật liệu cũ — cùng góc</a>
+ <a href="?phoenix=lacquer266&amp;t=0&amp;view=roof&amp;roofMode=solid&amp;reduce=0">Lacquer + mái đình — phát cất cánh</a>
+ <a href="?phoenix=flightcurl266&amp;t=0&amp;view=claws&amp;roofMode=solid&amp;reduce=0">Phượng đậu trên mái Forma PBR</a>
+ <a href="?phoenix=flightcurl266&amp;t=1.5&amp;view=claws&amp;roofMode=wire&amp;reduce=0">Nhả móng — lưới đăng ký mái</a>
+ <a href="?phoenix=flightcurl266&amp;t=0&amp;view=roof&amp;roofMode=solid&amp;reduce=0">Phượng + mái Forma — toàn cảnh cất cánh</a>
+ 
+ 
+ 
+ 
+ 
+</div>
+<p>Artwork phượng hiện hành (đối chiếu hình dáng, không dùng làm texture 3D):</p>
+<img id="ref" alt="Phoenix original reference">
+</main><script type="module" src="./lab.mjs"></script></body></html>

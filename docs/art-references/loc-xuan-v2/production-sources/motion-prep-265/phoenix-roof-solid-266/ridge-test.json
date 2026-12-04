@@ -1,0 +1,42 @@
+{
+  "status": "CLOSED_RIDGE_PROXY_NUMERIC_PASS_VISUAL_HOLD",
+  "topology": {
+    "vertices": 45,
+    "triangles": 86,
+    "edges": 129,
+    "badEdges": 0,
+    "euler": 2,
+    "minArea": 0.006029142277783337,
+    "volume": 0.21299199999999874,
+    "expectedVolume": 0.212992
+  },
+  "checks": {
+    "perchOnCrest": true,
+    "aboveOutside": true,
+    "belowInside": true,
+    "undersideOutside": true,
+    "lateralOutside": true,
+    "eaveSurface": true,
+    "endOutside": true,
+    "verticalCrossing": true,
+    "lateralCrossing": true,
+    "miss": true,
+    "zeroLengthInside": true
+  },
+  "perchWorld": [
+    12.652173913043477,
+    3.0454464285714278,
+    -18.353260869565215
+  ],
+  "dimensions": {
+    "halfDepth": 0.24,
+    "eaveDrop": 0.16,
+    "thickness": 0.08
+  },
+  "scope": "Trace-registered closed ridge candidate; depth and cross-section require art calibration. No GLB pose audit, triangle-level creature collision, load-bearing grip or browser approval.",
+  "inputFitBlob": "84130d4cca5def5824e2e2e8a01943ad39728a04",
+  "inputRegistrationBlob": "0bca759f4068162b7d2149b3866f60841da1315c",
+  "execution": "Executed exact candidate module body in JS isolate on remote fit.json. Node CLI and browser not run.",
+  "executionGate": "HOLD",
+  "sourceComplete": false
+}

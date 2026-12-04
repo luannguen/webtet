@@ -1,0 +1,107 @@
+{
+  "checkpoint": "ART-08B3b",
+  "gate": "HOLD",
+  "sourceComplete": false,
+  "inputBlobs": {
+    "phoenix-takeoff-265/takeoff-reference.mjs": "cbd161b8ba55f7a24b3989c4a12cc5365b324875",
+    "motion-reference.mjs": "b3a108cd00ff904f0807bba6e047b4ece1a99b95",
+    "phoenix-ik-265/bake-leg-clip.mjs": "58ec305c680a444bd5d62408305bd4872b85c33b",
+    "phoenix-self-collision-266/self-collision.mjs": "4575e018a6414af70358495f43a8ad9cb81ecba7",
+    "phoenix-roof-registration-265/roof-registration.mjs": "0bca759f4068162b7d2149b3866f60841da1315c",
+    "phoenix-legs-265/extend-phoenix-legs.mjs": "e8233801ac6c3d335b130a0a7de2259de7da2b14",
+    "phoenix-feather-deformation-266/deformation-audit.mjs": "5f382aa7d755994370203b547c677e748c5f5e50",
+    "phoenix-roof-solid-266/ridge-solid.mjs": "d05681b7b09107f21013bb13819a3005a718d6d2",
+    "phoenix-triangle-audit-266/triangle-audit.mjs": "4cc008e0eb71c8c80c99fbe494853a7a89b33d7e",
+    "phoenix-claw-solid-266/claw-solid.mjs": "ca1c602d6353ae921dbbf607fc2eac727a833c90",
+    "phoenix-full-motion-265/full-motion.mjs": "cdb9eb62020213bb617f5b395dd4c0929771d77f",
+    "phoenix-corrective-skinning-266/corrective-skinning.mjs": "cabcd2154ea988159af7d20a6977b9b6d7a227b0",
+    "phoenix-wing-tail-separation-266/fold-separation.mjs": "85046f24c7c07d49d5326cc73dd52b54b8c9f7db",
+    "phoenix-ankle-clearance-265/fit.json": "84130d4cca5def5824e2e2e8a01943ad39728a04",
+    "phoenix-legs-265/rest-joints.json": "6b85d5fb5ef2e068ffffc8ce301fad14fe245db7",
+    "phoenix-corrective-skinning-266/screen-test.json": "82804bc6f53e29b007ecac468fe6fab9664ab00e",
+    "phoenix-wing-tail-separation-266/phoenix-fold-grip-266.glb": "8f03bf557dd39019b961c7c95a491db77f39da7d"
+  },
+  "trials": [
+    {
+      "p": {
+        "start": 0.45,
+        "end": 0.9,
+        "rigidBody": true
+      },
+      "roof": {
+        "samples": 43,
+        "plantedHitGroups": [],
+        "postReleaseHitGroups": [],
+        "maxAngleStep": 0.11541538314867952,
+        "nonLegOverlap": [
+          {
+            "preset": "center",
+            "samples": 22,
+            "maxPx": 4.702935975352318
+          },
+          {
+            "preset": "left",
+            "samples": 19,
+            "maxPx": 4.259960334877576
+          },
+          {
+            "preset": "right",
+            "samples": 23,
+            "maxPx": 4.730753822217196
+          },
+          {
+            "preset": "elevated",
+            "samples": 18,
+            "maxPx": 3.8526195655493893
+          }
+        ]
+      },
+      "foldPeak": 0,
+      "legPeak": 0,
+      "otherTotal": 53779,
+      "foldSamples": 11,
+      "pass": false
+    },
+    {
+      "p": {
+        "start": 0.4,
+        "end": 0.8,
+        "rigidBody": true
+      },
+      "roof": {
+        "samples": 43,
+        "plantedHitGroups": [],
+        "postReleaseHitGroups": [],
+        "maxAngleStep": 0.11541538314867952,
+        "nonLegOverlap": [
+          {
+            "preset": "center",
+            "samples": 6,
+            "maxPx": 2.2784086046488596
+          },
+          {
+            "preset": "left",
+            "samples": 4,
+            "maxPx": 2.146256557944696
+          },
+          {
+            "preset": "right",
+            "samples": 6,
+            "maxPx": 2.2641183321293283
+          },
+          {
+            "preset": "elevated",
+            "samples": 0,
+            "maxPx": 0
+          }
+        ]
+      },
+      "foldPeak": 0,
+      "legPeak": 0,
+      "otherTotal": 54090,
+      "foldSamples": 11,
+      "pass": false
+    }
+  ],
+  "execution": "Actual candidate sampled coarse roof/fold checks; dense and visual validation outstanding."
+}

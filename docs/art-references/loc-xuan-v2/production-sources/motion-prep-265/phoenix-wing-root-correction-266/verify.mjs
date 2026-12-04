@@ -1,0 +1,16 @@
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {patchWingRoot} from './wing-root.mjs';
+import {deformationAudit} from '../phoenix-feather-deformation-266/deformation-audit.mjs';
+import {metrics} from '../phoenix-corrective-skinning-266/corrective-skinning.mjs';
+import {roofCheck,summarize} from '../phoenix-wing-tail-separation-266/fold-separation.mjs';
+import {measureClaws} from '../phoenix-claw-solid-266/claw-solid.mjs';
+const read=p=>readFileSync(new URL(p,import.meta.url)),json=p=>JSON.parse(read(p)),hash=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
+const e=json('./wing-root-test.json');
+for(const [p,h] of Object.entries(e.inputBlobs))if(hash(read('../'+p))!==h)throw Error('input drift '+p);
+const rest=json('../phoenix-legs-265/rest-joints.json'),fit=json('../phoenix-ankle-clearance-265/fit.json'),c=patchWingRoot(read('../phoenix-leg-correction-266/phoenix-leg-corrected-266.glb'),rest,e.selected.p);
+if(hash(c.bytes)!==e.outputBlob||hash(read('./phoenix-wing-root-corrected-266.glb'))!==e.outputBlob||c.modified.length!==e.selected.modified)throw Error('candidate drift');
+const m=metrics(deformationAudit(c.bytes,rest,{keyStride:48}));for(const k of ['severe','body','ever','peak','collapse','leg','maxArea','maxEdge'])if(Math.abs(m[k]-e.selected[k])>1e-9*Math.max(1,Math.abs(e.selected[k])))throw Error('metric drift '+k);
+const roof=roofCheck(c.bytes,rest,fit,{keyStride:2,timeRange:[0,2.1]}),fold=summarize(c.bytes,rest,{keyStride:24,timeRange:[0,2.1]}),contact=measureClaws(c.bytes,rest,fit).summary;
+if(fold.peak||fold.legPeak||roof.plantedHitGroups.length||roof.postReleaseHitGroups.length||roof.nonLegOverlap.some(v=>v.samples)||contact.plantedClawsNearTop.length!==8||contact.plantedClawsPenetrating.length||contact.postReleaseClawsInside.length||contact.postReleaseClawsSwept.length)throw Error('regression');
+console.log(JSON.stringify({gate:'HOLD',m,contact},null,2));

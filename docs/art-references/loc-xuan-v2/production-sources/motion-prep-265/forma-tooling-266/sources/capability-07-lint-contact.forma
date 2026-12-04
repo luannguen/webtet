@@ -1,0 +1,6 @@
+# Phase 2 - Capability 7: Deliberate Interpenetration + Floating Defect for Lint Verification
+base = box(2.0, 2.0, 0.4, z0=0.0) | bevel(top_rim, 0.04, segs=1)
+clash = cyl(0.4, 0.8, at=(0.4, 0.0, 0.25)) | bevel(top_rim, 0.03, segs=1)
+floater = sphere(0.25, at=(0.0, 0.0, 1.5))
+clearance(base, clash)
+clearance(base, floater)

@@ -1,0 +1,9 @@
+# ART-03B.2 — fitted grip candidate (numeric PASS, visual HOLD)
+
+Run from repository root: `node docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-grip-fit-266/build.mjs OUTPUT.glb`. Omit output for numerical regression only; an existing output cannot be overwritten. The GLB is reproducibly generated from the pinned input and source; the generated binary is not committed. The previous GLB remains canonical.
+
+The bounded search uses eight actual rigid talon meshes, 9 parameters per foot (translation, pitch/roll, four toe angles), and fixed-length IK reach constraints. Target vertical clearance is 0.002 world units over the provisional roof. The fit blends into the original tuck through a quintic envelope, with a temporary 0.10 model-unit release lift. Both foot offsets and angles are candidate calibration, not physical measurements.
+
+Results: eight claws within the 0.005 near-surface tolerance at all 349 planted keys; zero inside and swept-chord hits in all eight skin groups over 505 keys; fitted minimum reach margin 0.007293445; only 14 leg rotation tracks changed, 20 upper/root tracks identical. Full intro 241 samples at 30 Hz; no new non-leg projected overlap. Dense claw projected overlap remains (max 5.58 px), including newly visible forward-toe overlaps. No claim of triangle CCD, self-collision, support forces, visual approval or final release polish. Positive gaps are near-contact, not true load-bearing. Node CLI and browser not run here; source module bodies executed in JS isolate using actual remote bytes.
+
+Next ART-03C: calibrate the roof depth and render the fitted grip, then optimize release timing/clearance against both dense four-camera projection and solid collision. Do not hide overlaps with mist or change the baseline root/wing motion without measured reason. Production HOLD.

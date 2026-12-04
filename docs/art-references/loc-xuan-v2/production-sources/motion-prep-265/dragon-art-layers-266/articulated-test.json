@@ -1,0 +1,97 @@
+{
+  "checkpoint": "ART-09D",
+  "status": "CONTINUOUS_ARTICULATION_GLB_EXPORTED_BROWSER_HOLD",
+  "sourceRigBlob": "7b312bfdc3a403fd0991c0ffd5582ba035d4c09c",
+  "sourceArtBlob": "7dce5cf082e17c974233cb88f7cb26801f58bdb5",
+  "sourceContoursBlob": "9c2bf0094b36652e59573914cf959195eb0167b7",
+  "assetBlob": "09a603c201c118d9e9d5de7f3f42d20f7f1eb490",
+  "assetBytes": 610212,
+  "vertices": 570,
+  "triangles": 914,
+  "morphTargets": 32,
+  "animationKeys": 33,
+  "parts": 13,
+  "metrics": [
+    {
+      "amp": 0.06,
+      "samples": 361,
+      "minAreaRatio": 0.7546028051091888,
+      "baselineMinAreaRatio": 0.7488067420826674,
+      "maxAreaRatio": 1.2669799527559515,
+      "flips": 0,
+      "maxAddedMotionPx": 5.713393024330138,
+      "phaseSeamPx": 5.684341886080802e-14,
+      "regionNetMotionPx": {
+        "whiskers": 3.109506240971659,
+        "antlers": 1.6555127259056668,
+        "front-far-claw": 2.066863722893166,
+        "front-near-claw": 2.059827463017254,
+        "hind-far-claw": 1.40515855629619,
+        "hind-near-claw": 1.6171738514961518,
+        "front-far-leg": 1.4963483367556951,
+        "front-near-leg": 1.3686866433392009,
+        "hind-far-leg": 1.1673694330677538,
+        "hind-near-leg": 2.7229485352850005,
+        "mane": 2.996014186107801,
+        "head": 1.4226907020644626,
+        "tail": 5.713393024330138
+      }
+    },
+    {
+      "amp": 0.11,
+      "samples": 361,
+      "minAreaRatio": 0.5548459570100372,
+      "baselineMinAreaRatio": 0.547059292821869,
+      "maxAreaRatio": 1.49291413217098,
+      "flips": 0,
+      "maxAddedMotionPx": 10.418131859323202,
+      "phaseSeamPx": 2.5421149729252077e-13,
+      "regionNetMotionPx": {
+        "whiskers": 5.706190291971931,
+        "antlers": 3.029507619457809,
+        "front-far-claw": 3.7889267954125634,
+        "front-near-claw": 3.776028086471173,
+        "hind-far-claw": 2.575950319768569,
+        "hind-near-claw": 2.968437625118512,
+        "front-far-leg": 2.752424206323565,
+        "front-near-leg": 2.5239213407222834,
+        "hind-far-leg": 2.140430670779865,
+        "hind-near-leg": 5.006042126706344,
+        "mane": 5.492901617431086,
+        "head": 2.605505017355079,
+        "tail": 10.418131859323202
+      }
+    },
+    {
+      "amp": 0.16,
+      "samples": 361,
+      "minAreaRatio": 0.3600875778996979,
+      "baselineMinAreaRatio": 0.35358027655766167,
+      "maxAreaRatio": 1.7205506071063845,
+      "flips": 0,
+      "maxAddedMotionPx": 15.070886285540222,
+      "phaseSeamPx": 1.1368683772161603e-13,
+      "regionNetMotionPx": {
+        "whiskers": 8.307299672740365,
+        "antlers": 4.398227282284882,
+        "front-far-claw": 5.510419276445862,
+        "front-near-claw": 5.491660060913328,
+        "hind-far-claw": 3.7464355746479554,
+        "hind-near-claw": 4.322452690995441,
+        "front-far-leg": 4.016404762787401,
+        "front-near-leg": 3.692220708387389,
+        "hind-far-leg": 3.1136443971152747,
+        "hind-near-leg": 7.300822559528427,
+        "mane": 7.989676648927707,
+        "head": 3.8006983728008836,
+        "tail": 15.070886285540222
+      }
+    }
+  ],
+  "checks": {
+    "baselineBinaryPreserved": true,
+    "restIdentity": true,
+    "phaseSeam": true
+  },
+  "scope": "Soft contour-guided deformation of original mesh; not a separate painted hidden surface or verified full 3D model. Region motion is net displacement of vertices influenced by region, not isolated joint motion."
+}

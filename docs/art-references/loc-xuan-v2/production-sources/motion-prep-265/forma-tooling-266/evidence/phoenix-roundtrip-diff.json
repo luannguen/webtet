@@ -1,0 +1,208 @@
+{
+  "checkpoint": "LX-FORMA-01-PHASE-3B",
+  "gate": "HOLD",
+  "verdict": "RIG_ROUNDTRIP_UNSUPPORTED_KEEP_CANONICAL_GLB",
+  "canonicalGlbPreserved": true,
+  "canonicalInputPath": "phoenix-junction-correction-266/phoenix-junction-corrected-266.glb",
+  "strictImportResult": {
+    "ok": false,
+    "exitCode": 1,
+    "elapsedMs": 124.79,
+    "stderr": "ERR: line 2: invariant violation on 'phx': non-manifold result (WT=false, CW=false, NM=3382, B=526, NaN=0) (auto-rolled back)",
+    "stdoutHead": [
+      ""
+    ]
+  },
+  "nonStrictImportResult": {
+    "ok": true,
+    "exitCode": 0,
+    "elapsedMs": 166.77,
+    "stderr": "",
+    "stdoutHead": [
+      "ERR [32.94ms] parts=1",
+      "- phx: V=5317 F=10726 WT=BAD NM=3382 B=526 g=0 vol=0.388 bbox=[-0.60,-1.62,-2.15]..[2.15,1.62,1.58] size=[2.75,3.24,3.73]",
+      "  tags: imported(10726)",
+      "diff: +phx (vol=0.388)",
+      "WARN: part 'phx' invalid solid (WT=false CW=false NM=3382 B=526 vol=3.876e-1) | part 'phx' has overlapping/self-intersecting shells (162 components; use union=true)"
+    ]
+  },
+  "before": {
+    "byteLength": 2326376,
+    "sha256": "208ab85086109c925745a72d0b20a00e09271628cbb63804ed518d4340bc7f3d",
+    "generator": "Khronos glTF Blender I/O v5.3.43",
+    "nodes": 36,
+    "meshes": 2,
+    "primitives": 10,
+    "totalVertices": 11353,
+    "totalTriangles": 10726,
+    "bboxMin": [
+      -0.6024742722511292,
+      -2.1490590572357178,
+      -1.6217868328094482
+    ],
+    "bboxMax": [
+      2.1471431255340576,
+      1.57797372341156,
+      1.6217868328094482
+    ],
+    "bboxSize": [
+      2.7496173977851868,
+      3.727032780647278,
+      3.2435736656188965
+    ],
+    "skins": 2,
+    "skinJointCounts": [
+      19,
+      14
+    ],
+    "inverseBindMatricesAccessors": 2,
+    "attributesPresent": {
+      "NORMAL": true,
+      "TEXCOORD_0": true,
+      "JOINTS_0": true,
+      "WEIGHTS_0": true
+    },
+    "animationsCount": 3,
+    "animationNames": [
+      "Phoenix_FeatherDance",
+      "Phoenix_Takeoff_Legs_Candidate",
+      "Phoenix_Takeoff_Full_Candidate"
+    ],
+    "totalAnimChannels": 108,
+    "totalAnimSamplers": 108,
+    "materialsCount": 9,
+    "materialsWithTextureRefs": 4,
+    "texturesCount": 6,
+    "imagesCount": 6,
+    "alphaModes": [
+      "OPAQUE"
+    ],
+    "doubleSidedMaterials": 5,
+    "uvBounds": {
+      "minU": 0,
+      "maxU": 1,
+      "minV": 0,
+      "maxV": 1
+    }
+  },
+  "after": {
+    "byteLength": 855528,
+    "sha256": "b92cdbb1b29bdc3a6c072011d163cb2bccc6db70b7606f05b6c0c9664adf8889",
+    "generator": "forma-core 0.4",
+    "nodes": 1,
+    "meshes": 1,
+    "primitives": 9,
+    "totalVertices": 24479,
+    "totalTriangles": 10726,
+    "bboxMin": [
+      -0.6024742722511292,
+      -2.1490590572357178,
+      -1.6217868328094482
+    ],
+    "bboxMax": [
+      2.1471431255340576,
+      1.57797372341156,
+      1.6217868328094482
+    ],
+    "bboxSize": [
+      2.7496173977851868,
+      3.727032780647278,
+      3.2435736656188965
+    ],
+    "skins": 0,
+    "skinJointCounts": [],
+    "inverseBindMatricesAccessors": 0,
+    "attributesPresent": {
+      "NORMAL": true,
+      "TEXCOORD_0": true,
+      "JOINTS_0": false,
+      "WEIGHTS_0": false
+    },
+    "animationsCount": 0,
+    "animationNames": [],
+    "totalAnimChannels": 0,
+    "totalAnimSamplers": 0,
+    "materialsCount": 9,
+    "materialsWithTextureRefs": 0,
+    "texturesCount": 0,
+    "imagesCount": 0,
+    "alphaModes": [
+      "OPAQUE"
+    ],
+    "doubleSidedMaterials": 0,
+    "uvBounds": {
+      "minU": -1.362484097480774,
+      "maxU": 2.1471431255340576,
+      "minV": -2.1490590572357178,
+      "maxV": 1.6217868328094482
+    }
+  },
+  "dataLosses": [
+    "skins: 2 -> 0",
+    "inverseBindMatrices: 2 -> 0",
+    "JOINTS_0: lost",
+    "WEIGHTS_0: lost",
+    "animations: 3 (108 channels) -> 0",
+    "textures: 6 -> 0",
+    "images: 6 -> 0",
+    "texturedMaterials: 4 -> 0",
+    "doubleSidedMaterials: 5 -> 0",
+    "nodeHierarchy: 36 nodes -> 1 node (flattened)",
+    "TEXCOORD_0: overwritten by triplanar UVs ([0.000..1.000] -> [-1.362..2.147])",
+    "meshTopology: V=11353,T=10726 -> V=24479,T=10726 (welded/repacked)"
+  ],
+  "staticFixtureTrial": {
+    "sourcePath": "sources/phoenix-static-fixture.forma",
+    "candidatePath": "candidates/phoenix-perch-collision-fixture.glb",
+    "ok": true,
+    "elapsedMs": 124.34,
+    "lintClean": true,
+    "lintFindings": [],
+    "parts": 9,
+    "triangles": 500,
+    "watertight": true,
+    "measuredTalonTipsT0RelPerch": {
+      "Toe1.R": [
+        -0.07988045255656218,
+        -0.06357690756609102,
+        -0.03315392910924331
+      ],
+      "Toe2.R": [
+        -0.051549893837632865,
+        -0.07489436571852304,
+        -0.0736571632112657
+      ],
+      "Toe3.R": [
+        -0.07017958962794779,
+        -0.03908078215916655,
+        0.004434161460366681
+      ],
+      "Toe4.R": [
+        0.11259093685099941,
+        0.03416634267766838,
+        -0.046701218101460995
+      ],
+      "Toe1.L": [
+        -0.0719241774122743,
+        -0.07266831710448063,
+        0.05484683817995162
+      ],
+      "Toe2.L": [
+        -0.06709176317071197,
+        -0.04544936424991919,
+        0.017677931261033564
+      ],
+      "Toe3.L": [
+        -0.03718395419431175,
+        -0.08201879467356754,
+        0.09628760036872208
+      ],
+      "Toe4.L": [
+        0.10997035477935313,
+        0.007580098821469594,
+        0.08289058160290352
+      ]
+    },
+    "formaStdout": "OK [2.40ms] parts=9\n- pad_toe1_l: V=32 F=18 WT=ok NM=0 B=0 g=0 vol=0.000 bbox=[-0.08,-0.06,-0.07]..[-0.07,-0.05,-0.07] size=[0.01,0.01,0.01]\n  tags: bottom(1) side(16) top(1)\n- pad_toe1_r: V=32 F=18 WT=ok NM=0 B=0 g=0 vol=0.000 bbox=[-0.09,0.03,-0.06]..[-0.07,0.04,-0.06] size=[0.01,0.01,0.01]\n  tags: bottom(1) side(16) top(1)\n- pad_toe2_l: V=32 F=18 WT=ok NM=0 B=0 g=0 vol=0.000 bbox=[-0.07,-0.02,-0.04]..[-0.06,-0.01,-0.04] size=[0.01,0.01,0.01]\n  tags: bottom(1) side(16) top(1)\n- pad_toe2_r: V=32 F=18 WT=ok NM=0 B=0 g=0 vol=0.000 bbox=[-0.06,0.07,-0.07]..[-0.05,0.08,-0.07] size=[0.01,0.01,0.01]\n  tags: bottom(1) side(16) top(1)\n- pad_toe3_l: V=32 F=18 WT=ok NM=0 B=0 g=0 vol=0.000 bbox=[-0.04,-0.10,-0.08]..[-0.03,-0.09,-0.08] size=[0.01,0.01,0.01]\n  tags: bottom(1) side(16) top(1)\n- pad_toe3_r: V=32 F=18 WT=ok NM=0 B=0 g=0 vol=0.000 bbox=[-0.08,-0.01,-0.04]..[-0.06,0.00,-0.03] size=[0.01,0.01,0.01]\n  tags: bottom(1) side(16) top(1)\n- pad_toe4_l: V=32 F=18 WT=ok NM=0 B=0 g=0 vol=0.000 bbox=[0.10,-0.09,0.01]..[0.12,-0.08,0.01] size=[0.01,0.01,0.01]\n  tags: bottom(1) side(16) top(1)\n- pad_toe4_r: V=32 F=18 WT=ok NM=0 B=0 g=0 vol=0.000 bbox=[0.11,0.04,0.04]..[0.12,0.05,0.04] size=[0.01,0.01,0.01]\n  tags: bottom(1) side(16) top(1)\n- perch_cradle: V=12 F=10 WT=ok NM=0 B=0 g=0 vol=0.015 bbox=[-0.33,-0.24,-0.15]..[0.33,0.24,-0.10] size=[0.65,0.48,0.05]\n  tags: bevel(4) bottom(1) side(4) top(1)\ndiff: +pad_toe1_l (vol=0.000); +pad_toe1_r (vol=0.000); +pad_toe2_l (vol=0.000); +pad_toe2_r (vol=0.000); +pad_toe3_l (vol=0.000); +pad_toe3_r (vol=0.000); +pad_toe4_l (vol=0.000); +pad_toe4_r (vol=0.000); +perch_cradle (vol=0.015)\nquery: clearance(perch_cradle, pad_toe4_r): CLEAR min_dist=0.1352 closest_a=[0.107,0.047,-0.100] closest_b=[0.107,0.047,0.035]\nquery: clearance(perch_cradle, pad_toe4_l): CLEAR min_dist=0.1086 closest_a=[0.116,-0.083,-0.100] closest_b=[0.116,-0.083,0.009]"
+  }
+}

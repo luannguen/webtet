@@ -19,10 +19,10 @@ function sample(c,u){
  const right=j===c.angles.length-1?c.angles[j]:c.angles[j]+.5*angleDiff(c.angles[j],c.angles[j+1]);
  return {p:[lerp(a[0],b[0],s),lerp(a[1],b[1],s)],angle:left+angleDiff(left,right)*s};
 }
-export function solveRestSpine(rest,phase,amplitudeRad){
+export function solveRestSpine(rest,phase,amplitudeRad,wave=null){
  const c=chain(rest),pts=[rest[0].slice()];
  for(let i=0;i<c.lengths.length;i++){
-  const u=(c.arc[i]+c.arc[i+1])*.5,delta=amplitudeRad*(.22+.78*u)*Math.sin(TAU*(phase-1.35*u));
+  const u=(c.arc[i]+c.arc[i+1])*.5,delta=wave?wave(u,phase,amplitudeRad):amplitudeRad*(.22+.78*u)*Math.sin(TAU*(phase-1.35*u));
   const a=c.angles[i]+delta,p=pts.at(-1);pts.push([p[0]+c.lengths[i]*Math.cos(a),p[1]+c.lengths[i]*Math.sin(a)]);
  }
  return {rest:c,moved:chain(pts)};

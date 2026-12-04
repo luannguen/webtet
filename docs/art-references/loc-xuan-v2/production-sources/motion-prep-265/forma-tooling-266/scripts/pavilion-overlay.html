@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>LX-FORMA-01 Pavilion Roof Real-Scene Overlay</title>
+  <style>
+    html, body { margin: 0; padding: 0; overflow: hidden; background: #14080a; font-family: system-ui, sans-serif; }
+    #stage { position: relative; width: 100vw; height: 100vh; }
+    #webgl { display: block; width: 100%; height: 100%; }
+    #hud {
+      position: absolute; top: 14px; left: 14px; padding: 8px 12px;
+      background: rgba(16, 8, 10, 0.78); color: #fde8c8; border: 1px solid rgba(255, 200, 120, 0.35);
+      border-radius: 6px; font-size: 13px; line-height: 1.45; pointer-events: none;
+    }
+    .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="webgl"></canvas>
+    <div id="hud">Loading overlay...</div>
+  </div>
+  <script type="module" src="./pavilion-overlay.mjs"></script>
+</body>
+</html>

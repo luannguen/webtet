@@ -1,0 +1,40 @@
+// Reproduce ART-08B4b evidence. Usage: node verify-fast-strain.mjs [0|1|2|3|all]
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {prepare} from '../phoenix-full-motion-265/full-motion.mjs';
+import {deformationAudit} from '../phoenix-feather-deformation-266/deformation-audit.mjs';
+import {fastStrain} from './fast-strain.mjs';
+const read=p=>readFileSync(new URL(p,import.meta.url));
+const json=p=>JSON.parse(read(p));
+const hash=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
+const must=(v,m)=>{if(!v)throw Error(m);};
+const near=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=1e-10*Math.max(1,Math.abs(b));
+const e=json('./strain-full-test.json'),prev=json('../phoenix-junction-correction-266/junction-test.json');
+const b=read('../phoenix-junction-correction-266/phoenix-junction-corrected-266.glb'),rest=json('../phoenix-legs-265/rest-joints.json');
+must(hash(b)===e.inputBlob&&prev.outputBlob===e.inputBlob,'candidate drift');
+must(hash(read('./fast-strain.mjs'))===e.fastStrainBlob,'fast source drift');
+for(const [p,h] of Object.entries(prev.inputBlobs))must(hash(read('../'+p))===h,'dependency drift '+p);
+const c=prepare(b,rest),keys=c.read(c.g.animations.at(-1).samplers[0].input).flat();
+must(keys.length===1921&&keys[0]===0&&keys.at(-1)===8&&keys.every((t,i)=>!i||t>keys[i-1]),'clip timeline');
+const times=Array.from({length:2*keys.length-1},(_,i)=>i%2?(keys[i>>1]+keys[(i>>1)+1])/2:keys[i>>1]);
+const opts={keyStride:1,substeps:2,timeRange:[0,.25]},a=deformationAudit(b,rest,opts),f=fastStrain(b,rest,opts);
+const canon={samples:a.samples,faces:a.uniqueRestFaces,duplicates:a.duplicateFaces,degenerate:a.degenerateRest,faceSamples:a.faceSamples,severe:a.poses.reduce((s,p)=>s+p.severe,0),collapse:a.poses.reduce((s,p)=>s+p.nearCollapse,0),minArea:Math.min(...Object.values(a.byPrimitive).map(v=>v.minArea)),maxArea:Math.max(...Object.values(a.byPrimitive).map(v=>v.maxArea)),minEdge:Math.min(...Object.values(a.byPrimitive).map(v=>v.minEdge)),maxEdge:Math.max(...Object.values(a.byPrimitive).map(v=>v.maxEdge))};
+for(const k of Object.keys(canon))must(near(f[k],canon[k]),'parity '+k);
+must(f.poses.every((v,i)=>v.t===a.poses[i].t&&v.severe===a.poses[i].severe&&v.collapse===a.poses[i].nearCollapse),'pose parity');
+let next=0;const parts=e.parts.map(p=>{const bytes=read('./'+p.path);must(hash(bytes)===p.blob,'report drift');const r=JSON.parse(bytes);must(r.inputBlob===e.inputBlob&&r.sourceCommit===e.sourceCommit&&r.range.firstIndex===next&&r.samples===r.range.lastIndex-next+1&&r.faces===e.faces&&r.faceSamples===r.samples*r.faces,'part coverage');next=r.range.lastIndex+1;return r;});
+must(next===times.length&&e.samples===times.length,'total coverage');
+for(const k of ['samples','faceSamples','severe','collapse'])must(parts.reduce((s,r)=>s+r[k],0)===e[k],'aggregate '+k);
+for(const k of ['minArea','minEdge','maxArea','maxEdge'])must(near(Math[k.startsWith('min')?'min':'max'](...parts.map(r=>r[k])),e[k]),'aggregate '+k);
+const arg=process.argv[2]??'all';must(['0','1','2','3','all'].includes(arg),'invalid partition');
+for(const [i,p] of parts.entries()){
+ if(arg!=='all'&&Number(arg)!==i)continue;
+ const {firstIndex:first,lastIndex:last}=p.range;
+ const timeRange=[first?(times[first-1]+times[first])/2:0,last===times.length-1?8:(times[last]+times[last+1])/2];
+ const r=fastStrain(b,rest,{keyStride:1,substeps:2,timeRange});
+ must(r.samples===p.samples&&r.poses.every((v,i)=>v.t===times[first+i]),'actual timeline '+i);
+ for(const k of Object.keys(canon))must(near(r[k],p[k]),'partition '+i+' '+k);
+ must(JSON.stringify(r.poses.filter(v=>v.severe||v.collapse))===JSON.stringify(p.severePoses),'failure poses');
+ must(!r.severe&&!r.collapse,'strain failure');
+ console.log(JSON.stringify({partition:i,samples:r.samples,faceSamples:r.faceSamples,severe:r.severe,collapse:r.collapse,gate:'HOLD'}));
+}
+console.log(JSON.stringify({checkpoint:e.checkpoint,verified:arg,gate:'HOLD',visualApproved:false}));

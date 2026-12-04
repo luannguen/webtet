@@ -1,0 +1,69 @@
+{
+  "status": "TAIL_ROTATION_CANDIDATE_BINARY_VERIFIED_BROWSER_PENDING",
+  "inputBytes": 2326376,
+  "outputBytes": 2326376,
+  "changedBytes": 150679,
+  "tracks": [
+    {
+      "bone": "TailL_0",
+      "editedKeys": 1440,
+      "maxDeltaRad": 0.03912013435554391,
+      "maxStepRad": 0.007001587169695516
+    },
+    {
+      "bone": "TailL_1",
+      "editedKeys": 1440,
+      "maxDeltaRad": 0.10048711971289273,
+      "maxStepRad": 0.0054080417080911046
+    },
+    {
+      "bone": "TailL_2",
+      "editedKeys": 1440,
+      "maxDeltaRad": 0.1619145985868502,
+      "maxStepRad": 0.00822882907344167
+    },
+    {
+      "bone": "TailC_0",
+      "editedKeys": 1440,
+      "maxDeltaRad": 0.03912019507242116,
+      "maxStepRad": 0.007531653245617078
+    },
+    {
+      "bone": "TailC_1",
+      "editedKeys": 1440,
+      "maxDeltaRad": 0.10048700557306545,
+      "maxStepRad": 0.005314321544471345
+    },
+    {
+      "bone": "TailC_2",
+      "editedKeys": 1440,
+      "maxDeltaRad": 0.1619168651736493,
+      "maxStepRad": 0.0067832042242749
+    },
+    {
+      "bone": "TailR_0",
+      "editedKeys": 1440,
+      "maxDeltaRad": 0.039120086043594335,
+      "maxStepRad": 0.0071690071880259046
+    },
+    {
+      "bone": "TailR_1",
+      "editedKeys": 1440,
+      "maxDeltaRad": 0.10048552349710092,
+      "maxStepRad": 0.0040169956379980535
+    },
+    {
+      "bone": "TailR_2",
+      "editedKeys": 1440,
+      "maxDeltaRad": 0.16191625416239827,
+      "maxStepRad": 0.006200100052200594
+    }
+  ],
+  "protectedBytesExact": true,
+  "pre2sExact": true,
+  "ambientOffsetSeamRad": 4.2146848510894035e-8,
+  "gate": "HOLD",
+  "inputBlob": "b40b65e167ab39fcce2b8fe152f684b29564cb4b",
+  "outputBlob": "df15b792521d395dd00a1285e3ba557c1e21840f",
+  "verification": "Executed patch on actual pinned GLB bytes in JS isolate; browser/skin/visual QA not run."
+}

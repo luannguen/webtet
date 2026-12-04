@@ -1,0 +1,75 @@
+{
+  "checkpoint": "ART-08B4d-review",
+  "gate": "HOLD",
+  "inputBlob": "3555e91150ac94ece0b6d8e888fb2a3d6996a62b",
+  "sourceCommit": "24a869c909fa9dd794b0b91ba89669356cc8f629",
+  "trials": [
+    {
+      "bones": [
+        "Toe4.R"
+      ],
+      "changed": [
+        {
+          "bone": "Toe4.R",
+          "editedKeys": 1477
+        }
+      ],
+      "protectedBinaryExact": true,
+      "metadataExact": true,
+      "strain": {
+        "samples": 161,
+        "severe": 0,
+        "collapse": 0,
+        "minArea": 0.5077849664134748,
+        "maxArea": 1.8679217638140964
+      },
+      "collision": {
+        "samples": 41,
+        "peak": 4918,
+        "rightTail": 0,
+        "leftTail": 0,
+        "bodyRight": 70,
+        "bodyLeft": 80,
+        "wingTail": 0,
+        "oppositeLeg": 0
+      }
+    },
+    {
+      "bones": [
+        "Toe4.R",
+        "Toe4.L"
+      ],
+      "changed": [
+        {
+          "bone": "Toe4.R",
+          "editedKeys": 1477
+        },
+        {
+          "bone": "Toe4.L",
+          "editedKeys": 1477
+        }
+      ],
+      "protectedBinaryExact": true,
+      "metadataExact": true,
+      "strain": {
+        "samples": 161,
+        "severe": 0,
+        "collapse": 0,
+        "minArea": 0.5077847913310429,
+        "maxArea": 1.8679217638140964
+      },
+      "collision": {
+        "samples": 41,
+        "peak": 4918,
+        "rightTail": 0,
+        "leftTail": 0,
+        "bodyRight": 70,
+        "bodyLeft": 80,
+        "wingTail": 0,
+        "oppositeLeg": 0
+      }
+    }
+  ],
+  "execution": "Independent remote GLB and source JS isolate; sampled comparative screen, not dense validation or art approval.",
+  "decision": "Retain Anti bilateral candidate as verified reference; right-only alternative requires dense regression and rendered symmetry comparison before selection."
+}

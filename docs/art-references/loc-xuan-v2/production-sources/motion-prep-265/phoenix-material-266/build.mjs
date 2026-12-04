@@ -1,0 +1,16 @@
+import fs from 'node:fs';
+import {createHash} from 'node:crypto';
+import {bakeRelease} from '../phoenix-release-266/release-profile.mjs';
+import {fitClimb} from '../phoenix-dynamic-tail-266/climb-fit.mjs';
+import {animateWings} from '../phoenix-dynamic-wing-266/dynamic-wing.mjs';
+import {materialCandidate,verifyMaterial,LIGHTING} from './material.mjs';
+const read=p=>fs.readFileSync(new URL(p,import.meta.url));
+const hash=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
+const e=JSON.parse(read('./material-test.json'));
+for(const [p,sha] of Object.entries(e.inputBlobs))if(hash(read('../'+p))!==sha)throw Error('input drift '+p);
+const rest=JSON.parse(read('../phoenix-legs-265/rest-joints.json')),fit=JSON.parse(read('../phoenix-ankle-clearance-265/fit.json')),grips=JSON.parse(read('../phoenix-grip-fit-266/grip-test.json')).grips,profile=JSON.parse(read('../phoenix-release-266/release-test.json')).selected.profile;
+const opts=JSON.parse(read('../phoenix-dynamic-wing-266/dense-test.json')).options;if(JSON.stringify(opts)!==JSON.stringify(e.wingOptions))throw Error('wing options drift');
+const baseline=animateWings(fitClimb(bakeRelease(read('../phoenix-ik-265/phoenix-takeoff-legs.glb'),rest,fit,grips,profile).bytes,rest,JSON.parse(read('../phoenix-dynamic-tail-266/dense-test.json')).amp).bytes,rest,opts);
+const c=materialCandidate(baseline.bytes),proof=verifyMaterial(baseline.bytes,c.bytes);if(JSON.stringify(proof)!==JSON.stringify(e.proof))throw Error('proof drift');
+if(process.argv.length>3)throw Error('usage: node build.mjs [OUTPUT.glb]');if(process.argv[2])fs.writeFileSync(process.argv[2],c.bytes,{flag:'wx'});
+console.log(JSON.stringify({proof,lighting:LIGHTING,outputBlob:hash(c.bytes),gate:'HOLD'},null,2));

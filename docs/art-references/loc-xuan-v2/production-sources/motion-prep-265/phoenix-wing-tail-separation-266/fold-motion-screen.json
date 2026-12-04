@@ -1,0 +1,696 @@
+{
+  "status": "FOLD_CANDIDATE_SELECTED_DENSE_HOLD",
+  "gate": "HOLD",
+  "sourceComplete": false,
+  "baseline": {
+    "samples": 16,
+    "peak": 541,
+    "total": 5668,
+    "otherTotal": 80031,
+    "legPeak": 0,
+    "poses": [
+      {
+        "t": 0,
+        "pairs": 541,
+        "oppositeLeg": 0,
+        "otherPairs": 5024
+      },
+      {
+        "t": 0.10000000149011612,
+        "pairs": 541,
+        "oppositeLeg": 0,
+        "otherPairs": 5025
+      },
+      {
+        "t": 0.20000000298023224,
+        "pairs": 541,
+        "oppositeLeg": 0,
+        "otherPairs": 5019
+      },
+      {
+        "t": 0.30000001192092896,
+        "pairs": 541,
+        "oppositeLeg": 0,
+        "otherPairs": 5011
+      },
+      {
+        "t": 0.4000000059604645,
+        "pairs": 541,
+        "oppositeLeg": 0,
+        "otherPairs": 5010
+      },
+      {
+        "t": 0.5,
+        "pairs": 541,
+        "oppositeLeg": 0,
+        "otherPairs": 5011
+      },
+      {
+        "t": 0.6000000238418579,
+        "pairs": 541,
+        "oppositeLeg": 0,
+        "otherPairs": 5016
+      },
+      {
+        "t": 0.699999988079071,
+        "pairs": 541,
+        "oppositeLeg": 0,
+        "otherPairs": 5016
+      },
+      {
+        "t": 0.800000011920929,
+        "pairs": 540,
+        "oppositeLeg": 0,
+        "otherPairs": 5015
+      },
+      {
+        "t": 0.8999999761581421,
+        "pairs": 537,
+        "oppositeLeg": 0,
+        "otherPairs": 5016
+      },
+      {
+        "t": 1,
+        "pairs": 240,
+        "oppositeLeg": 0,
+        "otherPairs": 4993
+      },
+      {
+        "t": 1.100000023841858,
+        "pairs": 23,
+        "oppositeLeg": 0,
+        "otherPairs": 4979
+      },
+      {
+        "t": 1.2000000476837158,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4976
+      },
+      {
+        "t": 1.2999999523162842,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4970
+      },
+      {
+        "t": 1.399999976158142,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4974
+      },
+      {
+        "t": 1.5,
+        "pairs": 0,
+        "oppositeLeg": 0,
+        "otherPairs": 4976
+      }
+    ]
+  },
+  "trials": [
+    {
+      "p": {
+        "yaw": 0.5,
+        "wingPitch": 0,
+        "tailPitch": 0
+      },
+      "s": {
+        "samples": 16,
+        "peak": 0,
+        "total": 0,
+        "otherTotal": 79529,
+        "legPeak": 0,
+        "poses": [
+          {
+            "t": 0,
+            "pairs": 0,
+            "oppositeLeg": 0,
+            "otherPairs": 4981
+          },
+          {
+            "t": 0.10000000149011612,
+            "pairs": 0,
+            "oppositeLeg": 0,
+            "otherPairs": 4982
+          },
+          {
+            "t": 0.20000000298023224,
+            "pairs": 0,
+            "oppositeLeg": 0,
+            "otherPairs": 4976
+          },
+          {
+            "t": 0.30000001192092896,
+            "pairs": 0,
+            "oppositeLeg": 0,
+            "otherPairs": 4968
+          },
+          {
+            "t": 0.4000000059604645,
+            "pairs": 0,
+            "oppositeLeg": 0,
+            "otherPairs": 4967
+          },
+          {
+            "t": 0.5,
+            "pairs": 0,
+            "oppositeLeg": 0,
+            "otherPairs": 4968
+          },
+          {
+            "t": 0.6000000238418579,
+            "pairs": 0,
+            "oppositeLeg": 0,
+            "otherPairs": 4973
+          },
+          {
+            "t": 0.699999988079071,
+            "pairs": 0,
+            "oppositeLeg": 0,
+            "otherPairs": 4973
+          },
+          {
+            "t": 0.800000011920929,
+            "pairs": 0,
+            "oppositeLeg": 0,
+            "otherPairs": 4971
+          },
+          {
+            "t": 0.8999999761581421,
+            "pairs": 0,
+            "oppositeLeg": 0,
+            "otherPairs": 4971
+          },
+          {
+            "t": 1,
+            "pairs": 0,
+            "oppositeLeg": 0,
+            "otherPairs": 4959
+          },
+          {
+            "t": 1.100000023841858,
+            "pairs": 0,
+            "oppositeLeg": 0,
+            "otherPairs": 4961
+          },
+          {
+            "t": 1.2000000476837158,
+            "pairs": 0,
+            "oppositeLeg": 0,
+            "otherPairs": 4971
+          },
+          {
+            "t": 1.2999999523162842,
+            "pairs": 0,
+            "oppositeLeg": 0,
+            "otherPairs": 4961
+          },
+          {
+            "t": 1.399999976158142,
+            "pairs": 0,
+            "oppositeLeg": 0,
+            "otherPairs": 4971
+          },
+          {
+            "t": 1.5,
+            "pairs": 0,
+            "oppositeLeg": 0,
+            "otherPairs": 4976
+          }
+        ]
+      },
+      "roof": {
+        "samples": 16,
+        "plantedHitGroups": [],
+        "postReleaseHitGroups": [],
+        "maxAngleStep": 0.11541538314867952,
+        "nonLegOverlap": [
+          {
+            "preset": "center",
+            "samples": 0,
+            "maxPx": 0
+          },
+          {
+            "preset": "left",
+            "samples": 0,
+            "maxPx": 0
+          },
+          {
+            "preset": "right",
+            "samples": 0,
+            "maxPx": 0
+          },
+          {
+            "preset": "elevated",
+            "samples": 0,
+            "maxPx": 0
+          }
+        ]
+      },
+      "eligible": true
+    },
+    {
+      "p": {
+        "yaw": 0.5,
+        "wingPitch": 0.25,
+        "tailPitch": -0.2
+      },
+      "s": {
+        "samples": 16,
+        "peak": 0,
+        "total": 0,
+        "otherTotal": 79223,
+        "legPeak": 0,
+        "poses": [
+          {
+            "t": 0,
+            "pairs": 0,
+            "oppositeLeg": 0,
+            "otherPairs": 4956
+          },
+          {
+            "t": 0.10000000149011612,
+            "pairs": 0,
+            "oppositeLeg": 0,
+            "otherPairs": 4957
+          },
+          {
+            "t": 0.20000000298023224,
+            "pairs": 0,
+            "oppositeLeg": 0,
+            "otherPairs": 4951
+          },
+          {
+            "t": 0.30000001192092896,
+            "pairs": 0,
+            "oppositeLeg": 0,
+            "otherPairs": 4943
+          },
+          {
+            "t": 0.4000000059604645,
+            "pairs": 0,
+            "oppositeLeg": 0,
+            "otherPairs": 4942
+          },
+          {
+            "t": 0.5,
+            "pairs": 0,
+            "oppositeLeg": 0,
+            "otherPairs": 4943
+          },
+          {
+            "t": 0.6000000238418579,
+            "pairs": 0,
+            "oppositeLeg": 0,
+            "otherPairs": 4948
+          },
+          {
+            "t": 0.699999988079071,
+            "pairs": 0,
+            "oppositeLeg": 0,
+            "otherPairs": 4948
+          },
+          {
+            "t": 0.800000011920929,
+            "pairs": 0,
+            "oppositeLeg": 0,
+            "otherPairs": 4945
+          },
+          {
+            "t": 0.8999999761581421,
+            "pairs": 0,
+            "oppositeLeg": 0,
+            "otherPairs": 4941
+          },
+          {
+            "t": 1,
+            "pairs": 0,
+            "oppositeLeg": 0,
+            "otherPairs": 4936
+          },
+          {
+            "t": 1.100000023841858,
+            "pairs": 0,
+            "oppositeLeg": 0,
+            "otherPairs": 4948
+          },
+          {
+            "t": 1.2000000476837158,
+            "pairs": 0,
+            "oppositeLeg": 0,
+            "otherPairs": 4963
+          },
+          {
+            "t": 1.2999999523162842,
+            "pairs": 0,
+            "oppositeLeg": 0,
+            "otherPairs": 4957
+          },
+          {
+            "t": 1.399999976158142,
+            "pairs": 0,
+            "oppositeLeg": 0,
+            "otherPairs": 4969
+          },
+          {
+            "t": 1.5,
+            "pairs": 0,
+            "oppositeLeg": 0,
+            "otherPairs": 4976
+          }
+        ]
+      },
+      "roof": {
+        "samples": 16,
+        "plantedHitGroups": [],
+        "postReleaseHitGroups": [],
+        "maxAngleStep": 0.11541538314867952,
+        "nonLegOverlap": [
+          {
+            "preset": "center",
+            "samples": 2,
+            "maxPx": 2.0606134049623392
+          },
+          {
+            "preset": "left",
+            "samples": 2,
+            "maxPx": 2.0602139037262077
+          },
+          {
+            "preset": "right",
+            "samples": 2,
+            "maxPx": 2.0631585554011167
+          },
+          {
+            "preset": "elevated",
+            "samples": 1,
+            "maxPx": 2.0135412175451393
+          }
+        ]
+      },
+      "eligible": false
+    },
+    {
+      "p": {
+        "yaw": 0.65,
+        "wingPitch": 0.4,
+        "tailPitch": -0.4
+      },
+      "s": {
+        "samples": 16,
+        "peak": 0,
+        "total": 0,
+        "otherTotal": 78999,
+        "legPeak": 0,
+        "poses": [
+          {
+            "t": 0,
+            "pairs": 0,
+            "oppositeLeg": 0,
+            "otherPairs": 4930
+          },
+          {
+            "t": 0.10000000149011612,
+            "pairs": 0,
+            "oppositeLeg": 0,
+            "otherPairs": 4931
+          },
+          {
+            "t": 0.20000000298023224,
+            "pairs": 0,
+            "oppositeLeg": 0,
+            "otherPairs": 4925
+          },
+          {
+            "t": 0.30000001192092896,
+            "pairs": 0,
+            "oppositeLeg": 0,
+            "otherPairs": 4917
+          },
+          {
+            "t": 0.4000000059604645,
+            "pairs": 0,
+            "oppositeLeg": 0,
+            "otherPairs": 4916
+          },
+          {
+            "t": 0.5,
+            "pairs": 0,
+            "oppositeLeg": 0,
+            "otherPairs": 4917
+          },
+          {
+            "t": 0.6000000238418579,
+            "pairs": 0,
+            "oppositeLeg": 0,
+            "otherPairs": 4922
+          },
+          {
+            "t": 0.699999988079071,
+            "pairs": 0,
+            "oppositeLeg": 0,
+            "otherPairs": 4922
+          },
+          {
+            "t": 0.800000011920929,
+            "pairs": 0,
+            "oppositeLeg": 0,
+            "otherPairs": 4926
+          },
+          {
+            "t": 0.8999999761581421,
+            "pairs": 0,
+            "oppositeLeg": 0,
+            "otherPairs": 4927
+          },
+          {
+            "t": 1,
+            "pairs": 0,
+            "oppositeLeg": 0,
+            "otherPairs": 4926
+          },
+          {
+            "t": 1.100000023841858,
+            "pairs": 0,
+            "oppositeLeg": 0,
+            "otherPairs": 4960
+          },
+          {
+            "t": 1.2000000476837158,
+            "pairs": 0,
+            "oppositeLeg": 0,
+            "otherPairs": 4976
+          },
+          {
+            "t": 1.2999999523162842,
+            "pairs": 0,
+            "oppositeLeg": 0,
+            "otherPairs": 4959
+          },
+          {
+            "t": 1.399999976158142,
+            "pairs": 0,
+            "oppositeLeg": 0,
+            "otherPairs": 4969
+          },
+          {
+            "t": 1.5,
+            "pairs": 0,
+            "oppositeLeg": 0,
+            "otherPairs": 4976
+          }
+        ]
+      },
+      "roof": {
+        "samples": 16,
+        "plantedHitGroups": [],
+        "postReleaseHitGroups": [],
+        "maxAngleStep": 0.11541538314867952,
+        "nonLegOverlap": [
+          {
+            "preset": "center",
+            "samples": 4,
+            "maxPx": 2.5292258877937
+          },
+          {
+            "preset": "left",
+            "samples": 4,
+            "maxPx": 2.5285038244806515
+          },
+          {
+            "preset": "right",
+            "samples": 4,
+            "maxPx": 2.5321137768435733
+          },
+          {
+            "preset": "elevated",
+            "samples": 4,
+            "maxPx": 2.4635459203866503
+          }
+        ]
+      },
+      "eligible": false
+    }
+  ],
+  "selected": {
+    "p": {
+      "yaw": 0.5,
+      "wingPitch": 0,
+      "tailPitch": 0
+    },
+    "s": {
+      "samples": 16,
+      "peak": 0,
+      "total": 0,
+      "otherTotal": 79529,
+      "legPeak": 0,
+      "poses": [
+        {
+          "t": 0,
+          "pairs": 0,
+          "oppositeLeg": 0,
+          "otherPairs": 4981
+        },
+        {
+          "t": 0.10000000149011612,
+          "pairs": 0,
+          "oppositeLeg": 0,
+          "otherPairs": 4982
+        },
+        {
+          "t": 0.20000000298023224,
+          "pairs": 0,
+          "oppositeLeg": 0,
+          "otherPairs": 4976
+        },
+        {
+          "t": 0.30000001192092896,
+          "pairs": 0,
+          "oppositeLeg": 0,
+          "otherPairs": 4968
+        },
+        {
+          "t": 0.4000000059604645,
+          "pairs": 0,
+          "oppositeLeg": 0,
+          "otherPairs": 4967
+        },
+        {
+          "t": 0.5,
+          "pairs": 0,
+          "oppositeLeg": 0,
+          "otherPairs": 4968
+        },
+        {
+          "t": 0.6000000238418579,
+          "pairs": 0,
+          "oppositeLeg": 0,
+          "otherPairs": 4973
+        },
+        {
+          "t": 0.699999988079071,
+          "pairs": 0,
+          "oppositeLeg": 0,
+          "otherPairs": 4973
+        },
+        {
+          "t": 0.800000011920929,
+          "pairs": 0,
+          "oppositeLeg": 0,
+          "otherPairs": 4971
+        },
+        {
+          "t": 0.8999999761581421,
+          "pairs": 0,
+          "oppositeLeg": 0,
+          "otherPairs": 4971
+        },
+        {
+          "t": 1,
+          "pairs": 0,
+          "oppositeLeg": 0,
+          "otherPairs": 4959
+        },
+        {
+          "t": 1.100000023841858,
+          "pairs": 0,
+          "oppositeLeg": 0,
+          "otherPairs": 4961
+        },
+        {
+          "t": 1.2000000476837158,
+          "pairs": 0,
+          "oppositeLeg": 0,
+          "otherPairs": 4971
+        },
+        {
+          "t": 1.2999999523162842,
+          "pairs": 0,
+          "oppositeLeg": 0,
+          "otherPairs": 4961
+        },
+        {
+          "t": 1.399999976158142,
+          "pairs": 0,
+          "oppositeLeg": 0,
+          "otherPairs": 4971
+        },
+        {
+          "t": 1.5,
+          "pairs": 0,
+          "oppositeLeg": 0,
+          "otherPairs": 4976
+        }
+      ]
+    },
+    "roof": {
+      "samples": 16,
+      "plantedHitGroups": [],
+      "postReleaseHitGroups": [],
+      "maxAngleStep": 0.11541538314867952,
+      "nonLegOverlap": [
+        {
+          "preset": "center",
+          "samples": 0,
+          "maxPx": 0
+        },
+        {
+          "preset": "left",
+          "samples": 0,
+          "maxPx": 0
+        },
+        {
+          "preset": "right",
+          "samples": 0,
+          "maxPx": 0
+        },
+        {
+          "preset": "elevated",
+          "samples": 0,
+          "maxPx": 0
+        }
+      ]
+    },
+    "eligible": true
+  },
+  "inputBlobs": {
+    "motion-reference.mjs": "b3a108cd00ff904f0807bba6e047b4ece1a99b95",
+    "phoenix-takeoff-265/takeoff-reference.mjs": "cbd161b8ba55f7a24b3989c4a12cc5365b324875",
+    "phoenix-legs-265/extend-phoenix-legs.mjs": "e8233801ac6c3d335b130a0a7de2259de7da2b14",
+    "phoenix-ik-265/bake-leg-clip.mjs": "58ec305c680a444bd5d62408305bd4872b85c33b",
+    "phoenix-full-motion-265/full-motion.mjs": "cdb9eb62020213bb617f5b395dd4c0929771d77f",
+    "phoenix-roof-registration-265/roof-registration.mjs": "0bca759f4068162b7d2149b3866f60841da1315c",
+    "phoenix-roof-solid-266/ridge-solid.mjs": "d05681b7b09107f21013bb13819a3005a718d6d2",
+    "phoenix-grip-fit-266/grip-fit.mjs": "cf665d3f8632a0bc2cf2bb3d68e716e30bcc0e59",
+    "phoenix-release-266/release-profile.mjs": "43b41c11dccdf499a6f8ee54369fea36f02767fa",
+    "phoenix-triangle-audit-266/triangle-audit.mjs": "4cc008e0eb71c8c80c99fbe494853a7a89b33d7e",
+    "phoenix-self-collision-266/self-collision.mjs": "4575e018a6414af70358495f43a8ad9cb81ecba7",
+    "phoenix-bilateral-grip-266/bilateral-grip.mjs": "20d3348129acf8292d3e2d739d7ed19e27eb0451",
+    "phoenix-wing-tail-separation-266/fold-separation.mjs": "85046f24c7c07d49d5326cc73dd52b54b8c9f7db",
+    "phoenix-legs-265/rest-joints.json": "6b85d5fb5ef2e068ffffc8ce301fad14fe245db7",
+    "phoenix-ankle-clearance-265/fit.json": "84130d4cca5def5824e2e2e8a01943ad39728a04",
+    "phoenix-bilateral-grip-266/bilateral-test.json": "5b30e751f0bf1d00b5ec4e8769c2c36cbadcb820",
+    "phoenix-prune-266/phoenix-pruned-266.glb": "0d387155d5f304411d768294d07cfb6a8cd4d17b"
+  },
+  "execution": "JavaScript isolate; 0–1.5s at 10Hz, no browser."
+}
