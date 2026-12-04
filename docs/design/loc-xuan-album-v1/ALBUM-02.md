@@ -1,0 +1,3 @@
+# ALBUM-02 — Album craft finish
+
+Owner feedback: album is too flat, cover lacks artistic quality, Vietnamese marks render poorly. Prioritize shared album shell and page transitions before scenes, model scales or trajectories. New craft layer uses canonical local material textures and ornamental vector linework. Vietnamese typography uses the existing site font families, normal tracking. Curved leaf approximation uses a 12-strip CSS 3D hinge chain; not a physical simulation. Themed weather includes artistic white flakes (not a claim of actual Vietnamese Tet weather), peach and apricot petals, gold, mist and a turn gust. No creature rebuild. Existing content and default landing retained. Build and browser visual acceptance are separate; owner acceptance remains open.

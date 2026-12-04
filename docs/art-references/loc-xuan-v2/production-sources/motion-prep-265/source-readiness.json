@@ -1877,19 +1877,33 @@
     "productionRuntimeGate": "HOLD"
   },
   "albumExperience": {
-    "checkpoint": "ALBUM-01",
+    "checkpoint": "ALBUM-02",
     "designApproval": "APPROVED_BY_OWNER",
     "designCommit": "55a427af9dc11c5d9354ad9cd08b8f623199f965",
-    "implementation": "FIRST_RUNTIME_CANDIDATE",
+    "implementation": "CRAFT_FINISH_CANDIDATE",
     "route": "/?album=1",
     "defaultRuntime": "UNCHANGED",
     "scenePriority": "whole scene, proportions, paths, artwork last",
     "remaining": [
-      "Browser visual verification",
-      "Refine landscape integration and page 5/6 physical models",
-      "Page curl and model fold linkage refinement",
-      "Owner runtime approval"
+      "Browser screenshot and Vietnamese glyph verification",
+      "Visual acceptance of craft finish, page turn and weather",
+      "ALBUM-03 scene composition",
+      "ALBUM-04 scene lighting",
+      "ALBUM-05 scale and placement",
+      "ALBUM-07 integrated physical pop-up",
+      "ALBUM-08 trajectories",
+      "ALBUM-09 mobile QA",
+      "ALBUM-10 performance QA",
+      "ALBUM-11 artwork deferred"
     ],
-    "productionRuntimeGate": "HOLD"
+    "productionRuntimeGate": "HOLD",
+    "ownerFeedback": "ALBUM-01 cover and book flat; ornamentation and Vietnamese typography insufficient; request weather and page curl before scene/model work",
+    "craftFinish": {
+      "cover": "textured lacquer, foil corner linework, embossed drum motif, clasp, spine and page stack",
+      "spread": "do-paper texture, gutter shading, page-stack thickness, curved contour lines",
+      "type": "canonical Noto Serif Display and Be Vietnam Pro; normal tracking",
+      "turn": "12 articulated CSS strips, 960ms, midpoint swap",
+      "weather": "bounded theme-specific peach, apricot, snow, mist and gold, wind on turn; reduced motion and modal gating"
+    }
   }
 }

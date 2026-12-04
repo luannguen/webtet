@@ -5,7 +5,9 @@ import {TET_TRADITIONS} from '@/services/catalogData';
 import type {useGiftCatalog} from '@/hooks/useGiftCatalog';
 import type {EditionSlug, VietnamRegion} from '@/services/types';
 import roofUrl from '../../../docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/pavilion-lookdev-266/pavilion-roof-tiled-266.glb?url';
+import {AlbumCraft, AlbumWeather, CurvedPageTurn} from './AlbumCraft';
 import './album.css';
+import './album-craft.css';
 const GiftViewer=lazy(()=>import('../scene/GiftBox3DCanvas').then(m=>({default:m.GiftBox3DCanvas})));
 const Model=lazy(()=>import('./AlbumModel').then(m=>({default:m.AlbumModel})));
 const chapters=[
@@ -16,6 +18,7 @@ type Props={catalog:ReturnType<typeof useGiftCatalog>;motion:boolean;onToggleMot
 function GiftStage({catalog,motion,open,selected,onSelect}:{catalog:Props['catalog'];motion:boolean;open:number;selected:string|null;onSelect:(id:string)=>void}){
  const e=catalog.activeEdition,p=resolveProductPresentation(e,'chapter-04-unboxing');
  const [state,setState]=useState<'loading'|'ready'|'error'>('loading');
+ useEffect(()=>{setState('loading')},[motion]);
  const [enabled,setEnabled]=useState(true);
  const ready=useCallback(()=>setState('ready'),[]),fail=useCallback(()=>setState('error'),[]);
  const show=motion&&enabled&&state!=='error';
@@ -50,8 +53,8 @@ export function AlbumExperience({catalog,motion,onToggleMotion,onOrder,modalOpen
  useEffect(()=>{if(focusNext.current){focusNext.current=false;content.current?.scrollTo(0,0);heading.current?.focus({preventScroll:true});window.scrollTo(0,0)}},[page]);
  const go=useCallback((n:number)=>{if(n<0||n>=chapters.length||n===page||pending.current||modalOpen)return;setToc(false);
  const swap=()=>{window.history.pushState(null,'','#'+chapters[n][0]);apply(n)};
- if(!motion||window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 1023px), (max-height: 599px)').matches){swap();return;}
- pending.current=true;setTurn(n>page?'next':'prev');timer.current=[window.setTimeout(swap,320),window.setTimeout(()=>{setTurn(null);pending.current=false;timer.current=[]},680)];
+ if(!motion||window.matchMedia('(prefers-reduced-motion: reduce)').matches){swap();return;}
+ pending.current=true;setTurn(n>page?'next':'prev');timer.current=[window.setTimeout(swap,460),window.setTimeout(()=>{setTurn(null);pending.current=false;timer.current=[]},960)];
  },[apply,modalOpen,motion,page]);
  useEffect(()=>{if(motion||!pending.current)return;clear();setTurn(null);},[motion,clear]);
  useEffect(()=>{const key=(e:KeyboardEvent)=>{if(modalOpen||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||document.querySelector('dialog[open], [data-lx-topmost-modal="true"]'))return;const el=e.target;if(el instanceof HTMLElement&&el.closest('input,select,textarea,button,a,[contenteditable]'))return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(page+1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(page-1)}else if(e.key==='Escape')setToc(false)};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key)},[go,page,modalOpen]);
@@ -68,20 +71,22 @@ export function AlbumExperience({catalog,motion,onToggleMotion,onOrder,modalOpen
  case 3:copy=<><p className="album-kicker">03 · Bộ sưu tập</p><h2 ref={heading} tabIndex={-1}>Bốn sắc hộp<br/>Bốn lời chúc</h2><p className="album-lead">{e.name}</p><p>{e.poeticMeaning}</p>{editions}<p className="album-price">{e.formattedPrice} <small>· {e.itemCount} đặc sản</small></p>{action('Xem bên trong hộp',()=>go(4))}{more('bo-suu-tap')}</>;visual=<GiftStage key={e.id} catalog={catalog} motion={motion} open={0} selected={null} onSelect={setItem}/>;break;
  case 4:copy=<><p className="album-kicker">04 · Bên trong hộp quà</p><h2 ref={heading} tabIndex={-1}>Mở Lộc<br/>Thưởng vị xuân</h2><p className="album-lead">{e.name}</p><label className="album-range">Mở nắp · {Math.round(open*100)}%<input type="range" min="0" max="1" step=".01" value={open} onChange={ev=>setOpen(+ev.target.value)}/></label>{action(open>.5?'Khép hộp':'Mở hộp quà',()=>setOpen(open>.5?0:1))}<div className="album-tags album-items">{catalog.activeEditionSpecialties.map(s=><button key={s.id} aria-pressed={item===s.id} onClick={()=>{setItem(s.id);setOpen(1)}}>{s.name}</button>)}</div>{selected&&<p className="album-detail">{selected.shortNote}</p>}{more('ben-trong-hop')}</>;visual=<GiftStage key={e.id} catalog={catalog} motion={motion} open={open} selected={item} onSelect={setItem}/>;break;
  case 5:copy=<><p className="album-kicker">05 · Đặc sản ba miền</p><h2 ref={heading} tabIndex={-1}>Phong Vị<br/>dọc miền đất Việt</h2><p>Mỗi vùng đất có một thức quà riêng.</p><div className="album-tags">{([['all','Tất cả'],['bac','Miền Bắc'],['trung','Miền Trung'],['nam','Miền Nam']] as const).map(([id,name])=><button key={id} aria-pressed={catalog.selectedRegion===id} onClick={()=>catalog.setSelectedRegion(id)}>{name}</button>)}</div><div className="album-specialties">{catalog.filteredSpecialties.map(s=><details key={s.id}><summary>{s.name}</summary><p>{s.origin} · {s.shortNote}</p></details>)}</div>{more('phong-vi')}</>;visual=<div className="album-regions"><img src={A.environment.mountainFar} alt=""/>{([['bac','Miền Bắc','Trà sen'],['trung','Miền Trung','Hạt sen'],['nam','Miền Nam','Hạt điều']] as [VietnamRegion,string,string][]).map(([id,label,food],i)=><button className={'album-region region-'+i} key={id} aria-pressed={catalog.selectedRegion===id} onClick={()=>catalog.setSelectedRegion(id)}><span>{label}</span><strong>{food}</strong></button>)}<small className="album-model-label">Dải địa hình pop-up · minh họa ý tưởng</small></div>;break;
- case 6:copy=<><p className="album-kicker">06 · Phong tục và đoàn viên</p><h2 ref={heading} tabIndex={-1}>Tết Việt<br/>Tết của sum vầy</h2><div className="album-stories">{TET_TRADITIONS.map(s=><details key={s.id}><summary>{s.title}</summary><p>{s.description}</p></details>)}</div>{action('Trao lộc đầu xuân',()=>go(7))}{more('phong-tuc')}</>;visual=<div className="album-tea"><img src={A.blossoms.peachTopLeft} alt=""/><div className="tea-tray"><div className="banh-chung"><i/><b/></div><div className="tea-cup"><i/></div></div><small className="album-model-label">Mâm trà Tết · mô phỏng giấy nổi</small></div>;break;
+ case 6:copy=<><p className="album-kicker">06 · Phong tục và đoàn viên</p><h2 ref={heading} tabIndex={-1}>Tết Việt<br/><span>Tết của sum vầy</span></h2><div className="album-stories">{TET_TRADITIONS.map(s=><details key={s.id}><summary>{s.title}</summary><p>{s.description}</p></details>)}</div>{action('Trao lộc đầu xuân',()=>go(7))}{more('phong-tuc')}</>;visual=<div className="album-tea"><img src={A.blossoms.peachTopLeft} alt=""/><div className="tea-tray"><div className="banh-chung"><i/><b/></div><div className="tea-cup"><i/></div></div><small className="album-model-label">Mâm trà Tết · mô phỏng giấy nổi</small></div>;break;
  case 7:copy=<><p className="album-kicker">07 · Mời mở thư đặt quà</p><h2 ref={heading} tabIndex={-1}>Trao Lộc<br/>Gửi lời chúc xuân</h2><p className="album-lead">Một món quà, trọn vẹn tấm lòng.</p>{editions}<p>{e.name} · <strong>{e.formattedPrice}</strong></p>{action('Mở thư cá nhân',()=>onOrder(e.id,'personal'))}{action('Mở thư doanh nghiệp',()=>onOrder(e.id,'corporate'))}{more('dat-qua')}</>;visual=<div className="album-letter"><div className="album-envelope"><span>Lộc</span></div><GiftStage key={e.id} catalog={catalog} motion={motion} open={0} selected={null} onSelect={setItem}/></div>;break;
- default:copy=<><p className="album-kicker">Đinh Mùi · 2027</p><h1 ref={heading} tabIndex={-1}>Lộc Xuân</h1><p className="album-lead">Album Tết Việt</p><p>Bảy câu chuyện · Một mùa đoàn viên</p>{action('Mở album',()=>go(1))}</>;visual=null;
+ default:copy=<><p className="album-kicker">Đinh Mùi · 2027</p><h1 ref={heading} tabIndex={-1}>Lộc Xuân</h1><p className="album-lead">Album Tết Việt</p><span className="album-cover-divider" aria-hidden="true">✦</span><p>Bảy câu chuyện · Một mùa đoàn viên</p>{action('Mở album',()=>go(1))}</>;visual=null;
  }
  return <main id="main-content" className={'album-root '+(!motion?'album-no-motion':'')} data-album-page={page}>
  <header className="album-header"><button className="album-brand" onClick={()=>go(0)}>Lộc Xuân</button><span className="album-header-title">ALBUM TẾT · ĐINH MÙI 2027</span><div><button onClick={()=>setToc(v=>!v)} aria-expanded={toc} aria-controls="album-toc">Mục lục</button><button onClick={onToggleMotion} aria-pressed={motion}>{motion?'Hiệu ứng bật':'Hiệu ứng tắt'}</button><button data-nav-order-cta="true" onClick={()=>onOrder(e.id,'personal')}>Đặt quà</button></div></header>
  {toc&&<nav id="album-toc" className="album-toc" aria-label="Mục lục album">{chapters.map(([id,label],i)=><button key={id} aria-current={i===page?'page':undefined} onClick={()=>go(i)}>{String(i).padStart(2,'0')} · {label}</button>)}</nav>}
  <div className="album-book-area" onTouchStart={ev=>{if(ev.touches.length===1&&!(ev.target instanceof Element&&ev.target.closest('button,input,a,select,summary,canvas')))touch.current={x:ev.touches[0].clientX,y:ev.touches[0].clientY};else touch.current=null}} onTouchCancel={()=>{touch.current=null}} onTouchEnd={ev=>{const p=touch.current;touch.current=null;if(!p)return;const x=ev.changedTouches[0].clientX-p.x,y=ev.changedTouches[0].clientY-p.y;if(Math.abs(x)>70&&Math.abs(x)>Math.abs(y)*1.6)go(page+(x<0?1:-1))}}>
- <article key={page} className={'album-book '+(page===0?'album-cover':'album-spread')} aria-label={chapters[page][1]}>
+ <article key={page} className={'album-book '+(page===0?'album-cover':'album-spread')+(turn?' album-turning':'')} aria-label={chapters[page][1]}>
+ <AlbumCraft cover={page===0} page={page}/>
  <div ref={content} className="album-copy">{copy}</div>
  {visual&&<div className="album-visual" key={page}>{visual}</div>}
  <span className="album-page-number">{page?String(page).padStart(2,'0')+' / 07':'LỘC XUÂN'}</span>
  </article>
- {turn&&<div className={'album-turn '+turn} aria-hidden="true"/>}
+ {turn&&<CurvedPageTurn direction={turn}/>}
+ {motion&&!modalOpen&&<AlbumWeather key={page} page={page} turning={!!turn}/>}
  </div>
  <footer className="album-footer"><button onClick={()=>go(page-1)} disabled={page===0||!!turn}>← <span>Trang trước</span></button><nav aria-label="Chuyển trang">{chapters.map(([id,label],i)=><button key={id} aria-label={label} aria-current={page===i?'page':undefined} onClick={()=>go(i)} disabled={!!turn}>{i===0?'Bìa':String(i).padStart(2,'0')}</button>)}</nav><button disabled={page===7||!!turn} onClick={()=>go(page+1)}><span>Trang tiếp theo</span> →</button><a href="/">Trang thường</a></footer>
  <span className="sr-only" aria-live="polite">{chapters[page][1]} · {page} trên 7</span>

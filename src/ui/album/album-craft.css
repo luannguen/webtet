@@ -1,0 +1,85 @@
+/* ALBUM-02 — craft finish. Local canonical textures; no new dependencies. */
+.album-root{font-family:var(--lx-font-body);background:radial-gradient(ellipse at 48% 9%,#e6aa5840,transparent 54%),linear-gradient(125deg,#321819de,#17090be8),url('@asset/materials/natural-wood/albedo.webp');background-size:auto,auto,720px}
+.album-root :is(h1,h2,.album-lead,.album-brand,.album-region strong,.album-envelope span){font-family:var(--lx-font-display);font-synthesis:none;font-kerning:normal;letter-spacing:normal;font-variant-ligatures:normal}
+.album-copy h1,.album-copy h2{font-weight:600;font-size:clamp(34px,3.7vw,67px);line-height:1.19;overflow-wrap:normal;color:#70291f}
+.album-copy h2 span{display:block;font-size:.79em;line-height:1.24}
+.album-copy p{line-height:1.7;font-size:clamp(13px,1.04vw,18px)}
+.album-copy .album-kicker{font-size:11px;letter-spacing:.11em;color:#84552c}
+.album-copy .album-lead{font-weight:600;font-size:clamp(18px,1.5vw,25px);line-height:1.45}
+.album-copy{position:relative;padding:clamp(32px,4.8vw,82px);gap:clamp(10px,1.65vh,19px)}
+.album-primary{background:linear-gradient(165deg,#a54630,#73271f 70%);box-shadow:inset 0 1px #e2ad7288,0 5px 13px #6c341e20;border-color:#b87949}
+.album-primary:hover{filter:brightness(1.1)}
+.album-book-area{perspective:1800px;padding:14px 3.6vw 26px}
+.album-book{border:1px solid #b48b50;border-radius:2.1% 2.1% 2.5% 2.5% / 2% 2% 2.8% 2.8%;background:linear-gradient(90deg,#f0d9a7 0%,#f8e8c5 3%,#fff5db 18%,#f7e7c1 40%,#e5cda1 47.4%,#ba925c 49.5%,#917049 50%,#e3c79b 51.1%,#f3e1bc 53.5%,#fff4d8 72%,#f1dbaf 98%,#c8a06a 100%);box-shadow:inset 0 0 22px #8c592522,0 2px 0 #eed5a2,0 4px 0 #b99763,0 6px 0 #f0d7a5,0 8px 0 #af8c5b,0 10px 0 #f2dcb2,0 12px 0 #b28c55,0 15px 0 #d4b17a,0 19px 0 #70271d,0 21px 0 #c19450,0 26px 0 #3e1714,0 38px 60px #0e0303a0}
+.album-book:before{inset:18px;border:1px solid #a77d3d55;border-radius:2%;z-index:3}
+.album-spread:after{display:none}
+.album-craft{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.craft-paper-grain{position:absolute;inset:0;background:url('@asset/materials/do-paper/albedo.webp') repeat;background-size:380px;mix-blend-mode:multiply;opacity:.35}
+.craft-page-light{position:absolute;top:0;bottom:0;width:50%;border-radius:5% / 2.5%;box-shadow:inset 0 8px 24px #fff9e6b0,inset 0 -16px 20px #a2793830}
+.craft-page-light.left{left:0;background:radial-gradient(ellipse at 30% 36%,#fff8e255,transparent 70%)}
+.craft-page-light.right{right:0;background:radial-gradient(ellipse at 64% 40%,#fff0c785,transparent 66%)}
+.craft-gutter{position:absolute;left:calc(50% - 24px);width:48px;top:0;bottom:0;background:linear-gradient(90deg,transparent,#966b4222 36%,#63422155 48%,#fff4d099 52%,transparent);border-radius:50%;opacity:.9}
+.craft-book-lines{position:absolute;inset:0;width:100%;height:100%}
+.craft-corner{position:absolute;width:clamp(62px,8.3vw,145px);height:auto;color:#a67c40;opacity:.64;filter:drop-shadow(0 1px #fff6d4)}
+.craft-corner.tl{top:16px;left:16px}.craft-corner.tr{top:16px;right:16px;transform:scaleX(-1)}.craft-corner.bl{bottom:16px;left:16px;transform:scaleY(-1)}.craft-corner.br{bottom:16px;right:16px;transform:scale(-1)}
+.craft-page-bloom{position:absolute;width:15%;height:26%;object-fit:contain;left:-3%;top:-5%;opacity:.22;transform:rotate(-10deg)}
+.craft-page-watermark{position:absolute;width:35%;height:55%;object-fit:contain;left:8%;bottom:-18%;opacity:.048;mix-blend-mode:multiply}
+.craft-bookmark{position:absolute;bottom:0;left:52%;height:13%;width:3%;background:linear-gradient(90deg,#8f2a24,#c94a32 45%,#6e1c1a);clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);box-shadow:2px 3px 6px #5a2d1f80;opacity:.85}
+.album-cover{width:min(820px,77%);background:radial-gradient(ellipse at 42% 24%,#dc82575c,transparent 62%),linear-gradient(135deg,#7f2118c9,#481016e8),url('@asset/materials/lacquer-red/albedo.webp');background-size:auto,auto,360px;transform:rotateY(-6deg) rotateX(3deg);transform-origin:center center;border:2px solid #d5a660;border-radius:12px 22px 24px 11px;box-shadow:inset 0 0 0 4px #531a14,inset 0 0 0 7px #af7d45,inset 0 0 38px #2e080ab0,10px 4px 0 #f3d7a1,13px 7px 0 #b39761,16px 9px 0 #efd7a8,19px 12px 0 #ad8755,23px 15px 0 #7a251e,25px 17px 0 #c3995d,0 45px 65px #090102a0}
+.album-cover:before{inset:26px;border:1px solid #efc176;box-shadow:inset 0 0 0 3px #48151b,inset 0 0 0 4px #bd8c43;border-radius:9px}
+.craft-cover .craft-paper-grain{background-image:url('@asset/materials/red-silk/albedo.webp');background-size:270px;mix-blend-mode:soft-light;opacity:.4}
+.craft-cover .craft-corner{width:clamp(90px,11vw,174px);color:#f2c66b;opacity:.93;filter:drop-shadow(0 1px #35100b)}
+.craft-cover .craft-corner.tl{top:33px;left:33px}.craft-cover .craft-corner.tr{top:33px;right:33px}.craft-cover .craft-corner.bl{bottom:33px;left:33px}.craft-cover .craft-corner.br{bottom:33px;right:33px}
+.craft-cover-spine{position:absolute;left:0;top:0;bottom:0;width:8%;background:linear-gradient(90deg,#340b0d,#8e3025 26%,#461016 40%,#d78c4d55 49%,#3f101080 58%,transparent);border-right:1px solid #c0934855}
+.craft-cover-medallion{position:absolute;inset:8% 15%;display:grid;place-items:center;opacity:.18;mix-blend-mode:screen}
+.craft-cover-medallion img{width:100%;height:100%;object-fit:contain;filter:grayscale(1) sepia(1) brightness(1.4)}
+.craft-cover-blossom{position:absolute;object-fit:contain;filter:drop-shadow(0 7px 9px #16050466)}
+.craft-cover-blossom.peach{top:-6%;left:-3%;width:43%;height:45%;transform:rotate(-5deg)}
+.craft-cover-blossom.mai{bottom:-8%;right:-3%;width:43%;height:47%}
+.craft-monogram{position:absolute;top:11%;left:46%;width:8%;height:9%;object-fit:contain;opacity:.8;filter:sepia(1) saturate(1.3) brightness(1.7)}
+.craft-clasp{position:absolute;right:0;top:42%;width:6%;height:17%;border-radius:9px 0 0 9px;background:linear-gradient(100deg,#765024,#e7bd75 28%,#a97a3e 70%,#f9d996);border:1px solid #f5ce84;box-shadow:-5px 4px 12px #24090788;display:grid;place-items:center}
+.craft-clasp i{width:34%;aspect-ratio:1;border-radius:50%;border:2px solid #73502d;background:#e4b76c}
+.craft-cover .craft-bookmark{left:79%;height:8%;background:linear-gradient(90deg,#6c1717,#d13c2b,#8b201c)}
+.album-cover .album-copy{padding:clamp(30px,5vw,80px) clamp(40px,8vw,120px);text-shadow:0 2px 3px #380b0c}
+.album-cover h1{font-family:var(--lx-font-display);font-size:clamp(48px,6.5vw,105px);font-weight:600;line-height:1.24;letter-spacing:normal;color:#f7d88e;text-shadow:0 1px #ffefb5,0 3px #80451b,0 8px 18px #24090c88}
+.album-cover .album-kicker{color:#ffdd9a;letter-spacing:.18em}
+.album-cover .album-lead{color:#f8e1af;font-weight:600}
+.album-cover .album-primary{text-shadow:none;background:linear-gradient(#ffe6a9,#d7a557);color:#5a2118;box-shadow:0 0 0 4px #efb9601a,0 7px 18px #25070788,inset 0 1px #fff7d9}
+.album-cover-divider{display:flex;align-items:center;gap:10px;color:#efc36d;width:130px;font-size:13px}
+.album-cover-divider:before,.album-cover-divider:after{content:'';height:1px;flex:1;background:linear-gradient(90deg,transparent,#e6bd6c,transparent)}
+.album-cover .album-page-number{right:42px;bottom:38px}
+.album-visual{z-index:2;background:radial-gradient(ellipse at 52% 52%,#e6b25724,transparent 67%);animation:album-rise .85s cubic-bezier(.18,.72,.23,1) both}
+.album-tea>img{width:46%;top:-2%;left:3%;z-index:0;opacity:.9}
+.tea-tray{z-index:1;bottom:20%;height:32%;background:repeating-radial-gradient(ellipse,#a57038 0px,#ad804a 2px,#a77540 4px,#bc8b52 6px);border:9px solid #c8a061;box-shadow:0 10px 0 #704426,0 26px 25px #5e3d2f44}
+.banh-chung{background:repeating-linear-gradient(115deg,#547244 0px,#547244 9px,#48673b 10px,#4e6e40 12px);box-shadow:inset 0 0 10px #1f3927,8px 13px 0 #24462c}
+.tea-cup{background:linear-gradient(90deg,#c6a274,#fff1cb 50%,#d8b98a);border:1px solid #b28b57}
+.tea-cup:after{content:'';position:absolute;right:-22%;top:22%;width:31%;height:46%;border:8px solid #e6cfa5;border-left:0;border-radius:0 50% 50% 0}
+.album-weather{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:4;color:#fff1bf}
+.weather-particle{position:absolute;left:var(--x);top:0;width:var(--size);height:calc(var(--size)*.75);opacity:0;animation:album-drift var(--time) linear var(--delay) infinite;will-change:transform,opacity;background:radial-gradient(ellipse at 25% 22%,#ffd9e5,#e8a0ac 40%,#c35b78);border-radius:75% 20% 70% 30%;box-shadow:0 1px 2px #51251a28}
+.weather-particle.mai{background:radial-gradient(ellipse at 30% 20%,#fff4a2,#efca50 55%,#d38a1b)}
+.weather-particle.gold{width:calc(var(--size)*.45);height:calc(var(--size)*.45);background:#f5d98a;border-radius:50%;box-shadow:0 0 5px #f4cd73}
+.weather-particle.snow{height:var(--size);border-radius:50%;background:#fffdf0;box-shadow:0 0 5px #fff8d5}
+.weather-particle.mist{height:calc(var(--size)*.17);background:#fff9e49e;border-radius:50%;filter:blur(4px);box-shadow:none}
+@keyframes album-drift{0%{transform:translate3d(0,-30px,0) rotate(0);opacity:0}12%{opacity:.72}74%{opacity:.48}100%{transform:translate3d(var(--drift),calc(100svh + 30px),0) rotate(var(--spin));opacity:0}}
+.album-weather.gust .weather-particle{animation-duration:3.2s}
+.album-wind{position:absolute;width:100%;height:100%;inset:0;opacity:0;transform:translateX(-25%);color:#fff0bc}
+.album-weather.gust .album-wind{animation:album-wind .96s ease-out both}
+@keyframes album-wind{0%{opacity:0;transform:translateX(-25%)}32%{opacity:.58}100%{opacity:0;transform:translateX(20%)}}
+.album-curl{position:absolute;inset:14px 3.6vw 26px;perspective:1800px;z-index:7;pointer-events:none;transform-style:preserve-3d}
+.curl-hinge{position:absolute;top:0;bottom:0;left:50%;width:50%;transform-origin:left center;transform-style:preserve-3d;animation:hinge-forward .96s cubic-bezier(.5,.06,.25,.99) both}
+.album-curl.prev .curl-hinge{left:0;transform-origin:right center;animation-name:hinge-back}
+.curl-strip{position:absolute;top:0;bottom:0;left:100%;width:100%;transform-origin:left center;transform-style:preserve-3d;animation:strip-bend .96s ease-in-out both}
+.curl-strip.curl-root{left:0;width:8.333333%;animation:none}
+.album-curl.prev .curl-strip{left:auto;right:100%;transform-origin:right center}
+.album-curl.prev .curl-strip.curl-root{right:0}
+.curl-face{position:absolute;inset:0 -0.8px 0 0;background:linear-gradient(90deg,#b18a5255,#fff5d7 38%,#eed9af 85%,#b58d5c66),url('@asset/materials/do-paper/albedo.webp');background-size:auto,240px;border-block:1px solid #c19b65;box-shadow:inset 0 0 8px #b2895238;backface-visibility:visible}
+.curl-face span{position:absolute;inset:4% 0;border-block:1px solid #b78c4d88}
+.curl-strip:last-child>.curl-face{border-radius:0 7px 9px 0;border-right:1px solid #a57a45}
+.curl-shadow{position:absolute;inset:0;background:radial-gradient(ellipse at center,#331b0f66,transparent 65%);opacity:0;animation:curl-shadow .96s ease both}
+@keyframes curl-shadow{0%,100%{opacity:0}45%{opacity:1}}
+@keyframes hinge-forward{0%{transform:rotateY(0deg);opacity:0}5%{opacity:1}92%{opacity:1}100%{transform:rotateY(-180deg);opacity:0}}
+@keyframes hinge-back{0%{transform:rotateY(0deg);opacity:0}5%{opacity:1}92%{opacity:1}100%{transform:rotateY(180deg);opacity:0}}
+@keyframes strip-bend{0%,100%{transform:rotateY(0deg)}35%{transform:rotateY(calc(var(--sign)*-11deg))}68%{transform:rotateY(calc(var(--sign)*7deg))}}
+@media(max-width:1023px),(max-height:599px){.album-book-area{padding:12px 12px 24px}.album-book{border-radius:10px}.album-copy{padding:38px 27px;gap:12px}.album-copy h1,.album-copy h2{font-size:clamp(32px,7vw,52px)}.album-cover{width:94%;transform:none}.album-cover h1{font-size:clamp(47px,12vw,85px)}.album-cover .album-copy{padding:65px 35px}.craft-cover .craft-corner{width:78px}.craft-cover .craft-corner.tl{top:20px;left:20px}.craft-cover .craft-corner.tr{top:20px;right:20px}.craft-cover .craft-corner.bl{bottom:20px;left:20px}.craft-cover .craft-corner.br{bottom:20px;right:20px}.craft-gutter,.craft-book-lines{display:none}.craft-page-light{width:100%}.craft-page-light.right{display:none}.album-curl{inset:12px 12px 24px}.curl-hinge{left:0;width:100%}.album-curl.prev .curl-hinge{left:0}.album-weather .weather-particle:nth-child(n+13){display:none}}
+.album-no-motion .album-curl,.album-no-motion .album-weather{display:none}
+@media(prefers-reduced-motion:reduce){.album-curl,.album-weather{display:none!important}.album-visual{animation:none!important}}
