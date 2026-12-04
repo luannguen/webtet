@@ -30,6 +30,7 @@ label{display:inline-flex;gap:6px;align-items:center;font-size:13px}
 <p>Cảnh thử đồ họa độc lập (preparation &amp; visual QA — chưa thay thế runtime sản xuất). Kế thừa HeroLandscapePass, HeroSceneAnchors và một nguồn thời gian duy nhất (0–8s intro → 8–12s ambient).</p>
 <div class="controls">
  <button id="play" disabled>Phát</button>
+ <label>Phượng <select id="phoenixVariant"><option value="baseline">Baseline</option><option value="textured266">Textured 266</option><option value="pruned266">Pruned 266</option><option value="junction266">Trước sửa móng (junction)</option><option value="flightcurl266">Candidate sửa móng (bilateral)</option></select></label>
  <label>Tốc độ <select id="speed"><option value="1">1.0×</option><option value="0.5">0.5×</option><option value="0.25">0.25×</option></select></label>
  <label>Time <input id="time" type="range" min="0" max="12" step=".001" value="0"><output id="clock">0.000</output>s</label>
  <label>View <select id="view"><option value="roof">Mái đình (Full)</option><option value="claws">Cận móng &amp; mái đình</option><option value="close">Cận cảnh phượng</option></select></label>
@@ -49,6 +50,8 @@ label{display:inline-flex;gap:6px;align-items:center;font-size:13px}
  <button type="button" data-t="1.45">1.45s (Đạp chân)</button>
  <button type="button" data-t="1.5">1.50s (Nhả móng)</button>
  <button type="button" data-t="2">2.00s (Leo cao)</button>
+ <button type="button" data-t="2.483333">2.483s (So sánh móng/đuôi)</button>
+ <button type="button" data-t="3.4">3.40s (Co chân)</button>
  <button type="button" data-t="4.5">4.50s (Giữa trời)</button>
  <button type="button" data-t="8">8.00s (Cuối intro)</button>
  <button type="button" data-t="10.5">10.50s (Ambient)</button>
@@ -56,6 +59,9 @@ label{display:inline-flex;gap:6px;align-items:center;font-size:13px}
 <div id="stage"><canvas id="gl"></canvas><canvas id="fx"></canvas></div>
 <p id="status">Loading…</p>
 <div class="links">
+ <a href="?phoenix=flightcurl266&amp;t=2.483333&amp;view=close&amp;closeAngle=talons&amp;reduce=0">Candidate phượng — cận móng/đuôi</a>
+ <a href="?phoenix=junction266&amp;t=2.483333&amp;view=close&amp;closeAngle=talons&amp;reduce=0">Trước hiệu chỉnh — cùng góc</a>
+ <a href="?phoenix=flightcurl266&amp;t=0&amp;view=roof">Candidate phượng — toàn cảnh</a>
  <a href="../preview-fitted.html">Dragon / Phoenix 2D fitted lab</a>
  <a href="../effects-resource-265/preview.html">FX texture lab</a>
  <a href="../landscape-master-265/preview.html">Vector valley candidate (HOLD)</a>
