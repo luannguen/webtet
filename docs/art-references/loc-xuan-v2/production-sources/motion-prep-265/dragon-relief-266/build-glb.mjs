@@ -1,8 +1,8 @@
 // Portable single-view resource using original WebP and existing deformer.
 import {reliefDepth,regionPartition} from './relief.mjs';
 import {deformDragonWithSecondary} from '../visual-resource-lab-265/dragon-motion.mjs';
-export function buildDragonGLB(rig,spine,texture){
- const count=rig.verts.length/12,N=24,duration=2.174,align=n=>(n+3)&~3;
+export function buildDragonGLB(rig,spine,texture,{deform=deformDragonWithSecondary,morphCount=24,clipName='Dragon_Inertial_Loop'}={}){
+ const count=rig.verts.length/12,N=morphCount,duration=2.174,align=n=>(n+3)&~3;
  const chunks=[],views=[],accessors=[];let offset=0;
  function append(bytes,target){
   const b=bytes instanceof Uint8Array?bytes:new Uint8Array(bytes.buffer,bytes.byteOffset,bytes.byteLength);
@@ -24,7 +24,7 @@ export function buildDragonGLB(rig,spine,texture){
  const p=accessor(pos,'VEC3',5126,34962,true),tex=accessor(uv,'VEC2',5126,34962),indices=accessor(new Uint16Array(rig.indices),'SCALAR',5123,34963);
  const targets=[];
  for(let k=0;k<N;k++){
-  const pose=deformDragonWithSecondary(rig,spine,k/N,.16,'inertial266').vertices,delta=new Float32Array(count*3);
+  const pose=deform(rig,spine,k/N,.16,'inertial266').vertices,delta=new Float32Array(count*3);
   for(let i=0;i<count;i++){delta[i*3]=(pose[i][0]-600)/1200-pos[i*3];delta[i*3+1]=(322.5-pose[i][1])/1200-pos[i*3+1];}
   targets.push({POSITION:accessor(delta,'VEC3',5126,34962,true)});
  }
@@ -38,7 +38,7 @@ export function buildDragonGLB(rig,spine,texture){
   meshes:[{name:'Dragon_Relief',weights:[1,...Array(N-1).fill(0)],primitives:[{attributes:{POSITION:p,TEXCOORD_0:tex},indices,material:0,targets}],extras:{regionTriangleCounts:Object.fromEntries(Object.entries(groups).map(([n,x])=>[n,x.length/3])),scope:'Single-view relief, no underside or back'}}],
   materials:[{name:'Pinned_Artwork',doubleSided:true,alphaMode:'BLEND',pbrMetallicRoughness:{baseColorTexture:{index:0},metallicFactor:0,roughnessFactor:1},extensions:{KHR_materials_unlit:{}}}],
   textures:[{sampler:0,extensions:{EXT_texture_webp:{source:0}}}],samplers:[{magFilter:9729,minFilter:9729,wrapS:33071,wrapT:33071}],images:[{bufferView:imageView,mimeType:'image/webp'}],
-  animations:[{name:'Dragon_Inertial_Loop',samplers:[{input,output,interpolation:'LINEAR'}],channels:[{sampler:0,target:{node:0,path:'weights'}}]}],
+  animations:[{name:clipName,samplers:[{input,output,interpolation:'LINEAR'}],channels:[{sampler:0,target:{node:0,path:'weights'}}]}],
   buffers:[{byteLength:offset}],bufferViews:views,accessors};
  const raw=Uint8Array.from(JSON.stringify(j),c=>c.charCodeAt(0)),json=new Uint8Array(align(raw.length));json.fill(32);json.set(raw);
  const bytes=new Uint8Array(12+8+json.length+8+offset),dv=new DataView(bytes.buffer);

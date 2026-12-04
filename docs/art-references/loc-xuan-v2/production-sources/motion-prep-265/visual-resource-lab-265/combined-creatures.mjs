@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import {parseDragonRig} from '../dragon-fitted-reference.mjs';
 import {deformDragonWithSecondary} from './dragon-motion.mjs';
+import {prepareArticulation,deformArticulated} from '../dragon-art-layers-266/articulated-motion.mjs';
+import contours from '../dragon-art-layers-266/contours.json';
 import {reliefDepth,reliefYaw} from '../dragon-relief-266/relief.mjs';
 export {deformDragonWithSecondary} from './dragon-motion.mjs';
 import {dragonAt,flockAt} from './combined-motion.mjs';
@@ -68,13 +70,14 @@ export async function createCombinedCreatures(scene){
  }
  const q=new THREE.Quaternion(),qy=new THREE.Quaternion(),z=new THREE.Vector3(0,0,1),y=new THREE.Vector3(0,1,0);
  const depth=Float32Array.from({length:n},(_,i)=>reliefDepth(rig.verts.slice(i*12,i*12+12)));
+ const articulation=prepareArticulation(rig,contours);
  let lastState={dragon:null,birds:[]};
 
  function update(t,camera,{mobile=false,reducedMotion=false,visible=true,dragonVariant='inertial266'}={}){
   const clock=reducedMotion?8:t;
   const d=dragonAt(clock,HERO_WORLD_ANCHORS.groundLaunch,dragonVariant);
-  const relief=dragonVariant==='relief266';
-  const p=deformDragonWithSecondary(rig,audit.dragon.spinePx,d.phase,d.amplitude,relief?'inertial266':dragonVariant);
+  const articulated=dragonVariant==='articulated266',relief=dragonVariant==='relief266'||articulated;
+  const p=articulated?deformArticulated(rig,audit.dragon.spinePx,articulation,d.phase,d.amplitude):deformDragonWithSecondary(rig,audit.dragon.spinePx,d.phase,d.amplitude,relief?'inertial266':dragonVariant);
   for(let i=0;i<n;i++){
    positions[3*i]=(p.vertices[i][0]-600)/1200;
    positions[3*i+1]=(322.5-p.vertices[i][1])/1200;

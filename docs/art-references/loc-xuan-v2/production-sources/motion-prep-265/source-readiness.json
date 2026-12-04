@@ -110,6 +110,22 @@
           "Artist-authored hidden surfaces for larger articulation",
           "Bind approved layered art into the production candidate only after QA"
         ]
+      },
+      "articulated266": {
+        "checkpoint": "ART-09D",
+        "status": "CONTINUOUS_ARTICULATION_GLB_EXPORTED_BROWSER_HOLD",
+        "asset": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-art-layers-266/dragon-articulated-266.glb",
+        "gitBlob": "09a603c201c118d9e9d5de7f3f42d20f7f1eb490",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-art-layers-266/articulated-motion.mjs",
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-art-layers-266/articulated-test.json",
+        "test": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-art-layers-266/articulated-motion.test.mjs",
+        "preview": "?dragon=articulated266&phoenix=tail266&fxMode=reactive266",
+        "gate": "HOLD",
+        "remaining": [
+          "Actual browser A/B and GLB importer",
+          "Alpha-aware self-overlap and independent mask/underpaint approval",
+          "Continuous mesh uses contour weights only; separate atlas not composited in hero"
+        ]
       }
     },
     {
@@ -1498,6 +1514,22 @@
         "Browser GLB import and scene A/B",
         "Artist-authored independent part masks and hidden surfaces",
         "No full 3D turn before art approval"
+      ]
+    },
+    "dragonArticulated266": {
+      "checkpoint": "ART-09D",
+      "status": "CONTINUOUS_ARTICULATION_GLB_EXPORTED_BROWSER_HOLD",
+      "asset": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-art-layers-266/dragon-articulated-266.glb",
+      "gitBlob": "09a603c201c118d9e9d5de7f3f42d20f7f1eb490",
+      "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-art-layers-266/articulated-motion.mjs",
+      "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-art-layers-266/articulated-test.json",
+      "test": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-art-layers-266/articulated-motion.test.mjs",
+      "preview": "?dragon=articulated266&phoenix=tail266&fxMode=reactive266",
+      "gate": "HOLD",
+      "remaining": [
+        "Actual browser A/B and GLB importer",
+        "Alpha-aware self-overlap and independent mask/underpaint approval",
+        "Continuous mesh uses contour weights only; separate atlas not composited in hero"
       ]
     }
   },
