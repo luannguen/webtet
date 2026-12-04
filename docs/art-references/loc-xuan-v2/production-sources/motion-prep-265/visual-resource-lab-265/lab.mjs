@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {createRiverLook} from '../valley-water-266/river-look.mjs';
 import {createCombinedCreatures} from './combined-creatures.mjs';
 import {phoenixAmbientAt} from './combined-motion.mjs';
 import {SELECTED_DRAGON} from './dragon-flight.mjs';
@@ -91,18 +92,23 @@ for(const id of ['view','closeAngle','camera','speed','fxMode']){const v=params.
 for(const id of ['mobile','combined','effects','reduce']){if(params.has(id)&&['0','1'].includes(params.get(id)))$(id).checked=params.get(id)==='1';}
 variantSelector.onchange=()=>{
  const url=new URL(location.href);url.searchParams.set('phoenix',variantSelector.value);url.searchParams.set('t',clock.toFixed(3));
- for(const id of ['view','closeAngle','camera','speed','roofMode','fxMode'])url.searchParams.set(id,$(id).value);
+ for(const id of ['view','closeAngle','camera','speed','roofMode','fxMode','terrainMode','waterMode'])url.searchParams.set(id,$(id).value);
  for(const id of ['mobile','combined','effects','reduce'])url.searchParams.set(id,$(id).checked?'1':'0');
  location.assign(url.href);
 };
 let originals=[],replacements=[],textures=[],images={},ro,combined;
 let roofModel=null,roofLoading=null,roofError=null,roofAppliedMode=null;
-let terrainModel=null,terrainLoading=null,terrainError=null;
+let terrainModel=null,terrainLoading=null,terrainError=null,riverLook=null,waterError=null;
 const terrainSelector=document.createElement('select');terrainSelector.id='terrainMode';
 for(const [v,label] of [['off','Bờ gốc'],['textured','Terrain 266 · texture']])terrainSelector.add(new Option(label,v));
 terrainSelector.value=params.get('terrainMode')==='textured'?'textured':'off';
 const terrainLabel=document.createElement('label');terrainLabel.append('Địa hình ',terrainSelector);roofLabel.after(terrainLabel);
 terrainSelector.onchange=()=>{terrainError=null;const url=new URL(location.href);url.searchParams.set('terrainMode',terrainSelector.value);history.replaceState(null,'',url.href);draw();};
+const waterSelector=document.createElement('select');waterSelector.id='waterMode';
+for(const [v,label] of [['baseline','Nước gốc'],['current266','Dòng nước 266 · ánh bình minh']])waterSelector.add(new Option(label,v));
+waterSelector.value=params.get('waterMode')==='current266'?'current266':'baseline';
+const waterLabel=document.createElement('label');waterLabel.append('Mặt sông ',waterSelector);terrainLabel.after(waterLabel);
+waterSelector.onchange=()=>{const url=new URL(location.href);url.searchParams.set('waterMode',waterSelector.value);history.replaceState(null,'',url.href);draw();};
 const roofParts=[];
 let wingWakeEvents=[],wingWakeStatus='not sampled',visibleWingWakes=0;
 let sceneFxEvents=[],sceneFxStats={wisps:0,bank:0,roof:0};
@@ -514,6 +520,7 @@ function draw(){
   model.updateMatrixWorld(true);
   landscape.setCameraPreset($('camera').value);
   landscape.update(frameContext(t));
+  if(riverLook)riverLook.apply(waterSelector.value);
   if(view==='claws'){
    // Dedicated close-up inspection camera on actual Đình Làng roof perch & rear claws (Toe4.L/Toe4.R).
    const liftY=Math.max(0,(rootNode.position.y+0.035)*cfg.scale);
@@ -533,13 +540,14 @@ function draw(){
  const phaseTag=t<=8?'INTRO (0–8s)':'AMBIENT (8–12s C1)';
  const calls=renderer.info.render.calls,tris=renderer.info.render.triangles;
  const speed=Number($('speed').value);
- status.textContent=`CANDIDATE ${variant} | ${phaseTag} | ${speed}× | clip ${clip.name} (${clip.tracks.length} tracks) | ${W}×${H} | draw calls ${calls} | triangles ${tris} | t=${t.toFixed(3)}s\nRoof: ${roofSelector.value} | ${roofError?'ERROR '+roofError:roofModel?'GLB loaded':roofLoading?'loading candidate':'not loaded'}\nForma geometry is provisional; wire view is a diagnostic overlay, not physical occlusion. Production HOLD.`;
+ status.textContent=`CANDIDATE ${variant} | ${phaseTag} | ${speed}× | clip ${clip.name} (${clip.tracks.length} tracks) | ${W}×${H} | draw calls ${calls} | triangles ${tris} | t=${t.toFixed(3)}s\nRoof: ${roofSelector.value} | ${roofError?'ERROR '+roofError:roofModel?'GLB loaded':roofLoading?'loading candidate':'not loaded'}\nWater: ${riverLook?.mode??'baseline'} | ${waterError?'ERROR '+waterError:'source candidate; browser QA pending'}\nForma geometry is provisional; wire view is a diagnostic overlay, not physical occlusion. Production HOLD.`;
 
  window.__LAB_QA__={
   ready,t,phaseTag,speed,view,phoenixVariant:variant,dragonVariant,assetLoadMs,textureCount:renderer.info.memory.textures,closeAngle:$('closeAngle').value,camera:$('camera').value,
   material:$('material').value,cloudMode:$('cloudMode').value,
   wingWakeStatus,wingWakeEventCount:wingWakeEvents.length,visibleWingWakes,
   fxMode:$('fxMode').value,sceneFxEvents:sceneFxEvents.length,sceneFxStats:{...sceneFxStats},
+  waterMode:waterSelector.value,waterAppliedMode:riverLook?.mode??'baseline',waterError,
   terrainMode:terrainSelector.value,terrainLoaded:!!terrainModel,terrainVisible:!!terrainModel?.visible,terrainError,
   roofMode:roofSelector.value,roofLoaded:!!roofModel,roofVisible:!!roofModel?.visible,roofError,roofParts:roofParts.map(p=>p.mesh.name),
   width:W,height:H,drawCalls:calls,triangles:tris,
@@ -567,6 +575,7 @@ async function init(){
  renderer.toneMappingExposure=1.0;
 
  const landscapeReady=new Promise((resolve,reject)=>{landscape=new HeroLandscapePass(renderer,960,540,resolve,reject);});
+ try{riverLook=createRiverLook(landscape.getRiverMesh().material);}catch(e){waterError=String(e?.message??e);}
  closeScene=new THREE.Scene();closeScene.background=new THREE.Color(0x392a27);
  closeCamera=new THREE.PerspectiveCamera(40,16/9,0.01,100);
  clawCamera=new THREE.PerspectiveCamera(26,16/9,0.05,120);

@@ -1396,6 +1396,15 @@
           "Match actual launch ground height and artwork placement",
           "Independent painterly valley master remains unfulfilled"
         ]
+      },
+      "water266": {
+        "checkpoint": "ART-10B",
+        "status": "RIVER_LOOK_SOURCE_CANDIDATE_BROWSER_HOLD",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/valley-water-266/river-look.mjs",
+        "manifest": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/valley-water-266/manifest.json",
+        "test": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/valley-water-266/river-look.test.mjs",
+        "preview": "?phoenix=tail266&dragon=articulated266&terrainMode=textured&waterMode=current266&fxMode=reactive266",
+        "gate": "HOLD"
       }
     },
     {

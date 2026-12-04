@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {buildRiverLook,createRiverLook} from './river-look.mjs';
+const source=readFileSync(new URL('../../../../../../src/ui/scene/shaders/riverWaterShader.ts',import.meta.url),'utf8');
+const chunks=[...source.matchAll(/\/\* glsl \*\/ `([\s\S]*?)`;/g)].map(m=>m[1]);
+assert.equal(chunks.length,2);
+const look=buildRiverLook(...chunks);
+for(const s of Object.values(look))for(const m of s.matchAll(/smoothstep\(\s*([0-9.]+)\s*,\s*([0-9.]+)\s*,/g))assert.ok(+m[1]<+m[2]);
+assert.match(look.fragmentShader,/if \(mask < 0.01\) discard;/);
+assert.match(look.fragmentShader,/float t = uTime \* uMotion;/);
+assert.throws(()=>buildRiverLook(chunks[0],chunks[1].replace('smoothstep(0.95, 0.74, ux)','changed')));
+const uniforms={uTime:{value:1}},mat={isShaderMaterial:true,vertexShader:chunks[0],fragmentShader:chunks[1],uniforms};
+const adapter=createRiverLook(mat);adapter.apply('current266');assert.equal(mat.fragmentShader,look.fragmentShader);assert.equal(mat.uniforms,uniforms);adapter.apply('baseline');assert.equal(mat.fragmentShader,chunks[1]);assert.equal(mat.vertexShader,chunks[0]);
+console.log('ART-10B source checks pass; no WebGL compile or visual claim');
