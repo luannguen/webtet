@@ -9,6 +9,8 @@ import {reliefPoint} from '../phoenix-roof-registration-265/roof-registration.mj
 import {worldAtUV,shorelineMask} from '../river-occlusion-reference.mjs';
 import {contactShadow,moteAt,atmosphereAt} from '../effects-resource-265/effect-motion.mjs';
 import {downstrokeEvents,activeWingWakes} from './wing-wake.mjs';
+import {buildSceneFx,sceneFxAt} from './scene-fx.mjs';
+import {HERO_WORLD_ANCHORS} from '@animation/environment/HeroSceneAnchors.ts';
 import cfg from '../phoenix-ankle-clearance-265/fit.json';
 import baselineURL from '../phoenix-ankle-clearance-265/phoenix-ankle-clearance.glb?url';
 import texturedURL from '../phoenix-texture-266/phoenix-textured-266.glb?url';
@@ -83,11 +85,11 @@ dragonSelector.value=dragonVariant;
 const dragonLabel=document.createElement('label');dragonLabel.append(dragonSelector);variantSelector.closest('label').after(dragonLabel);
 dragonSelector.onchange=()=>{const url=new URL(location.href);url.searchParams.set('dragon',dragonSelector.value);url.searchParams.set('t',clock.toFixed(3));location.assign(url.href);};
 $('time').value=clock;
-for(const id of ['view','closeAngle','camera','speed']){const v=params.get(id);if([...$(id).options].some(o=>o.value===v))$(id).value=v;}
+for(const id of ['view','closeAngle','camera','speed','fxMode']){const v=params.get(id);if([...$(id).options].some(o=>o.value===v))$(id).value=v;}
 for(const id of ['mobile','combined','effects','reduce']){if(params.has(id)&&['0','1'].includes(params.get(id)))$(id).checked=params.get(id)==='1';}
 variantSelector.onchange=()=>{
  const url=new URL(location.href);url.searchParams.set('phoenix',variantSelector.value);url.searchParams.set('t',clock.toFixed(3));
- for(const id of ['view','closeAngle','camera','speed','roofMode'])url.searchParams.set(id,$(id).value);
+ for(const id of ['view','closeAngle','camera','speed','roofMode','fxMode'])url.searchParams.set(id,$(id).value);
  for(const id of ['mobile','combined','effects','reduce'])url.searchParams.set(id,$(id).checked?'1':'0');
  location.assign(url.href);
 };
@@ -95,6 +97,8 @@ let originals=[],replacements=[],textures=[],images={},ro,combined;
 let roofModel=null,roofLoading=null,roofError=null,roofAppliedMode=null;
 const roofParts=[];
 let wingWakeEvents=[],wingWakeStatus='not sampled',visibleWingWakes=0;
+let sceneFxEvents=[],sceneFxStats={wisps:0,bank:0,roof:0};
+const groundFxCanvas=document.createElement('canvas');
 
 const timeline=new TimelineController(30);
 const origin=reliefPoint(cfg,...cfg.perchPixel),contact=new THREE.Vector3(...origin);
@@ -252,13 +256,44 @@ function drawWingWakes(t,cam,mobile,reducedMotion){
   visibleWingWakes++;
  }
 }
+// Draw the ground FX into their own compositing layer, not into the river or decorative cloud layer.
+// Width comes from world projection (not viewport fraction); fixed pool, no extra RAF.
+function drawSceneFx(t,cam,{mobile,reduced}){
+ const state=sceneFxAt(sceneFxEvents,t,{mobile,reducedMotion:reduced,dragonVisible:$('combined').checked});
+ if(!state.wisps.length)return;
+ if(groundFxCanvas.width!==W||groundFxCanvas.height!==H){groundFxCanvas.width=W;groundFxCanvas.height=H;}
+ const g=groundFxCanvas.getContext('2d');
+ g.clearRect(0,0,W,H);
+ const right=new THREE.Vector3(1,0,0).applyQuaternion(cam.quaternion);
+ for(const w of state.wisps){
+  const p=new THREE.Vector3(...w.p),a=projected(p,cam),b=projected(p.clone().addScaledVector(right,w.width),cam);
+  const end=projected(p.clone().add(new THREE.Vector3(...w.dir)),cam);
+  if(a[2]<=-1||a[2]>=1||b[2]<=-1||b[2]>=1||end[2]<=-1||end[2]>=1)continue;
+  const size=Math.abs(b[0]-a[0]);
+  if(size<1||a[0]+size<0||a[0]-size>W||a[1]+size<0||a[1]-size>H)continue;
+  const angle=Math.atan2(end[1]-a[1],end[0]-a[0]);
+  // The art is a soft elongated horizontal wisp; keep the long axis nearly horizontal.
+  const tilt=Math.atan(Math.tan(angle))*.45;
+  g.save();g.translate(a[0],a[1]);g.rotate(tilt);g.globalAlpha=w.opacity;
+  const image=w.kind==='bank'?images.mist:images.wake;
+  const height=size*(w.kind==='bank'?.23:.20);
+  g.drawImage(image,-size/2,-height/2,size,height);g.restore();
+  sceneFxStats.wisps++;sceneFxStats[w.kind]++;
+ }
+ drawProjectedRiverMask(cam);
+ g.save();g.globalCompositeOperation='destination-out';g.globalAlpha=1;g.drawImage(riverMaskCanvas,0,0);g.restore();
+ ctx.drawImage(groundFxCanvas,0,0);
+}
+
 function drawFX(t,cam,creatureState){
  ctx.clearRect(0,0,W,H);
  visibleWingWakes=0;
+ sceneFxStats={wisps:0,bank:0,roof:0};
  const view=$('view').value;
  if(view==='close')return;
  const reduced=$('reduce').checked,mobile=$('mobile').checked;
  const a=atmosphereAt(t,{reducedMotion:reduced});
+ const reactive=$('fxMode').value==='reactive266';
 
  // 1. Natural valley mist (distinct from ornamental clouds; stays high behind pavilion & above river water).
  if($('effects').checked&&view==='roof'){
@@ -271,7 +306,7 @@ function drawFX(t,cam,creatureState){
  }
 
  // 2. Dragon emergence left-bank ground mist accent (0..2.6s, anchored strictly on left land bank, off river).
- if($('effects').checked&&$('combined').checked&&view==='roof'&&creatureState?.dragon){
+ if(!reactive&&$('effects').checked&&$('combined').checked&&view==='roof'&&creatureState?.dragon){
   const d=creatureState.dragon;
   if(d.emergenceAura>0.01&&!reduced){
    const [dx,dy,dz]=projected(new THREE.Vector3(...d.emergenceOrigin),cam);
@@ -283,6 +318,8 @@ function drawFX(t,cam,creatureState){
   }
  }
 
+ if(reactive&&$('effects').checked&&view==='roof')drawSceneFx(t,cam,{mobile,reduced});
+
  // 3. Phoenix takeoff contact shadow, directional wing wake, and restrained dawn motes.
  const [x,y,z]=projected(contact,cam);
  if($('effects').checked&&z>-1&&z<1){
@@ -292,7 +329,7 @@ function drawFX(t,cam,creatureState){
   const pxScale=view==='claws'?3.2:1.0;
   // Contact shadow diagnostic on roof perch (never opaque smoke hiding claws).
   imageAt(images.shadow,x,y+2*pxScale,26*s.scale*pxScale,7*s.scale*pxScale,s.opacity);
-  if(!reduced){
+  if(!reduced&&(!reactive||view==='roof')){
    const cap=mobile?8:24;
    for(let i=0;i<cap;i++){
     const m=moteAt(i,age,{mobile});
@@ -477,6 +514,7 @@ function draw(){
   ready,t,phaseTag,speed,view,phoenixVariant:variant,dragonVariant,assetLoadMs,textureCount:renderer.info.memory.textures,closeAngle:$('closeAngle').value,camera:$('camera').value,
   material:$('material').value,cloudMode:$('cloudMode').value,
   wingWakeStatus,wingWakeEventCount:wingWakeEvents.length,visibleWingWakes,
+  fxMode:$('fxMode').value,sceneFxEvents:sceneFxEvents.length,sceneFxStats:{...sceneFxStats},
   roofMode:roofSelector.value,roofLoaded:!!roofModel,roofVisible:!!roofModel?.visible,roofError,roofParts:roofParts.map(p=>p.mesh.name),
   width:W,height:H,drawCalls:calls,triangles:tris,
   phoenixAmbient:ph.isAmbient,phoenixClipTime:+ph.clipTime.toFixed(4),
@@ -526,6 +564,7 @@ async function init(){
  action.setLoop(THREE.LoopOnce,1);action.clampWhenFinished=true;action.play();
  if(!embedded)assignMaterials(table);
  prepareWingWakes();
+ sceneFxEvents=buildSceneFx({launch:HERO_WORLD_ANCHORS.groundLaunch,dragonVariant,wingEvents:wingWakeEvents,roof:contact.toArray(),modelOrigin:contact.clone().sub(modelContactVec).toArray(),scale:cfg.scale});
 
  ready=true;$('play').disabled=false;
  resize();ro=new ResizeObserver(resize);ro.observe(stage);draw();
@@ -542,7 +581,7 @@ $('time').oninput=()=>{stop();clock=Number($('time').value);draw();};
 for(const btn of document.querySelectorAll('.stamps button')){
  btn.onclick=()=>{stop();clock=Number(btn.dataset.t);$('time').value=clock;draw();};
 }
-for(const k of ['view','closeAngle','camera','material','cloudMode','speed','effects','riverMaskDebug','reduce','mobile','combined']){
+for(const k of ['view','closeAngle','camera','material','cloudMode','speed','effects','riverMaskDebug','reduce','mobile','combined','fxMode']){
  $(k).onchange=()=>{if(k==='reduce'&&$('reduce').checked)stop();draw();};
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
