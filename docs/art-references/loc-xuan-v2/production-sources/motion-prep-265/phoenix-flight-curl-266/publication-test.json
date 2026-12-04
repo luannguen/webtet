@@ -1,0 +1,33 @@
+{
+  "checkpoint": "ART-08B4e",
+  "gate": "HOLD",
+  "publicationCommit": "5bd3f710ce3a969920dcdb60e9923d743f495f83",
+  "inputBlob": "3555e91150ac94ece0b6d8e888fb2a3d6996a62b",
+  "outputBlob": "98254d3e9a0e3d6d2d1179bd8f23ec08ab724cea",
+  "bytes": 2326376,
+  "guardedRebuildExact": true,
+  "antiReferenceExact": true,
+  "protectedBinaryExact": true,
+  "metadataExact": true,
+  "changed": [
+    {
+      "bone": "Toe4.R",
+      "editedKeys": 1477
+    },
+    {
+      "bone": "Toe4.L",
+      "editedKeys": 1477
+    }
+  ],
+  "parameters": {
+    "bones": [
+      "Toe4.R",
+      "Toe4.L"
+    ],
+    "delta": -0.65,
+    "start": 1.85,
+    "ramp": 0.35
+  },
+  "inheritedEvidence": "../forma-tooling-266/evidence/phoenix-leg-tail-audit.json",
+  "scope": "Exact remote binary parity with executed Anti patch function; previous dense numeric evidence transfers to identical bytes. Browser QA and artwork approval not performed in this turn."
+}
