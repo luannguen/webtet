@@ -1,0 +1,122 @@
+{
+  "checkpoint": "ART-08C2",
+  "inputBlob": "98254d3e9a0e3d6d2d1179bd8f23ec08ab724cea",
+  "outputBlob": "b40b65e167ab39fcce2b8fe152f684b29564cb4b",
+  "sourceBlobs": {
+    "textures": "e30f107ff5fd3c11bfacd84f14fa85c49e51d393",
+    "lacquer": "3a7ada27bb3ba51744878bd3868b3a0a8b540031"
+  },
+  "maps": [
+    {
+      "name": "wing-albedo",
+      "width": 128,
+      "height": 256,
+      "bytes": 98633,
+      "min": [
+        102,
+        18,
+        20
+      ],
+      "max": [
+        254,
+        197,
+        98
+      ],
+      "pixelsExact": true
+    },
+    {
+      "name": "underside-albedo",
+      "width": 128,
+      "height": 256,
+      "bytes": 98633,
+      "min": [
+        124,
+        38,
+        21
+      ],
+      "max": [
+        255,
+        211,
+        131
+      ],
+      "pixelsExact": true
+    },
+    {
+      "name": "tail-albedo",
+      "width": 128,
+      "height": 256,
+      "bytes": 98633,
+      "min": [
+        102,
+        15,
+        19
+      ],
+      "max": [
+        255,
+        199,
+        98
+      ],
+      "pixelsExact": true
+    },
+    {
+      "name": "body-albedo",
+      "width": 128,
+      "height": 256,
+      "bytes": 98633,
+      "min": [
+        158,
+        48,
+        31
+      ],
+      "max": [
+        222,
+        99,
+        44
+      ],
+      "pixelsExact": true
+    },
+    {
+      "name": "feather-normal",
+      "width": 128,
+      "height": 256,
+      "bytes": 98633,
+      "min": [
+        105,
+        122,
+        253
+      ],
+      "max": [
+        148,
+        134,
+        255
+      ],
+      "pixelsExact": true
+    },
+    {
+      "name": "feather-metalrough",
+      "width": 128,
+      "height": 256,
+      "bytes": 98633,
+      "min": [
+        255,
+        152,
+        14
+      ],
+      "max": [
+        255,
+        230,
+        76
+      ],
+      "pixelsExact": true
+    }
+  ],
+  "changedBytes": 516588,
+  "inputBytes": 2326376,
+  "outputBytes": 2326376,
+  "nonImageBinaryExact": true,
+  "nonMaterialJSONExact": true,
+  "textureBindingsExact": true,
+  "gate": "HOLD",
+  "execution": "Committed generator executed in JavaScript isolate. Browser and Node CLI not run.",
+  "scope": "Procedural material candidate only; original geometry and motion preserved."
+}
