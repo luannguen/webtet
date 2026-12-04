@@ -1,5 +1,7 @@
 import * as THREE from 'three';
-import {parseDragonRig,solveRestSpine} from '../dragon-fitted-reference.mjs';
+import {parseDragonRig} from '../dragon-fitted-reference.mjs';
+import {deformDragonWithSecondary} from './dragon-motion.mjs';
+export {deformDragonWithSecondary} from './dragon-motion.mjs';
 import {dragonAt,flockAt} from './combined-motion.mjs';
 import audit from '../existing-rig-audit.json';
 import rigText from '@animation/creatures/dragonRigData.ts?raw';
@@ -8,64 +10,7 @@ import atlasURL from '../swallow-motion-265/swallow-layered-cycle-32.webp?url';
 import atlasInfo from '../swallow-motion-265/swallow-layered-manifest.json';
 import {HERO_WORLD_ANCHORS} from '@animation/environment/HeroSceneAnchors.ts';
 
-const TAU=2*Math.PI;
 const lerp=(a,b,t)=>a+(b-a)*t;
-const angleDiff=(a,b)=>Math.atan2(Math.sin(b-a),Math.cos(b-a));
-
-function sampleChain(c,u){
- u=Math.max(0,Math.min(1,u));
- let j=0;
- while(j<c.lengths.length-1&&u>c.arc[j+1])j++;
- const s=(u-c.arc[j])/(c.arc[j+1]-c.arc[j]),a=c.points[j],b=c.points[j+1];
- const left=j===0?c.angles[j]:c.angles[j-1]+0.5*angleDiff(c.angles[j-1],c.angles[j]);
- const right=j===c.angles.length-1?c.angles[j]:c.angles[j]+0.5*angleDiff(c.angles[j],c.angles[j+1]);
- return {p:[lerp(a[0],b[0],s),lerp(a[1],b[1],s)],angle:left+angleDiff(left,right)*s};
-}
-
-function xform(q,a,b){
- const d=angleDiff(a.angle,b.angle),co=Math.cos(d),si=Math.sin(d),x=q[0]-a.p[0],y=q[1]-a.p[1];
- return [b.p[0]+x*co-y*si,b.p[1]+x*si+y*co];
-}
-
-// Secondary lag parameters for the 6 calibrated anchors:
-// [headCore, rearManeSoft, frontLeftLimb, frontRightLimb, hindLeftLimb, hindRightLimb]
-// Small safe angles keep minAreaRatio > 0.22 and 0 triangle flips while animating mane, limbs and whiskers.
-const SECONDARY_SWAY=[
- {amp:0.015,lag:0.02}, // headCore: subtle head lead counter-bob
- {amp:0.085,lag:0.12}, // rearManeSoft: trailing mane wave
- {amp:0.105,lag:0.20}, // frontLeftLimb: forelimb trail
- {amp:0.095,lag:0.27}, // frontRightLimb: opposite-phase forelimb
- {amp:0.115,lag:0.48}, // hindLeftLimb: hindlimb trail
- {amp:0.105,lag:0.56}, // hindRightLimb: opposite-phase hindlimb
-];
-
-export function deformDragonWithSecondary(mesh,spine,phase,amplitudeRad){
- const {rest,moved}=solveRestSpine(spine,phase,amplitudeRad);
- const ampScale=amplitudeRad/0.16;
- const rigid=mesh.anchors.map((a,idx)=>{
-  const r=sampleChain(rest,a.u),m=sampleChain(moved,a.u),pivot=[a.x,a.y];
-  const sw=SECONDARY_SWAY[idx];
-  const extra=sw.amp*ampScale*Math.sin(TAU*(phase-sw.lag));
-  return {r:{p:pivot,angle:r.angle},m:{p:xform(pivot,r,m),angle:m.angle+extra}};
- });
- const out=[];
- for(let i=0;i<mesh.verts.length;i+=12){
-  const v=mesh.verts.slice(i,i+12),q=[v[0]*1200,v[1]*645],ws=v.slice(5,11),sum=ws.reduce((a,b)=>a+b,0),wsp=Math.max(0,1-sum),den=wsp+sum;
-  const sp=xform(q,sampleChain(rest,v[3]),sampleChain(moved,v[3]));
-  let x=wsp*sp[0],y=wsp*sp[1];
-  ws.forEach((w,j)=>{if(w){const z=xform(q,rigid[j].r,rigid[j].m);x+=w*z[0];y+=w*z[1];}});
-  let px=x/den,py=y/den;
-  // Gentle wind flutter on forward whiskers/antlers past headCore (nx > 0.85, wHead > 0.5).
-  if(v[0]>0.85&&ws[0]>0.5){
-   const tip=Math.min(1,(v[0]-0.85)/0.14);
-   const flutter=4.8*tip*tip*ampScale*Math.sin(TAU*(phase*1.5-0.08-0.18*tip)+v[1]*4.0);
-   py+=flutter;
-   px-=Math.abs(flutter)*0.18;
-  }
-  out.push([px,py]);
- }
- return {vertices:out,spine:moved.points};
-}
 
 export async function createCombinedCreatures(scene){
  const loader=new THREE.TextureLoader(),[dragonTex,atlas]=await Promise.all([loader.loadAsync(dragonURL),loader.loadAsync(atlasURL)]);
@@ -123,10 +68,10 @@ export async function createCombinedCreatures(scene){
  const q=new THREE.Quaternion(),z=new THREE.Vector3(0,0,1);
  let lastState={dragon:null,birds:[]};
 
- function update(t,camera,{mobile=false,reducedMotion=false,visible=true}={}){
+ function update(t,camera,{mobile=false,reducedMotion=false,visible=true,dragonVariant='inertial266'}={}){
   const clock=reducedMotion?8:t;
-  const d=dragonAt(clock,HERO_WORLD_ANCHORS.groundLaunch);
-  const p=deformDragonWithSecondary(rig,audit.dragon.spinePx,d.phase,d.amplitude);
+  const d=dragonAt(clock,HERO_WORLD_ANCHORS.groundLaunch,dragonVariant);
+  const p=deformDragonWithSecondary(rig,audit.dragon.spinePx,d.phase,d.amplitude,dragonVariant);
   for(let i=0;i<n;i++){
    positions[3*i]=(p.vertices[i][0]-600)/1200;
    positions[3*i+1]=(322.5-p.vertices[i][1])/1200;
