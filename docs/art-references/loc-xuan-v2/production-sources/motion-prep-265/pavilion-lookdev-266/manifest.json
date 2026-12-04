@@ -1,0 +1,28 @@
+{
+  "checkpoint": "ART-10E",
+  "status": "TEXTURED_FORMA_ROOF_GLB_EXPORTED_BROWSER_HOLD",
+  "sourceBlob": "adf892bee3de2fb09dfdfec9a15d668000487133",
+  "assetBlob": "4f09829b357599ef1a7addb8fbcf03ea51c9996a",
+  "textureBlob": "f819823a4b310cb2c70d685aea8fc754f496172e",
+  "bytes": 144452,
+  "texture": [
+    128,
+    128
+  ],
+  "meshCount": 4,
+  "vertices": 2159,
+  "triangles": 2552,
+  "scope": "Material upgrade of partial upper roof Forma candidate; existing artwork plate retained. Procedural clay base color and planar repeat UV1 on eaves only, original positions/normals/indices/UV0/anchors unchanged. Solid candidate participates in normal depth testing, not proof of full building occlusion.",
+  "checks": {
+    "originalBinaryPrefixExact": true,
+    "originalAccessorMetadataExact": true,
+    "nodesExact": true,
+    "deterministicBake": true
+  },
+  "remaining": [
+    "Browser GLTFLoader UV1 and mipmap check, visual A/B",
+    "No full pavilion building or independent painterly artwork; depth overlap with original plate, roof contact and claw occlusion not visually approved",
+    "Node reproduction test not run in checkout"
+  ],
+  "gate": "HOLD"
+}

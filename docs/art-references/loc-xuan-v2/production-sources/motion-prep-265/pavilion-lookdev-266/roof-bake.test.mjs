@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {bakeRoof,clayTile,unpackGLB} from './roof-bake.mjs';
+const source=readFileSync(new URL('../forma-tooling-266/candidates/pavilion-roof-candidate.glb',import.meta.url));
+const expected=readFileSync(new URL('./pavilion-roof-tiled-266.glb',import.meta.url));
+assert.deepEqual(Buffer.from(bakeRoof(source)),expected);
+assert.deepEqual(Buffer.from(clayTile()),readFileSync(new URL('./terracotta-tile-128.png',import.meta.url)));
+const a=unpackGLB(source),b=unpackGLB(expected);
+assert.deepEqual(a.json.nodes,b.json.nodes);assert.deepEqual(a.json.accessors,b.json.accessors.slice(0,a.json.accessors.length));assert.deepEqual(Buffer.from(a.bin),Buffer.from(b.bin.subarray(0,a.bin.length)));
+console.log('ART-10E reproducible bake; source positions, normals, indices, and UV0 preserved');

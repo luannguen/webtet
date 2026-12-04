@@ -24,6 +24,7 @@ import flightCurlURL from '../phoenix-flight-curl-266/phoenix-flight-curl-bilate
 import lacquerURL from '../phoenix-lacquer-266/phoenix-lacquer-266.glb?url';
 import tailURL from '../phoenix-tail-dynamics-266/phoenix-tail-dynamics-266.glb?url';
 import roofURL from '../forma-tooling-266/candidates/pavilion-roof-candidate.glb?url';
+import tiledRoofURL from '../pavilion-lookdev-266/pavilion-roof-tiled-266.glb?url';
 import terrainURL from '../valley-terrain-266/valley-bank-terrain.glb?url';
 import wingA from '../phoenix-lookdev-265/wing-albedo.png?url';
 import wingN from '../phoenix-lookdev-265/wing-normal.png?url';
@@ -73,13 +74,13 @@ let clock=Number.isFinite(requestedTime)?Math.max(0,Math.min(MAX_TIME,requestedT
 // Compare actual GLBs using the existing scene and timeline; reload intentionally disposes the previous model.
 const roofSelector=document.createElement('select');
 roofSelector.id='roofMode';
-for(const [value,label] of [['off','Artwork gốc'],['solid','Forma · vật liệu PBR'],['wire','Forma · lưới đăng ký']]){
+for(const [value,label] of [['off','Artwork gốc'],['solid','Forma · vật liệu PBR'],['tiled266','Forma · ngói đất nung 266'],['wire','Forma · lưới đăng ký']]){
  roofSelector.add(new Option(label,value));
 }
 const roofLabel=document.createElement('label');
 roofLabel.append('Mái đình ',roofSelector);
 $('view').closest('label').after(roofLabel);
-const roofModes=new Set(['off','solid','wire']);
+const roofModes=new Set(['off','solid','wire','tiled266']);
 const initialRoofMode=params.get('roofMode');
 roofSelector.value=roofModes.has(initialRoofMode)?initialRoofMode:'off';
 const variantSelector=$('phoenixVariant');
@@ -99,7 +100,7 @@ variantSelector.onchange=()=>{
  location.assign(url.href);
 };
 let originals=[],replacements=[],textures=[],images={},ro,combined;
-let roofModel=null,roofLoading=null,roofError=null,roofAppliedMode=null;
+let roofModel=null,roofLoading=null,roofError=null,roofAppliedMode=null,roofAssetMode=null;
 let terrainModel=null,terrainLoading=null,terrainError=null,riverLook=null,waterError=null,valleyDepth=null,depthError=null,atmosphereLook=null,atmosphereError=null;
 const terrainSelector=document.createElement('select');terrainSelector.id='terrainMode';
 for(const [v,label] of [['off','Bờ gốc'],['textured','Terrain 266 · texture']])terrainSelector.add(new Option(label,v));
@@ -441,15 +442,17 @@ function disposeRoof(scene){
  }
  scene.removeFromParent();
  for(const g of geometries)g?.dispose();
- for(const m of materials)m?.dispose();
+ const roofTextures=new Set();for(const m of materials){for(const v of Object.values(m??{}))if(v?.isTexture)roofTextures.add(v);m?.dispose();}for(const t of roofTextures)t.dispose();
  roofParts.length=0;
 }
 function loadRoof(){
- if(disposed||roofModel||roofLoading)return;
+ if(disposed||roofLoading)return;
  roofError=null;
- roofLoading=new GLTFLoader().loadAsync(roofURL).then(gltf=>{
+ const requested=roofSelector.value==='tiled266'?'tiled266':'original';
+ roofLoading=new GLTFLoader().loadAsync(requested==='tiled266'?tiledRoofURL:roofURL).then(gltf=>{
   if(disposed){disposeRoof(gltf.scene);return;}
-  roofModel=gltf.scene;
+  disposeRoof(roofModel);roofAppliedMode=null;
+  roofModel=gltf.scene;roofAssetMode=requested;
   roofModel.position.copy(contact);
   roofModel.visible=false;
   roofModel.traverse(o=>{
@@ -465,11 +468,13 @@ function loadRoof(){
 }
 function updateRoof(view){
  const mode=roofSelector.value;
- if(!roofModel){
-  if(mode!=='off'&&view!=='close'&&!roofError)loadRoof();
+ const enabled=mode!=='off'&&view!=='close',requested=mode==='tiled266'?'tiled266':'original';
+ if(!roofModel||roofAssetMode!==requested){
+  if(roofModel)roofModel.visible=false;
+  if(enabled&&!roofError)loadRoof();
   return;
  }
- roofModel.visible=mode!=='off'&&view!=='close';
+ roofModel.visible=enabled;
  if(mode===roofAppliedMode)return;
  for(const p of roofParts){
   p.mesh.material=mode==='wire'?p.wire:p.original;
@@ -566,7 +571,7 @@ function draw(){
   depthMode:depthSelector.value,depthAppliedMode:valleyDepth?.mode??'baseline',depthLayers:valleyDepth?.layers??[],depthError,
   waterMode:waterSelector.value,waterAppliedMode:riverLook?.mode??'baseline',waterError,
   terrainMode:terrainSelector.value,terrainLoaded:!!terrainModel,terrainVisible:!!terrainModel?.visible,terrainError,
-  roofMode:roofSelector.value,roofLoaded:!!roofModel,roofVisible:!!roofModel?.visible,roofError,roofParts:roofParts.map(p=>p.mesh.name),
+  roofMode:roofSelector.value,roofLoaded:!!roofModel,roofAssetMode,roofVisible:!!roofModel?.visible,roofError,roofParts:roofParts.map(p=>p.mesh.name),
   width:W,height:H,drawCalls:calls,triangles:tris,
   phoenixAmbient:ph.isAmbient,phoenixClipTime:+ph.clipTime.toFixed(4),
   phoenixRootModel:rootNode.position.toArray().map(v=>+v.toFixed(4)),

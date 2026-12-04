@@ -1423,6 +1423,15 @@
         "test": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/valley-atmosphere-266/atmosphere-look.test.mjs",
         "preview": "?phoenix=tail266&dragon=articulated266&terrainMode=textured&waterMode=current266&depthMode=relief266&atmosphereMode=dawn266&fxMode=reactive266",
         "gate": "HOLD"
+      },
+      "pavilion266": {
+        "checkpoint": "ART-10E",
+        "status": "TEXTURED_FORMA_ROOF_GLB_EXPORTED_BROWSER_HOLD",
+        "asset": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/pavilion-lookdev-266/pavilion-roof-tiled-266.glb",
+        "manifest": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/pavilion-lookdev-266/manifest.json",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/pavilion-lookdev-266/roof-bake.mjs",
+        "preview": "?phoenix=tail266&roofMode=tiled266&terrainMode=textured&waterMode=current266&depthMode=relief266&atmosphereMode=dawn266",
+        "gate": "HOLD"
       }
     },
     {
