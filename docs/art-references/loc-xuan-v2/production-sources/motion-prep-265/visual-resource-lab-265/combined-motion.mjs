@@ -1,5 +1,6 @@
 // Candidate world-space lab choreography; no production controller or second clock.
 import {flightPath,phaseIntegral,swallowPose,smoother,wrap,clamp} from '../motion-reference.mjs';
+import {canonicalDragonAt,SELECTED_DRAGON} from './dragon-flight.mjs';
 import {rootAt,INTRO_END} from '../phoenix-takeoff-265/takeoff-reference.mjs';
 
 const xyz=a=>[a.x,a.y,a.z];
@@ -57,6 +58,7 @@ export function swallowFlapGlidePhase(rawFlap,index){
 }
 
 export function dragonAt(t,launch,variant='baseline'){
+ if(variant===SELECTED_DRAGON)return canonicalDragonAt(t,launch);
  if(!Number.isFinite(t)||t<0)throw Error('active time');
  // Anchor emergence on the left village bank & mist edge (derived from HERO_WORLD_ANCHORS.groundLaunch)
  // rather than rising out of the open river center, ascending into Concept 16 upper-left sky neutral.

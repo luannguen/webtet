@@ -6,6 +6,7 @@ import contours from '../dragon-art-layers-266/contours.json';
 import {reliefDepth,reliefYaw} from '../dragon-relief-266/relief.mjs';
 export {deformDragonWithSecondary} from './dragon-motion.mjs';
 import {dragonAt,flockAt} from './combined-motion.mjs';
+import {SELECTED_DRAGON} from './dragon-flight.mjs';
 import audit from '../existing-rig-audit.json';
 import rigText from '@animation/creatures/dragonRigData.ts?raw';
 import dragonURL from '@asset/seasonal/spring-2027/dragon/dragon-artwork-v243-hero.webp?url';
@@ -29,28 +30,35 @@ export async function createCombinedCreatures(scene){
   uMap:{value:dragonTex},
   uOpacity:{value:1.0},
   uRevealY:{value:-1.0},
+  uWorldReveal:{value:0},uWorldRevealY:{value:-1.8},
  };
  const material=new THREE.ShaderMaterial({
   uniforms:dragonUniforms,
   vertexShader:`
    varying vec2 vUv;
    varying float vLocalY;
+   varying float vWorldY;
    void main(){
     vUv=uv;
     vLocalY=position.y;
+    vWorldY=(modelMatrix*vec4(position,1.0)).y;
     gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);
    }`,
   fragmentShader:`
    uniform sampler2D uMap;
    uniform float uOpacity;
    uniform float uRevealY;
+   uniform float uWorldReveal;
+   uniform float uWorldRevealY;
    varying vec2 vUv;
    varying float vLocalY;
+   varying float vWorldY;
    void main(){
     vec4 c=texture2D(uMap,vUv);
     if(c.a<0.01)discard;
     float reveal=smoothstep(uRevealY-0.16,uRevealY+0.12,vLocalY);
-    float a=c.a*uOpacity*reveal;
+    float worldReveal=smoothstep(uWorldRevealY-0.12,uWorldRevealY+0.20,vWorldY);
+    float a=c.a*uOpacity*mix(reveal,worldReveal,uWorldReveal);
     if(a<0.01)discard;
     gl_FragColor=vec4(c.rgb,a);
    }`,
@@ -73,10 +81,10 @@ export async function createCombinedCreatures(scene){
  const articulation=prepareArticulation(rig,contours);
  let lastState={dragon:null,birds:[]};
 
- function update(t,camera,{mobile=false,reducedMotion=false,visible=true,dragonVariant='inertial266'}={}){
+ function update(t,camera,{mobile=false,reducedMotion=false,visible=true,dragonVariant=SELECTED_DRAGON}={}){
   const clock=reducedMotion?8:t;
   const d=dragonAt(clock,HERO_WORLD_ANCHORS.groundLaunch,dragonVariant);
-  const articulated=dragonVariant==='articulated266',relief=dragonVariant==='relief266'||articulated;
+  const articulated=dragonVariant===SELECTED_DRAGON,relief=dragonVariant==='relief266'||articulated;
   const p=articulated?deformArticulated(rig,audit.dragon.spinePx,articulation,d.phase,d.amplitude):deformDragonWithSecondary(rig,audit.dragon.spinePx,d.phase,d.amplitude,relief?'inertial266':dragonVariant);
   for(let i=0;i<n;i++){
    positions[3*i]=(p.vertices[i][0]-600)/1200;
@@ -91,6 +99,8 @@ export async function createCombinedCreatures(scene){
   dragonUniforms.uOpacity.value=d.opacity;
   // Softly lifts bottom reveal veil from tail upward as dragon clears the left bank mist (0..1.85s).
   dragonUniforms.uRevealY.value=reducedMotion?-1.0:lerp(0.18,-0.55,d.emergenceProgress);
+  dragonUniforms.uWorldReveal.value=articulated&&!reducedMotion?1:0;
+  dragonUniforms.uWorldRevealY.value=d.worldRevealY??-1.8;
   dragon.visible=visible;
 
   const birdStates=[];

@@ -126,6 +126,14 @@
           "Alpha-aware self-overlap and independent mask/underpaint approval",
           "Continuous mesh uses contour weights only; separate atlas not composited in hero"
         ]
+      },
+      "selected266": {
+        "checkpoint": "ART-09E",
+        "status": "SELECTED_CONTINUOUS_MESH_C2_FLIGHT_SOURCE_WIRED_BROWSER_HOLD",
+        "contract": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/dragon-selected-resource.json",
+        "flight": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/dragon-flight.mjs",
+        "test": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/dragon-flight.test.mjs",
+        "gate": "HOLD"
       }
     },
     {
@@ -1531,6 +1539,14 @@
         "Alpha-aware self-overlap and independent mask/underpaint approval",
         "Continuous mesh uses contour weights only; separate atlas not composited in hero"
       ]
+    },
+    "dragonSelected266": {
+      "checkpoint": "ART-09E",
+      "status": "SELECTED_CONTINUOUS_MESH_C2_FLIGHT_SOURCE_WIRED_BROWSER_HOLD",
+      "contract": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/dragon-selected-resource.json",
+      "flight": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/dragon-flight.mjs",
+      "test": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/dragon-flight.test.mjs",
+      "gate": "HOLD"
     }
   },
   "resourceHandoff": {

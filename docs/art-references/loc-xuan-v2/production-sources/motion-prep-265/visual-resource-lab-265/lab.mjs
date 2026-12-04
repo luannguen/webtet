@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import {createCombinedCreatures} from './combined-creatures.mjs';
 import {phoenixAmbientAt} from './combined-motion.mjs';
+import {SELECTED_DRAGON} from './dragon-flight.mjs';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {HeroLandscapePass} from '@/ui/scene/HeroLandscapePass.ts';
 import {createSceneConfig} from '@animation/engine/sceneConfig.ts';
@@ -40,7 +41,7 @@ import referenceURL from '@asset/seasonal/spring-2027/phoenix/phoenix-artwork-v2
 // ART-07B: same scene, camera, clock and lighting; only the embedded GLB changes.
 const params=new URLSearchParams(location.search);
 const variant=params.get('phoenix')??'baseline';
-const dragonVariant=params.get('dragon')??'inertial266';
+const dragonVariant=params.get('dragon')??SELECTED_DRAGON;
 if(!['baseline','inertial266','relief266','articulated266'].includes(dragonVariant))throw Error('Unknown dragon lab variant');
 const variants=new Map([['baseline',baselineURL],['textured266',texturedURL],['pruned266',prunedURL],['junction266',junctionURL],['flightcurl266',flightCurlURL],['lacquer266',lacquerURL],['tail266',tailURL]]);
 if(!variants.has(variant))throw Error('Unknown phoenix lab variant: '+variant);
@@ -80,7 +81,7 @@ roofSelector.value=roofModes.has(initialRoofMode)?initialRoofMode:'off';
 const variantSelector=$('phoenixVariant');
 variantSelector.value=variant;
 const dragonSelector=document.createElement('select');
-for(const [value,label] of [['baseline','Rồng · baseline'],['inertial266','Rồng · sóng quán tính 266'],['relief266','Rồng · relief 266'],['articulated266','Rồng · articulation 266']])dragonSelector.add(new Option(label,value));
+for(const [value,label] of [['baseline','Rồng · baseline'],['inertial266','Rồng · sóng quán tính 266'],['relief266','Rồng · relief 266'],['articulated266','Rồng · candidate chính 266']])dragonSelector.add(new Option(label,value));
 dragonSelector.value=dragonVariant;
 const dragonLabel=document.createElement('label');dragonLabel.append(dragonSelector);variantSelector.closest('label').after(dragonLabel);
 dragonSelector.onchange=()=>{const url=new URL(location.href);url.searchParams.set('dragon',dragonSelector.value);url.searchParams.set('t',clock.toFixed(3));location.assign(url.href);};
@@ -519,7 +520,7 @@ function draw(){
   width:W,height:H,drawCalls:calls,triangles:tris,
   phoenixAmbient:ph.isAmbient,phoenixClipTime:+ph.clipTime.toFixed(4),
   phoenixRootModel:rootNode.position.toArray().map(v=>+v.toFixed(4)),
-  dragon:creatureState?.dragon?{p:creatureState.dragon.p.map(v=>+v.toFixed(3)),width:+creatureState.dragon.width.toFixed(3),pitch:+creatureState.dragon.headingPitch.toFixed(4)}:null,
+  dragon:creatureState?.dragon?{p:creatureState.dragon.p.map(v=>+v.toFixed(3)),width:+creatureState.dragon.width.toFixed(3),pitch:+creatureState.dragon.headingPitch.toFixed(4),worldRevealY:creatureState.dragon.worldRevealY??null,waterMask:creatureState.dragon.waterMask??null}:null,
   birds:creatureState?.birds||[],
  };
 }

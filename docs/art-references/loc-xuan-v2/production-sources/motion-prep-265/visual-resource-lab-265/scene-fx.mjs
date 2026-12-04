@@ -1,6 +1,7 @@
 // ART-08C6: shared-clock choreography for real existing mist, wake and mote artwork.
 // World units, Y-up. This is directed FX, not a fluid simulation.
 import {dragonAt} from './combined-motion.mjs';
+import {SELECTED_DRAGON} from './dragon-flight.mjs';
 import {RELEASE} from '../phoenix-takeoff-265/takeoff-reference.mjs';
 import {smoother,clamp} from '../motion-reference.mjs';
 
@@ -14,9 +15,9 @@ const wind=[.48,.08,-.16];
 export function buildSceneFx({launch,dragonVariant='inertial266',wingEvents=[],roof,modelOrigin,scale}){
  const events=[];
  for(let i=0;i<7;i++){
-  const t=.12+i*.23,d=dragonAt(t,launch,dragonVariant);
+  const t=(dragonVariant===SELECTED_DRAGON ? .70 : .12)+i*.23,d=dragonAt(t,launch,dragonVariant);
   const speed=Math.hypot(...d.v);
-  const origin=[d.p[0]-.38*d.width,d.emergenceOrigin[1]-.30+.16*(d.p[1]-d.emergenceOrigin[1]),d.p[2]];
+  const origin=dragonVariant===SELECTED_DRAGON?[d.emergenceOrigin[0]+.30*(d.p[0]-d.emergenceOrigin[0]),d.emergenceOrigin[1]+.08,d.emergenceOrigin[2]]:[d.p[0]-.38*d.width,d.emergenceOrigin[1]-.30+.16*(d.p[1]-d.emergenceOrigin[1]),d.p[2]];
   events.push({id:'bank-'+i,kind:'bank',t,origin,velocity:add(wind,[-.32*d.v[0],.08,-.24*d.v[2]]),life:1.05+.09*(i%3),strength:clamp(speed/2.4)*(.78-.05*i),width:2.0+.18*(i%3)});
  }
  // On the ridge, only strokes within the first ascent and near the actual contact height

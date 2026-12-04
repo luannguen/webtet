@@ -1,0 +1,58 @@
+{
+  "checkpoint": "ART-09E",
+  "status": "SELECTED_CONTINUOUS_MESH_C2_FLIGHT_SOURCE_WIRED_BROWSER_HOLD",
+  "selected": "articulated266",
+  "renderStrategy": "One continuous UV mesh, procedural absolute-time deformation; no atlas compositing or additional GLB mixer in hero.",
+  "portableAsset": {
+    "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/dragon-art-layers-266/dragon-articulated-266.glb",
+    "blob": "09a603c201c118d9e9d5de7f3f42d20f7f1eb490",
+    "scope": "Steady loop at .16 rad only; not full hero entrance."
+  },
+  "inputs": {
+    "artBlob": "7dce5cf082e17c974233cb88f7cb26801f58bdb5",
+    "rigBlob": "7b312bfdc3a403fd0991c0ffd5582ba035d4c09c",
+    "contoursBlob": "9c2bf0094b36652e59573914cf959195eb0167b7"
+  },
+  "diagnosticOnly": [
+    "dragon-layer-atlas.svg",
+    "dragon-underpaint-atlas.svg",
+    "ART-09A GLB",
+    "legacy baseline/inertial/relief lab modes"
+  ],
+  "metrics": {
+    "samples": 2881,
+    "bank": {
+      "ground": [
+        -8.600000000000001,
+        -1.8000000000000003,
+        -17.6
+      ],
+      "waterMask": 0
+    },
+    "seams": [
+      {
+        "t": 3.1,
+        "positionGap": 0.00004029888336613097,
+        "velocityGap": 0.000009000220020858407,
+        "accelerationGap": 0.00004194661161202443
+      },
+      {
+        "t": 8,
+        "positionGap": 0.000005673579294463935,
+        "velocityGap": 0.0000013270382694555686,
+        "accelerationGap": 0.00000575324918810202
+      }
+    ],
+    "minClimb": 0,
+    "maxSpeed": 3.159720360715287,
+    "maxAcceleration": 2.619860135716808,
+    "maxPitch": 0.2274530219874592,
+    "constantWidth": 7.6
+  },
+  "gate": "HOLD",
+  "remaining": [
+    "Browser and actual terrain alignment, alpha-aware overlap, asset aesthetics",
+    "Art-directed hidden surfaces for larger turns",
+    "Full scene playback and performance"
+  ]
+}
