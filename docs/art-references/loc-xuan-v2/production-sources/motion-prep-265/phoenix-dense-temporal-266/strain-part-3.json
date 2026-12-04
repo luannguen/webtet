@@ -1,0 +1,26 @@
+{
+  "checkpoint": "ART-08B4b",
+  "gate": "HOLD",
+  "inputBlob": "3555e91150ac94ece0b6d8e888fb2a3d6996a62b",
+  "sourceCommit": "8dc7d142497a584816493d6e91e9a5b0c18a6812",
+  "sourceComplete": false,
+  "range": {
+    "firstIndex": 2881,
+    "lastIndex": 3840,
+    "firstTime": 6.0020833015441895,
+    "lastTime": 8
+  },
+  "samples": 960,
+  "faces": 7830,
+  "duplicates": 2896,
+  "degenerate": 0,
+  "faceSamples": 7516800,
+  "severe": 0,
+  "collapse": 0,
+  "minArea": 0.5366482587318406,
+  "maxArea": 1.5966546232259993,
+  "minEdge": 0.6927135156364197,
+  "maxEdge": 1.7326843121347122,
+  "severePoses": [],
+  "execution": "Remote canonical FK + fast scalar reduction in JS isolate; finite sampled strain only."
+}
