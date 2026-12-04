@@ -38,6 +38,8 @@ import referenceURL from '@asset/seasonal/spring-2027/phoenix/phoenix-artwork-v2
 // ART-07B: same scene, camera, clock and lighting; only the embedded GLB changes.
 const params=new URLSearchParams(location.search);
 const variant=params.get('phoenix')??'baseline';
+const dragonVariant=params.get('dragon')??'inertial266';
+if(!['baseline','inertial266'].includes(dragonVariant))throw Error('Unknown dragon lab variant');
 const variants=new Map([['baseline',baselineURL],['textured266',texturedURL],['pruned266',prunedURL],['junction266',junctionURL],['flightcurl266',flightCurlURL],['lacquer266',lacquerURL],['tail266',tailURL]]);
 if(!variants.has(variant))throw Error('Unknown phoenix lab variant: '+variant);
 const embedded=variant!=='baseline',glbURL=variants.get(variant);
@@ -75,6 +77,11 @@ const initialRoofMode=params.get('roofMode');
 roofSelector.value=roofModes.has(initialRoofMode)?initialRoofMode:'off';
 const variantSelector=$('phoenixVariant');
 variantSelector.value=variant;
+const dragonSelector=document.createElement('select');
+for(const [value,label] of [['baseline','Rồng · baseline'],['inertial266','Rồng · sóng quán tính 266']])dragonSelector.add(new Option(label,value));
+dragonSelector.value=dragonVariant;
+const dragonLabel=document.createElement('label');dragonLabel.append(dragonSelector);variantSelector.closest('label').after(dragonLabel);
+dragonSelector.onchange=()=>{const url=new URL(location.href);url.searchParams.set('dragon',dragonSelector.value);url.searchParams.set('t',clock.toFixed(3));location.assign(url.href);};
 $('time').value=clock;
 for(const id of ['view','closeAngle','camera','speed']){const v=params.get(id);if([...$(id).options].some(o=>o.value===v))$(id).value=v;}
 for(const id of ['mobile','combined','effects','reduce']){if(params.has(id)&&['0','1'].includes(params.get(id)))$(id).checked=params.get(id)==='1';}
@@ -455,7 +462,7 @@ function draw(){
   }else{
    cam=landscape.camera;
   }
-  creatureState=combined.update(t,cam,{mobile:$('mobile').checked,reducedMotion:$('reduce').checked,visible:$('combined').checked});
+  creatureState=combined.update(t,cam,{mobile:$('mobile').checked,reducedMotion:$('reduce').checked,visible:$('combined').checked,dragonVariant});
   renderer.render(landscape.scene,cam);
  }
 
@@ -467,7 +474,7 @@ function draw(){
  status.textContent=`CANDIDATE ${variant} | ${phaseTag} | ${speed}× | clip ${clip.name} (${clip.tracks.length} tracks) | ${W}×${H} | draw calls ${calls} | triangles ${tris} | t=${t.toFixed(3)}s\nRoof: ${roofSelector.value} | ${roofError?'ERROR '+roofError:roofModel?'GLB loaded':roofLoading?'loading candidate':'not loaded'}\nForma geometry is provisional; wire view is a diagnostic overlay, not physical occlusion. Production HOLD.`;
 
  window.__LAB_QA__={
-  ready,t,phaseTag,speed,view,phoenixVariant:variant,assetLoadMs,textureCount:renderer.info.memory.textures,closeAngle:$('closeAngle').value,camera:$('camera').value,
+  ready,t,phaseTag,speed,view,phoenixVariant:variant,dragonVariant,assetLoadMs,textureCount:renderer.info.memory.textures,closeAngle:$('closeAngle').value,camera:$('camera').value,
   material:$('material').value,cloudMode:$('cloudMode').value,
   wingWakeStatus,wingWakeEventCount:wingWakeEvents.length,visibleWingWakes,
   roofMode:roofSelector.value,roofLoaded:!!roofModel,roofVisible:!!roofModel?.visible,roofError,roofParts:roofParts.map(p=>p.mesh.name),
