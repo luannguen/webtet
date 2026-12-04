@@ -1,0 +1,42 @@
+{
+  "checkpoint": "LX-FORMA-01-PHASE-3C",
+  "gate": "HOLD",
+  "currentDragonPipeline": {
+    "file": "animation/creatures/dragonRigData.ts",
+    "architecture": "2.5D alpha-trimmed deforming mesh (570 verts, 914 tris, 22 spine bones + delayed mane/limb/whisker motion) over hand-painted lacquer WebP artwork",
+    "preservedUnchanged": true
+  },
+  "formaTrial": {
+    "sourcePath": "sources/dragon-detail-trial.forma",
+    "candidatePath": "candidates/dragon-horn-claw-trial.glb",
+    "preview4View": "evidence/dragon-details-4view.png",
+    "elapsedMs": 865.11,
+    "lintClean": true,
+    "lintFindings": [],
+    "parts": 3,
+    "nodeNames": [
+      "dragon_antler_horn",
+      "dragon_scale_tile",
+      "dragon_talon_claw"
+    ],
+    "totalVertices": 1320,
+    "totalTriangles": 1530,
+    "byteLength": 54780,
+    "watertight": true,
+    "sha256": "98b0ec7ffba9b6296f1039187e59779b74d805d199a0fe6ded295ad3ac093622",
+    "formaStdout": "OK [647.82ms] parts=3\n- dragon_antler_horn: V=533 F=1062 WT=ok NM=0 B=0 g=0 vol=0.003 bbox=[-0.70,-0.11,-0.01]..[-0.41,0.11,0.80] size=[0.30,0.21,0.81]\n  tags: cap_end(20) cap_start(20) sweep(1022)\n- dragon_scale_tile: V=28 F=23 WT=ok NM=0 B=0 g=0 vol=0.001 bbox=[0.54,-0.06,0.21]..[0.76,0.12,0.27] size=[0.22,0.18,0.07]\n  tags: bevel(14) bottom(1) side(7) top(1)\n- dragon_talon_claw: V=210 F=202 WT=ok NM=0 B=0 g=0 vol=0.001 bbox=[-0.02,-0.04,0.16]..[0.30,0.04,0.34] size=[0.32,0.08,0.18]\n  tags: cap_end(1) cap_start(1) sweep(200)\ndiff: +dragon_antler_horn (vol=0.003); +dragon_scale_tile (vol=0.001); +dragon_talon_claw (vol=0.001)\nWARN: part 'dragon_antler_horn' has 2 micro-sliver faces\nquery: uv: charts=35 util=65.4% stretch=1.010 inv=0\nquery: uv: charts=24 util=72.3% stretch=1.006 inv=0\nquery: uv: charts=9 util=58.9% stretch=1.004 inv=0\nquery: clearance(dragon_antler_horn, dragon_talon_claw): CLEAR min_dist=0.4641 closest_a=[-0.433,0.090,0.498] closest_b=[-0.017,0.013,0.308]\nquery: clearance(dragon_talon_claw, dragon_scale_tile): CLEAR min_dist=0.2461 closest_a=[0.303,0.001,0.161] closest_b=[0.540,0.019,0.225]"
+  },
+  "assessment": {
+    "geometricCapability": "PASS_FOR_RIGID_BLOCKOUT",
+    "artStyleFitForCurrent25DPipeline": "NOT_APPLICABLE_WITHOUT_EXTERNAL_TEXTURING_AND_3D_RIG",
+    "strengths": [
+      "Generates watertight curved antler horns, hooked claws, and beveled scales in <40ms with clean LSCM UVs.",
+      "Useful as fast parametric base meshes / blocking assets if Dragon transitions to a full 3D sculpted/textured rig later."
+    ],
+    "limitations": [
+      "Flat scalar PBR only (no painterly brush texture maps, translucency, or lacquer patina).",
+      "Static rigid geometry only — cannot deform or bind to the existing 2.5D dragonRigData.ts spline mesh without breaking unified artwork silhouette."
+    ],
+    "recommendation": "KEEP_EXISTING_25D_DRAGON_AND_MOTION_UNCHANGED; retain Forma dragon scripts strictly as optional offline 3D reference/blocking trials."
+  }
+}

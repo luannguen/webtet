@@ -1,0 +1,266 @@
+{
+  "schemaVersion": "1.0.0",
+  "taskId": "LX-FORMA-01",
+  "branch": "prep/265-visual-verified",
+  "baselineHead": "26c4f3a97d5117633328fcd140c67ddd68cbe167",
+  "gates": {
+    "SOURCE_COMPLETE": false,
+    "ART_COMPLETE": false,
+    "PRODUCTION_READY": false,
+    "EXECUTION": "HOLD"
+  },
+  "upstreamTool": {
+    "name": "forma",
+    "repository": "https://github.com/wrong-nebula/forma.git",
+    "declaredVersion": "0.4.4",
+    "pinnedCommitSha": "f5cb42d815fbd62818d0bb5935a55d00fd4b772e",
+    "tagV044CommitSha": "2634f25098eb0bb8e44aa1da95f8e48b66496e2b",
+    "license": "GPL-3.0-or-later",
+    "cargoLockExternalCrates": 14,
+    "buildScriptsFound": 0,
+    "distributionPolicy": "ISOLATED_SIBLING_WORKSPACE_ONLY_NEVER_VENDORED_OR_BUNDLED",
+    "nativeBuild": {
+      "compiler": "rustc 1.100.1 (20ddd0171 2026-11-25) x86_64-pc-windows-msvc",
+      "buildCommand": "cargo build --release --locked --offline",
+      "formaExeBytes": 2623488,
+      "formaExeSha256": "b15ce406e0af8c1c69aab08ca68a993c7179e7145c33837e2f4837028330f923",
+      "formaMcpExeBytes": 2700288,
+      "formaMcpExeSha256": "54516573e5ac9668cd64d1926e7732efaaf26ff39d5b482d852e222026013428",
+      "committedToRepo": false
+    },
+    "wasmFallback": {
+      "repoWasmSha256": "7dece9cf925a7bedf5a98f48c5b5afca0a5a768a53af1085748f44ccdd425766",
+      "npmPackage": "forma-3d@0.4.4",
+      "npmIntegrity": "sha512-Z255kLMtvDoDUHlQnFrJuqhr0kQjpT5X6bWG9Lf/RbB72nWEL1jnlcehKLijW8lLwer8ji+UEmvMXxwyAGJqlQ==",
+      "npmWasmSha256": "23c322d87e1883920bd03116507a3695eed13efe6a478f6f3372c5778a9b7347",
+      "note": "npm forma-3d@0.4.4 corresponds to tag v0.4.4 (2634f250) prior to PR #109 Layer A lint; native CLI from pinned commit f5cb42d8 is primary.",
+      "committedToRepo": false
+    },
+    "mcpIntegration": {
+      "stdioVerified": true,
+      "globalSettingsModified": false,
+      "defaultInvocationMode": "CLI via scripts/forma-adapter.mjs",
+      "localTemplate": "mcp-config.local.example.json"
+    }
+  },
+  "runtimeBoundary": {
+    "packageJsonModified": false,
+    "threeJsRuntimeModified": false,
+    "canonicalPhoenixGlbModified": false,
+    "canonicalPhoenixBlob": "3555e91150ac94ece0b6d8e888fb2a3d6996a62b"
+  },
+  "recommendation": "ADOPT_OFFLINE_TOOLING",
+  "recommendationScope": "Adopt strictly as optional offline static geometry & QA authoring tool (pavilion roof architecture, rigid collision fixtures, static mesh lint); keep Blender/Three.js/Node pipeline for rigged creatures, animations, painterly PBR textures, and animated triangle QA.",
+  "inventory": [
+    {
+      "path": "ANTIGRAVITY-FORMA-01.md",
+      "bytes": 4797,
+      "sha256": "3c8737c6fbb3821d08eb4197fd951bec15075efa76b4c155987da0e60b014984"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3990,
+      "sha256": "c7c1dbeeff2e5ceb9ca6c21afb79be18cb65ef2188545eaa83c4cf43edd5b143"
+    },
+    {
+      "path": "REPORT.md",
+      "bytes": 23070,
+      "sha256": "2f72dcb9ef2b5c0a1c96b07904e733c45e43d809b1c27e96b091115e5fc9db49"
+    },
+    {
+      "path": "candidates/dragon-horn-claw-trial.glb",
+      "bytes": 54780,
+      "sha256": "98b0ec7ffba9b6296f1039187e59779b74d805d199a0fe6ded295ad3ac093622"
+    },
+    {
+      "path": "candidates/pavilion-roof-candidate.glb",
+      "bytes": 88608,
+      "sha256": "727d23d59fdea174912a5bcf8f369b284abdb1c1ae8ed5f17671d27f9ad11487"
+    },
+    {
+      "path": "candidates/phoenix-perch-collision-fixture.glb",
+      "bytes": 37072,
+      "sha256": "9f88c843d513c42fae9b70f15e81015240ac05f74a995e132ed2bbecd5f8892d"
+    },
+    {
+      "path": "evidence/capability-matrix.json",
+      "bytes": 8261,
+      "sha256": "245702c0b333973484e06d55a14db13cb529c0a915601c9f596056bc2c172b7b"
+    },
+    {
+      "path": "evidence/capability-opt-uv-quad.png",
+      "bytes": 80342,
+      "sha256": "9d6244e518c6656d30615609b8c6ce019e3d3d699ac9d5288817d4510ae387a7"
+    },
+    {
+      "path": "evidence/capability-smoke-quad.png",
+      "bytes": 21916,
+      "sha256": "5d30b71b212f197093862fed58f2f609c2aa54659b272a4f566095387596d3bd"
+    },
+    {
+      "path": "evidence/dragon-details-4view.png",
+      "bytes": 71420,
+      "sha256": "7fd359319bc5edb3e9e10b60a91ede8b73d9b6143ad892b906625d2abfcedb73"
+    },
+    {
+      "path": "evidence/dragon-details-eval.json",
+      "bytes": 2966,
+      "sha256": "3015b0b8d607011a5725178a7f4414dfe0cfc7b41170b50a137e6efbefe95e88"
+    },
+    {
+      "path": "evidence/pavilion-overlay-4cameras.png",
+      "bytes": 2498928,
+      "sha256": "83b56bedd12df368e381953ac826b9296b159a783728df3f6a98cdb0b06d63e1"
+    },
+    {
+      "path": "evidence/pavilion-roof-4view.png",
+      "bytes": 89859,
+      "sha256": "f79357f92fec00f97d1159e368407b5ad8046914fa6b13809277b11e5502032a"
+    },
+    {
+      "path": "evidence/pavilion-roof-comparison.json",
+      "bytes": 8584,
+      "sha256": "21a67d9e1bfc780823be2d58c06b534c81b0b8646db56aaf55cba776934da8c7"
+    },
+    {
+      "path": "evidence/phoenix-leg-tail-audit.json",
+      "bytes": 12267,
+      "sha256": "1b3e8776102d81895dce6766ab96c2a7101e8e41f5ebd18628286d6ddd82f284"
+    },
+    {
+      "path": "evidence/phoenix-leg-tail-closeup.png",
+      "bytes": 1363184,
+      "sha256": "7200c03a90686db6bb7ca0eaa415bfcec7a92a0eace327f34d92664564f19a14"
+    },
+    {
+      "path": "evidence/phoenix-roundtrip-diff.json",
+      "bytes": 7327,
+      "sha256": "8fd56ced4f87cd5128e10c3e75e9d53c55623b6dbfe6ea760cbaf5e5c4aebe87"
+    },
+    {
+      "path": "evidence/static-qa-sample.json",
+      "bytes": 2001,
+      "sha256": "87ea7c98927bdfb6bcd3ea5cdc102b142f4491bb4208dd774d366c694ae99cf6"
+    },
+    {
+      "path": "mcp-config.local.example.json",
+      "bytes": 478,
+      "sha256": "4dac2cc0bf8267812f082f83f65dd2dac92e669edb18875ba6459a9686639253"
+    },
+    {
+      "path": "scripts/audit-phoenix-leg-tail.mjs",
+      "bytes": 19638,
+      "sha256": "409b90294c7395a518d7e63900631d8cda47574bcc694f7dde6f20d1d07d4390"
+    },
+    {
+      "path": "scripts/audit-phoenix-roundtrip.mjs",
+      "bytes": 10697,
+      "sha256": "922ede4c1749077b3c81925cebfefb71515cfd080bd5c18ce27508d15c9ccb87"
+    },
+    {
+      "path": "scripts/build-pavilion-roof.mjs",
+      "bytes": 19202,
+      "sha256": "74910d96324dddb3c607624b57739e4b6e3068a5d105fe2521a172267fd61b82"
+    },
+    {
+      "path": "scripts/compose_leg_tail_sheet.py",
+      "bytes": 1443,
+      "sha256": "2f6bff2a258d23f11088e40ae59ba1e43ba90c4690058deb6ec216d6f9804d8e"
+    },
+    {
+      "path": "scripts/evaluate-dragon-details.mjs",
+      "bytes": 5592,
+      "sha256": "bfe830e499ce6c74b6c1a2d231f64c57b79c4f8945277e289dd09095183e679f"
+    },
+    {
+      "path": "scripts/forma-adapter.mjs",
+      "bytes": 3628,
+      "sha256": "4ddd6dbb7e8a5e5f43a4134f47e21a6dc26e62ebb4f13fa2f791d4121a9227cc"
+    },
+    {
+      "path": "scripts/forma-static-qa.mjs",
+      "bytes": 4058,
+      "sha256": "e22c8baef226d66e7dea76aa3d80c48c5d366e0cab1e57d9699e019dd5b976e9"
+    },
+    {
+      "path": "scripts/generate-manifest.mjs",
+      "bytes": 3673,
+      "sha256": "a202e2dfe3c4c9a63d8d537b0f1ce18a06093a1e07903a4fc6ebecdfc35c9804"
+    },
+    {
+      "path": "scripts/glb-inspector.mjs",
+      "bytes": 8632,
+      "sha256": "c7f538f658c21dbe9425fb4c9fdb9b811d61c046332faf16db69bc8a9bda6a12"
+    },
+    {
+      "path": "scripts/pavilion-overlay.html",
+      "bytes": 982,
+      "sha256": "fbd2e2bef50734625ae6b0edcf159f1401592316ca06fa0c598d97fb166616a2"
+    },
+    {
+      "path": "scripts/pavilion-overlay.mjs",
+      "bytes": 7109,
+      "sha256": "7d5eea2193ef4d27945550e9cd0dcd329f88b74b47a281e40aae6ce36fad3974"
+    },
+    {
+      "path": "scripts/render-pavilion-overlay.mjs",
+      "bytes": 7117,
+      "sha256": "c61ee9ea42e39ae3743b667f6dd4f935cc13ef4afcb1096d06a20a815e0f79c6"
+    },
+    {
+      "path": "scripts/render_leg_tail_closeup.py",
+      "bytes": 7228,
+      "sha256": "b50e74bf0a4d49d805328af95431d49ece5247bbe67f7e792b238a84aa3a8003"
+    },
+    {
+      "path": "scripts/run-capability-suite.mjs",
+      "bytes": 13783,
+      "sha256": "4ede96cc37e6b27bd1a977d2992ef53222e211ddf8ac980b2de7d2b7e919f079"
+    },
+    {
+      "path": "sources/capability-01-primitives.forma",
+      "bytes": 724,
+      "sha256": "ecc80f29df5977aa6aebee971f594f657c16cbf7e3d096a39cf8a80ec0ef51e3"
+    },
+    {
+      "path": "sources/capability-02-booleans.forma",
+      "bytes": 371,
+      "sha256": "0e828e3f962647087f26479aaa20307b9e391b7a10564a15225fe06747e578d3"
+    },
+    {
+      "path": "sources/capability-03-bevel-subsurf.forma",
+      "bytes": 446,
+      "sha256": "188df54d659cf1fcec8fea5f0bfc72dbc9215c1d88031ec1646bf7ec0ca2055d"
+    },
+    {
+      "path": "sources/capability-05-06-queries.forma",
+      "bytes": 262,
+      "sha256": "8d4fbe03eb660fb3753cf8d34b9ea73c72b3051c1709cda6cdea4ccb16851811"
+    },
+    {
+      "path": "sources/capability-07-lint-contact.forma",
+      "bytes": 324,
+      "sha256": "05c28ecd29b10c3f256228b6adce684cee452230b2a0ce917188e51534500fbc"
+    },
+    {
+      "path": "sources/capability-10-11-opt-uv-pbr.forma",
+      "bytes": 800,
+      "sha256": "5ff4c4eb54b5ba42597399e42cc0c9c6881eb3fc8277a0824c6086524a59748f"
+    },
+    {
+      "path": "sources/dragon-detail-trial.forma",
+      "bytes": 2101,
+      "sha256": "94f65fef18acff3b1df46961e4c5bff1fa95309e0bda04a8a65737fa18c4ce94"
+    },
+    {
+      "path": "sources/pavilion-roof-candidate.forma",
+      "bytes": 5203,
+      "sha256": "f490089fcc9aea72846a450f212bc7612686b5cea1a340053cd5782b0b0941bc"
+    },
+    {
+      "path": "sources/phoenix-static-fixture.forma",
+      "bytes": 1620,
+      "sha256": "ae65a0aacce0cb98bbef95990ed178bd34e68c5bfca845f8ade8239e2689676c"
+    }
+  ]
+}

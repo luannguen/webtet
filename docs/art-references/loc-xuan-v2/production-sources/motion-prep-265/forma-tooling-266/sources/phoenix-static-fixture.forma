@@ -1,0 +1,13 @@
+# LX-FORMA-01 Phase 3B: Static Phoenix Perch Talon Reference Fixture (t=0 measured tips, local origin=perchWorld)
+# Diagnostic fixture only; never replaces rigged/animated phoenix GLB.
+perch_cradle = box(0.65, 0.48, 0.05, at=(0, 0, -0.125)) | bevel(top_rim, 0.010, segs=1) | mat("cradle_ref", color=(0.52, 0.46, 0.40), metallic=0.1, roughness=0.7)
+pad_toe1_r = cyl(0.006, 0.006, segs=16, at=(-0.07988, 0.03315, -0.05958)) | mat("talon_pad_r", color=(0.88, 0.30, 0.18), metallic=0.2, roughness=0.4)
+pad_toe2_r = cyl(0.006, 0.006, segs=16, at=(-0.05155, 0.07366, -0.07089)) | mat("talon_pad_r", color=(0.88, 0.30, 0.18), metallic=0.2, roughness=0.4)
+pad_toe3_r = cyl(0.006, 0.006, segs=16, at=(-0.07018, -0.00443, -0.03508)) | mat("talon_pad_r", color=(0.88, 0.30, 0.18), metallic=0.2, roughness=0.4)
+pad_toe4_r = cyl(0.006, 0.006, segs=16, at=(0.11259, 0.0467, 0.03817)) | mat("talon_pad_r", color=(0.88, 0.30, 0.18), metallic=0.2, roughness=0.4)
+pad_toe1_l = cyl(0.006, 0.006, segs=16, at=(-0.07192, -0.05485, -0.06867)) | mat("talon_pad_l", color=(0.20, 0.62, 0.86), metallic=0.2, roughness=0.4)
+pad_toe2_l = cyl(0.006, 0.006, segs=16, at=(-0.06709, -0.01768, -0.04145)) | mat("talon_pad_l", color=(0.20, 0.62, 0.86), metallic=0.2, roughness=0.4)
+pad_toe3_l = cyl(0.006, 0.006, segs=16, at=(-0.03718, -0.09629, -0.07802)) | mat("talon_pad_l", color=(0.20, 0.62, 0.86), metallic=0.2, roughness=0.4)
+pad_toe4_l = cyl(0.006, 0.006, segs=16, at=(0.10997, -0.08289, 0.01158)) | mat("talon_pad_l", color=(0.20, 0.62, 0.86), metallic=0.2, roughness=0.4)
+clearance(perch_cradle, pad_toe4_r)
+clearance(perch_cradle, pad_toe4_l)

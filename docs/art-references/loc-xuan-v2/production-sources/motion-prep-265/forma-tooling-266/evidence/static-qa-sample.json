@@ -1,0 +1,74 @@
+{
+  "tool": "forma-static-qa",
+  "scope": "STATIC_RIGID_GEOMETRY_ONLY",
+  "animationValidationClaimed": false,
+  "disclaimer": "Static geometry topology, clearance, lint, and GLB export check only. Does NOT prove animated collision-free motion, continuous triangle CCD, skin deformation safety, or visual/art approval.",
+  "script": "F:\\code duan\\web tet\\docs\\art-references\\loc-xuan-v2\\production-sources\\motion-prep-265\\forma-tooling-266\\sources\\pavilion-roof-candidate.forma",
+  "backend": "native",
+  "passed": true,
+  "checks": {
+    "strictManifoldPass": true,
+    "lintClean": true,
+    "independentWatertight": true,
+    "zeroNonFinitePositions": true,
+    "zeroNonUnitNormals": true,
+    "deterministicGlbBytes": true
+  },
+  "elapsedMs": 385.91,
+  "clearances": [
+    {
+      "pair": "ridge_support_core, upper_roof_eaves",
+      "status": "CLEAR",
+      "minDist": 0.007
+    },
+    {
+      "pair": "ridge_support_core, ridge_ornament_left",
+      "status": "CLEAR",
+      "minDist": 0.008
+    },
+    {
+      "pair": "ridge_support_core, ridge_ornament_center",
+      "status": "CLEAR",
+      "minDist": 0.0128
+    }
+  ],
+  "lintReport": {
+    "clean": true,
+    "findings": [],
+    "contacts": []
+  },
+  "glbMetrics": {
+    "byteLength": 88608,
+    "sha256": "727d23d59fdea174912a5bcf8f369b284abdb1c1ae8ed5f17671d27f9ad11487",
+    "meshes": 4,
+    "vertices": 2159,
+    "triangles": 2552,
+    "bboxMin": [
+      -2.657608985900879,
+      -1.3009459972381592,
+      -1.0304540395736694
+    ],
+    "bboxMax": [
+      0.15072500705718994,
+      0.08348199725151062,
+      0.9793130159378052
+    ],
+    "size": [
+      2.808333992958069,
+      1.3844279944896698,
+      2.0097670555114746
+    ],
+    "weldedTopology": {
+      "vertices": 1284,
+      "triangles": 2552,
+      "edges": 3828,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "flippedEdges": 0,
+      "watertight": true,
+      "euler": 8,
+      "signedVolume": 0.6674038299890519
+    }
+  },
+  "stderr": null
+}

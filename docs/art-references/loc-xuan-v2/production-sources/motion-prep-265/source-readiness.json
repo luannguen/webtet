@@ -1095,10 +1095,46 @@
           }
         },
         "remaining": [
-          "targeted dense right-leg/tail audit and visual localization",
+          "targeted dense right-leg/tail audit and visual localization completed (see rightLegTailDiagnostic266); surgical flight-only Toe4 curl (-0.65 rad, t>1.85s) verified in-memory across 481 dense collision poses and 3,841 strain poses, pending art sign-off before promoting to a new GLB",
           "pair-level persistence classification of layered/attachment geometry",
           "continuous collision and browser approval"
-        ]
+        ],
+        "rightLegTailDiagnostic266": {
+          "status": "REAL_PENETRATION_CONFIRMED_SURGICAL_FIX_VERIFIED_IN_MEMORY_HOLD",
+          "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/forma-tooling-266/scripts/audit-phoenix-leg-tail.mjs",
+          "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/forma-tooling-266/evidence/phoenix-leg-tail-audit.json",
+          "visualProof": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/forma-tooling-266/evidence/phoenix-leg-tail-closeup.png",
+          "canonicalGlbPreservedUnchanged": true,
+          "inputBlob": "3555e91150ac94ece0b6d8e888fb2a3d6996a62b",
+          "verdict": "CONFIRMED_REAL_GEOMETRIC_PENETRATION_NOT_INTENTIONAL_FEATHER_LAYERING",
+          "componentPair": {
+            "legComponent": "35:93:95:96:445",
+            "legBone": "Toe4.R",
+            "legPrimitive": "Phoenix_ProceduralLegs_Candidate:1",
+            "tailComponent": "19:6:9:10:255",
+            "tailPrimitive": "PhoenixMesh:1"
+          },
+          "dense60HzBaseline": {
+            "sampledPoses": 481,
+            "hitPosesR": 155,
+            "hitPosesL": 0,
+            "uniqueTrianglePairs": 49,
+            "peakT": 2.4833333492279053,
+            "peakCrossingLengthModel": 0.005596882407914727
+          },
+          "inMemorySurgicalFix": {
+            "appliedToCanonicalDiskGlb": false,
+            "strategy": "Toe4.R+Toe4.L flight-only curl -0.65 rad (C2 ramp t=1.85..2.20s, zero change t<=1.85s)",
+            "dense60HzHitPosesAfter": 0,
+            "uniqueTrianglePairsAfter": 0,
+            "fullStrainPoses": 3841,
+            "fullStrainFaceSamples": 30075030,
+            "fullStrainSevere": 0,
+            "fullStrainCollapse": 0,
+            "perchClawsNearTop": 8,
+            "roofHitGroups": 0
+          }
+        }
       }
     },
     {
@@ -1284,13 +1320,47 @@
     "baseline": "7ba8fb24e9b49add009f8c287a58b479146d5b72"
   },
   "formaTooling266": {
-    "status": "OFFLINE_TRIAL_CONTRACT_READY_NOT_EXECUTED",
+    "status": "OFFLINE_TRIAL_VERIFIED_ADOPT_OFFLINE_TOOLING_HOLD",
     "upstream": "https://github.com/wrong-nebula/forma",
-    "licenseObserved": "GPL-3.0",
+    "version": "0.4.4",
+    "pinnedCommit": "f5cb42d815fbd62818d0bb5935a55d00fd4b772e",
+    "licenseObserved": "GPL-3.0-or-later",
     "reviewDate": "2026-12-04",
     "contract": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/forma-tooling-266/ANTIGRAVITY-FORMA-01.md",
     "contractBlob": "04c18b820dc1aea0549633f6dcc22486d63b2b75",
-    "scope": "Optional isolated static geometry authoring and QA, no runtime dependency or rig replacement; actual compatibility and licensing review pending.",
+    "manifest": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/forma-tooling-266/manifest.json",
+    "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/forma-tooling-266/REPORT.md",
+    "capabilityMatrix": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/forma-tooling-266/evidence/capability-matrix.json",
+    "capabilitySummary": {
+      "PASS": 11,
+      "PARTIAL": 1,
+      "FAIL": 0
+    },
+    "installSummary": {
+      "nativeCliBuilt": true,
+      "nativeMcpStdioVerified": true,
+      "npmPinnedWasmVerified": true,
+      "isolatedSiblingWorkspace": true,
+      "globalSettingsModified": false,
+      "runtimeDependenciesAdded": false
+    },
+    "pavilionRoofCandidate": {
+      "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/forma-tooling-266/sources/pavilion-roof-candidate.forma",
+      "glb": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/forma-tooling-266/candidates/pavilion-roof-candidate.glb",
+      "comparison": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/forma-tooling-266/evidence/pavilion-roof-comparison.json",
+      "preview4View": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/forma-tooling-266/evidence/pavilion-roof-4view.png",
+      "websiteOverlay": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/forma-tooling-266/evidence/pavilion-overlay-4cameras.png",
+      "maxCrestRegistrationError": 4.707618677102232e-7,
+      "plantedNearTopAll8Claws": true,
+      "plantedAndPostReleaseCrossings": 0,
+      "lintClean": true
+    },
+    "phoenixRoundtripVerdict": "RIG_ROUNDTRIP_UNSUPPORTED_KEEP_CANONICAL_GLB",
+    "phoenixRoundtripDiff": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/forma-tooling-266/evidence/phoenix-roundtrip-diff.json",
+    "dragonDetailAssessment": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/forma-tooling-266/evidence/dragon-details-eval.json",
+    "staticQaHelper": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/forma-tooling-266/scripts/forma-static-qa.mjs",
+    "recommendation": "ADOPT_OFFLINE_TOOLING",
+    "scope": "Optional isolated offline static geometry authoring and QA only (pavilion roof volumes, rigid collision fixtures, static lint); zero runtime dependency, no rigged GLB roundtrip, no animation validation claims.",
     "gate": "HOLD"
   }
 }

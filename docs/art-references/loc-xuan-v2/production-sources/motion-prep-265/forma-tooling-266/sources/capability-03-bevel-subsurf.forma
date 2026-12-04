@@ -1,0 +1,9 @@
+# Phase 2 - Capability 3: Bevel, Shell, and Crease-Aware Catmull-Clark Subdivision
+enclosure = box(2.4, 1.6, 0.8, z0=0.0)
+  | bevel(vertical, 0.18, segs=3)
+  | shell(0.12, open_top=true)
+  | mat("lacquer_crimson", color=(0.58, 0.12, 0.14), metallic=0.15, roughness=0.35)
+bowl = cyl(0.55, 0.75, segs=24, z0=0.0)
+  | subsurf(levels=2, crease=true)
+  | move(2.2, 0, 0)
+  | mat("glazed_jade", color=(0.20, 0.48, 0.42), metallic=0.05, roughness=0.30)

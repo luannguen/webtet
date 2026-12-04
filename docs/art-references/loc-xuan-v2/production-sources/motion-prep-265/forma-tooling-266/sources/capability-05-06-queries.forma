@@ -1,0 +1,8 @@
+# Phase 2 - Capabilities 5 & 6: Analytic Clearance & Section Queries + Unit Scaling
+units("mm")
+a = box(100, 100, 50, at=(0, 0, 25))
+b = box(100, 100, 50, at=(135, 0, 25))
+c = box(100, 100, 50, at=(130, 140, 25))
+clearance(a, b)
+clearance(a, c)
+section(a, 25.0)

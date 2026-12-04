@@ -1,0 +1,38 @@
+# LX-FORMA-01 Phase 3C: Independent Static Dragon Detail Trial (Horn, Claw, Scalloped Scales)
+# Offline blocking/accessory evaluation only; does NOT replace 2.5D dragon artwork or motion rig.
+
+# 1. Curved imperial dragon antler horn (tapered bezier sweep + secondary tine)
+_horn_main_path = bezier([(0.0, 0.0, 0.0), (0.04, 0.02, 0.24), (0.14, -0.04, 0.52), (0.06, -0.10, 0.80)], segs=24)
+_horn_tine_path = bezier([(0.06, 0.0, 0.30), (0.16, 0.08, 0.42), (0.24, 0.10, 0.56)], segs=16)
+_oct = [(0.055 * cos(2 * pi * i / 12), 0.055 * sin(2 * pi * i / 12)) for i in range(12)]
+_oct_sm = [(0.036 * cos(2 * pi * i / 12), 0.036 * sin(2 * pi * i / 12)) for i in range(12)]
+_main_horn = sweep(_oct, _horn_main_path, scale_end=0.14, twist=18)
+_tine_horn = sweep(_oct_sm, _horn_tine_path, scale_end=0.16)
+dragon_antler_horn = _main_horn
+  | add(_tine_horn)
+  | smooth(angle=45, weighted=true)
+  | unwrap(angle=45, margin=0.01)
+  | move(-0.65, 0.0, 0.0)
+  | mat("dragon_horn_gold", color=(0.86, 0.68, 0.24), metallic=0.65, roughness=0.32)
+
+# 2. Curved dragon talon claw (hooked tapered sweep)
+_claw_path = bezier([(0.0, 0.0, 0.0), (0.12, 0.0, 0.08), (0.24, 0.0, 0.02), (0.30, 0.0, -0.12)], segs=20)
+_claw_prof = [(0.042 * cos(2 * pi * i / 10), 0.034 * sin(2 * pi * i / 10)) for i in range(10)]
+dragon_talon_claw = sweep(_claw_prof, _claw_path, scale_end=0.10)
+  | smooth(angle=45, weighted=true)
+  | unwrap(angle=45, margin=0.01)
+  | move(0.0, 0.0, 0.28)
+  | mat("dragon_claw_ivory", color=(0.84, 0.78, 0.62), metallic=0.12, roughness=0.38)
+
+# 3. Scalloped overlapping lacquer scale cluster (3-tile sample)
+_scale_poly = [(-0.09, -0.06), (0.09, -0.06), (0.11, 0.02), (0.07, 0.09), (0.0, 0.12), (-0.07, 0.09), (-0.11, 0.02)]
+dragon_scale_tile = extrude2d(_scale_poly, 0.0, 0.026)
+  | bevel(top_rim, 0.008, segs=2)
+  | rot(14, 0, 0)
+  | move(0.65, 0.0, 0.22)
+  | smooth(angle=35, weighted=true)
+  | unwrap(angle=45, margin=0.01)
+  | mat("dragon_scale_crimson", color=(0.72, 0.16, 0.12), metallic=0.35, roughness=0.34)
+
+clearance(dragon_antler_horn, dragon_talon_claw)
+clearance(dragon_talon_claw, dragon_scale_tile)

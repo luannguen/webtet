@@ -1,0 +1,15 @@
+{
+  "_comment": "Optional local stdio MCP template for Forma v0.4.4 (do NOT auto-apply to global Antigravity config; invoke locally only when explicitly desired).",
+  "mcpServers": {
+    "forma-local-native": {
+      "command": "F:/code duan/forma-tooling-ws/forma/target/release/forma-mcp.exe",
+      "args": []
+    },
+    "forma-local-wasm-pinned": {
+      "command": "node",
+      "args": [
+        "F:/code duan/forma-tooling-ws/forma/bin/forma-mcp.mjs"
+      ]
+    }
+  }
+}
