@@ -1,0 +1,42 @@
+{
+  "checkpoint": "ART-08C5",
+  "scope": "Actual calibrated 2.5D rig, existing artwork unchanged. No browser, self-overlap or alpha test in this checkpoint.",
+  "rigBlob": "7b312bfdc3a403fd0991c0ffd5582ba035d4c09c",
+  "spineBlob": "fe6410171aed6312d973622d29946b3e00ffa88b",
+  "vertexCount": 570,
+  "triangleCount": 914,
+  "amplitude": 0.16,
+  "metrics": [
+    {
+      "mode": "baseline",
+      "samples": 181,
+      "minAreaRatio": 0.2932123790823812,
+      "maxAreaRatio": 1.8884369486947603,
+      "flips": 0,
+      "tailExcursionPx": 16.19486481027633,
+      "headSpineDriftPx": 0,
+      "maxBoneErrorPx": 8.526512829121202e-14,
+      "phaseSeamPx": 3.6953837224698134
+    },
+    {
+      "mode": "inertial266",
+      "samples": 181,
+      "minAreaRatio": 0.35358027655766167,
+      "maxAreaRatio": 1.7350590030354938,
+      "flips": 0,
+      "tailExcursionPx": 28.40493699637725,
+      "headSpineDriftPx": 0,
+      "maxBoneErrorPx": 8.526512829121202e-14,
+      "phaseSeamPx": 2.842170943040401e-14
+    }
+  ],
+  "status": "SAMPLED_DEFORMATION_PASS_BROWSER_HOLD",
+  "worldWidth": {
+    "baseline": [
+      5.8,
+      8.2
+    ],
+    "candidate": 7.6,
+    "scope": "constant authored world size; camera perspective still applies"
+  }
+}
