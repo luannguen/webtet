@@ -1032,6 +1032,27 @@
         ],
         "publicationCommit": "d72f3cf0401d6968f16d25d73a61fdd7e8f2c151",
         "execution": "Remote GLB read back through base64 contents API; Git blob SHA and decoded size verified. Node CLI and browser visual QA pending."
+      },
+      "denseTemporal266": {
+        "status": "PARTIAL_DENSE_STRAIN_PASS_CROSSING_CLASSIFICATION_OPEN",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-dense-temporal-266/dense-audit.mjs",
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-dense-temporal-266/dense-test.json",
+        "inputBlob": "3555e91150ac94ece0b6d8e888fb2a3d6996a62b",
+        "sampledPoses": 170,
+        "plannedPoses": 3841,
+        "faceSamples": 1331100,
+        "severeSamples": 0,
+        "collapseSamples": 0,
+        "collisionSamples": 3,
+        "peakProperCrossingPairs": 4922,
+        "fullClip": "TIMEOUT_NO_RESULT",
+        "remaining": [
+          "full bounded strain run",
+          "collision classification and continuous collision limitations",
+          "Node CLI and browser visual approval",
+          "actual roof calibration"
+        ],
+        "execution": "Remote candidate and modules sampled in JS isolate. No GLB, runtime or deployment changes."
       }
     },
     {
