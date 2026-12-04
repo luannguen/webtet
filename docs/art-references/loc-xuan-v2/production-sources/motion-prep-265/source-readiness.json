@@ -1803,5 +1803,77 @@
     "candidateBase": "7f18b8880501623bb1740a8ba66a5d418ae0b081",
     "visualApproved": false,
     "productionRuntimeGate": "HOLD"
+  },
+  "sceneFirstRoadmap": {
+    "decisionDate": "2026-12-04",
+    "decisionAuthority": "Project owner",
+    "status": "APPROVED_PRIORITY_CHANGE",
+    "baseline": "9f2fd02c4a92baf2e7a7cd2bf711a60bed3eca33",
+    "supersedes": "Creature-art-first ART-15 proposal and further standalone creature micro-motion work as immediate priorities",
+    "objective": "Improve whole-scene artistic coherence, composition, depth, lighting, proportions and color before refining individual creatures.",
+    "sequence": [
+      {
+        "id": "ART-15A",
+        "name": "Whole-scene composition and spatial layout",
+        "priority": "P0",
+        "status": "NEXT",
+        "scope": [
+          "Establish coherent camera, horizon, perspective, foreground/midground/background and visual hierarchy around the gift product.",
+          "Recompose river, banks, pavilion, village, mountains, clouds and existing decorative elements; remove visible cut edges and unnatural terrain transitions.",
+          "Establish desktop and mobile composition independently while retaining shared spatial anchors and readable H1/CTA.",
+          "Review lighting direction, color palette, atmospheric perspective, contrast and reflection as an integrated scene."
+        ]
+      },
+      {
+        "id": "ART-15B",
+        "name": "Integrated model proportions and placement",
+        "priority": "P0",
+        "status": "QUEUED",
+        "scope": [
+          "Define shared world-scale relationships and placement for pavilion, dragon, phoenix, goat, birds, trees, gift platform and environment; distinguish deliberate decorative or symbolic scale from physical scale.",
+          "Review contact, occlusion, grounding, relative depth and shared lighting in the composed scene.",
+          "Reuse current assets and animation; avoid time-dependent scale as a substitute for perspective."
+        ]
+      },
+      {
+        "id": "ART-15C",
+        "name": "Model trajectories and scene choreography",
+        "priority": "P0",
+        "status": "QUEUED",
+        "scope": [
+          "Refine takeoff, ascent and ambient paths using the accepted camera, spatial layout and model placement.",
+          "Coordinate existing model motions, silhouettes, depth ordering and timing without obscuring the product or CTA.",
+          "Keep existing clips where adequate; change motion only where the whole-scene review shows a need."
+        ]
+      },
+      {
+        "id": "ART-15D",
+        "name": "Integrated scene visual acceptance and performance",
+        "priority": "P1",
+        "status": "QUEUED",
+        "scope": [
+          "Compare the complete Hero candidate against baseline and ART-14R with matched timestamps.",
+          "Review desktop and mobile, real WebGL playback, reduced-motion and fallback, readability and measured frame timing.",
+          "Deploy reviewable increments and collect owner feedback before default runtime promotion."
+        ]
+      },
+      {
+        "id": "ART-16",
+        "name": "Individual artwork and model refinement",
+        "priority": "DEFERRED",
+        "status": "BACKLOG",
+        "scope": [
+          "Revisit phoenix, dragon and other creature artwork, hidden surfaces, geometry, individual feather motion and material detail only after scene-first work or if a specific asset defect blocks it."
+        ]
+      }
+    ],
+    "constraints": [
+      "Preserve existing candidate resource and runtime architecture; no new engine or broad model rebuild.",
+      "Use the existing Hero opt-in route /?cinematic=266 and cinematic-review for scene comparisons; baseline remains default until owner approval.",
+      "Do not claim sourceComplete or visual approval based on roadmap changes.",
+      "Evaluate whole-scene visual quality before isolated geometry or animation metrics."
+    ],
+    "nextCheckpoint": "ART-15A",
+    "productionRuntimeGate": "HOLD"
   }
 }
