@@ -1310,7 +1310,7 @@
     "sourceComplete": false
   },
   "visualResourceLab": {
-    "status": "BROWSER_VERIFIED_VISUAL_FINISHING_HOLD",
+    "status": "ROOF_CANDIDATE_SOURCE_WIRED_BROWSER_PENDING_VISUAL_FINISHING_HOLD",
     "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/index.html",
     "evidence": "docs/evidence/loc-xuan-v2/LX-V2-PREP-265-VERIFY/report.md",
     "browserMetrics": {
@@ -1386,7 +1386,24 @@
       "maxCrestRegistrationError": 4.707618677102232e-7,
       "plantedNearTopAll8Claws": true,
       "plantedAndPostReleaseCrossings": 0,
-      "lintClean": true
+      "lintClean": true,
+      "visualIntegration": {
+        "status": "LAB_SOURCE_WIRED_BROWSER_NOT_RUN",
+        "checkpoint": "ART-08C1",
+        "renderer": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/lab.mjs",
+        "sourceCommit": "06f0c2f982600cfb8935fd14b36f7bbd6c16fbfb",
+        "linksCommit": "4aa4121407b32b14f9243a60ba409e388436738f",
+        "glbBlob": "adf892bee3de2fb09dfdfec9a15d668000487133",
+        "modes": [
+          "off",
+          "solid",
+          "wire"
+        ],
+        "previewQuery": "?phoenix=flightcurl266&t=0&view=claws&roofMode=solid&reduce=0",
+        "scope": "Lazy-loaded pinned Y-up Forma GLB at measured contact origin. Solid preserves PBR; wire is a diagnostic overlay. Off preserves existing artwork; no production runtime change.",
+        "verification": "GLB metadata and bounds read from remote; JavaScript syntax parsed with imports removed. Actual browser playback and final artwork acceptance pending.",
+        "gate": "HOLD"
+      }
     },
     "phoenixRoundtripVerdict": "RIG_ROUNDTRIP_UNSUPPORTED_KEEP_CANONICAL_GLB",
     "phoenixRoundtripDiff": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/forma-tooling-266/evidence/phoenix-roundtrip-diff.json",
