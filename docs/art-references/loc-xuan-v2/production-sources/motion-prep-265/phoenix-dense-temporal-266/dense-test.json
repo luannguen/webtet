@@ -1,0 +1,84 @@
+{
+  "checkpoint": "ART-08B4a",
+  "gate": "HOLD",
+  "sourceComplete": false,
+  "artComplete": false,
+  "productionReady": false,
+  "baselineCommit": "8558762fca12850ccc4071802b227021073aa1f8",
+  "inputBlob": "3555e91150ac94ece0b6d8e888fb2a3d6996a62b",
+  "inputBytes": 2326376,
+  "clip": {
+    "keys": 1921,
+    "duration": 8,
+    "plannedKeyAndMidpointPoses": 3841
+  },
+  "strain": {
+    "uniqueFaces": 7830,
+    "windows": [
+      {
+        "timeRange": [
+          0,
+          0.25
+        ],
+        "samples": 121,
+        "faceSamples": 947430,
+        "severe": 0,
+        "collapse": 0,
+        "maxArea": 1.8666285914599556,
+        "maxEdge": 1.8137109610499709
+      },
+      {
+        "timeRange": [
+          1.4,
+          1.5
+        ],
+        "samples": 49,
+        "faceSamples": 383670,
+        "severe": 0,
+        "collapse": 0,
+        "maxArea": 1.8639541373959676,
+        "maxEdge": 1.797152377344786
+      }
+    ],
+    "fullClip": "TIMEOUT_NO_RESULT",
+    "totalExecutedDistinctPoses": 170
+  },
+  "collision": {
+    "timeRange": [
+      1.4,
+      1.5
+    ],
+    "keyStride": 12,
+    "samples": 3,
+    "testedPairs": 196816,
+    "counts": [
+      4907,
+      4922,
+      4910
+    ],
+    "newComparedToFirstSample": [
+      0,
+      97,
+      172
+    ],
+    "wingTailPairs": [
+      0,
+      0,
+      0
+    ],
+    "oppositeLegPairs": [
+      0,
+      0,
+      0
+    ],
+    "classification": "OPEN: includes intersecting layered feather and attachment components; no visual defect count inferred"
+  },
+  "selfTests": "PASS deformation synthetic cases and eight proper-crossing checks",
+  "execution": "Pinned remote source modules executed in JS isolate. Full strain attempt timed out. New CLI syntax parsed with imports removed and import.meta replaced; Node CLI not executed.",
+  "remaining": [
+    "complete all 3841 strain poses in bounded chunks",
+    "complete sampled collision screen and classify existing/novel crossings",
+    "coplanar/continuous collision and actual roof calibration",
+    "browser visual QA and art acceptance"
+  ]
+}
