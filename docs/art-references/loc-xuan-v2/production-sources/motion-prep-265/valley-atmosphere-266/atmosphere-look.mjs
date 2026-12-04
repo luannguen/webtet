@@ -8,7 +8,7 @@ export function buildAtmosphereShader(kind,source){
   s=patch(s,'smoothstep(1.0, 1.0 - uEdgeFade.w, vUv.y)','(1.0 - smoothstep(1.0 - uEdgeFade.w, 1.0, vUv.y))');
   s=patch(s,'float fogT = clamp((vCamDist - uFogStart) / max(1.0, uFogEnd - uFogStart), 0.0, 1.0) * uFogStrength;','float distanceT = clamp((vCamDist - uFogStart) / max(1.0, uFogEnd - uFogStart), 0.0, 1.0);\n  float fogT = (1.0 - exp(-2.2 * distanceT * distanceT)) * uFogStrength;');
  }else if(kind==='fog'){
-  s=patch(s,'float baseMask = yBell * xMask * uOpacity;','float lowerWisp = exp(-pow((vUv.y - 0.32 - 0.07 * sin(vUv.x * 9.0 - uTime * 0.10)) / 0.22, 2.0));\n  float upperVeil = exp(-pow((vUv.y - 0.65 - 0.045 * cos(vUv.x * 13.0 + uTime * 0.07)) / 0.19, 2.0));\n  float baseMask = yBell * xMask * uOpacity * (0.62 * lowerWisp + 0.38 * upperVeil);');
+  s=patch(s,'float baseMask = yBell * xMask * uOpacity;','float lowD = (vUv.y - 0.32 - 0.07 * sin(vUv.x * 9.0 - uTime * 0.10)) / 0.22;\n  float highD = (vUv.y - 0.65 - 0.045 * cos(vUv.x * 13.0 + uTime * 0.07)) / 0.19;\n  float lowerWisp = exp(-lowD * lowD);\n  float upperVeil = exp(-highD * highD);\n  float baseMask = yBell * xMask * uOpacity * (0.62 * lowerWisp + 0.38 * upperVeil);');
  }else if(kind==='shafts'){
   s=patch(s,'float rayCoord = delta.x / (abs(delta.y) + 0.18);','float rayCoord = delta.x / (abs(delta.y) + 0.18);');
   s=patch(s,'float energy = shafts * radial * rightCorridor * verticalFade * uIntensity;','float downward = 1.0 - smoothstep(-0.06, 0.12, delta.y);\n  float energy = shafts * radial * rightCorridor * verticalFade * downward * uIntensity;');
@@ -32,7 +32,7 @@ export function dawnFrame(t,reduced,mobile){
 
 export function createAtmosphereLook(scene,lights,sun){
  const entries=[];
- scene.children.forEach(o=>{
+ scene.traverse(o=>{
   const m=o.material,u=m?.uniforms;
   if(!m?.isShaderMaterial||!u)return;
   const kind=u.uFogStrength&&u.uEdgeFade?'relief':u.uColorWarm&&u.uColorCool?'fog':u.uSunUv&&u.uIntensity?'shafts':null;
@@ -58,8 +58,8 @@ export function createAtmosphereLook(scene,lights,sun){
   if(mode==='dawn266'){
    // Landscape.update refreshes these uniforms before every call, so scaling never accumulates.
    for(const e of entries){
-    if(e.kind==='fog')e.u.uOpacity.value*=f.fogGain;
-    if(e.kind==='shafts')e.u.uIntensity.value*=f.shaftGain;
+    if(e.kind==='fog'&&e.o.visible)e.u.uOpacity.value*=f.fogGain;
+    if(e.kind==='shafts'&&e.o.visible)e.u.uIntensity.value*=f.shaftGain;
    }
    lights.key.intensity=f.key;lights.fill.intensity=f.fill;lights.hemi.intensity=f.hemi;
   }

@@ -162,7 +162,7 @@ function frameContext(t,shot){
  return {
   nowMs:t*1000,dtSec:0,wallDtSec:0,elapsedSec:t,timeline:timeline.evaluate(t),
   pointer:{normalizedX:shot.pointerX,normalizedY:shot.pointerY,viewportX:50,viewportY:50,velocityX:0,velocityY:0,isInsideHero:shot.directed,isActive:shot.directed},
-  viewport:{width:W,height:H,isMobile:mobile,isTablet:false,hasFinePointer:shot.directed,devicePixelRatio:1},
+  viewport:{width:W,height:H,isMobile:mobile,isTablet:false,hasFinePointer:shot.directed,devicePixelRatio:budget?.pixelRatio??1},
   heroExitProgress:0,config,isReducedMotion:reduced,
  };
 }
@@ -207,8 +207,8 @@ function assignMaterials(table){
 }
 
 function resize(redraw=true){
+ if(disposed||loadError||!renderer||!landscape||!closeCamera||!clawCamera)return;
  stage.classList.toggle('mobile-fit',$('mobile').checked);
- const r=stage.getBoundingClientRect();
  W=Math.max(1,Math.round(stage.clientWidth));H=Math.max(1,Math.round(stage.clientHeight));
  budget=layoutBudget(W,H,qualityTier());
  renderer.setPixelRatio(budget.pixelRatio);renderer.setSize(W,H,false);
@@ -590,7 +590,7 @@ function draw(){
  const calls=renderer.info.render.calls,tris=renderer.info.render.triangles;
  const speed=Number($('speed').value);
  const gate=directorGate({roofRequired:view!=='close'&&roofSelector.value!=='off',roofLoaded:!!roofModel&&roofAssetMode===(roofSelector.value==='tiled266'?'tiled266':'original'),terrainRequired:view!=='close'&&terrainSelector.value==='textured',terrainLoaded:!!terrainModel,errors:[view!=='close'&&roofSelector.value!=='off'&&roofError,view!=='close'&&terrainSelector.value==='textured'&&terrainError,waterSelector.value!=='baseline'&&waterError,depthSelector.value!=='baseline'&&depthError,atmosphereSelector.value!=='baseline'&&atmosphereError,$('vfxMode').value==='cinematic266'&&vfxError]});
- $('play').disabled=directedScene&&!gate.ready;
+ $('play').disabled=reduced||(directedScene&&!gate.ready);
  if($('play').disabled&&playing)stop();
  status.textContent=`CANDIDATE ${variant} | ${phaseTag} | ${speed}× | clip ${clip.name} (${clip.tracks.length} tracks) | ${W}×${H} | draw calls ${calls} | triangles ${tris} | t=${t.toFixed(3)}s\nVFX: ${cinematicVfx?.mode??'baseline'} | ${vfxError?'ERROR '+vfxError:visibleTrails+' wing trails'}\nDirector: ${shot.phase} | ${gate.ready?'selected GLB/adapter gate ready':gate.problems.join('; ')||'loading '+gate.pending.join(', ')}\nRoof: ${roofSelector.value} | ${roofError?'ERROR '+roofError:roofModel?'GLB loaded':roofLoading?'loading candidate':'not loaded'}\nAtmosphere: ${atmosphereLook?.mode??'baseline'} | ${atmosphereError?'ERROR '+atmosphereError:(atmosphereLook?.layers??0)+' shader layers'}\nDepth: ${valleyDepth?.mode??'baseline'} | ${depthError?'ERROR '+depthError:(valleyDepth?.layers.length??0)+' relief layers'}\nWater: ${riverLook?.mode??'baseline'} | ${waterError?'ERROR '+waterError:'source candidate; browser QA pending'}\nForma geometry is provisional; wire view is a diagnostic overlay, not physical occlusion. Production HOLD.`;
 
@@ -666,7 +666,7 @@ async function init(){
  }
  if(disposed)return;
  ready=true;$('play').disabled=false;
- resize();ro=new ResizeObserver(resize);ro.observe(stage);draw();
+ resize(false);ro=new ResizeObserver(()=>resize());ro.observe(stage);draw();
 }
 
 $('play').onclick=()=>{

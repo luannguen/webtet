@@ -1470,6 +1470,24 @@
         "test": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/scene-performance-266/performance.test.mjs",
         "preview": "?scene=cinematic266&quality=auto",
         "gate": "HOLD"
+      },
+      "art14Inventory266": {
+        "checkpoint": "ART-14A/B",
+        "status": "PINNED_INVENTORY_AND_BUILD_ENTRY_PREPARED_HOLD",
+        "inventory": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/art14-handoff-266/inventory.json",
+        "verify": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/art14-handoff-266/verify-inventory.mjs",
+        "buildConfig": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/art14-handoff-266/vite.lab.config.ts",
+        "guide": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/art14-handoff-266/README.md",
+        "stats": {
+          "inspectedModules": 8,
+          "localImportEdges": 94,
+          "uniqueLocalPaths": 81,
+          "binaryCount": 47,
+          "binaryBytes": 33156487,
+          "prepBlobsAtBaseline": 399,
+          "prepBytesAtBaseline": 67825767
+        },
+        "gate": "HOLD"
       }
     }
   ],
