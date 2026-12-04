@@ -1375,6 +1375,16 @@
       "renderer": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/combined-creatures.mjs",
       "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/combined-test.json",
       "scope": "Existing landscape and phoenix GLB (with C1 ambient continuation >8s) + textured dragon deforming mesh (with secondary mane/limb/whisker motion and left-bank emergence) + 32-frame swallow atlas (with C2 monotonic flap-to-glide hold on frame 24) + cached 3D camera-projected river exclusion mask. Prep lab only; production runtime untouched."
+    },
+    "wingWake266": {
+      "checkpoint": "ART-08C3",
+      "status": "SOURCE_WIRED_BROWSER_PENDING",
+      "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/wing-wake.mjs",
+      "test": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/wing-wake.test.mjs",
+      "scope": "Existing PNG; actual selected GLB WingTip joint sampling relative to Root; same timeline; no production change.",
+      "syntheticScheduler": "PASS_IN_JS_ISOLATE",
+      "actualGLBSampling": "BROWSER_NOT_RUN",
+      "gate": "HOLD"
     }
   },
   "resourceHandoff": {

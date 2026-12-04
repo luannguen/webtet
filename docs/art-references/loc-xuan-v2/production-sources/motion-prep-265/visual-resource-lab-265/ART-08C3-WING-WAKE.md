@@ -1,0 +1,3 @@
+# ART-08C3 — Phoenix wing wake
+
+Replaces the roof-fixed wake with a candidate using the actual selected GLB WingTip.L/R positions relative to Root, sampled at 60 Hz from 1 to 4.4 s. Reuses existing PNG and camera registration. Mobile emits one side; reduced motion disables wakes. Contact shadow and launch motes unchanged. Synthetic scheduler checks passed in JS isolate (peak timing, translation invariance, drift, lifetime, mobile, reduced motion and seek). Node test committed but not independently run in Node. Browser rendering, actual GLB sampling, threshold tuning and visual acceptance pending. Inspect __LAB_QA__.wingWakeStatus and visibleWingWakes. No claim of physical airflow or collision. Production HOLD.

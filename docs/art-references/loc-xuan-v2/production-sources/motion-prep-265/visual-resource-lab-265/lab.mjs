@@ -7,7 +7,8 @@ import {createSceneConfig} from '@animation/engine/sceneConfig.ts';
 import {TimelineController} from '@animation/engine/TimelineController.ts';
 import {reliefPoint} from '../phoenix-roof-registration-265/roof-registration.mjs';
 import {worldAtUV,shorelineMask} from '../river-occlusion-reference.mjs';
-import {contactShadow,wakeAt,moteAt,atmosphereAt} from '../effects-resource-265/effect-motion.mjs';
+import {contactShadow,moteAt,atmosphereAt} from '../effects-resource-265/effect-motion.mjs';
+import {downstrokeEvents,activeWingWakes} from './wing-wake.mjs';
 import cfg from '../phoenix-ankle-clearance-265/fit.json';
 import baselineURL from '../phoenix-ankle-clearance-265/phoenix-ankle-clearance.glb?url';
 import texturedURL from '../phoenix-texture-266/phoenix-textured-266.glb?url';
@@ -85,6 +86,7 @@ variantSelector.onchange=()=>{
 let originals=[],replacements=[],textures=[],images={},ro,combined;
 let roofModel=null,roofLoading=null,roofError=null,roofAppliedMode=null;
 const roofParts=[];
+let wingWakeEvents=[],wingWakeStatus='not sampled',visibleWingWakes=0;
 
 const timeline=new TimelineController(30);
 const origin=reliefPoint(cfg,...cfg.perchPixel),contact=new THREE.Vector3(...origin);
@@ -213,8 +215,38 @@ function drawProjectedRiverMask(cam){
  return cachedRiverPoly;
 }
 
+// Sample the actual selected GLB once, before playback. Model-local emitter origins
+// are projected with the existing scene registration; no second clock.
+function prepareWingWakes(){
+ const sides=['L','R'],joints=sides.map(side=>model.getObjectByName('WingTip.'+side));
+ if(joints.some(j=>!j)){wingWakeStatus='missing WingTip joint';return;}
+ const samples=sides.map(()=>[]),v=new THREE.Vector3(),root=new THREE.Vector3();
+ try{
+  for(let i=0;i<=204;i++){
+   const t=1+i/60;
+   action.paused=false;mixer.setTime(t);model.updateMatrixWorld(true);
+   model.worldToLocal(rootNode.getWorldPosition(root));
+   joints.forEach((j,k)=>{model.worldToLocal(j.getWorldPosition(v));samples[k].push({t,root:root.toArray(),tip:v.toArray()});});
+  }
+  wingWakeEvents=sides.flatMap((side,i)=>downstrokeEvents(samples[i],side)).sort((a,b)=>a.t-b.t);
+  wingWakeStatus=wingWakeEvents.length?'sampled '+wingWakeEvents.length+' events':'no qualifying downstroke';
+ }finally{action.paused=false;mixer.setTime(0);action.paused=true;model.updateMatrixWorld(true);}
+}
+function drawWingWakes(t,cam,mobile,reducedMotion){
+ for(const wake of activeWingWakes(wingWakeEvents,t,{mobile,reducedMotion})){
+  const p=model.localToWorld(new THREE.Vector3(...wake.p)),end=model.localToWorld(new THREE.Vector3(...wake.end));
+  const a=projected(p,cam),b=projected(end,cam);
+  if(a[2]<=-1||a[2]>=1||b[2]<=-1||b[2]>=1)continue;
+  const dx=b[0]-a[0],dy=b[1]-a[1],size=Math.hypot(dx,dy);
+  if(size<0.5)continue;
+  const w=Math.min(W*0.12,size*wake.width/0.26);
+  imageAt(images.wake,a[0],a[1],w,w/4,wake.opacity,Math.atan2(dy,dx));
+  visibleWingWakes++;
+ }
+}
 function drawFX(t,cam,creatureState){
  ctx.clearRect(0,0,W,H);
+ visibleWingWakes=0;
  const view=$('view').value;
  if(view==='close')return;
  const reduced=$('reduce').checked,mobile=$('mobile').checked;
@@ -253,8 +285,6 @@ function drawFX(t,cam,creatureState){
   // Contact shadow diagnostic on roof perch (never opaque smoke hiding claws).
   imageAt(images.shadow,x,y+2*pxScale,26*s.scale*pxScale,7*s.scale*pxScale,s.opacity);
   if(!reduced){
-   const w=wakeAt(age);
-   imageAt(images.wake,x+12*pxScale,y-(12+age*22)*pxScale,64*w.scale*pxScale,16*w.scale*pxScale,w.opacity,-0.32);
    const cap=mobile?8:24;
    for(let i=0;i<cap;i++){
     const m=moteAt(i,age,{mobile});
@@ -262,6 +292,9 @@ function drawFX(t,cam,creatureState){
    }
   }
  }
+
+ // Stroke-driven wake, not a roof-fixed screen-space puff.
+ if($('effects').checked&&view==='roof')drawWingWakes(t,cam,mobile,reduced);
 
  // 4. Camera-projected river mask + Ornamental Eastern foreground clouds strictly outside river water.
  if(view==='roof'){
@@ -435,6 +468,7 @@ function draw(){
  window.__LAB_QA__={
   ready,t,phaseTag,speed,view,phoenixVariant:variant,assetLoadMs,textureCount:renderer.info.memory.textures,closeAngle:$('closeAngle').value,camera:$('camera').value,
   material:$('material').value,cloudMode:$('cloudMode').value,
+  wingWakeStatus,wingWakeEventCount:wingWakeEvents.length,visibleWingWakes,
   roofMode:roofSelector.value,roofLoaded:!!roofModel,roofVisible:!!roofModel?.visible,roofError,roofParts:roofParts.map(p=>p.mesh.name),
   width:W,height:H,drawCalls:calls,triangles:tris,
   phoenixAmbient:ph.isAmbient,phoenixClipTime:+ph.clipTime.toFixed(4),
@@ -483,6 +517,7 @@ async function init(){
  mixer=new THREE.AnimationMixer(model);action=mixer.clipAction(clip);
  action.setLoop(THREE.LoopOnce,1);action.clampWhenFinished=true;action.play();
  if(!embedded)assignMaterials(table);
+ prepareWingWakes();
 
  ready=true;$('play').disabled=false;
  resize();ro=new ResizeObserver(resize);ro.observe(stage);draw();
