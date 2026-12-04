@@ -1,0 +1,11 @@
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {buildUnderpaint} from './build-underpaint.mjs';
+const read=p=>readFileSync(new URL(p,import.meta.url));
+const cfg=JSON.parse(read('./underpaint-contours.json'));
+const source=read('../../../../../../asset/seasonal/spring-2027/dragon/dragon-artwork-v243-hero.webp');
+const blob=createHash('sha1').update('blob '+source.length+'\0').update(source).digest('hex');
+if(blob!==cfg.sourceBlob)throw Error('source drift');
+const out=buildUnderpaint(cfg,source.toString('base64'));
+if(out.svg!==read('./dragon-underpaint-atlas.svg').toString('utf8'))throw Error('atlas differs');
+console.log('ART-09C underpaint reproduced',out.atlasSize,out.entries.length);
