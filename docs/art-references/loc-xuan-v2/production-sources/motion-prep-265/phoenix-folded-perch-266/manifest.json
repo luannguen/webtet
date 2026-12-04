@@ -1,0 +1,113 @@
+{
+  "checkpoint": "ART-14E3",
+  "status": "FOLDED_PERCH_MOTION_CANDIDATE",
+  "strength": 1,
+  "tracks": [
+    {
+      "bone": "WingUpper.L",
+      "modifiedKeyRange": [
+        0,
+        336
+      ],
+      "maxStep": 0.022222598576655362,
+      "maxDelta": 0.3000000104402094
+    },
+    {
+      "bone": "WingFore.L",
+      "modifiedKeyRange": [
+        0,
+        336
+      ],
+      "maxStep": 0.0235707581424092,
+      "maxDelta": 0.1799999897761822
+    },
+    {
+      "bone": "WingTip.L",
+      "modifiedKeyRange": [
+        0,
+        336
+      ],
+      "maxStep": 0.027805105185787864,
+      "maxDelta": 0.09999999908788564
+    },
+    {
+      "bone": "WingUpper.R",
+      "modifiedKeyRange": [
+        0,
+        336
+      ],
+      "maxStep": 0.022320884333561754,
+      "maxDelta": 0.30000002652838653
+    },
+    {
+      "bone": "WingFore.R",
+      "modifiedKeyRange": [
+        0,
+        336
+      ],
+      "maxStep": 0.023543425941446712,
+      "maxDelta": 0.1799999968023623
+    },
+    {
+      "bone": "WingTip.R",
+      "modifiedKeyRange": [
+        0,
+        336
+      ],
+      "maxStep": 0.027701574423990145,
+      "maxDelta": 0.0999999988726614
+    }
+  ],
+  "changedBytes": 26007,
+  "protectedBytesExact": true,
+  "unchangedFromSec": 1.4,
+  "bytes": 2352880,
+  "gate": "HOLD",
+  "inputBlob": "c3040f7725e7a3b34a57e9eab7b2503084b7eac6",
+  "outputBlob": "6155b4add7670a04bdb291328126a25a30a91ddd",
+  "baselineRef": "3ba59dfd14af6eae8410fddfa3ac23b157ea52d0",
+  "baseline": {
+    "span": 3.4493441637709585,
+    "clawMin": -0.9614159394159587,
+    "wingMin": -0.4145330161082004,
+    "roofHits": 0,
+    "roofSamples": 30,
+    "strainSamples": 15,
+    "severe": 0,
+    "collapse": 0
+  },
+  "choices": [
+    {
+      "strength": 1,
+      "span": 1.406995561933563,
+      "clawMin": -0.9614159394159587,
+      "wingMin": -0.4145330161082004,
+      "roofHits": 0,
+      "roofSamples": 30,
+      "strainSamples": 15,
+      "severe": 0,
+      "collapse": 0
+    }
+  ],
+  "selected": {
+    "span": 1.406995561933563,
+    "clawMin": -0.9614159394159587,
+    "wingMin": -0.4145330161082004,
+    "roofHits": 0,
+    "roofSamples": 30,
+    "strainSamples": 15,
+    "severe": 0,
+    "collapse": 0
+  },
+  "wingSpanReductionPercent": 59.20976582413915,
+  "deterministic": true,
+  "method": "Bilateral model-space yaw adjustment on six wing tracks, preserving parent-relative orientation and fading with quintic ease from 0.60 to 1.40s. No changes to meshes, art, root, legs, tail or flight tracks after 1.40s.",
+  "verification": "Actual GLB patched in JS isolate; existing FK and fast strain screen of changed time range only. Proxy roof; not self-collision or visual approval.",
+  "remaining": [
+    "Independent painted folded-perch artwork and hidden surfaces still missing",
+    "Browser A/B at perch, crouch, unfold and first wing beat",
+    "Actual roof and alpha/wing-body intersection review"
+  ],
+  "preview": "?scene=cinematic266&phoenix=foldedPerch266&view=close&t=0",
+  "selection": "Opt-in only; tail266 remains default"
+}

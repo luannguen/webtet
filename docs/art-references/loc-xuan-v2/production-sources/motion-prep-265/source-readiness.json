@@ -1304,6 +1304,20 @@
           "visual comparison in actual scene",
           "independent high-resolution valley master"
         ]
+      },
+      "foldedPerch266": {
+        "checkpoint": "ART-14E3",
+        "status": "FOLDED_PERCH_MOTION_CANDIDATE",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-folded-perch-266/phoenix-folded-perch-266.glb",
+        "manifest": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-folded-perch-266/manifest.json",
+        "outputBlob": "6155b4add7670a04bdb291328126a25a30a91ddd",
+        "wingSpanReductionPercent": 59.20976582413915,
+        "gate": "HOLD",
+        "remaining": [
+          "Independent painted folded-perch artwork and hidden surfaces still missing",
+          "Browser A/B at perch, crouch, unfold and first wing beat",
+          "Actual roof and alpha/wing-body intersection review"
+        ]
       }
     },
     {

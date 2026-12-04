@@ -33,7 +33,7 @@ label{display:inline-flex;gap:6px;align-items:center;font-size:13px}
 <p>Cảnh thử đồ họa độc lập (preparation &amp; visual QA — chưa thay thế runtime sản xuất). Kế thừa HeroLandscapePass, HeroSceneAnchors và một nguồn thời gian duy nhất (0–8s intro → 8–12s ambient).</p>
 <div class="controls">
  <button id="play" disabled>Phát</button>
- <label>Phượng <select id="phoenixVariant"><option value="baseline">Baseline</option><option value="textured266">Textured 266</option><option value="pruned266">Pruned 266</option><option value="junction266">Trước sửa móng (junction)</option><option value="flightcurl266">Candidate sửa móng (bilateral)</option><option value="lacquer266">Lacquer 266 · lông đỏ son / vàng</option><option value="tail266">Tail 266 · đuôi uốn lượn</option><option value="featherDepth266">Feather Depth 266 · sắc độ từng lông</option><option value="plumage266">Plumage 266 · thân / vai / đuôi</option></select></label>
+ <label>Phượng <select id="phoenixVariant"><option value="baseline">Baseline</option><option value="textured266">Textured 266</option><option value="pruned266">Pruned 266</option><option value="junction266">Trước sửa móng (junction)</option><option value="flightcurl266">Candidate sửa móng (bilateral)</option><option value="lacquer266">Lacquer 266 · lông đỏ son / vàng</option><option value="tail266">Tail 266 · đuôi uốn lượn</option><option value="featherDepth266">Feather Depth 266 · sắc độ từng lông</option><option value="plumage266">Plumage 266 · thân / vai / đuôi</option><option value="foldedPerch266">Folded Perch 266 · cánh khép khi đậu</option></select></label>
  <label>Tốc độ <select id="speed"><option value="1">1.0×</option><option value="0.5">0.5×</option><option value="0.25">0.25×</option></select></label>
  <label>Time <input id="time" type="range" min="0" max="12" step=".001" value="0"><output id="clock">0.000</output>s</label>
  <label>View <select id="view"><option value="roof">Mái đình (Full)</option><option value="claws">Cận móng &amp; mái đình</option><option value="close">Cận cảnh phượng</option></select></label>
@@ -66,6 +66,8 @@ label{display:inline-flex;gap:6px;align-items:center;font-size:13px}
 <p id="status">Loading…</p>
 <div class="links">
  <a href="?scene=cinematic266&amp;phoenix=plumage266&amp;view=close&amp;closeAngle=rear&amp;t=2.7">ART-14E2 · thân và đuôi</a>
+ <a href="?scene=cinematic266&amp;phoenix=foldedPerch266&amp;view=close&amp;t=0">ART-14E3 · cánh khép</a>
+ <a href="?scene=cinematic266&amp;phoenix=foldedPerch266&amp;t=1.1">ART-14E3 · mở cánh</a>
  <a href="?scene=cinematic266&amp;phoenix=plumage266&amp;t=0">ART-14E2 · dáng đậu</a>
  <a href="?scene=cinematic266&amp;phoenix=featherDepth266&amp;t=2.2">ART-14E1 · sắc độ lông cánh</a>
  <a href="?scene=cinematic266&amp;phoenix=tail266&amp;t=2.2">ART-14E1 · A/B vật liệu cũ</a>
