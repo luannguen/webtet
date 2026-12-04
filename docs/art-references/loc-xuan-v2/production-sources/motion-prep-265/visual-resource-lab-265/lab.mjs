@@ -12,6 +12,8 @@ import cfg from '../phoenix-ankle-clearance-265/fit.json';
 import baselineURL from '../phoenix-ankle-clearance-265/phoenix-ankle-clearance.glb?url';
 import texturedURL from '../phoenix-texture-266/phoenix-textured-266.glb?url';
 import prunedURL from '../phoenix-prune-266/phoenix-pruned-266.glb?url';
+import junctionURL from '../phoenix-junction-correction-266/phoenix-junction-corrected-266.glb?url';
+import flightCurlURL from '../phoenix-flight-curl-266/phoenix-flight-curl-bilateral-266.glb?url';
 import wingA from '../phoenix-lookdev-265/wing-albedo.png?url';
 import wingN from '../phoenix-lookdev-265/wing-normal.png?url';
 import wingO from '../phoenix-lookdev-265/wing-orm.png?url';
@@ -30,8 +32,9 @@ import shadowURL from '../effects-resource-265/contact-shadow-256.png?url';
 import referenceURL from '@asset/seasonal/spring-2027/phoenix/phoenix-artwork-v255-hero.webp?url';
 
 // ART-07B: same scene, camera, clock and lighting; only the embedded GLB changes.
-const variant=new URLSearchParams(location.search).get('phoenix')??'baseline';
-const variants=new Map([['baseline',baselineURL],['textured266',texturedURL],['pruned266',prunedURL]]);
+const params=new URLSearchParams(location.search);
+const variant=params.get('phoenix')??'baseline';
+const variants=new Map([['baseline',baselineURL],['textured266',texturedURL],['pruned266',prunedURL],['junction266',junctionURL],['flightcurl266',flightCurlURL]]);
 if(!variants.has(variant))throw Error('Unknown phoenix lab variant: '+variant);
 const embedded=variant!=='baseline',glbURL=variants.get(variant);
 let assetLoadMs=null;
@@ -52,7 +55,20 @@ if(embedded){
 $('reduce').checked=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 let renderer,landscape,mixer,action,model,clip,rootNode,closeScene,closeCamera,clawCamera;
-let clock=0,last=0,raf=0,playing=false,ready=false,disposed=false,loadError=null,W=1,H=1;
+const requestedTime=Number(params.get('t')??0);
+let clock=Number.isFinite(requestedTime)?Math.max(0,Math.min(MAX_TIME,requestedTime)):0,last=0,raf=0,playing=false,ready=false,disposed=false,loadError=null,W=1,H=1;
+// Compare actual GLBs using the existing scene and timeline; reload intentionally disposes the previous model.
+const variantSelector=$('phoenixVariant');
+variantSelector.value=variant;
+$('time').value=clock;
+for(const id of ['view','closeAngle','camera','speed']){const v=params.get(id);if([...$(id).options].some(o=>o.value===v))$(id).value=v;}
+for(const id of ['mobile','combined','effects','reduce']){if(params.has(id)&&['0','1'].includes(params.get(id)))$(id).checked=params.get(id)==='1';}
+variantSelector.onchange=()=>{
+ const url=new URL(location.href);url.searchParams.set('phoenix',variantSelector.value);url.searchParams.set('t',clock.toFixed(3));
+ for(const id of ['view','closeAngle','camera','speed'])url.searchParams.set(id,$(id).value);
+ for(const id of ['mobile','combined','effects','reduce'])url.searchParams.set(id,$(id).checked?'1':'0');
+ location.assign(url.href);
+};
 let originals=[],replacements=[],textures=[],images={},ro,combined;
 
 const timeline=new TimelineController(30);
