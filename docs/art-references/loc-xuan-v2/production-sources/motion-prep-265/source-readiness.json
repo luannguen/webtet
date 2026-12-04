@@ -1491,8 +1491,10 @@
       },
       "art14Build266": {
         "checkpoint": "ART-14C",
-        "status": "LOCAL_BUILD_RUNNER_PREPARED_BUILD_BLOCKED",
+        "status": "SIX_JS_SOURCE_SUITES_PASS_LOCAL_BUILD_BLOCKED",
         "runner": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/art14-handoff-266/run-local-verification.mjs",
+        "evidence": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/art14-handoff-266/source-test-evidence.json",
+        "testedRef": "049e90b638594abfcf6680316b00054cf0e0f261",
         "gate": "HOLD"
       }
     }

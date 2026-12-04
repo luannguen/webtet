@@ -1,0 +1,49 @@
+{
+  "checkpoint": "ART-14C",
+  "testedRef": "049e90b638594abfcf6680316b00054cf0e0f261",
+  "environment": "Code Mode JS isolate, real fetched module and test bodies, adapted node:assert/strict, node:fs with canonical shader source fixtures, URL, URLSearchParams, performance, console; not Node test runner, Vite or browser",
+  "results": [
+    {
+      "suite": "river-look",
+      "assertions": 27,
+      "status": "PASS"
+    },
+    {
+      "suite": "valley-depth",
+      "assertions": 2909,
+      "status": "PASS"
+    },
+    {
+      "suite": "atmosphere-look",
+      "assertions": 1464,
+      "status": "PASS"
+    },
+    {
+      "suite": "vfx-math",
+      "assertions": 2902,
+      "status": "PASS"
+    },
+    {
+      "suite": "scene-director",
+      "assertions": 2892,
+      "status": "PASS"
+    },
+    {
+      "suite": "performance",
+      "assertions": 36,
+      "status": "PASS"
+    }
+  ],
+  "assertions": 10230,
+  "syntaxParse": {
+    "lab": true,
+    "vfxRuntime": true,
+    "method": "Function parser after stripping static imports/export function keyword"
+  },
+  "blockers": [
+    "Local checkout unavailable: github.com DNS lookup failed in container",
+    "No installed Vite/Three checkout; no build executed",
+    "Roof bake Node test, browser rendering and visual approval remain pending"
+  ],
+  "gate": "HOLD"
+}
