@@ -1426,6 +1426,15 @@
         "browser A/B comparison and projected left-bank anchor",
         "alpha-aware overlap and final art approval"
       ]
+    },
+    "sceneFx266": {
+      "checkpoint": "ART-08C6",
+      "status": "SOURCE_WIRED_SYNTHETIC_SCHEDULER_PASS_BROWSER_HOLD",
+      "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/scene-fx.mjs",
+      "test": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/scene-fx.test.mjs",
+      "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/scene-fx-test.json",
+      "preview": "?phoenix=tail266&dragon=inertial266&fxMode=reactive266&t=0&view=roof&reduce=0",
+      "gate": "HOLD"
     }
   },
   "resourceHandoff": {
