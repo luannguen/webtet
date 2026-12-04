@@ -1,0 +1,12 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {parseDragonRig} from '../dragon-fitted-reference.mjs';
+import {buildDragonGLB} from './build-glb.mjs';
+const read=p=>readFileSync(new URL(p,import.meta.url));
+const report=JSON.parse(read('./publication-test.json'));
+const sha=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
+const rig=read('../../../../../../animation/creatures/dragonRigData.ts'),art=read('../../../../../../asset/seasonal/spring-2027/dragon/dragon-artwork-v243-hero.webp'),audit=read('../existing-rig-audit.json');
+if(sha(rig)!==report.sourceRigBlob||sha(art)!==report.sourceArtBlob||sha(audit)!==report.spineBlob)throw Error('pinned inputs changed');
+const out=buildDragonGLB(parseDragonRig(rig.toString('utf8')),JSON.parse(audit).dragon.spinePx,art).bytes;
+if(sha(out)!==report.gitBlob)throw Error('output differs');
+writeFileSync(new URL('./dragon-relief-266.glb',import.meta.url),out);console.log('ART-09A GLB reproduced',out.length);

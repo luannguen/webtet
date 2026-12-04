@@ -1,0 +1,36 @@
+{
+  "checkpoint": "ART-09A",
+  "status": "TEXTURED_ANIMATED_RELIEF_RESOURCE_EXPORTED_BROWSER_HOLD",
+  "sourceArtBlob": "7dce5cf082e17c974233cb88f7cb26801f58bdb5",
+  "sourceRigBlob": "7b312bfdc3a403fd0991c0ffd5582ba035d4c09c",
+  "spineBlob": "fe6410171aed6312d973622d29946b3e00ffa88b",
+  "glbBytes": 551608,
+  "embeddedTextureBytes": 359880,
+  "vertices": 570,
+  "triangles": 914,
+  "regions": {
+    "head": 181,
+    "mane": 41,
+    "fore-left": 62,
+    "fore-right": 39,
+    "hind-left": 55,
+    "hind-right": 50,
+    "body": 397,
+    "tail": 89
+  },
+  "morphTargets": 24,
+  "animationKeys": 25,
+  "duration": 2.174,
+  "depthRange": [
+    0,
+    0.03959999978542328
+  ],
+  "checks": {
+    "partitionExact": true,
+    "textureBytesExact": true,
+    "glbHeader": true,
+    "weightShape": true
+  },
+  "scope": "Single-view relief only; topology regions approximate; no independently painted masks or hidden surfaces; browser/import validation not run.",
+  "gitBlob": "b749e0211df76a8195c14877b1e2a2742869fe80"
+}
