@@ -28,19 +28,30 @@ export function AlbumCraft({cover,page}:{cover:boolean;page:number}){
  {!cover&&<><Corner className="craft-corner tl"/><Corner className="craft-corner tr"/><Corner className="craft-corner bl"/><Corner className="craft-corner br"/></>}
  </div>;
 }
-// A single articulated strip chain approximates a curling leaf. No WebGL or animation loop.
-function CurlStrip({index,reverse}:{index:number;reverse:boolean}){
- return <div className={'curl-strip '+(index===0?'curl-root':'')} style={{'--strip':index,'--sign':reverse?1:-1} as React.CSSProperties}>
- <div className="curl-face"><span/></div>{index<11&&<CurlStrip index={index+1} reverse={reverse}/>}</div>;
+// Print impression on the flexible leaf: artwork and chapter name, never duplicate interactive content.
+type LeafPrint={title:string;art?:string};
+function LeafFace({print,slice,back}:{print:LeafPrint;slice:number;back:boolean}){
+ return <div className={'curl-face '+(back?'curl-back':'curl-front')}><div className="curl-print" style={{left:(-slice*100)+'%'}}>
+ <div className="curl-print-frame"/><span className="curl-print-series">LỘC XUÂN · 2027</span>
+ {print.art&&<img src={print.art} alt="" draggable={false}/>}
+ <strong>{print.title}</strong><i>✦</i>
+ </div></div>
 }
-export function CurvedPageTurn({direction}:{direction:'next'|'prev'}){
- return <div className={'album-curl '+direction} aria-hidden="true"><div className="curl-shadow"/><div className="curl-hinge"><CurlStrip index={0} reverse={direction==='prev'}/></div></div>;
+function CurlStrip({index,reverse,from,to}:{index:number;reverse:boolean;from:LeafPrint;to:LeafPrint}){
+ const slice=reverse?11-index:index;
+ return <div className={'curl-strip '+(index===0?'curl-root ':'')+(index===11?'curl-tip':'')} style={{'--strip':index,'--sign':reverse?1:-1} as React.CSSProperties}>
+ <LeafFace print={from} slice={slice} back={false}/><LeafFace print={to} slice={11-slice} back/>
+ {index<11&&<CurlStrip index={index+1} reverse={reverse} from={from} to={to}/>}</div>;
+}
+export function CurvedPageTurn({direction,from,to}:{direction:'next'|'prev';from:LeafPrint;to:LeafPrint}){
+ return <div className={'album-curl '+direction} aria-hidden="true"><div className="curl-shadow"/><div className="curl-hinge"><CurlStrip index={0} reverse={direction==='prev'} from={from} to={to}/></div></div>;
 }
 const weather=[['peach','mai'],['snow','peach'],['gold','mai'],['mai','gold'],['gold','peach'],['mist','snow'],['peach','mai'],['mai','peach']] as const;
 export function AlbumWeather({page,turning}:{page:number;turning:boolean}){
  const kinds=weather[page]??weather[0];
  return <div className={'album-weather '+(turning?'gust':'')} aria-hidden="true" data-weather={kinds.join('-')}>
  {Array.from({length:22},(_,i)=>{const kind=kinds[i%2];const style={'--x':(i*37+11)%100+'%','--y':(i*19+7)%95+'%','--size':(kind==='snow'?3+(i%4):kind==='mist'?45+i%4*12:7+i%7*2)+'px','--time':(9+i%6*1.3)+'s','--delay':-(i*1.71)+'s','--drift':(i%2?1:-1)*(36+i%5*23)+'px','--spin':(i%2?1:-1)*(130+i*21)+'deg'} as React.CSSProperties;return <i key={i} className={'weather-particle '+kind} style={style}/>})}
+ {turning&&<div className="album-gust-burst">{Array.from({length:9},(_,i)=><i key={i} className={"gust-petal "+(i%2?"mai":"peach")} style={{"--gust-x":((i-4)*64)+"px","--gust-y":(-48-i%3*42)+"px","--gust-angle":((i-4)*50)+"deg","--gust-delay":(i%4*35)+"ms"} as React.CSSProperties}/>)}</div>}
  <svg className="album-wind" viewBox="0 0 1200 600" preserveAspectRatio="none"><path d="M-50 140Q240 30 490 180T1240 150M-60 260Q220 130 520 285T1260 225M-40 480Q270 340 580 430T1240 390" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"/></svg>
  </div>;
 }

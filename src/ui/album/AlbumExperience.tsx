@@ -44,22 +44,23 @@ function Landscape(){
  </div>;
 }
 export function AlbumExperience({catalog,motion,onToggleMotion,onOrder,modalOpen}:Props){
- const [page,setPage]=useState(pageFromHash),[turn,setTurn]=useState<'next'|'prev'|null>(null),[coverTurn,setCoverTurn]=useState<'opening'|'closing'|null>(null),[open,setOpen]=useState(0),[item,setItem]=useState<string|null>(null),[toc,setToc]=useState(false);
+ const [page,setPage]=useState(pageFromHash),[turn,setTurn]=useState<'next'|'prev'|null>(null),[coverTurn,setCoverTurn]=useState<'opening'|'closing'|null>(null),[turnPages,setTurnPages]=useState<{from:number;to:number}|null>(null),[open,setOpen]=useState(0),[item,setItem]=useState<string|null>(null),[toc,setToc]=useState(false);
  const timer=useRef<number[]>([]),pending=useRef(false),heading=useRef<HTMLHeadingElement>(null),content=useRef<HTMLDivElement>(null),touch=useRef<{x:number;y:number}|null>(null),focusNext=useRef(false);
  const clear=useCallback(()=>{timer.current.forEach(window.clearTimeout);timer.current=[];pending.current=false;},[]);
  useEffect(()=>()=>clear(),[clear]);
  const apply=useCallback((n:number)=>{setPage(n);setOpen(0);setItem(null);setToc(false);focusNext.current=true;},[]);
- useEffect(()=>{const change=()=>{clear();setTurn(null);setCoverTurn(null);apply(pageFromHash());};window.addEventListener('popstate',change);window.addEventListener('hashchange',change);return()=>{window.removeEventListener('popstate',change);window.removeEventListener('hashchange',change)}},[apply,clear]);
+ useEffect(()=>{const change=()=>{clear();setTurn(null);setCoverTurn(null);setTurnPages(null);apply(pageFromHash());};window.addEventListener('popstate',change);window.addEventListener('hashchange',change);return()=>{window.removeEventListener('popstate',change);window.removeEventListener('hashchange',change)}},[apply,clear]);
  useEffect(()=>{if(focusNext.current){focusNext.current=false;content.current?.scrollTo(0,0);heading.current?.focus({preventScroll:true});window.scrollTo(0,0)}},[page]);
  const go=useCallback((n:number)=>{if(n<0||n>=chapters.length||n===page||pending.current||modalOpen)return;setToc(false);
  const swap=()=>{window.history.pushState(null,'','#'+chapters[n][0]);apply(n)};
  if(!motion||window.matchMedia('(prefers-reduced-motion: reduce)').matches){swap();return;}
- pending.current=true;const isCover=page===0||n===0;setCoverTurn(page===0?'opening':n===0?'closing':null);setTurn(n>page?'next':'prev');timer.current=[window.setTimeout(swap,isCover?410:460),window.setTimeout(()=>{setTurn(null);setCoverTurn(null);pending.current=false;timer.current=[]},960)];
+ pending.current=true;const isCover=page===0||n===0;setTurnPages({from:page,to:n});setCoverTurn(page===0?'opening':n===0?'closing':null);setTurn(n>page?'next':'prev');timer.current=[window.setTimeout(swap,isCover?410:620),window.setTimeout(()=>{setTurn(null);setCoverTurn(null);setTurnPages(null);pending.current=false;timer.current=[]},isCover?960:1160)];
  },[apply,modalOpen,motion,page]);
- useEffect(()=>{if((motion&&!modalOpen)||!pending.current)return;clear();setTurn(null);setCoverTurn(null);},[motion,modalOpen,clear]);
+ useEffect(()=>{if((motion&&!modalOpen)||!pending.current)return;clear();setTurn(null);setCoverTurn(null);setTurnPages(null);},[motion,modalOpen,clear]);
  useEffect(()=>{const key=(e:KeyboardEvent)=>{if(modalOpen||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||document.querySelector('dialog[open], [data-lx-topmost-modal="true"]'))return;const el=e.target;if(el instanceof HTMLElement&&el.closest('input,select,textarea,button,a,[contenteditable]'))return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(page+1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(page-1)}else if(e.key==='Escape')setToc(false)};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key)},[go,page,modalOpen]);
  const e=catalog.activeEdition;
  const selected=catalog.activeEditionSpecialties.find(s=>s.id===item);
+ const turnArt=(p:number)=>[undefined,A.environment.mountainMidPavilion,A.bronzeDrum.full,e.imageStudioClosed,e.imageOpened,A.environment.mountainFar,A.blossoms.peachTopLeft,e.imageStudioClosed][p];
  const choose=(id:EditionSlug)=>{catalog.selectEdition(id);setItem(null);};
  const editions=<div className="album-editions" aria-label="Chọn phiên bản hộp quà">{catalog.editions.map(ed=><button key={ed.id} aria-pressed={ed.id===e.id} onClick={()=>choose(ed.id)}><img src={ed.imageStudioClosed} alt=""/><span>{ed.name}</span></button>)}</div>;
  const action=(s:string,fn:()=>void)=><button className="album-primary" onClick={fn}>{s} <span aria-hidden="true">→</span></button>;
@@ -79,7 +80,7 @@ export function AlbumExperience({catalog,motion,onToggleMotion,onOrder,modalOpen
  <header className="album-header"><button className="album-brand" onClick={()=>go(0)}>Lộc Xuân</button><span className="album-header-title">ALBUM TẾT · ĐINH MÙI 2027</span><div><button onClick={()=>setToc(v=>!v)} aria-expanded={toc} aria-controls="album-toc">Mục lục</button><button onClick={onToggleMotion} aria-pressed={motion}>{motion?'Hiệu ứng bật':'Hiệu ứng tắt'}</button><button data-nav-order-cta="true" onClick={()=>onOrder(e.id,'personal')}>Đặt quà</button></div></header>
  {toc&&<nav id="album-toc" className="album-toc" aria-label="Mục lục album">{chapters.map(([id,label],i)=><button key={id} aria-current={i===page?'page':undefined} onClick={()=>go(i)}>{String(i).padStart(2,'0')} · {label}</button>)}</nav>}
  <div className={"album-book-area "+(coverTurn?"album-"+coverTurn:"")} data-book-phase={coverTurn??(turn?"turning":"rest")} onTouchStart={ev=>{if(ev.touches.length===1&&!(ev.target instanceof Element&&ev.target.closest('button,input,a,select,summary,canvas')))touch.current={x:ev.touches[0].clientX,y:ev.touches[0].clientY};else touch.current=null}} onTouchCancel={()=>{touch.current=null}} onTouchEnd={ev=>{const p=touch.current;touch.current=null;if(!p)return;const x=ev.changedTouches[0].clientX-p.x,y=ev.changedTouches[0].clientY-p.y;if(Math.abs(x)>70&&Math.abs(x)>Math.abs(y)*1.6)go(page+(x<0?1:-1))}}>
- <article key="book" className={'album-book '+(page===0?'album-cover':'album-spread')+(turn?' album-turning':'')} aria-label={chapters[page][1]}>
+ <article key="book" className={'album-book '+(page===0?'album-cover':'album-spread')+(turn?' album-turning':'')+(!coverTurn&&turnPages?(page===turnPages.from?' is-folding':' is-unfold-pending'):'')} aria-busy={!!turn} aria-label={chapters[page][1]}>
  <BookSculpture cover={page===0}/>
  <AlbumCraft cover={page===0} page={page}/>
  {page===0&&<CoverEngraving/>}
@@ -87,8 +88,8 @@ export function AlbumExperience({catalog,motion,onToggleMotion,onOrder,modalOpen
  {visual&&<div className="album-visual" key={"visual-"+page}>{visual}</div>}
  <span className="album-page-number">{page?String(page).padStart(2,'0')+' / 07':'LỘC XUÂN'}</span>
  </article>
- {turn&&!coverTurn&&<CurvedPageTurn key="page-turn" direction={turn}/>}
- {motion&&!modalOpen&&<AlbumWeather key={"weather-"+page} page={page} turning={!!turn}/>}
+ {turn&&!coverTurn&&turnPages&&<CurvedPageTurn key="page-turn" direction={turn} from={{title:chapters[turnPages.from][1],art:turnArt(turnPages.from)}} to={{title:chapters[turnPages.to][1],art:turnArt(turnPages.to)}}/>}
+ {motion&&!modalOpen&&<AlbumWeather key="weather" page={page} turning={!!turn}/>}
  </div>
  <footer className="album-footer"><button onClick={()=>go(page-1)} disabled={page===0||!!turn}>← <span>Trang trước</span></button><nav aria-label="Chuyển trang">{chapters.map(([id,label],i)=><button key={id} aria-label={label} aria-current={page===i?'page':undefined} onClick={()=>go(i)} disabled={!!turn}>{i===0?'Bìa':String(i).padStart(2,'0')}</button>)}</nav><button disabled={page===7||!!turn} onClick={()=>go(page+1)}><span>Trang tiếp theo</span> →</button><a href="/">Trang thường</a></footer>
  <span className="sr-only" aria-live="polite">{chapters[page][1]} · {page} trên 7</span>

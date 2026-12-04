@@ -1877,23 +1877,19 @@
     "productionRuntimeGate": "HOLD"
   },
   "albumExperience": {
-    "checkpoint": "ALBUM-02F",
+    "checkpoint": "ALBUM-02GH",
     "designApproval": "APPROVED_BY_OWNER",
     "designCommit": "55a427af9dc11c5d9354ad9cd08b8f623199f965",
-    "implementation": "SCULPTED_FOLIO_CANDIDATE",
+    "implementation": "SCULPTED_FOLIO_AND_CHOREOGRAPHY_CANDIDATE",
     "route": "/?album=1",
     "defaultRuntime": "UNCHANGED",
     "scenePriority": "whole scene, proportions, paths, artwork last",
     "remaining": [
-      "Real browser regression: one book after 0→1→0 and forward/back repeated",
-      "Cover and interior visual acceptance",
-      "ALBUM-03 landscape art composition and spatial coherence",
-      "ALBUM-04 lighting and color",
-      "ALBUM-05 model scale and placement",
-      "ALBUM-06/07 continuous paper and pop-up",
-      "ALBUM-08 trajectories",
-      "ALBUM-09/10 mobile and performance",
-      "ALBUM-11 individual models deferred"
+      "Browser regression 0→1→0 and repeated forward/back",
+      "Visual review of printed leaf and fold timing",
+      "Whole-book owner acceptance",
+      "ALBUM-03 to ALBUM-10 scene-first work",
+      "ALBUM-11 individual artwork deferred"
     ],
     "productionRuntimeGate": "HOLD",
     "ownerFeedback": "ALBUM-02 rejected: flat cover and duplicated cover during chapter switch, poor composition and isolated roof",
@@ -1906,6 +1902,9 @@
     },
     "bookSculpture": "authored SVG curved book relief, 12 leaf-edge contours, unified gold botanical engraving, responsive one-book stage",
     "transitionFix": "stable book key, distinct weather/copy/visual keys; cover opening and closing distinct from leaf curl; no detached roof overlay",
-    "visualApproved": false
+    "visualApproved": false,
+    "paperSurface": "continuous parametric paper profile, depth-sampled leaf edges, sampled normal-based tonal shading, local fiber texture clipped to page silhouette",
+    "pageTurn": "200ms outgoing fold, 960ms articulated printed leaf, swap at 620ms, incoming pop-up after 1160ms, separately gated cover motion",
+    "deployment": "BLOCKED_PREVIOUSLY_BY_VERCEL_DAILY_LIMIT; NOT_RETRIED_FOR_SMALL_INCREMENT"
   }
 }
