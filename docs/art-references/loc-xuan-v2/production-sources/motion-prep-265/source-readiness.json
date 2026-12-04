@@ -1137,22 +1137,37 @@
         }
       },
       "flightCurl266": {
-        "status": "ANTI_DENSE_REFERENCE_PASS_IN_MEMORY_INDEPENDENT_SCREEN_PASS_ART_HOLD",
+        "status": "BILATERAL_CANDIDATE_PUBLISHED_EXACT_ANTI_PARITY_VISUAL_PENDING",
         "inputBlob": "3555e91150ac94ece0b6d8e888fb2a3d6996a62b",
         "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-flight-curl-266/flight-curl.mjs",
         "sourceBlob": "0d8f40defcb55050fdf97a4e4b3ad65c11120cf7",
         "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-flight-curl-266/review-screen.json",
         "reportBlob": "f7c6cac73b7657292e7a7ed1e295f3873feec7ca",
         "referenceReport": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/forma-tooling-266/evidence/phoenix-leg-tail-audit.json",
-        "selected": null,
+        "selected": {
+          "scope": "Visual candidate only; bilateral selected to preserve symmetric claw tuck and reuse Anti's full sampled evidence, not final art acceptance.",
+          "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-flight-curl-266/phoenix-flight-curl-bilateral-266.glb",
+          "gitBlob": "98254d3e9a0e3d6d2d1179bd8f23ec08ab724cea",
+          "bytes": 2326376,
+          "publicationCommit": "5bd3f710ce3a969920dcdb60e9923d743f495f83",
+          "publicationEvidence": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-flight-curl-266/publication-test.json",
+          "evidenceBlob": "bfbf86212f657f5d1233ee8e5d1f8027c9fd992d",
+          "build": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/phoenix-flight-curl-266/build.mjs",
+          "antiReferenceExact": true
+        },
         "remaining": [
-          "Compare right-only versus bilateral in full 481 collision and 3841 strain poses",
-          "Verify protected tracks and all collision regions, including both wing-tail sides",
-          "Compare rendered feather and claw shape/symmetry, full launch and ambient transition",
-          "Publish selected candidate GLB only after candidate selection and evidence; no canonical overwrite",
-          "Finish roof registration and art approval"
+          "Visual playback and art review in actual lab including flight and ambient transition",
+          "Actual roof geometry art calibration",
+          "Finish visible phoenix, dragon, swallow and landscape resources; no further broad numerical scans unless asset changes or visible defect warrants them"
         ],
-        "gate": "HOLD"
+        "gate": "HOLD",
+        "preview": {
+          "path": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/index.html",
+          "variant": "flightcurl266",
+          "comparison": "junction266",
+          "status": "SOURCE_WIRED_BROWSER_NOT_RUN",
+          "query": "?phoenix=flightcurl266&t=2.483333&view=close&closeAngle=talons&reduce=0"
+        }
       }
     },
     {
