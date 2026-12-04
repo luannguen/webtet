@@ -1,4 +1,7 @@
 import * as THREE from 'three';
+import {createCinematicVfx} from '../cinematic-vfx-266/vfx-runtime.mjs';
+import {splitMistAt} from '../cinematic-vfx-266/vfx-math.mjs';
+import {RELEASE} from '../phoenix-takeoff-265/takeoff-reference.mjs';
 import {applyDirectorPreset,directorFrame,directorGate} from '../scene-director-266/scene-director.mjs';
 import {createAtmosphereLook} from '../valley-atmosphere-266/atmosphere-look.mjs';
 import {createValleyDepth} from '../valley-depth-266/valley-depth.mjs';
@@ -93,11 +96,11 @@ dragonSelector.value=dragonVariant;
 const dragonLabel=document.createElement('label');dragonLabel.append(dragonSelector);variantSelector.closest('label').after(dragonLabel);
 dragonSelector.onchange=()=>{const url=new URL(location.href);url.searchParams.set('dragon',dragonSelector.value);url.searchParams.set('t',clock.toFixed(3));location.assign(url.href);};
 $('time').value=clock;
-for(const id of ['view','closeAngle','camera','speed','fxMode','cloudMode']){const v=params.get(id);if([...$(id).options].some(o=>o.value===v))$(id).value=v;}
+for(const id of ['view','closeAngle','camera','speed','fxMode','cloudMode','vfxMode']){const v=params.get(id);if([...$(id).options].some(o=>o.value===v))$(id).value=v;}
 for(const id of ['mobile','combined','effects','reduce']){if(params.has(id)&&['0','1'].includes(params.get(id)))$(id).checked=params.get(id)==='1';}
 variantSelector.onchange=()=>{
  const url=new URL(location.href);url.searchParams.set('phoenix',variantSelector.value);url.searchParams.set('t',clock.toFixed(3));
- for(const id of ['view','closeAngle','camera','speed','roofMode','fxMode','terrainMode','waterMode','depthMode','atmosphereMode','cloudMode'])url.searchParams.set(id,$(id).value);
+ for(const id of ['view','closeAngle','camera','speed','roofMode','fxMode','terrainMode','waterMode','depthMode','atmosphereMode','cloudMode','vfxMode'])url.searchParams.set(id,$(id).value);
  for(const id of ['mobile','combined','effects','reduce'])url.searchParams.set(id,$(id).checked?'1':'0');
  location.assign(url.href);
 };
@@ -125,7 +128,7 @@ atmosphereSelector.value=params.get('atmosphereMode')==='dawn266'?'dawn266':'bas
 const atmosphereLabel=document.createElement('label');atmosphereLabel.append('Khí quyển ',atmosphereSelector);depthLabel.after(atmosphereLabel);
 atmosphereSelector.onchange=()=>{const url=new URL(location.href);url.searchParams.set('atmosphereMode',atmosphereSelector.value);history.replaceState(null,'',url.href);draw();};
 const roofParts=[];
-let wingWakeEvents=[],wingWakeStatus='not sampled',visibleWingWakes=0;
+let wingWakeEvents=[],wingWakeStatus='not sampled',visibleWingWakes=0,wingTipSamples=[],cinematicVfx=null,vfxError=null,visibleTrails=0;
 let sceneFxEvents=[],sceneFxStats={wisps:0,bank:0,roof:0};
 const groundFxCanvas=document.createElement('canvas');
 
@@ -272,6 +275,7 @@ function prepareWingWakes(){
    model.worldToLocal(rootNode.getWorldPosition(root));
    joints.forEach((j,k)=>{model.worldToLocal(j.getWorldPosition(v));samples[k].push({t,root:root.toArray(),tip:v.toArray()});});
   }
+  wingTipSamples=samples;
   wingWakeEvents=sides.flatMap((side,i)=>downstrokeEvents(samples[i],side)).sort((a,b)=>a.t-b.t);
   wingWakeStatus=wingWakeEvents.length?'sampled '+wingWakeEvents.length+' events':'no qualifying downstroke';
  }finally{action.paused=false;mixer.setTime(0);action.paused=true;model.updateMatrixWorld(true);}
@@ -290,14 +294,16 @@ function drawWingWakes(t,cam,mobile,reducedMotion){
 }
 // Draw the ground FX into their own compositing layer, not into the river or decorative cloud layer.
 // Width comes from world projection (not viewport fraction); fixed pool, no extra RAF.
-function drawSceneFx(t,cam,{mobile,reduced}){
+function drawSceneFx(t,cam,{mobile,reduced,dragon}){
  const state=sceneFxAt(sceneFxEvents,t,{mobile,reducedMotion:reduced,dragonVisible:$('combined').checked});
- if(!state.wisps.length)return;
+ const split=$('vfxMode').value==='cinematic266'&&$('combined').checked?splitMistAt(dragon,t,{mobile,reduced}):[];
+ const wisps=[...state.wisps,...split];
+ if(!wisps.length)return;
  if(groundFxCanvas.width!==W||groundFxCanvas.height!==H){groundFxCanvas.width=W;groundFxCanvas.height=H;}
  const g=groundFxCanvas.getContext('2d');
  g.clearRect(0,0,W,H);
  const right=new THREE.Vector3(1,0,0).applyQuaternion(cam.quaternion);
- for(const w of state.wisps){
+ for(const w of wisps){
   const p=new THREE.Vector3(...w.p),a=projected(p,cam),b=projected(p.clone().addScaledVector(right,w.width),cam);
   const end=projected(p.clone().add(new THREE.Vector3(...w.dir)),cam);
   if(a[2]<=-1||a[2]>=1||b[2]<=-1||b[2]>=1||end[2]<=-1||end[2]>=1)continue;
@@ -350,7 +356,7 @@ function drawFX(t,cam,creatureState){
   }
  }
 
- if(reactive&&$('effects').checked&&view==='roof')drawSceneFx(t,cam,{mobile,reduced});
+ if(reactive&&$('effects').checked&&view==='roof')drawSceneFx(t,cam,{mobile,reduced,dragon:creatureState?.dragon});
 
  // 3. Phoenix takeoff contact shadow, directional wing wake, and restrained dawn motes.
  const [x,y,z]=projected(contact,cam);
@@ -531,6 +537,9 @@ function draw(){
 
  let cam,creatureState=null;
  const view=$('view').value;
+ const vfxEnabled=view==='roof'&&$('effects').checked&&$('vfxMode').value==='cinematic266';
+ stage.classList.toggle('cinematic-grade',vfxEnabled);
+ visibleTrails=0;
  updateRoof(view);updateTerrain(view);
  if(view==='close'){
   if(model.parent!==closeScene)closeScene.add(model);
@@ -538,6 +547,7 @@ function draw(){
   model.updateMatrixWorld(true);
   positionCloseCamera($('closeAngle').value,rootNode.position);
   cam=closeCamera;
+  cinematicVfx?.update({enabled:false,t,model,camera:cam,samples:wingTipSamples});
   renderer.render(closeScene,cam);
  }else{
   if(model.parent!==landscape.scene)landscape.scene.add(model);
@@ -560,6 +570,7 @@ function draw(){
    cam=landscape.camera;
   }
   creatureState=combined.update(t,cam,{mobile:$('mobile').checked,reducedMotion:$('reduce').checked,visible:$('combined').checked,dragonVariant,dawnWarmth});
+  visibleTrails=cinematicVfx?.update({enabled:vfxEnabled,t,model,camera:cam,samples:wingTipSamples,mobile,reduced,release:RELEASE})??0;
   renderer.render(landscape.scene,cam);
  }
 
@@ -568,14 +579,14 @@ function draw(){
  const phaseTag=t<=8?'INTRO (0–8s)':'AMBIENT (8–12s C1)';
  const calls=renderer.info.render.calls,tris=renderer.info.render.triangles;
  const speed=Number($('speed').value);
- const gate=directorGate({roofRequired:view!=='close'&&roofSelector.value!=='off',roofLoaded:!!roofModel&&roofAssetMode===(roofSelector.value==='tiled266'?'tiled266':'original'),terrainRequired:view!=='close'&&terrainSelector.value==='textured',terrainLoaded:!!terrainModel,errors:[view!=='close'&&roofSelector.value!=='off'&&roofError,view!=='close'&&terrainSelector.value==='textured'&&terrainError,waterSelector.value!=='baseline'&&waterError,depthSelector.value!=='baseline'&&depthError,atmosphereSelector.value!=='baseline'&&atmosphereError]});
+ const gate=directorGate({roofRequired:view!=='close'&&roofSelector.value!=='off',roofLoaded:!!roofModel&&roofAssetMode===(roofSelector.value==='tiled266'?'tiled266':'original'),terrainRequired:view!=='close'&&terrainSelector.value==='textured',terrainLoaded:!!terrainModel,errors:[view!=='close'&&roofSelector.value!=='off'&&roofError,view!=='close'&&terrainSelector.value==='textured'&&terrainError,waterSelector.value!=='baseline'&&waterError,depthSelector.value!=='baseline'&&depthError,atmosphereSelector.value!=='baseline'&&atmosphereError,$('vfxMode').value==='cinematic266'&&vfxError]});
  $('play').disabled=directedScene&&!gate.ready;
  if($('play').disabled&&playing)stop();
- status.textContent=`CANDIDATE ${variant} | ${phaseTag} | ${speed}× | clip ${clip.name} (${clip.tracks.length} tracks) | ${W}×${H} | draw calls ${calls} | triangles ${tris} | t=${t.toFixed(3)}s\nDirector: ${shot.phase} | ${gate.ready?'selected GLB/adapter gate ready':gate.problems.join('; ')||'loading '+gate.pending.join(', ')}\nRoof: ${roofSelector.value} | ${roofError?'ERROR '+roofError:roofModel?'GLB loaded':roofLoading?'loading candidate':'not loaded'}\nAtmosphere: ${atmosphereLook?.mode??'baseline'} | ${atmosphereError?'ERROR '+atmosphereError:(atmosphereLook?.layers??0)+' shader layers'}\nDepth: ${valleyDepth?.mode??'baseline'} | ${depthError?'ERROR '+depthError:(valleyDepth?.layers.length??0)+' relief layers'}\nWater: ${riverLook?.mode??'baseline'} | ${waterError?'ERROR '+waterError:'source candidate; browser QA pending'}\nForma geometry is provisional; wire view is a diagnostic overlay, not physical occlusion. Production HOLD.`;
+ status.textContent=`CANDIDATE ${variant} | ${phaseTag} | ${speed}× | clip ${clip.name} (${clip.tracks.length} tracks) | ${W}×${H} | draw calls ${calls} | triangles ${tris} | t=${t.toFixed(3)}s\nVFX: ${cinematicVfx?.mode??'baseline'} | ${vfxError?'ERROR '+vfxError:visibleTrails+' wing trails'}\nDirector: ${shot.phase} | ${gate.ready?'selected GLB/adapter gate ready':gate.problems.join('; ')||'loading '+gate.pending.join(', ')}\nRoof: ${roofSelector.value} | ${roofError?'ERROR '+roofError:roofModel?'GLB loaded':roofLoading?'loading candidate':'not loaded'}\nAtmosphere: ${atmosphereLook?.mode??'baseline'} | ${atmosphereError?'ERROR '+atmosphereError:(atmosphereLook?.layers??0)+' shader layers'}\nDepth: ${valleyDepth?.mode??'baseline'} | ${depthError?'ERROR '+depthError:(valleyDepth?.layers.length??0)+' relief layers'}\nWater: ${riverLook?.mode??'baseline'} | ${waterError?'ERROR '+waterError:'source candidate; browser QA pending'}\nForma geometry is provisional; wire view is a diagnostic overlay, not physical occlusion. Production HOLD.`;
 
  window.__LAB_QA__={
   ready,t,phaseTag,speed,view,scene:directedScene?'cinematic266':'manual',director:shot,resourceGate:gate,phoenixVariant:variant,dragonVariant,assetLoadMs,textureCount:renderer.info.memory.textures,closeAngle:$('closeAngle').value,camera:$('camera').value,
-  material:$('material').value,cloudMode:$('cloudMode').value,
+  material:$('material').value,cloudMode:$('cloudMode').value,vfxMode:$('vfxMode').value,vfxAppliedMode:cinematicVfx?.mode??'baseline',visibleTrails,vfxError,
   wingWakeStatus,wingWakeEventCount:wingWakeEvents.length,visibleWingWakes,
   fxMode:$('fxMode').value,sceneFxEvents:sceneFxEvents.length,sceneFxStats:{...sceneFxStats},
   atmosphereMode:atmosphereSelector.value,atmosphereAppliedMode:atmosphereLook?.mode??'baseline',atmosphereLayers:atmosphereLook?.layers??0,atmosphereError,
@@ -634,6 +645,7 @@ async function init(){
  action.setLoop(THREE.LoopOnce,1);action.clampWhenFinished=true;action.play();
  if(!embedded)assignMaterials(table);
  prepareWingWakes();
+ try{cinematicVfx=createCinematicVfx(landscape.scene);}catch(e){vfxError=String(e?.message??e);}
  sceneFxEvents=buildSceneFx({launch:HERO_WORLD_ANCHORS.groundLaunch,dragonVariant,wingEvents:wingWakeEvents,roof:contact.toArray(),modelOrigin:contact.clone().sub(modelContactVec).toArray(),scale:cfg.scale});
 
  if(directedScene){
@@ -655,7 +667,7 @@ $('time').oninput=()=>{stop();clock=Number($('time').value);draw();};
 for(const btn of document.querySelectorAll('.stamps button')){
  btn.onclick=()=>{stop();clock=Number(btn.dataset.t);$('time').value=clock;draw();};
 }
-for(const k of ['view','closeAngle','camera','material','cloudMode','speed','effects','riverMaskDebug','reduce','mobile','combined','fxMode']){
+for(const k of ['view','closeAngle','camera','material','cloudMode','speed','effects','riverMaskDebug','reduce','mobile','combined','fxMode','vfxMode']){
  $(k).onchange=()=>{if(k==='reduce'&&$('reduce').checked)stop();if(k==='mobile')resize();else draw();};
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
@@ -671,6 +683,6 @@ window.addEventListener('pagehide',()=>{
  for(const t of textures)t.dispose();
  disposeRoof(roofModel);roofModel=null;
  disposeTerrain(terrainModel);terrainModel=null;
- combined?.dispose();landscape?.dispose();renderer?.dispose();
+ cinematicVfx?.dispose();combined?.dispose();landscape?.dispose();renderer?.dispose();
 });
 init().catch(fail);

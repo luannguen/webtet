@@ -8,6 +8,7 @@ export const PRESET=Object.freeze({
   "atmosphereMode": "dawn266",
   "roofMode": "tiled266",
   "fxMode": "reactive266",
+  "vfxMode": "cinematic266",
   "camera": "directed266",
   "view": "roof",
   "combined": "1",

@@ -1452,6 +1452,15 @@
         "test": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/scene-director-266/scene-director.test.mjs",
         "preview": "?scene=cinematic266&t=0",
         "gate": "HOLD"
+      },
+      "cinematicVfx266": {
+        "checkpoint": "ART-12",
+        "status": "CINEMATIC_VFX_SOURCE_BROWSER_HOLD",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/cinematic-vfx-266/vfx-runtime.mjs",
+        "manifest": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/cinematic-vfx-266/manifest.json",
+        "test": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/cinematic-vfx-266/vfx-math.test.mjs",
+        "preview": "?scene=cinematic266&vfxMode=cinematic266&t=2.2",
+        "gate": "HOLD"
       }
     }
   ],

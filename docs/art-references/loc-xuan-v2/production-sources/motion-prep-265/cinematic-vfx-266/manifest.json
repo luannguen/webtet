@@ -1,0 +1,26 @@
+{
+  "checkpoint": "ART-12",
+  "status": "CINEMATIC_VFX_SOURCE_BROWSER_HOLD",
+  "baselineRef": "24abd56436562f835156917642a3656907dce80d",
+  "scope": "Two world-space camera-facing ribbon strips sampled from actual loaded GLB WingTip joints; depth test against opaque geometry, not a full scene depth/transparent occlusion solution. Split bank mist is a 2D world-projected accent using existing river mask. Local sun aureole shader, not true selective bloom. Restrained CSS grade on canvases, not LUT or filmic postprocess.",
+  "checks": {
+    "syntheticFrameSamples": 721,
+    "activeSyntheticFrames": 161,
+    "maxPointsPerRibbon": 13,
+    "maxSyntheticAlpha": 0.24,
+    "sunShaderPatched": true,
+    "mobileAndReducedTrailsOff": true
+  },
+  "budget": {
+    "maxExtraDrawCalls": 2,
+    "maxExtraTriangles": 48,
+    "additionalTextures": 0,
+    "extraRAF": 0
+  },
+  "remaining": [
+    "Actual GLB trail sampling quality and depth occlusion must be reviewed in browser",
+    "GLSL compilation, Node tests and mobile GPU profile pending",
+    "No dedicated tail trail; no full-screen bloom or physical atmospheric scattering"
+  ],
+  "gate": "HOLD"
+}
