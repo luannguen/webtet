@@ -1875,5 +1875,21 @@
     ],
     "nextCheckpoint": "ART-15A",
     "productionRuntimeGate": "HOLD"
+  },
+  "albumExperience": {
+    "checkpoint": "ALBUM-01",
+    "designApproval": "APPROVED_BY_OWNER",
+    "designCommit": "55a427af9dc11c5d9354ad9cd08b8f623199f965",
+    "implementation": "FIRST_RUNTIME_CANDIDATE",
+    "route": "/?album=1",
+    "defaultRuntime": "UNCHANGED",
+    "scenePriority": "whole scene, proportions, paths, artwork last",
+    "remaining": [
+      "Browser visual verification",
+      "Refine landscape integration and page 5/6 physical models",
+      "Page curl and model fold linkage refinement",
+      "Owner runtime approval"
+    ],
+    "productionRuntimeGate": "HOLD"
   }
 }
