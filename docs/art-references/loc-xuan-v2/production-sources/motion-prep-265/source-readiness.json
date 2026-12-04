@@ -50,6 +50,19 @@
             }
           ]
         }
+      },
+      "motion266": {
+        "checkpoint": "ART-08C5",
+        "status": "SAMPLED_DEFORMATION_PASS_BROWSER_HOLD",
+        "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/dragon-motion.mjs",
+        "test": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/dragon-motion.test.mjs",
+        "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/dragon-motion-test.json",
+        "preview": "?dragon=inertial266&t=1.8&speed=0.25&reduce=0",
+        "gate": "HOLD",
+        "remaining": [
+          "browser A/B comparison and projected left-bank anchor",
+          "alpha-aware overlap and final art approval"
+        ]
       }
     },
     {
@@ -1400,6 +1413,19 @@
       "protectedBytesExact": true,
       "preview": "?phoenix=tail266&t=2.7&view=close&closeAngle=rear&speed=0.25&reduce=0",
       "gate": "HOLD"
+    },
+    "dragonMotion266": {
+      "checkpoint": "ART-08C5",
+      "status": "SAMPLED_DEFORMATION_PASS_BROWSER_HOLD",
+      "source": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/dragon-motion.mjs",
+      "test": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/dragon-motion.test.mjs",
+      "report": "docs/art-references/loc-xuan-v2/production-sources/motion-prep-265/visual-resource-lab-265/dragon-motion-test.json",
+      "preview": "?dragon=inertial266&t=1.8&speed=0.25&reduce=0",
+      "gate": "HOLD",
+      "remaining": [
+        "browser A/B comparison and projected left-bank anchor",
+        "alpha-aware overlap and final art approval"
+      ]
     }
   },
   "resourceHandoff": {
